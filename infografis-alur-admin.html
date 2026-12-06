@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografis Alur Kerja Staff Admin Console : AryaStore RBAC 11-Tab</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Design Read: Interactive RBAC Staff Operations Workflow Infographic for AryaStore Admin Console (11 Tabs and 3 Roles), in Monochrome Gallery editorial style, dial ENERGY 2 / RHYTHM 2 / MOTION 2. */
+    :root {
+      --bg-canvas: #FFFFFF;
+      --bg-subtle: #F5F5F5;
+      --bg-dark: #1C1C1C;
+      --text-primary: #000000;
+      --text-charcoal: #1C1C1C;
+      --text-muted: #525252;
+      --border-subtle: #E5E5E5;
+      --border-strong: #737373;
+      --btn-primary: #5E5D5D;
+      --btn-primary-hover: #404040;
+      --status-success-fg: #166534;
+      --status-success-bg: #DCFCE7;
+      --status-warning-fg: #854D0E;
+      --status-warning-bg: #FEF9C3;
+      --status-danger-fg: #991B1B;
+      --status-danger-bg: #FEE2E2;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      background-color: var(--bg-canvas);
+      color: var(--text-charcoal);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid #000000;
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #1C1C1C;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-wordmark {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-tag {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link-btn,
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .nav-link-btn {
+      background-color: var(--bg-subtle);
+      color: var(--text-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+    }
+    .nav-link-btn:hover {
+      border-color: var(--text-primary);
+      background-color: #EAEAEA;
+    }
+
+    .print-btn {
+      background-color: var(--btn-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--btn-primary);
+      border-radius: 12px;
+    }
+    .print-btn:hover {
+      background-color: var(--btn-primary-hover);
+      border-color: var(--btn-primary-hover);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero Panel */
+    .hero-panel {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .hero-panel {
+        grid-template-columns: 1.6fr 1fr;
+        align-items: end;
+      }
+    }
+
+    .hero-title {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(24px, 3.2vw, 38px);
+      line-height: 1.12;
+      margin: 0 0 12px;
+      color: #FFFFFF;
+    }
+
+    .hero-desc {
+      margin: 0;
+      color: #D4D4D4;
+      font-size: 14px;
+      max-width: 68ch;
+    }
+
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sec-box {
+      background-color: #2A2A2A;
+      border: 1px solid #404040;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .sec-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #D4D4D4;
+      margin-bottom: 4px;
+    }
+
+    .sec-val {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #FFFFFF;
+    }
+
+    /* Role Simulator Controls */
+    .role-bar {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .role-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .role-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .role-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      background-color: var(--bg-canvas);
+      color: var(--text-charcoal);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 160ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .role-btn:hover {
+      border-color: var(--text-primary);
+      background-color: #EBEBEB;
+    }
+
+    .role-btn[aria-pressed="true"] {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    .role-summary-banner {
+      background-color: var(--bg-canvas);
+      border-left: 4px solid var(--bg-dark);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text-charcoal);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bg-dark);
+    }
+
+    .section-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 17px;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Auth Gate SVG Flow */
+    .svg-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .svg-diagram {
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      display: block;
+    }
+
+    /* 11-Tab RBAC Matrix Grid */
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .tabs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1060px) {
+      .tabs-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .tab-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      width: 100%;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1), opacity 180ms ease;
+    }
+
+    .tab-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--text-primary);
+    }
+
+    .tab-card.is-locked {
+      opacity: 0.42;
+      background-color: #FAFAFA;
+    }
+
+    .tab-card.is-selected {
+      border: 2px solid var(--text-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    .tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tab-num {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      font-family: 'Archivo', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 0;
+      text-transform: uppercase;
+    }
+
+    .access-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .acc-full { background-color: var(--status-success-bg); color: var(--status-success-fg); }
+    .acc-limited { background-color: var(--status-warning-bg); color: var(--status-warning-fg); }
+    .acc-denied { background-color: var(--status-danger-bg); color: var(--status-danger-fg); }
+
+    .tab-name {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin: 0 0 6px;
+    }
+
+    .tab-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .tab-roles-line {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-charcoal);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* 4 Daily Operations Workflows */
+    .sop-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .sop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .sop-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 20px;
+      transition: opacity 180ms ease;
+    }
+
+    .sop-card.is-dimmed {
+      opacity: 0.4;
+    }
+
+    .sop-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sop-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .sop-owner {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .sop-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-charcoal);
+    }
+
+    .sop-steps code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #000000;
+    }
+
+    /* Inspector Modal Drawer */
+    .inspector-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+      z-index: 60;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .inspector-backdrop[hidden] {
+      display: none;
+    }
+
+    .inspector-panel {
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      background-color: var(--bg-canvas);
+      border-left: 1px solid var(--border-subtle);
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .inspector-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .close-btn {
+      min-width: 44px;
+      min-height: 44px;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .kv-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .kv-item {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .kv-item dt {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kv-item dd {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .page-footer {
+      background-color: var(--bg-dark);
+      color: #D4D4D4;
+      padding: 24px 20px;
+      font-size: 12px;
+    }
+
+    .page-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      .topbar, .role-bar, .inspector-backdrop {
+        display: none !important;
+      }
+      .tab-card, .sop-card {
+        break-inside: avoid;
+        opacity: 1 !important;
+      }
+      .container {
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten alur kerja staff</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <span class="brand-wordmark">ARYASTORE</span>
+        <span class="brand-tag">Infografis 02 : Alur Kerja Staff Admin Console</span>
+      </div>
+      <div class="topbar-actions">
+        <a href="infografis-alur-transaksi.html" class="nav-link-btn">Lihat Infografis 01 : Alur Transaksi</a>
+        <button type="button" class="print-btn" id="btn-print-admin">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero-panel" aria-labelledby="hero-heading">
+      <div>
+        <h1 id="hero-heading" class="hero-title">Alur Kerja Staff &amp; Tata Kelola RBAC Admin Console</h1>
+        <p class="hero-desc">
+          Peta operasional internal AryaStore Admin Console untuk 3 peran staff (Super Admin, Store Manager, dan Customer Service) pada 11 tab manajemen toko, lengkap dengan perlindungan otorisasi server, pencatatan operator, dan kunci otomatis 30 menit.
+        </p>
+      </div>
+      <div class="security-grid" aria-label="Ringkasan Kontrol Keamanan">
+        <div class="sec-box">
+          <span class="sec-label">Autentikasi Masuk</span>
+          <span class="sec-val">PIN + Nama Operator</span>
+        </div>
+        <div class="sec-box">
+          <span class="sec-label">Kunci Otomatis</span>
+          <span class="sec-val">30 Menit Tanpa Aktivitas</span>
+        </div>
+        <div class="sec-box">
+          <span class="sec-label">Pembagian Modul</span>
+          <span class="sec-val">3 Peran / 11 Tab</span>
+        </div>
+        <div class="sec-box">
+          <span class="sec-label">Jejak Akuntabilitas</span>
+          <span class="sec-val">AuditLogs + Server Check</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="role-bar" aria-label="Simulator Peran Staff RBAC">
+      <div class="role-bar-top">
+        <div class="role-btn-group" role="group" aria-label="Simulasikan hak akses peran staff">
+          <button type="button" class="role-btn" data-role="all" aria-pressed="true">Semua Peran (Tampilan Penuh)</button>
+          <button type="button" class="role-btn" data-role="Super Admin" aria-pressed="false">Super Admin (11 Tab : PIN 9999)</button>
+          <button type="button" class="role-btn" data-role="Store Manager" aria-pressed="false">Store Manager (8 Tab : PIN 8888)</button>
+          <button type="button" class="role-btn" data-role="Customer Service" aria-pressed="false">Customer Service (4 Tab : PIN 7777)</button>
+        </div>
+      </div>
+      <div class="role-summary-banner" id="role-summary-banner">
+        <strong>Semua Peran:</strong> Klik tombol peran di atas untuk melihat tab mana saja yang terbuka, dibatasi, atau disanitasi di server, serta alur kerja harian masing-masing staff.
+      </div>
+    </section>
+
+    <!-- SVG Auth & Session Governance Diagram -->
+    <section class="svg-card" aria-labelledby="auth-flow-title">
+      <p id="auth-flow-title" style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#525252; margin:0 0 10px;">
+        Gerbang Otorisasi Masuk, Penegakan RBAC Server &amp; Navigasi Konsol (Desktop Sidebar / Mobile Select)
+      </p>
+      <div class="svg-scroll">
+        <svg class="svg-diagram" viewBox="0 0 1160 150" role="img" aria-label="Diagram alur login admin berbasis PIN, verifikasi role di backend, sanitasi data, dan auto lock 30 menit">
+          <defs>
+            <marker id="arrow-adm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#1C1C1C"></path>
+            </marker>
+          </defs>
+
+          <rect x="10" y="24" width="196" height="92" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+          <text x="24" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">1. ADMIN LOGIN MODAL</text>
+          <text x="24" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Input PIN + Nama Operator</text>
+          <text x="24" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">adminLogin(pin, operatorName)</text>
+          <text x="24" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Wajib isi nama untuk AuditLogs</text>
+
+          <line x1="206" y1="70" x2="238" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
+
+          <rect x="240" y="24" width="214" height="92" rx="6" fill="#FEF9C3" stroke="#854D0E" stroke-width="1.5"></rect>
+          <text x="254" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#854D0E">2. VERIFIKASI SERVER</text>
+          <text x="254" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Cek PIN di Sheet Settings</text>
+          <text x="254" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">PIN tidak pernah dikirim ke browser</text>
+          <text x="254" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Set aktor: Role (Nama Operator)</text>
+
+          <line x1="454" y1="70" x2="486" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
+
+          <rect x="488" y="24" width="218" height="92" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+          <text x="502" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">3. RENDER TAB &amp; SANITASI</text>
+          <text x="502" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">setupAdminRoleUI()</text>
+          <text x="502" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Desktop Sidebar / Mobile Select</text>
+          <text x="502" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">CS: omzet null | Manager: tanpa PII</text>
+
+          <line x1="706" y1="70" x2="738" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
+
+          <rect x="740" y="24" width="204" height="92" rx="6" fill="#DCFCE7" stroke="#166534" stroke-width="1.5"></rect>
+          <text x="754" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#166534">4. EKSEKUSI &amp; MUTEX</text>
+          <text x="754" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">verifyRoleAuthorization()</text>
+          <text x="754" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#166534">Setiap endpoint cek role lagi</text>
+          <text x="754" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#166534">Simpan + flush() + logAudit()</text>
+
+          <line x1="944" y1="70" x2="976" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
+
+          <rect x="978" y="24" width="172" height="92" rx="6" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.5"></rect>
+          <text x="992" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#991B1B">5. AUTO-LOCK 30 MENIT</text>
+          <text x="992" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">logoutAdmin()</text>
+          <text x="992" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#991B1B">Timer reset tiap aktivitas</text>
+          <text x="992" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#991B1B">Kembali ke Storefront</text>
+        </svg>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">Matriks 11 Tab Admin Console &amp; Hak Akses RBAC</h2>
+      <p class="section-sub">Klik kartu tab untuk melihat tugas staff, endpoint server, dan batasan keamanan</p>
+    </div>
+
+    <section class="tabs-grid" id="admin-tabs-grid" aria-label="Daftar 11 tab admin console">
+      <!-- Rendered cleanly from ADMIN_TABS_DATA -->
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">4 Alur Kerja Operasional Harian Staff (SOP)</h2>
+      <p class="section-sub">Pembagian alur kerja nyata dari buka toko hingga tutup buku harian</p>
+    </div>
+
+    <section class="sop-grid" id="sop-workflows-grid" aria-label="4 alur kerja operasional staff">
+      <article class="sop-card" data-roles="Super Admin,Store Manager">
+        <div class="sop-header">
+          <h3 class="sop-title">Alur A : Katalog, Harga Diskon &amp; Visual CMS</h3>
+          <span class="sop-owner">Store Manager &amp; Super Admin</span>
+        </div>
+        <ol class="sop-steps">
+          <li>Buka <strong>Tab 2 (Produk &amp; Varian)</strong> untuk tambah/ubah produk dwibahasa (ID/EN), bobot gram, dan tabel <code>material_specs</code>.</li>
+          <li>Isi <code>compare_at_price</code> lebih tinggi dari harga jual untuk mengaktifkan lencana diskon % dan tab <code>DISCOUNT</code>.</li>
+          <li>Unggah foto utama, <code>hover_image_url</code>, dan foto warna ke Drive (<code>ARYASTORE_PRODUCTS</code>), lalu atur stok varian <code>XS</code>-<code>5XL</code> / <code>39</code>-<code>44</code>.</li>
+          <li>Cetak <strong>Hangtag Barcode (50mm x 90mm)</strong> berisi QR Code + Code128 untuk ditempel pada stok gudang.</li>
+          <li>Atur kupon di <strong>Tab 5</strong>, Flash Sale &amp; Bundle di <strong>Tab 7</strong>, serta Hero Carousel + <code>ORDER_NOTICE_TEXT</code> di <strong>Tab 8</strong> (etalase langsung sinkron tanpa muat ulang).</li>
+        </ol>
+      </article>
+
+      <article class="sop-card" data-roles="Super Admin,Store Manager,Customer Service">
+        <div class="sop-header">
+          <h3 class="sop-title">Alur B : Verifikasi Pembayaran &amp; Resi Pengiriman</h3>
+          <span class="sop-owner">CS + Store Manager + Super Admin</span>
+        </div>
+        <ol class="sop-steps">
+          <li>Pantau pesanan baru di <strong>Tab 3 (Pesanan)</strong> berstatus <code>Menunggu Pembayaran</code> atau filter <code>Verifikasi Pembayaran</code>.</li>
+          <li>Buka pratinjau foto bukti transfer yang diunggah pelanggan dari folder Drive <code>ARYASTORE_PAYMENTS</code> dan cocokkan dengan mutasi bank.</li>
+          <li><em>Khusus Store Manager / Super Admin</em>: jika ada penyesuaian ongkir manual atau permintaan batal (<code>Dibatalkan</code> -&gt; stok SKU otomatis kembali), lakukan dari Tab 3.</li>
+          <li>Ubah status ke <code>Diproses</code> saat paket disiapkan, lalu buka <code>#admin-shipping-modal</code> untuk mengisi kurir, nomor resi, dan tanggal <code>dd:mm:yyyy</code>.</li>
+          <li>Setel status kirim ke <code>Dalam Pengiriman</code> (order menjadi <code>Dikirim</code>), lalu ubah ke <code>Terkirim</code> saat paket sampai agar order otomatis menjadi <code>Selesai</code>.</li>
+        </ol>
+      </article>
+
+      <article class="sop-card" data-roles="Super Admin,Store Manager,Customer Service">
+        <div class="sop-header">
+          <h3 class="sop-title">Alur C : Penanganan Retur &amp; Direktori Pelanggan</h3>
+          <span class="sop-owner">CS + Store Manager (Retur) + Super Admin</span>
+        </div>
+        <ol class="sop-steps">
+          <li>Buka <strong>Tab 4 (Retur &amp; Pengembalian)</strong> untuk meninjau tiket <code>RTR-YYYYMM-XXX</code> yang berstatus <code>Diajukan</code>.</li>
+          <li>Periksa nomor invoice terkait, alasan retur, dan ketersediaan stok ukuran pengganti (<code>requested_size</code>) di Tab 2/Order Tracker.</li>
+          <li>Putuskan status menjadi <code>Disetujui</code>, <code>Ditolak</code>, atau <code>Selesai</code> disertai alasan tertulis di <code>admin_notes</code>.</li>
+          <li><em>Khusus Customer Service &amp; Super Admin</em>: buka <strong>Tab 6 (Direktori Pelanggan)</strong> untuk melihat riwayat jumlah order serta mencatat preferensi pelanggan atau status VIP.</li>
+        </ol>
+      </article>
+
+      <article class="sop-card" data-roles="Super Admin,Store Manager">
+        <div class="sop-header">
+          <h3 class="sop-title">Alur D : Analitik, Audit Keamanan &amp; Pengaturan</h3>
+          <span class="sop-owner">Store Manager (Tab 9) &amp; Super Admin (Tab 9-11)</span>
+        </div>
+        <ol class="sop-steps">
+          <li>Tinjau <strong>Tab 1 (Ringkasan KPI)</strong> dan <strong>Tab 9 (Analitik &amp; UTM)</strong>: grafik SVG menampilkan funnel 4 tahap, omzet harian, dan kategori terlaris (PII disanitasi untuk Manager, omzet disanitasi untuk CS).</li>
+          <li><em>Khusus Super Admin</em>: periksa <strong>Tab 10 (Log Audit &amp; Event)</strong> untuk melacak 100 aktivitas operator terbaru beserta nama aktornya.</li>
+          <li><em>Khusus Super Admin</em>: gunakan <strong>Tab 11 (Pengaturan Toko)</strong> untuk mengganti PIN RBAC, mengatur kunci API RajaOngkir/Biteship dan menjalankan <em>Test Carrier</em>.</li>
+          <li>Lakukan <strong>Ekspor CSV</strong> (pesanan &amp; feed Google/Meta/TikTok Catalog) serta periksa panel <strong>Diagnostik Piksel</strong> secara berkala.</li>
+        </ol>
+      </article>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="page-footer-inner">
+      <span>AryaStore E-Commerce Engine v3.1.0 : Dokumentasi Operasional Staff Admin Console</span>
+      <span>Matriks RBAC: Super Admin (9999) | Store Manager (8888) | Customer Service (7777)</span>
+    </div>
+  </footer>
+
+  <!-- Inspector Drawer -->
+  <div class="inspector-backdrop" id="inspector-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+    <div class="inspector-panel">
+      <div class="inspector-header">
+        <div>
+          <span class="tab-num" id="inspector-tab-badge">TAB 01</span>
+          <h2 id="inspector-title" class="tab-name" style="margin-top:8px;">Judul Tab</h2>
+        </div>
+        <button type="button" class="close-btn" id="inspector-close-btn" aria-label="Tutup rincian tab">Tutup</button>
+      </div>
+      <dl class="kv-list" id="inspector-details"></dl>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_TABS_DATA = [
+      {
+        num: 'TAB 01',
+        key: 'overview',
+        name: '1. Ringkasan & KPI',
+        desc: 'Kartu KPI operasional dan grafik tren SVG responsif untuk memantau kondisi toko harian.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Akses Penuh' },
+          'Store Manager': { level: 'full', label: 'Akses Penuh' },
+          'Customer Service': { level: 'limited', label: 'Finansial Disanitasi' }
+        },
+        endpoints: 'getAdminDashboard(role)',
+        sheets: 'Orders, Customers, ProductVariants, Returns',
+        detail: 'Menampilkan total pesanan, pengiriman aktif, dan antrean verifikasi. Khusus Customer Service, nilai totalRevenue, aov, dailyRevenue, dan categorySales disetel null/0 di sisi server.'
+      },
+      {
+        num: 'TAB 02',
+        key: 'products',
+        name: '2. Produk & Varian',
+        desc: 'Kelola artikel produk, harga diskon compare_at_price, spesifikasi material, stok SKU, upload foto Drive, dan cetak Hangtag.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Akses Penuh' },
+          'Store Manager': { level: 'full', label: 'Akses Penuh' },
+          'Customer Service': { level: 'denied', label: 'Tersembunyi' }
+        },
+        endpoints: 'addProduct(), updateProduct(), deleteProduct(), addVariant(), updateVariant(), updateVariantStock(), deleteVariant(), uploadProductImage()',
+        sheets: 'Products (16 kolom), ProductVariants, AuditLogs',
+        detail: 'Mendukung upload foto utama, hover_image_url, dan color_images ke folder Drive ARYASTORE_PRODUCTS, serta generator cetak Hangtag 50mm x 90mm (QR 2D + Code128 1D).'
+      },
+      {
+        num: 'TAB 03',
+        key: 'orders',
+        name: '3. Pesanan',
+        desc: 'Verifikasi bukti bayar Drive, perbarui status proses, atur ongkir manual, input nomor resi dd:mm:yyyy, atau batalkan pesanan.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Akses Penuh' },
+          'Store Manager': { level: 'full', label: 'Akses Penuh' },
+          'Customer Service': { level: 'limited', label: 'Tanpa Batal & Ongkir' }
+        },
+        endpoints: 'getOrders(filters), updateOrderStatus(), updateOrderShipping()',
+        sheets: 'Orders (22 kolom), ProductVariants, Customers, AuditLogs, EventLogs',
+        detail: 'CS hanya dapat verifikasi bukti bayar, mengubah ke Diproses, dan menginput resi. Pembatalan (Dibatalkan -> restock otomatis) dan input ongkir manual diblokir server untuk CS.'
+      },
+      {
+        num: 'TAB 04',
+        key: 'returns',
+        name: '4. Retur & Pengembalian',
+        desc: 'Kelola antrean pengajuan tukar ukuran atau pengembalian dana (RTR-YYYYMM-XXX) beserta catatan keputusan admin.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Akses Penuh' },
+          'Store Manager': { level: 'full', label: 'Akses Penuh' },
+          'Customer Service': { level: 'full', label: 'Akses Penuh' }
+        },
+        endpoints: 'getReturns(), updateReturn(returnId, newStatus, adminNotes, role)',
+        sheets: 'Returns, AuditLogs',
+        detail: 'Ketiga peran berwenang memproses status Diajukan menjadi Disetujui, Ditolak, atau Selesai dan menulis alasan pada kolom admin_notes.'
+      },
+      {
+        num: 'TAB 05',
+        key: 'coupons',
+        name: '5. Kupon & Promo',
+        desc: 'Buat kode promo diskon persentase atau nominal tetap beserta syarat minimum belanja.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Akses Penuh' },
+          'Store Manager': { level: 'full', label: 'Akses Penuh' },
+          'Customer Service': { level: 'denied', label: 'Tersembunyi' }
+        },
+        endpoints: 'getCoupons(), addCoupon(couponData, role), updateCoupon(couponData, role)',
+        sheets: 'Coupons, AuditLogs',
+        detail: 'Kupon aktif otomatis muncul sebagai chip promo 1-klik di laci keranjang storefront melalui endpoint publik getPublicCoupons().'
+      },
+      {
+        num: 'TAB 06',
+        key: 'customers',
+        name: '6. Direktori Pelanggan',
+        desc: 'Lihat profil pelanggan (CST-XXX), nomor WhatsApp, jumlah pesanan, total belanja, dan catatan layanan/VIP.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Akses Penuh + VIP' },
+          'Store Manager': { level: 'denied', label: 'Tersembunyi (PII)' },
+          'Customer Service': { level: 'full', label: 'Akses Penuh + CS' }
+        },
+        endpoints: 'getCustomers()',
+        sheets: 'Customers',
+        detail: 'Data kontak pelanggan pribadi disembunyikan dari Store Manager untuk menjaga privasi PII; tersedia bagi Customer Service untuk layanan dan Super Admin untuk tata kelola VIP.'
+      },
+      {
+        num: 'TAB 07',
+        key: 'bundles',
+        name: '7. Flash Sale & Bundle',
+        desc: 'Atur jadwal hitung mundur Flash Sale, paket bundling beberapa SKU dengan harga paket khusus, dan foto sampul.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Akses Penuh' },
+          'Store Manager': { level: 'full', label: 'Akses Penuh' },
+          'Customer Service': { level: 'denied', label: 'Tersembunyi' }
+        },
+        endpoints: 'getCampaigns(), addCampaign(), updateCampaign(), deleteCampaign(), uploadBundleImage()',
+        sheets: 'CampaignsAndBundles, AuditLogs',
+        detail: 'Kampanye aktif otomatis menampilkan strip pengumuman atas (#top-announcement-bar) beserta timer hitung mundur dan kartu paket di tab BUNDLES.'
+      },
+      {
+        num: 'TAB 08',
+        key: 'content',
+        name: '8. Konten & Tampilan',
+        desc: 'CMS terpadu untuk slide Hero Campaign Carousel, teks editorial ID/EN, alamat studio, dan poin peringatan order PDP.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Akses Penuh' },
+          'Store Manager': { level: 'full', label: 'Akses Penuh' },
+          'Customer Service': { level: 'denied', label: 'Tersembunyi' }
+        },
+        endpoints: 'updateStorefrontContent(contentSettings, role), uploadHeroImage(..., skipOverwriteMain)',
+        sheets: 'Settings (HERO_SLIDES_JSON, ORDER_NOTICE_TEXT, dll.), AuditLogs',
+        detail: 'Perubahan langsung memperbarui AppState.publicConfig di browser sehingga Hero Carousel dan daftar PERHATIKAN SEBELUM ORDER di PDP terbarui tanpa reload.'
+      },
+      {
+        num: 'TAB 09',
+        key: 'analytics',
+        name: '9. Analitik & Atribusi UTM',
+        desc: 'Pantau corong konversi 4 tahap (Views -> Cart -> WA Checkout -> Completed), performa kategori, dan sumber trafik UTM.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Akses Penuh' },
+          'Store Manager': { level: 'limited', label: 'Tanpa PII Pelanggan' },
+          'Customer Service': { level: 'denied', label: 'Tersembunyi' }
+        },
+        endpoints: 'getAdminDashboard(role), getConversionFunnel()',
+        sheets: 'EventLogs, Orders',
+        detail: 'Merender grafik SVG murni responsif untuk omzet harian, penjualan per kategori, dan sumber atribusi iklan tanpa mengekspos PII individual kepada Store Manager.'
+      },
+      {
+        num: 'TAB 10',
+        key: 'audit',
+        name: '10. Log Audit & Event',
+        desc: 'Inspeksi 100 aktivitas perubahan terakhir oleh setiap operator serta catatan event telemetri storefront.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Akses Penuh' },
+          'Store Manager': { level: 'denied', label: 'Tersembunyi' },
+          'Customer Service': { level: 'denied', label: 'Tersembunyi' }
+        },
+        endpoints: 'getAuditLogs(), getConversionFunnel()',
+        sheets: 'AuditLogs, EventLogs',
+        detail: 'Eksklusif Super Admin untuk melacak siapa yang mengubah harga, stok, status order, retur, atau pengaturan toko.'
+      },
+      {
+        num: 'TAB 11',
+        key: 'settings',
+        name: '11. Pengaturan Toko',
+        desc: 'Kelola PIN RBAC, API RajaOngkir/Biteship + Test Carrier, editor JSON tarif Matrix, ID Piksel, Ekspor CSV Feed, dan Setup DB.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Akses Penuh' },
+          'Store Manager': { level: 'denied', label: 'Tersembunyi' },
+          'Customer Service': { level: 'denied', label: 'Tersembunyi' }
+        },
+        endpoints: 'getSettings(role), updateSettings(newSettings, role), testShippingProvider(), exportOrdersCSV(), setupDatabase()',
+        sheets: 'Settings, Seluruh 10 Sheet (saat Export/Setup)',
+        detail: 'Pusat kendali teknis tertinggi yang dilindungi otorisasi Super Admin. Mencakup Diagnostik Piksel dan ekspor feed CSV ke Google Merchant, Meta, dan TikTok Catalog.'
+      }
+    ];
+
+    const ROLE_DESCRIPTIONS = {
+      'all': '<strong>Semua Peran:</strong> Klik tombol peran di atas untuk melihat tab mana saja yang terbuka, dibatasi, atau disanitasi di server, serta alur kerja harian masing-masing staff.',
+      'Super Admin': '<strong>Super Admin (PIN Default: 9999):</strong> Memiliki kendali penuh seluruh 11 tab termasuk direktori pelanggan VIP, log audit operator, pengelolaan PIN RBAC, kunci API ekspedisi, ekspor CSV, dan inisialisasi database.',
+      'Store Manager': '<strong>Store Manager (PIN Default: 8888):</strong> Fokus pada operasional katalog, stok SKU, harga diskon, promosi/bundle, CMS etalase, analitik, serta persetujuan ongkir/batal order (8 tab aktif; data PII pelanggan dan pengaturan sistem disembunyikan).',
+      'Customer Service': '<strong>Customer Service (PIN Default: 7777):</strong> Fokus pada layanan pesanan dan purna jual pada 4 tab (Ringkasan tanpa angka omzet, Verifikasi & Resi Pesanan tanpa hak batal/ongkir manual, Antrean Retur, dan Direktori Pelanggan).'
+    };
+
+    let selectedRole = 'all';
+    let selectedTabIdx = null;
+    let lastFocusedTab = null;
+
+    const tabsGrid = document.getElementById('admin-tabs-grid');
+    const roleBtns = document.querySelectorAll('.role-btn');
+    const roleSummary = document.getElementById('role-summary-banner');
+    const sopCards = document.querySelectorAll('.sop-card');
+    const backdrop = document.getElementById('inspector-backdrop');
+    const closeBtn = document.getElementById('inspector-close-btn');
+
+    function renderTabs() {
+      tabsGrid.innerHTML = '';
+
+      ADMIN_TABS_DATA.forEach((tab, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+
+        let badgeClass = 'acc-full';
+        let badgeText = '3 Peran';
+        let isLocked = false;
+
+        if (selectedRole === 'all') {
+          const fullRoles = Object.values(tab.access).filter(a => a.level !== 'denied').length;
+          badgeClass = fullRoles === 3 ? 'acc-full' : fullRoles === 2 ? 'acc-limited' : 'acc-denied';
+          badgeText = fullRoles + ' / 3 Peran';
+        } else {
+          const roleState = tab.access[selectedRole];
+          badgeText = roleState.label;
+          if (roleState.level === 'full') badgeClass = 'acc-full';
+          else if (roleState.level === 'limited') badgeClass = 'acc-limited';
+          else {
+            badgeClass = 'acc-denied';
+            isLocked = true;
+          }
+        }
+
+        card.className = 'tab-card' + (isLocked ? ' is-locked' : '') + (selectedTabIdx === idx ? ' is-selected' : '');
+        card.setAttribute('aria-label', tab.name + ' (' + badgeText + ')');
+
+        const allowedSummary = Object.keys(tab.access)
+          .filter(r => tab.access[r].level !== 'denied')
+          .map(r => r === 'Super Admin' ? 'SA' : r === 'Store Manager' ? 'SM' : 'CS')
+          .join(' / ');
+
+        card.innerHTML =
+          '<div>' +
+            '<div class="tab-top">' +
+              '<span class="tab-num">' + tab.num + '</span>' +
+              '<span class="access-badge ' + badgeClass + '">' + badgeText + '</span>' +
+            '</div>' +
+            '<h3 class="tab-name">' + tab.name + '</h3>' +
+            '<p class="tab-desc">' + tab.desc + '</p>' +
+          '</div>' +
+          '<div class="tab-roles-line">Akses Aktif: ' + allowedSummary + '</div>';
+
+        card.addEventListener('click', () => {
+          lastFocusedTab = card;
+          openInspector(idx);
+        });
+
+        tabsGrid.appendChild(card);
+      });
+
+      sopCards.forEach(card => {
+        const roles = (card.getAttribute('data-roles') || '').split(',');
+        const active = selectedRole === 'all' || roles.includes(selectedRole);
+        card.classList.toggle('is-dimmed', !active);
+      });
+
+      roleSummary.innerHTML = ROLE_DESCRIPTIONS[selectedRole] || '';
+    }
+
+    function openInspector(idx) {
+      selectedTabIdx = idx;
+      const tab = ADMIN_TABS_DATA[idx];
+      document.getElementById('inspector-tab-badge').textContent = tab.num;
+      document.getElementById('inspector-title').textContent = tab.name;
+
+      const matrixHtml = Object.entries(tab.access)
+        .map(([roleName, st]) => '<div><strong>' + roleName + ':</strong> ' + st.label + '</div>')
+        .join('');
+
+      document.getElementById('inspector-details').innerHTML =
+        '<div class="kv-item"><dt>Fungsi Operasional</dt><dd>' + tab.desc + '</dd></div>' +
+        '<div class="kv-item"><dt>Matriks Izin RBAC</dt><dd>' + matrixHtml + '</dd></div>' +
+        '<div class="kv-item"><dt>Endpoint Backend (code.gs)</dt><dd><code>' + tab.endpoints + '</code></dd></div>' +
+        '<div class="kv-item"><dt>Sheet Database Terkait</dt><dd>' + tab.sheets + '</dd></div>' +
+        '<div class="kv-item"><dt>Detail Keamanan &amp; Sinkronisasi</dt><dd>' + tab.detail + '</dd></div>';
+
+      backdrop.hidden = false;
+      closeBtn.focus();
+      renderTabs();
+    }
+
+    function closeInspector() {
+      backdrop.hidden = true;
+      selectedTabIdx = null;
+      renderTabs();
+      if (lastFocusedTab) {
+        lastFocusedTab.focus();
+      }
+    }
+
+    roleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedRole = btn.getAttribute('data-role');
+        roleBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        renderTabs();
+      });
+    });
+
+    closeBtn.addEventListener('click', closeInspector);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeInspector();
+    });
+
+    document.getElementById('btn-print-admin').addEventListener('click', () => {
+      window.print();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !backdrop.hidden) {
+        e.preventDefault();
+        closeInspector();
+      }
+    });
+
+    renderTabs();
+  </script>
+</body>
+</html>

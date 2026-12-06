@@ -2855,6 +2855,7 @@
               <option value="analytics">9. Analitik & Atribusi UTM</option>
               <option value="audit">10. Log Audit & Event</option>
               <option value="settings">11. Pengaturan Toko</option>
+              <option value="infographics">12. Panduan & Infografis</option>
             </select>
             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#525252]">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2924,6 +2925,11 @@
           <button onclick="switchAdminTab('settings')" id="tab-nav-settings"
             class="admin-tab-btn w-full text-left px-3.5 py-2.5 text-xs font-semibold rounded-sm text-[#525252] hover:bg-[#E5E5E5] min-h-[40px] transition-all flex items-center justify-between">
             <span>11. Pengaturan Toko</span>
+            <span class="tab-indicator text-[11px] opacity-0">&rarr;</span>
+          </button>
+          <button onclick="switchAdminTab('infographics')" id="tab-nav-infographics"
+            class="admin-tab-btn w-full text-left px-3.5 py-2.5 text-xs font-semibold rounded-sm text-[#525252] hover:bg-[#E5E5E5] min-h-[40px] transition-all flex items-center justify-between">
+            <span>12. Panduan &amp; Infografis</span>
             <span class="tab-indicator text-[11px] opacity-0">&rarr;</span>
           </button>
         </div>
@@ -3895,6 +3901,143 @@
               Simpan Seluruh Pengaturan
             </button>
           </form>
+        </div>
+
+        <!-- TAB 12: PANDUAN & INFOGRAFIS (KHUSUS SUPER ADMIN) -->
+        <div id="admin-panel-infographics" class="admin-panel hidden space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#E5E5E5] pb-4">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="font-display uppercase tracking-tight text-xl font-bold text-[#1C1C1C]">Pedoman &amp; Infografis Arsitektur Sistem</h2>
+                <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider bg-[#1C1C1C] text-[#FFFFFF]">Super Admin Only</span>
+              </div>
+              <p class="text-xs text-[#525252] mt-1">Panduan visual alur pembelian/penjualan serta tata kelola RBAC staff untuk acuan development dan presentasi klien.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <button type="button" onclick="switchAdminInfographicView('tx')" id="btn-guide-view-tx"
+                class="px-3.5 py-2 min-h-[40px] bg-[#1C1C1C] text-white font-semibold border border-[#1C1C1C] rounded-lg">
+                Alur Pembelian &amp; Penjualan
+              </button>
+              <button type="button" onclick="switchAdminInfographicView('admin')" id="btn-guide-view-admin"
+                class="px-3.5 py-2 min-h-[40px] bg-[#F5F5F5] text-[#1C1C1C] font-semibold border border-[#E5E5E5] rounded-lg hover:border-[#1C1C1C]">
+                Alur Kerja Staff RBAC
+              </button>
+              <button type="button" onclick="window.print()"
+                class="px-3.5 py-2 min-h-[40px] bg-[#5E5D5D] hover:bg-[#404040] text-white font-semibold rounded-xl">
+                Cetak / PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- View 1: Alur Pembelian & Penjualan -->
+          <div id="guide-view-tx" class="space-y-5">
+            <div class="bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#525252]">Diagram Aliran End-to-End (Storefront -&gt; GAS -&gt; WhatsApp -&gt; Fulfillment)</span>
+                <a href="infografis-alur-transaksi.html" target="_blank" rel="noopener noreferrer"
+                  class="text-[11px] font-semibold underline text-[#1C1C1C] hover:text-[#525252]">Buka Layar Penuh (Standalone)</a>
+              </div>
+              <div class="overflow-x-auto">
+                <svg class="w-full min-w-[720px] h-auto block" viewBox="0 0 1160 210" role="img" aria-label="Diagram alur transaksi AryaStore">
+                  <defs>
+                    <marker id="adm-arrow-dark" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                      <path d="M0,0 L8,4 L0,8 Z" fill="#1C1C1C"></path>
+                    </marker>
+                    <marker id="adm-arrow-danger" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                      <path d="M0,0 L8,4 L0,8 Z" fill="#991B1B"></path>
+                    </marker>
+                  </defs>
+                  <rect x="10" y="20" width="142" height="72" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+                  <text x="22" y="42" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">01. ETALASE</text>
+                  <text x="22" y="61" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Katalog &amp; PDP</text>
+                  <text x="22" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Filter, Zoom, Fit</text>
+                  <line x1="152" y1="56" x2="174" y2="56" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#adm-arrow-dark)"></line>
+
+                  <rect x="176" y="20" width="146" height="72" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+                  <text x="188" y="42" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">02. KERANJANG</text>
+                  <text x="188" y="61" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Kupon &amp; Ongkir</text>
+                  <text x="188" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Live / Matrix</text>
+                  <line x1="322" y1="56" x2="344" y2="56" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#adm-arrow-dark)"></line>
+
+                  <rect x="346" y="20" width="154" height="72" rx="6" fill="#FEF9C3" stroke="#854D0E" stroke-width="1.5"></rect>
+                  <text x="358" y="42" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#854D0E">03. LOCKSERVICE</text>
+                  <text x="358" y="61" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">createOrder()</text>
+                  <text x="358" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Potong Stok &amp; INV</text>
+                  <line x1="500" y1="56" x2="522" y2="56" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#adm-arrow-dark)"></line>
+
+                  <rect x="524" y="20" width="146" height="72" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+                  <text x="536" y="42" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">04. WHATSAPP</text>
+                  <text x="536" y="61" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Konfirmasi Order</text>
+                  <text x="536" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Info Rekening Toko</text>
+                  <line x1="670" y1="56" x2="692" y2="56" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#adm-arrow-dark)"></line>
+
+                  <rect x="694" y="20" width="146" height="72" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+                  <text x="706" y="42" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">05. ORDER TRACKER</text>
+                  <text x="706" y="61" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Upload Bukti Bayar</text>
+                  <text x="706" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Drive ARYASTORE_PAY</text>
+                  <line x1="840" y1="56" x2="862" y2="56" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#adm-arrow-dark)"></line>
+
+                  <rect x="864" y="20" width="136" height="72" rx="6" fill="#FEF9C3" stroke="#854D0E" stroke-width="1.5"></rect>
+                  <text x="876" y="42" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#854D0E">06. STAFF PROSES</text>
+                  <text x="876" y="61" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Verifikasi &amp; Resi</text>
+                  <text x="876" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">dd:mm:yyyy Dikirim</text>
+                  <line x1="1000" y1="56" x2="1020" y2="56" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#adm-arrow-dark)"></line>
+
+                  <rect x="1022" y="20" width="128" height="72" rx="6" fill="#DCFCE7" stroke="#166534" stroke-width="1.5"></rect>
+                  <text x="1034" y="42" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#166534">07. SELESAI</text>
+                  <text x="1034" y="61" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Terkirim</text>
+                  <text x="1034" y="79" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#166534">Update Total Spent</text>
+
+                  <path d="M 423 92 L 423 134 L 500 134" fill="none" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#adm-arrow-danger)"></path>
+                  <rect x="504" y="116" width="236" height="66" rx="6" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.5"></rect>
+                  <text x="516" y="137" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#991B1B">CABANG PEMBATALAN</text>
+                  <text x="516" y="155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Status: Dibatalkan (Manager/Admin)</text>
+                  <text x="516" y="172" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#991B1B">Otomatis kembalikan stok SKU</text>
+
+                  <path d="M 1086 92 L 1086 148 L 1044 148" fill="none" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#adm-arrow-danger)"></path>
+                  <rect x="780" y="116" width="260" height="66" rx="6" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.5"></rect>
+                  <text x="792" y="137" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#991B1B">CABANG PURNA JUAL (RETUR)</text>
+                  <text x="792" y="155" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">submitReturn() : RTR-YYYYMM-XXX</text>
+                  <text x="792" y="172" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#991B1B">Diajukan -&gt; Disetujui / Ditolak / Selesai</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button type="button" onclick="filterAdminGuideFlow('all')" data-guide-filter="all" class="guide-tx-filter-btn px-3 py-1.5 bg-[#1C1C1C] text-white font-semibold rounded-lg">Semua (9 Tahap)</button>
+                <button type="button" onclick="filterAdminGuideFlow('buyer')" data-guide-filter="buyer" class="guide-tx-filter-btn px-3 py-1.5 bg-[#F5F5F5] text-[#1C1C1C] border border-[#E5E5E5] font-semibold rounded-lg">Sisi Pembeli</button>
+                <button type="button" onclick="filterAdminGuideFlow('system')" data-guide-filter="system" class="guide-tx-filter-btn px-3 py-1.5 bg-[#F5F5F5] text-[#1C1C1C] border border-[#E5E5E5] font-semibold rounded-lg">Backend GAS</button>
+                <button type="button" onclick="filterAdminGuideFlow('seller')" data-guide-filter="seller" class="guide-tx-filter-btn px-3 py-1.5 bg-[#F5F5F5] text-[#1C1C1C] border border-[#E5E5E5] font-semibold rounded-lg">Logistik &amp; Penjualan</button>
+                <button type="button" onclick="filterAdminGuideFlow('exception')" data-guide-filter="exception" class="guide-tx-filter-btn px-3 py-1.5 bg-[#F5F5F5] text-[#1C1C1C] border border-[#E5E5E5] font-semibold rounded-lg">Batal &amp; Retur</button>
+              </div>
+              <span class="text-[11px] text-[#525252]">Klik kartu tahap untuk melihat detail teknis di bawah</span>
+            </div>
+
+            <div id="guide-tx-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            <div id="guide-tx-inspector" class="hidden bg-[#F5F5F5] border-l-4 border-[#1C1C1C] rounded-lg p-4 space-y-2 text-xs"></div>
+          </div>
+
+          <!-- View 2: Alur Kerja Staff RBAC -->
+          <div id="guide-view-admin" class="hidden space-y-5">
+            <div class="bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#525252]">Simulator Hak Akses RBAC (3 Peran x 11 Tab + Auto-Lock 30 Menit)</span>
+                <a href="infografis-alur-admin.html" target="_blank" rel="noopener noreferrer"
+                  class="text-[11px] font-semibold underline text-[#1C1C1C] hover:text-[#525252]">Buka Layar Penuh (Standalone)</a>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button type="button" onclick="selectAdminGuideRole('all')" data-guide-role="all" class="guide-role-btn px-3 py-1.5 bg-[#1C1C1C] text-white font-semibold rounded-lg">Semua Peran</button>
+                <button type="button" onclick="selectAdminGuideRole('Super Admin')" data-guide-role="Super Admin" class="guide-role-btn px-3 py-1.5 bg-white text-[#1C1C1C] border border-[#E5E5E5] font-semibold rounded-lg">Super Admin (9999)</button>
+                <button type="button" onclick="selectAdminGuideRole('Store Manager')" data-guide-role="Store Manager" class="guide-role-btn px-3 py-1.5 bg-white text-[#1C1C1C] border border-[#E5E5E5] font-semibold rounded-lg">Store Manager (8888)</button>
+                <button type="button" onclick="selectAdminGuideRole('Customer Service')" data-guide-role="Customer Service" class="guide-role-btn px-3 py-1.5 bg-white text-[#1C1C1C] border border-[#E5E5E5] font-semibold rounded-lg">Customer Service (7777)</button>
+              </div>
+              <p id="guide-role-desc" class="text-xs text-[#1C1C1C] bg-white p-2.5 border border-[#E5E5E5] rounded"></p>
+            </div>
+
+            <div id="guide-admin-tabs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            <div id="guide-admin-inspector" class="hidden bg-[#F5F5F5] border-l-4 border-[#1C1C1C] rounded-lg p-4 space-y-2 text-xs"></div>
+          </div>
         </div>
 
       </main>
@@ -13009,29 +13152,30 @@
         content: document.getElementById('tab-nav-content'),
         analytics: document.getElementById('tab-nav-analytics'),
         audit: document.getElementById('tab-nav-audit'),
-        settings: document.getElementById('tab-nav-settings')
+        settings: document.getElementById('tab-nav-settings'),
+        infographics: document.getElementById('tab-nav-infographics')
       };
 
       const mobileSelect = document.getElementById('mobile-admin-tab-select');
 
       if (baseRole === 'Customer Service') {
-        ['products', 'coupons', 'bundles', 'content', 'analytics', 'audit', 'settings'].forEach(t => tabs[t] && tabs[t].classList.add('hidden'));
+        ['products', 'coupons', 'bundles', 'content', 'analytics', 'audit', 'settings', 'infographics'].forEach(t => tabs[t] && tabs[t].classList.add('hidden'));
         ['overview', 'orders', 'returns', 'customers'].forEach(t => tabs[t] && tabs[t].classList.remove('hidden'));
         if (mobileSelect) {
           Array.from(mobileSelect.options).forEach(opt => {
-            opt.hidden = ['products', 'coupons', 'bundles', 'content', 'analytics', 'audit', 'settings'].includes(opt.value);
+            opt.hidden = ['products', 'coupons', 'bundles', 'content', 'analytics', 'audit', 'settings', 'infographics'].includes(opt.value);
           });
         }
       } else if (baseRole === 'Store Manager') {
-        ['customers', 'audit', 'settings'].forEach(t => tabs[t] && tabs[t].classList.add('hidden'));
+        ['customers', 'audit', 'settings', 'infographics'].forEach(t => tabs[t] && tabs[t].classList.add('hidden'));
         ['overview', 'products', 'orders', 'returns', 'coupons', 'bundles', 'content', 'analytics'].forEach(t => tabs[t] && tabs[t].classList.remove('hidden'));
         if (mobileSelect) {
           Array.from(mobileSelect.options).forEach(opt => {
-            opt.hidden = ['customers', 'audit', 'settings'].includes(opt.value);
+            opt.hidden = ['customers', 'audit', 'settings', 'infographics'].includes(opt.value);
           });
         }
       } else {
-        // Super Admin gets all 11 tabs
+        // Super Admin gets all tabs including Panduan & Infografis
         Object.values(tabs).forEach(el => el && el.classList.remove('hidden'));
         if (mobileSelect) {
           Array.from(mobileSelect.options).forEach(opt => {
@@ -13093,6 +13237,7 @@
         case 'analytics': return loadAdminAnalytics();
         case 'audit': return loadAdminAudit();
         case 'settings': return loadAdminSettings();
+        case 'infographics': return loadAdminInfographics();
         default: return Promise.resolve();
       }
     }
@@ -15962,6 +16107,157 @@
       });
     }
 
+    // 35B. Super Admin Guide & Interactive Infographics Controller (Tab 12)
+    const ADMIN_GUIDE_TX_STAGES = [
+      { step: 'TAHAP 01', lane: 'buyer', laneLabel: 'Pembeli', title: 'Katalog & Seleksi PDP', summary: 'Filter 3-keadaan, bahasa ID/EN, 8 valas, zoom 2.25x, Spesifikasi Material & Fit Finder.', endpoints: 'getPublicConfig(), getProducts(), getProductDetail()', sheets: 'Settings, Products, ProductVariants, EventLogs' },
+      { step: 'TAHAP 02', lane: 'buyer', laneLabel: 'Pembeli', title: 'Keranjang, Kupon & Ongkir', summary: 'Chip kupon 1-klik, progres gratis ongkir Rp 1.500.000, dan estimasi ongkir hibrida.', endpoints: 'getPublicCoupons(), validateCoupon(), calculateLiveShippingRates()', sheets: 'Coupons, Settings' },
+      { step: 'TAHAP 03', lane: 'system', laneLabel: 'Backend GAS', title: 'Checkout & LockService', summary: 'Cek stok SKU atomik anti-overselling, potong stok fisik, buat nomor INV-YYYYMM-XXX.', endpoints: 'createOrder(payload)', sheets: 'ProductVariants, Orders, Customers, AuditLogs' },
+      { step: 'TAHAP 04', lane: 'buyer', laneLabel: 'Pembeli', title: 'Redirect WhatsApp Toko', summary: 'Browser mengarahkan ringkasan item, konversi valas, dan nomor invoice ke WA_NUMBER.', endpoints: 'WA_NUMBER (Settings)', sheets: 'Settings, Orders' },
+      { step: 'TAHAP 05', lane: 'buyer', laneLabel: 'Pembeli', title: 'Order Tracker & Bukti Drive', summary: 'Pelanggan melacak invoice dan unggah foto transfer ke folder Drive ARYASTORE_PAYMENTS.', endpoints: 'lookupOrder(), uploadPaymentProof()', sheets: 'Orders, AuditLogs' },
+      { step: 'TAHAP 06', lane: 'seller', laneLabel: 'Logistik', title: 'Verifikasi & Ongkir Manual', summary: 'Staff cek foto bukti bayar, Manager/Admin dapat atur ongkir manual, status ke Diproses.', endpoints: 'updateOrderStatus()', sheets: 'Orders, AuditLogs' },
+      { step: 'TAHAP 07', lane: 'seller', laneLabel: 'Logistik', title: 'Hangtag & Input Resi Kirim', summary: 'Cetak hangtag 50x90mm dan isi kurir, no. resi, tanggal dd:mm:yyyy -> status Dikirim.', endpoints: 'updateOrderShipping()', sheets: 'Orders (kolom 18..21), AuditLogs' },
+      { step: 'TAHAP 08', lane: 'seller', laneLabel: 'Logistik', title: 'Terkirim & Selesai', summary: 'Status Terkirim otomatis menutup pesanan ke Selesai dan menambah total_spent pelanggan.', endpoints: 'updateOrderShipping(), getAdminDashboard()', sheets: 'Orders, Customers, EventLogs' },
+      { step: 'TAHAP 09', lane: 'exception', laneLabel: 'Batal/Retur', title: 'Pembatalan & Retur Ukuran', summary: 'Dibatalkan otomatis restock SKU; retur RTR-YYYYMM-XXX diproses di Tab 4.', endpoints: 'updateOrderStatus(), submitReturn(), updateReturn()', sheets: 'ProductVariants, Returns, AuditLogs' }
+    ];
+
+    const ADMIN_GUIDE_RBAC_TABS = [
+      { num: 'TAB 01', name: 'Ringkasan & KPI', desc: 'KPI & grafik SVG tren harian.', access: { 'Super Admin': 'Penuh', 'Store Manager': 'Penuh', 'Customer Service': 'Finansial Disanitasi' }, endpoints: 'getAdminDashboard(role)' },
+      { num: 'TAB 02', name: 'Produk & Varian', desc: 'CRUD produk, compare_at_price, stok, Drive & Hangtag.', access: { 'Super Admin': 'Penuh', 'Store Manager': 'Penuh', 'Customer Service': 'Tersembunyi' }, endpoints: 'addProduct(), updateProduct(), uploadProductImage()' },
+      { num: 'TAB 03', name: 'Pesanan', desc: 'Verifikasi bukti bayar, ongkir manual, resi & batal.', access: { 'Super Admin': 'Penuh', 'Store Manager': 'Penuh', 'Customer Service': 'Tanpa Batal & Ongkir' }, endpoints: 'getOrders(), updateOrderStatus(), updateOrderShipping()' },
+      { num: 'TAB 04', name: 'Retur & Pengembalian', desc: 'Tinjau pengajuan tukar ukuran / refund RTR-YYYYMM-XXX.', access: { 'Super Admin': 'Penuh', 'Store Manager': 'Penuh', 'Customer Service': 'Penuh' }, endpoints: 'getReturns(), updateReturn()' },
+      { num: 'TAB 05', name: 'Kupon & Promo', desc: 'Kelola kupon diskon & chip promo 1-klik keranjang.', access: { 'Super Admin': 'Penuh', 'Store Manager': 'Penuh', 'Customer Service': 'Tersembunyi' }, endpoints: 'getCoupons(), addCoupon(), updateCoupon()' },
+      { num: 'TAB 06', name: 'Direktori Pelanggan', desc: 'Profil CST-XXX, WhatsApp, total order & catatan VIP/CS.', access: { 'Super Admin': 'Penuh + VIP', 'Store Manager': 'Tersembunyi (PII)', 'Customer Service': 'Penuh + CS' }, endpoints: 'getCustomers()' },
+      { num: 'TAB 07', name: 'Flash Sale & Bundle', desc: 'Timer promo aktif, paket bundling & upload foto sampul.', access: { 'Super Admin': 'Penuh', 'Store Manager': 'Penuh', 'Customer Service': 'Tersembunyi' }, endpoints: 'addCampaign(), updateCampaign(), uploadBundleImage()' },
+      { num: 'TAB 08', name: 'Konten & Tampilan CMS', desc: 'Slide Hero Carousel, teks ID/EN & ORDER_NOTICE_TEXT.', access: { 'Super Admin': 'Penuh', 'Store Manager': 'Penuh', 'Customer Service': 'Tersembunyi' }, endpoints: 'updateStorefrontContent(), uploadHeroImage()' },
+      { num: 'TAB 09', name: 'Analitik & Atribusi UTM', desc: 'Funnel 4 tahap, penjualan kategori & atribusi iklan.', access: { 'Super Admin': 'Penuh', 'Store Manager': 'Tanpa PII', 'Customer Service': 'Tersembunyi' }, endpoints: 'getAdminDashboard(), getConversionFunnel()' },
+      { num: 'TAB 10', name: 'Log Audit & Event', desc: '100 log aktivitas operator & event telemetri terbaru.', access: { 'Super Admin': 'Penuh', 'Store Manager': 'Tersembunyi', 'Customer Service': 'Tersembunyi' }, endpoints: 'getAuditLogs(), getConversionFunnel()' },
+      { num: 'TAB 11', name: 'Pengaturan Toko', desc: 'PIN RBAC, API Kurir, Piksel, Ekspor CSV & Setup DB.', access: { 'Super Admin': 'Penuh', 'Store Manager': 'Tersembunyi', 'Customer Service': 'Tersembunyi' }, endpoints: 'getSettings(), updateSettings(), exportOrdersCSV()' }
+    ];
+
+    let adminGuideTxFilter = 'all';
+    let adminGuideRoleFilter = 'all';
+
+    function loadAdminInfographics() {
+      filterAdminGuideFlow(adminGuideTxFilter);
+      selectAdminGuideRole(adminGuideRoleFilter);
+      return Promise.resolve();
+    }
+
+    function switchAdminInfographicView(viewKey) {
+      const txEl = document.getElementById('guide-view-tx');
+      const admEl = document.getElementById('guide-view-admin');
+      const btnTx = document.getElementById('btn-guide-view-tx');
+      const btnAdm = document.getElementById('btn-guide-view-admin');
+      if (!txEl || !admEl) return;
+
+      if (viewKey === 'admin') {
+        txEl.classList.add('hidden');
+        admEl.classList.remove('hidden');
+        if (btnAdm) btnAdm.className = 'px-3.5 py-2 min-h-[40px] bg-[#1C1C1C] text-white font-semibold border border-[#1C1C1C] rounded-lg';
+        if (btnTx) btnTx.className = 'px-3.5 py-2 min-h-[40px] bg-[#F5F5F5] text-[#1C1C1C] font-semibold border border-[#E5E5E5] rounded-lg hover:border-[#1C1C1C]';
+      } else {
+        admEl.classList.add('hidden');
+        txEl.classList.remove('hidden');
+        if (btnTx) btnTx.className = 'px-3.5 py-2 min-h-[40px] bg-[#1C1C1C] text-white font-semibold border border-[#1C1C1C] rounded-lg';
+        if (btnAdm) btnAdm.className = 'px-3.5 py-2 min-h-[40px] bg-[#F5F5F5] text-[#1C1C1C] font-semibold border border-[#E5E5E5] rounded-lg hover:border-[#1C1C1C]';
+      }
+    }
+
+    function filterAdminGuideFlow(lane) {
+      adminGuideTxFilter = lane || 'all';
+      document.querySelectorAll('.guide-tx-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-guide-filter') === adminGuideTxFilter;
+        btn.className = active
+          ? 'guide-tx-filter-btn px-3 py-1.5 bg-[#1C1C1C] text-white font-semibold rounded-lg'
+          : 'guide-tx-filter-btn px-3 py-1.5 bg-[#F5F5F5] text-[#1C1C1C] border border-[#E5E5E5] font-semibold rounded-lg';
+      });
+      const container = document.getElementById('guide-tx-cards');
+      if (!container) return;
+      container.innerHTML = ADMIN_GUIDE_TX_STAGES.map((item, idx) => {
+        const match = adminGuideTxFilter === 'all' || item.lane === adminGuideTxFilter;
+        return '<button type="button" onclick="inspectAdminGuideItem(\'tx\', ' + idx + ')" class="text-left p-3.5 bg-white border border-[#E5E5E5] rounded-lg hover:border-[#1C1C1C] transition-all ' + (match ? '' : 'opacity-35') + '">' +
+          '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+            '<span class="px-2 py-0.5 bg-[#1C1C1C] text-white text-[10px] font-bold uppercase">' + escapeHtml(item.step) + '</span>' +
+            '<span class="text-[10px] font-semibold uppercase text-[#525252]">' + escapeHtml(item.laneLabel) + '</span>' +
+          '</div>' +
+          '<div class="font-display font-bold text-xs uppercase text-[#1C1C1C] mb-1">' + escapeHtml(item.title) + '</div>' +
+          '<div class="text-[11px] text-[#525252]">' + escapeHtml(item.summary) + '</div>' +
+        '</button>';
+      }).join('');
+    }
+
+    function selectAdminGuideRole(roleName) {
+      adminGuideRoleFilter = roleName || 'all';
+      document.querySelectorAll('.guide-role-btn').forEach(btn => {
+        const active = btn.getAttribute('data-guide-role') === adminGuideRoleFilter;
+        btn.className = active
+          ? 'guide-role-btn px-3 py-1.5 bg-[#1C1C1C] text-white font-semibold rounded-lg'
+          : 'guide-role-btn px-3 py-1.5 bg-white text-[#1C1C1C] border border-[#E5E5E5] font-semibold rounded-lg';
+      });
+      const descMap = {
+        'all': 'Menampilkan ringkasan izin seluruh 11 Tab Admin Console. Pilih peran tertentu untuk melihat simulasi pembatasan akses dan sanitasi data server.',
+        'Super Admin': 'Super Admin (PIN Default: 9999) : Akses penuh seluruh tab termasuk Log Audit, Pengaturan Toko, API Kurir, dan Pedoman Infografis.',
+        'Store Manager': 'Store Manager (PIN Default: 8888) : 8 tab operasional katalog, pesanan, retur, kupon, bundle, CMS & analitik (tanpa PII pelanggan, audit & pengaturan).',
+        'Customer Service': 'Customer Service (PIN Default: 7777) : 4 tab layanan (Ringkasan tanpa omzet, Verifikasi & Resi pesanan tanpa batal/ongkir manual, Retur, dan Pelanggan).'
+      };
+      const descEl = document.getElementById('guide-role-desc');
+      if (descEl) descEl.textContent = descMap[adminGuideRoleFilter] || '';
+
+      const container = document.getElementById('guide-admin-tabs-grid');
+      if (!container) return;
+      container.innerHTML = ADMIN_GUIDE_RBAC_TABS.map((tab, idx) => {
+        let badge = '3 Peran';
+        let badgeCls = 'bg-[#DCFCE7] text-[#166534]';
+        let dimmed = '';
+        if (adminGuideRoleFilter === 'all') {
+          const cnt = Object.values(tab.access).filter(v => !v.startsWith('Tersembunyi')).length;
+          badge = cnt + ' / 3 Peran';
+          badgeCls = cnt === 3 ? 'bg-[#DCFCE7] text-[#166534]' : (cnt === 2 ? 'bg-[#FEF9C3] text-[#854D0E]' : 'bg-[#FEE2E2] text-[#991B1B]');
+        } else {
+          const st = tab.access[adminGuideRoleFilter] || 'Tersembunyi';
+          badge = st;
+          if (st.startsWith('Tersembunyi')) {
+            badgeCls = 'bg-[#FEE2E2] text-[#991B1B]';
+            dimmed = 'opacity-40';
+          } else if (st.indexOf('Tanpa') > -1 || st.indexOf('Disanitasi') > -1) {
+            badgeCls = 'bg-[#FEF9C3] text-[#854D0E]';
+          }
+        }
+        return '<button type="button" onclick="inspectAdminGuideItem(\'admin\', ' + idx + ')" class="text-left p-3 bg-white border border-[#E5E5E5] rounded-lg hover:border-[#1C1C1C] transition-all ' + dimmed + '">' +
+          '<div class="flex items-center justify-between gap-1 mb-1.5">' +
+            '<span class="px-2 py-0.5 bg-[#1C1C1C] text-white text-[10px] font-bold">' + escapeHtml(tab.num) + '</span>' +
+            '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded ' + badgeCls + '">' + escapeHtml(badge) + '</span>' +
+          '</div>' +
+          '<div class="font-display font-bold text-xs uppercase text-[#1C1C1C] mb-1">' + escapeHtml(tab.name) + '</div>' +
+          '<div class="text-[11px] text-[#525252]">' + escapeHtml(tab.desc) + '</div>' +
+        '</button>';
+      }).join('');
+    }
+
+    function inspectAdminGuideItem(kind, idx) {
+      if (kind === 'tx') {
+        const item = ADMIN_GUIDE_TX_STAGES[idx];
+        const box = document.getElementById('guide-tx-inspector');
+        if (!item || !box) return;
+        box.classList.remove('hidden');
+        box.innerHTML = '<div class="flex items-center justify-between"><strong class="font-display uppercase text-sm text-[#1C1C1C]">' + escapeHtml(item.step + ' : ' + item.title) + '</strong>' +
+          '<button type="button" onclick="this.parentElement.parentElement.classList.add(\'hidden\')" class="underline text-[11px] font-semibold">Tutup</button></div>' +
+          '<p class="text-[#1C1C1C]">' + escapeHtml(item.summary) + '</p>' +
+          '<div><strong>Endpoint code.gs:</strong> <code>' + escapeHtml(item.endpoints) + '</code></div>' +
+          '<div><strong>Google Sheets:</strong> ' + escapeHtml(item.sheets) + '</div>';
+      } else {
+        const tab = ADMIN_GUIDE_RBAC_TABS[idx];
+        const box = document.getElementById('guide-admin-inspector');
+        if (!tab || !box) return;
+        box.classList.remove('hidden');
+        box.innerHTML = '<div class="flex items-center justify-between"><strong class="font-display uppercase text-sm text-[#1C1C1C]">' + escapeHtml(tab.num + ' : ' + tab.name) + '</strong>' +
+          '<button type="button" onclick="this.parentElement.parentElement.classList.add(\'hidden\')" class="underline text-[11px] font-semibold">Tutup</button></div>' +
+          '<p class="text-[#1C1C1C]">' + escapeHtml(tab.desc) + '</p>' +
+          '<div><strong>Hak Akses:</strong> Super Admin (' + escapeHtml(tab.access['Super Admin']) + ') | Store Manager (' + escapeHtml(tab.access['Store Manager']) + ') | CS (' + escapeHtml(tab.access['Customer Service']) + ')</div>' +
+          '<div><strong>Endpoint code.gs:</strong> <code>' + escapeHtml(tab.endpoints) + '</code></div>';
+      }
+    }
+
     // 36. Global Keyboard Listener (Bulletproof Capture-Phase LIFO Escape Handler R-32)
     const MODAL_ESC_REGISTRY = [
       { id: 'admin-shipping-modal', close: () => closeAdminShippingModal() },
@@ -16253,6 +16549,11 @@
     window.shareWhatsApp = shareWhatsApp;
     window.copyProductLink = copyProductLink;
     window.shareNative = shareNative;
+    window.loadAdminInfographics = loadAdminInfographics;
+    window.switchAdminInfographicView = switchAdminInfographicView;
+    window.filterAdminGuideFlow = filterAdminGuideFlow;
+    window.selectAdminGuideRole = selectAdminGuideRole;
+    window.inspectAdminGuideItem = inspectAdminGuideItem;
 
     // 38. Initialize Application on DOM Ready
     document.addEventListener('DOMContentLoaded', initStorefrontApp);

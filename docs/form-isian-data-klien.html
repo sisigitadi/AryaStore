@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Isian Data Website Klien : AryaStore</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Design Read: Interactive Client Data Intake Form for AryaStore, aligned with Monochrome Gallery editorial style, dial ENERGY 2 / RHYTHM 2 / MOTION 1. */
+    :root {
+      --canvas: #FAF8F5;
+      --card: #FFFFFF;
+      --stone: #F3F0EA;
+      --ink: #1C1C1C;
+      --muted: #525252;
+      --line: #DFDBD2;
+      --cta: #5E5D5D;
+      --cta-hover: #404040;
+      --ok-bg: #DCFCE7;
+      --ok-fg: #166534;
+      --warn-bg: #FEF9C3;
+      --warn-fg: #854D0E;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid #000000;
+      outline-offset: 2px;
+    }
+
+    /* Sticky Header Action Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wordmark {
+      font-family: 'Archivo', sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+    .badge-tag {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--stone);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--ink); background: #EAE6DE; }
+    .btn.primary {
+      background: var(--cta);
+      color: #FFFFFF;
+      border-color: var(--cta);
+      border-radius: 12px;
+    }
+    .btn.primary:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
+    .btn.dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      border-radius: 12px;
+    }
+    .btn.dark:hover { background: #333333; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .intro-banner {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 10px;
+    }
+    .intro-banner h1 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(22px, 3vw, 32px);
+      margin: 0;
+      line-height: 1.15;
+    }
+    .intro-banner p {
+      margin: 0;
+      font-size: 14px;
+      color: #D4D4D4;
+      max-width: 72ch;
+    }
+
+    .save-status {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Form Section Cards */
+    .form-section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .sec-head h2 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+      margin: 0;
+    }
+    .sec-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .col-span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .field .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: -2px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      background: #FAF8F5;
+      border: 1px solid #C8C2B8;
+      border-radius: 6px;
+    }
+    @media (max-width: 639px) {
+      .field input,
+      .field select,
+      .field textarea {
+        font-size: 16px;
+      }
+    }
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    /* Repeatable Rows (Bank, Products, Coupons) */
+    .repeat-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .repeat-card {
+      background: var(--stone);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .repeat-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .repeat-card-title {
+      font-family: 'Archivo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .remove-row-btn {
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .warn-note {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      border-left: 4px solid var(--warn-fg);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      margin-bottom: 16px;
+    }
+
+    .footer-actions {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media print {
+      .topbar, .save-status, .footer-actions, .remove-row-btn, .add-row-wrap {
+        display: none !important;
+      }
+      body { background: #FFFFFF; }
+      .form-section { break-inside: avoid; border-color: #999999; }
+      .container { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <span class="wordmark">ARYASTORE</span>
+        <span class="badge-tag">Form Isian Data Klien</span>
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn" id="btn-download-txt">Unduh Ringkasan (.txt)</button>
+        <button type="button" class="btn" id="btn-download-json">Unduh Data (.json)</button>
+        <button type="button" class="btn primary" id="btn-print-form">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-banner">
+      <h1>Formulir Pengumpulan Data Website Toko</h1>
+      <p>
+        Mohon lengkapi data di bawah ini untuk dipasang pada website toko dan Admin Console Anda. Isian otomatis tersimpan sementara di browser perangkat ini, dan dapat langsung diunduh menjadi dokumen ringkasan (.txt / PDF / JSON) untuk dikirimkan kepada tim pengembang.
+      </p>
+    </section>
+
+    <div class="save-status" id="draft-status-bar">
+      <span id="draft-status-text">Draf isian otomatis tersimpan di browser Anda.</span>
+      <button type="button" class="btn" id="btn-reset-form" style="min-height:36px; padding:0 12px; font-size:12px;">Kosongkan Form</button>
+    </div>
+
+    <form id="client-intake-form" novalidate>
+      <!-- Bagian 1: Identitas & Kontak -->
+      <section class="form-section">
+        <div class="sec-head">
+          <h2>1. Identitas Brand, WhatsApp &amp; Alamat Toko</h2>
+          <span>Tampil di Header, Footer, Checkout WA &amp; Faktur</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-brand-name">Nama Brand / Toko Resmi</label>
+            <input type="text" id="f-brand-name" name="BRAND_NAME" placeholder="Contoh: AryaStore">
+          </div>
+          <div class="field">
+            <label for="f-wa-number">Nomor WhatsApp Admin Penerima Order</label>
+            <input type="tel" id="f-wa-number" name="WA_NUMBER" placeholder="Contoh: 6281234567890 (awali dengan 62)">
+            <span class="hint">Wajib format internasional 628xxx tanpa spasi atau tanda +</span>
+          </div>
+          <div class="field col-span-2">
+            <label for="f-address">Alamat Lengkap Toko / Studio / Gudang</label>
+            <textarea id="f-address" name="ATELIER_ADDRESS" placeholder="Contoh: Jl. Senopati No. 42, Kebayoran Baru, Jakarta Selatan 12190"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-email">Email Layanan Pelanggan (Customer Care)</label>
+            <input type="email" id="f-email" name="CUSTOMER_CARE_EMAIL" placeholder="Contoh: concierge@tokoanda.id">
+          </div>
+          <div class="field">
+            <label for="f-google-email">Akun Email Google Pemilik Database</label>
+            <input type="email" id="f-google-email" name="OWNER_GOOGLE_EMAIL" placeholder="Contoh: owner.toko@gmail.com">
+            <span class="hint">Tempat Google Sheets database &amp; Google Drive foto disimpan</span>
+          </div>
+          <div class="field">
+            <label for="f-hours-id">Jam Operasional CS (Bahasa Indonesia)</label>
+            <input type="text" id="f-hours-id" name="CUSTOMER_CARE_HOURS" placeholder="Contoh: Senin - Sabtu: 09.00 - 18.00 WIB">
+          </div>
+          <div class="field">
+            <label for="f-hours-en">Jam Operasional CS (English)</label>
+            <input type="text" id="f-hours-en" name="CUSTOMER_CARE_HOURS_EN" placeholder="Contoh: Monday - Saturday: 09:00 - 18:00 WIB">
+          </div>
+          <div class="field">
+            <label for="f-domain">Domain / URL Website yang Diinginkan</label>
+            <input type="url" id="f-domain" name="STORE_BASE_URL" placeholder="Contoh: https://namatoko.com">
+          </div>
+          <div class="field">
+            <label for="f-footer-about">Deskripsi Singkat Brand di Footer</label>
+            <input type="text" id="f-footer-about" name="FOOTER_ABOUT_TEXT" placeholder="Contoh: Studio busana minimalis kontemporer berbahan alami pilihan.">
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 2: Rekening Pembayaran -->
+      <section class="form-section">
+        <div class="sec-head">
+          <h2>2. Rekening Bank &amp; Metode Pembayaran</h2>
+          <span>Untuk diinformasikan ke pembeli setelah checkout WhatsApp</span>
+        </div>
+        <div id="bank-list" class="repeat-list"></div>
+        <div class="add-row-wrap flex flex-wrap gap-2">
+          <button type="button" class="btn" id="btn-add-bank">+ Tambah Rekening Bank</button>
+        </div>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="field">
+            <label for="f-qris-status">Apakah Ingin Menyediakan Pembayaran QRIS?</label>
+            <select id="f-qris-status" name="QRIS_AVAILABLE">
+              <option value="Ya (Gambar QRIS akan dikirim terpisah)">Ya (Gambar QRIS akan dikirim terpisah)</option>
+              <option value="Tidak (Hanya transfer bank)">Tidak (Hanya transfer bank)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-qris-merchant">Nama Merchant pada QRIS (Jika ada)</label>
+            <input type="text" id="f-qris-merchant" name="QRIS_MERCHANT_NAME" placeholder="Contoh: ARYASTORE JAKARTA">
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 3: Bahasa, Valas & Pengiriman -->
+      <section class="form-section">
+        <div class="sec-head">
+          <h2>3. Bahasa, Mata Uang &amp; Pengaturan Pengiriman</h2>
+          <span>Konfigurasi kalkulator ongkir &amp; bebas ongkir</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-lang">Bahasa Utama Saat Web Dibuka</label>
+            <select id="f-lang" name="DEFAULT_LANGUAGE">
+              <option value="id">Bahasa Indonesia (id)</option>
+              <option value="en">English (en)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-currency">Mata Uang Utama &amp; Opsi Valas Asing</label>
+            <select id="f-currency" name="CURRENCY_MODE">
+              <option value="IDR + 8 Mata Uang Dunia (USD, SGD, MYR, EUR, AUD, GBP, JPY)">IDR + 8 Mata Uang Dunia (USD, SGD, MYR, EUR, AUD, GBP, JPY)</option>
+              <option value="IDR Saja (Fokus Domestik)">IDR Saja (Fokus Domestik)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-free-ship">Batas Minimal Belanja Gratis Ongkir (IDR)</label>
+            <input type="number" id="f-free-ship" name="FREE_SHIPPING_THRESHOLD_IDR" placeholder="Contoh: 1500000 (isi 0 jika nonaktif)">
+          </div>
+          <div class="field">
+            <label for="f-ship-origin">Kecamatan &amp; Kode Pos Gudang Asal Pengiriman</label>
+            <input type="text" id="f-ship-origin" name="ORIGIN_POSTAL_CITY" placeholder="Contoh: Kebayoran Baru, Jakarta Selatan - 12190">
+          </div>
+          <div class="field">
+            <label for="f-ship-provider">Mode Perhitungan Ongkos Kirim</label>
+            <select id="f-ship-provider" name="SHIPPING_PROVIDER">
+              <option value="AUTO">AUTO (Prioritaskan Live RajaOngkir/Biteship + Cadangan Matrix)</option>
+              <option value="MATRIX">MATRIX (Tarif Zona Toko Manual, Gratis Tanpa API Key)</option>
+              <option value="RAJAONGKIR">RAJAONGKIR (Live Komerce API v2)</option>
+              <option value="BITESHIP">BITESHIP (Live Biteship API v1)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-couriers">Ekspedisi Kurir yang Diaktifkan</label>
+            <input type="text" id="f-couriers" name="ACTIVE_COURIERS" placeholder="Contoh: JNE, SiCepat, J&amp;T, Pos Indonesia, Paxel, DHL">
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 4: Marketplace & Media Sosial -->
+      <section class="form-section">
+        <div class="sec-head">
+          <h2>4. Tautan Marketplace &amp; Media Sosial Resmi</h2>
+          <span>Kosongkan jika saluran tidak digunakan</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-shopee">Link Toko Shopee</label>
+            <input type="url" id="f-shopee" name="LINK_SHOPEE" placeholder="https://shopee.co.id/...">
+          </div>
+          <div class="field">
+            <label for="f-tokped">Link Toko Tokopedia</label>
+            <input type="url" id="f-tokped" name="LINK_TOKOPEDIA" placeholder="https://tokopedia.com/...">
+          </div>
+          <div class="field">
+            <label for="f-tiktokshop">Link TikTok Shop</label>
+            <input type="url" id="f-tiktokshop" name="LINK_TIKTOK_SHOP" placeholder="https://tiktok.com/@...">
+          </div>
+          <div class="field">
+            <label for="f-ig">Link Instagram</label>
+            <input type="url" id="f-ig" name="LINK_INSTAGRAM" placeholder="https://instagram.com/...">
+          </div>
+          <div class="field">
+            <label for="f-fb">Link Facebook / YouTube / Pinterest</label>
+            <input type="text" id="f-fb" name="LINK_OTHER_SOCIALS" placeholder="Tulis URL akun bila ada">
+          </div>
+          <div class="field">
+            <label for="f-pickup">Opsi "Ambil di Toko" saat Checkout?</label>
+            <select id="f-pickup" name="ALLOW_STORE_PICKUP">
+              <option value="Ya">Ya, tampilkan opsi Ambil di Toko</option>
+              <option value="Tidak">Tidak, hanya pengiriman kurir</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 5: Konten Beranda, Aturan Order & Kebijakan -->
+      <section class="form-section">
+        <div class="sec-head">
+          <h2>5. Konten Banner Beranda, Peringatan Order &amp; Kebijakan</h2>
+          <span>Teks yang tampil langsung pada halaman produk &amp; footer</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-hero1">Judul &amp; Subjudul Banner Utama Slide 1</label>
+            <textarea id="f-hero1" name="HERO_SLIDE_1" placeholder="Contoh: SILUET MONOKROM 2026 - Koleksi harian berpotongan presisi dengan material alami."></textarea>
+          </div>
+          <div class="field">
+            <label for="f-hero2">Judul &amp; Subjudul Banner Utama Slide 2 (Opsional)</label>
+            <textarea id="f-hero2" name="HERO_SLIDE_2" placeholder="Contoh: PENAWARAN MUSIMAN - Potongan harga khusus untuk artikel pilihan."></textarea>
+          </div>
+          <div class="field col-span-2">
+            <label for="f-order-notice">Poin "PERHATIKAN SEBELUM ORDER :" (Tampil di Detail Produk)</label>
+            <textarea id="f-order-notice" name="ORDER_NOTICE_TEXT" placeholder="Tuliskan 1 poin per baris. Contoh:&#10;Pesanan terkonfirmasi sebelum 15.00 WIB dikirim di hari yang sama.&#10;Toleransi ukuran 1-2 cm dari panduan ukuran.&#10;Penukaran ukuran maksimal 7 hari dengan hangtag masih terpasang."></textarea>
+          </div>
+          <div class="field col-span-2">
+            <label for="f-policy-mode">Kebijakan Toko (Terms, Privacy, Shipping, Refund Policy)</label>
+            <select id="f-policy-mode" name="POLICY_MODE">
+              <option value="Gunakan draf standar AryaStore (disesuaikan nama dan alamat toko)">Gunakan draf standar AryaStore (otomatis disesuaikan nama &amp; kontak toko)</option>
+              <option value="Klien akan mengirim dokumen kebijakan hukum khusus">Kami akan mengirimkan teks kebijakan hukum khusus</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 6: Katalog Produk & Kupon Awal -->
+      <section class="form-section">
+        <div class="sec-head">
+          <h2>6. Daftar Produk Awal &amp; Kode Kupon Promo</h2>
+          <span>Jika produk banyak, cukup isi sampel di sini lalu lampirkan file Excel/Sheet</span>
+        </div>
+        <div id="product-list" class="repeat-list"></div>
+        <div class="add-row-wrap" style="margin-bottom:18px;">
+          <button type="button" class="btn" id="btn-add-product">+ Tambah Baris Produk</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field col-span-2">
+            <label for="f-coupons">Daftar Kode Kupon Promo Awal (Jika ada)</label>
+            <textarea id="f-coupons" name="INITIAL_COUPONS" placeholder="Contoh: WELCOME10 | Diskon 10% | Min. Belanja Rp 300.000&#10;HEMAT50K | Potongan Rp 50.000 | Min. Belanja Rp 750.000"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 7: Akses Staff, PIN Baru & Piksel -->
+      <section class="form-section">
+        <div class="sec-head">
+          <h2>7. Daftar Staff Admin, PIN Baru &amp; Pelacakan Iklan</h2>
+          <span>Penggantian PIN default sebelum website aktif ke publik</span>
+        </div>
+        <div class="warn-note">
+          <strong>Catatan Keamanan:</strong> Jangan tulis PIN asli di tempat terbuka jika file ini dibagikan ke banyak pihak. Anda bisa menuliskan nama staff di sini dan mengirim angka PIN secara terpisah lewat pesan pribadi ke pengembang.
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-pic-super">Nama Owner / Super Admin + Catatan PIN</label>
+            <input type="text" id="f-pic-super" name="PIC_SUPER_ADMIN" placeholder="Contoh: Bapak Andi (PIN dikirim terpisah)">
+          </div>
+          <div class="field">
+            <label for="f-pic-mgr">Nama Store Manager + Catatan PIN</label>
+            <input type="text" id="f-pic-mgr" name="PIC_STORE_MANAGER" placeholder="Contoh: Ibu Rina (PIN dikirim terpisah)">
+          </div>
+          <div class="field">
+            <label for="f-pic-cs">Nama Staff Customer Service + Catatan PIN</label>
+            <input type="text" id="f-pic-cs" name="PIC_CUSTOMER_SERVICE" placeholder="Contoh: Sinta &amp; Budi (PIN dikirim terpisah)">
+          </div>
+          <div class="field">
+            <label for="f-seo-title">Judul Pencarian Google (SEO Title)</label>
+            <input type="text" id="f-seo-title" name="SEO_TITLE" placeholder="Contoh: AryaStore - Modern Minimalist Fashion">
+          </div>
+          <div class="field col-span-2">
+            <label for="f-pixels">ID Piksel Pemasaran (GA4 / GTM / Google Ads / Meta Pixel / TikTok Pixel - Opsional)</label>
+            <textarea id="f-pixels" name="MARKETING_PIXELS" placeholder="Contoh: GA4: G-XXXX | Meta Pixel: 123456789 | TikTok Pixel: CXXXX (kosongkan jika belum ada)"></textarea>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <section class="footer-actions" aria-label="Simpan dan kirim hasil isian">
+      <div style="font-size:13px; color:var(--muted);">
+        Sudah selesai mengisi? Unduh hasilnya lalu kirim file tersebut ke tim pengembang.
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn" id="btn-download-txt-bottom">Unduh Ringkasan (.txt)</button>
+        <button type="button" class="btn dark" id="btn-print-form-bottom">Cetak / Simpan PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'aryastore_client_intake_draft_v1';
+
+    let bankRows = [
+      { bank: '', accountNo: '', holderName: '' }
+    ];
+    let productRows = [
+      { name: '', category: 'Outerwear', price: '', comparePrice: '', weight: '', specs: '', variants: '' }
+    ];
+
+    const formEl = document.getElementById('client-intake-form');
+    const bankListEl = document.getElementById('bank-list');
+    const productListEl = document.getElementById('product-list');
+    const statusTextEl = document.getElementById('draft-status-text');
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderBanks() {
+      bankListEl.innerHTML = '';
+      bankRows.forEach((row, idx) => {
+        const card = document.createElement('div');
+        card.className = 'repeat-card';
+        card.innerHTML =
+          '<div class="repeat-card-head">' +
+            '<span class="repeat-card-title">Rekening Bank #' + (idx + 1) + '</span>' +
+            (bankRows.length > 1 ? '<button type="button" class="remove-row-btn" data-remove-bank="' + idx + '">Hapus</button>' : '') +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div class="field"><label>Nama Bank</label><input type="text" data-bank-field="bank" data-idx="' + idx + '" value="' + escapeAttr(row.bank) + '" placeholder="Contoh: BCA / Mandiri / BRI"></div>' +
+            '<div class="field"><label>Nomor Rekening</label><input type="text" data-bank-field="accountNo" data-idx="' + idx + '" value="' + escapeAttr(row.accountNo) + '" placeholder="Contoh: 1234567890"></div>' +
+            '<div class="field col-span-2"><label>Atas Nama Pemilik Rekening</label><input type="text" data-bank-field="holderName" data-idx="' + idx + '" value="' + escapeAttr(row.holderName) + '" placeholder="Contoh: PT Arya Mode Indonesia"></div>' +
+          '</div>';
+        bankListEl.appendChild(card);
+      });
+    }
+
+    function renderProducts() {
+      productListEl.innerHTML = '';
+      productRows.forEach((row, idx) => {
+        const card = document.createElement('div');
+        card.className = 'repeat-card';
+        card.innerHTML =
+          '<div class="repeat-card-head">' +
+            '<span class="repeat-card-title">Produk #' + (idx + 1) + '</span>' +
+            (productRows.length > 1 ? '<button type="button" class="remove-row-btn" data-remove-prod="' + idx + '">Hapus</button>' : '') +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div class="field"><label>Nama Produk (Indonesia &amp; English)</label><input type="text" data-prod-field="name" data-idx="' + idx + '" value="' + escapeAttr(row.name) + '" placeholder="Contoh: Jaket Parka Kanvas / Canvas Parka"></div>' +
+            '<div class="field"><label>Kategori</label><select data-prod-field="category" data-idx="' + idx + '">' +
+              ['Outerwear', 'Tops', 'Bottoms', 'Footwear', 'Accessories'].map(cat => '<option value="' + cat + '"' + (row.category === cat ? ' selected' : '') + '>' + cat + '</option>').join('') +
+            '</select></div>' +
+            '<div class="field"><label>Harga Jual (IDR)</label><input type="number" data-prod-field="price" data-idx="' + idx + '" value="' + escapeAttr(row.price) + '" placeholder="Contoh: 790000"></div>' +
+            '<div class="field"><label>Harga Coret Sebelum Diskon (0 jika normal)</label><input type="number" data-prod-field="comparePrice" data-idx="' + idx + '" value="' + escapeAttr(row.comparePrice) + '" placeholder="Contoh: 950000"></div>' +
+            '<div class="field"><label>Berat Produk (gram)</label><input type="number" data-prod-field="weight" data-idx="' + idx + '" value="' + escapeAttr(row.weight) + '" placeholder="Contoh: 650"></div>' +
+            '<div class="field"><label>Bahan, Fit &amp; Cara Perawatan</label><input type="text" data-prod-field="specs" data-idx="' + idx + '" value="' + escapeAttr(row.specs) + '" placeholder="Contoh: Katun Kanvas 320gsm, Relaxed Fit"></div>' +
+            '<div class="field col-span-2"><label>Warna, Ukuran (XS-5XL / 39-44) &amp; Stok Awal</label><input type="text" data-prod-field="variants" data-idx="' + idx + '" value="' + escapeAttr(row.variants) + '" placeholder="Contoh: Hitam (M:10, L:8), Olive (M:5, L:5)"></div>' +
+          '</div>';
+        productListEl.appendChild(card);
+      });
+    }
+
+    function collectFormData() {
+      const fields = {};
+      Array.from(formEl.elements).forEach(el => {
+        if (el.name) fields[el.name] = el.value;
+      });
+      return {
+        updated_at: new Date().toISOString(),
+        fields: fields,
+        banks: bankRows,
+        sample_products: productRows
+      };
+    }
+
+    function saveDraft() {
+      try {
+        const data = collectFormData();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        const now = new Date();
+        statusTextEl.textContent = 'Draf otomatis tersimpan pukul ' + now.toLocaleTimeString('id-ID') + '.';
+      } catch (e) { }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && data.fields) {
+          Object.keys(data.fields).forEach(k => {
+            const el = formEl.elements.namedItem(k);
+            if (el) el.value = data.fields[k];
+          });
+        }
+        if (Array.isArray(data.banks) && data.banks.length > 0) bankRows = data.banks;
+        if (Array.isArray(data.sample_products) && data.sample_products.length > 0) productRows = data.sample_products;
+      } catch (e) { }
+    }
+
+    function downloadFile(filename, mime, content) {
+      const blob = new Blob(['\uFEFF' + content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function exportSummaryText() {
+      const data = collectFormData();
+      const f = data.fields;
+      const lines = [
+        'FORM ISIAN DATA WEBSITE ARYASTORE',
+        'Waktu Ekspor: ' + new Date().toLocaleString('id-ID'),
+        '==================================================',
+        '',
+        '[1. IDENTITAS BRAND, WHATSAPP & ALAMAT]',
+        'Nama Brand/Toko: ' + (f.BRAND_NAME || '-'),
+        'No. WhatsApp Order: ' + (f.WA_NUMBER || '-'),
+        'Alamat Toko/Gudang: ' + (f.ATELIER_ADDRESS || '-'),
+        'Email CS: ' + (f.CUSTOMER_CARE_EMAIL || '-'),
+        'Email Google Pemilik DB: ' + (f.OWNER_GOOGLE_EMAIL || '-'),
+        'Jam Layanan (ID): ' + (f.CUSTOMER_CARE_HOURS || '-'),
+        'Jam Layanan (EN): ' + (f.CUSTOMER_CARE_HOURS_EN || '-'),
+        'Domain Website: ' + (f.STORE_BASE_URL || '-'),
+        'Deskripsi Footer: ' + (f.FOOTER_ABOUT_TEXT || '-'),
+        '',
+        '[2. REKENING PEMBAYARAN & QRIS]'
+      ];
+
+      data.banks.forEach((b, i) => {
+        lines.push('Bank #' + (i + 1) + ': ' + (b.bank || '-') + ' | No. Rek: ' + (b.accountNo || '-') + ' | a.n. ' + (b.holderName || '-'));
+      });
+      lines.push('QRIS: ' + (f.QRIS_AVAILABLE || '-') + ' | Merchant: ' + (f.QRIS_MERCHANT_NAME || '-'));
+
+      lines.push(
+        '',
+        '[3. BAHASA, VALAS & PENGIRIMAN]',
+        'Bahasa Utama: ' + (f.DEFAULT_LANGUAGE || '-'),
+        'Mode Mata Uang: ' + (f.CURRENCY_MODE || '-'),
+        'Gratis Ongkir Min (IDR): ' + (f.FREE_SHIPPING_THRESHOLD_IDR || '-'),
+        'Gudang Asal: ' + (f.ORIGIN_POSTAL_CITY || '-'),
+        'Mode Ekspedisi: ' + (f.SHIPPING_PROVIDER || '-'),
+        'Kurir Aktif: ' + (f.ACTIVE_COURIERS || '-'),
+        'Ambil di Toko: ' + (f.ALLOW_STORE_PICKUP || '-'),
+        '',
+        '[4. MARKETPLACE & MEDIA SOSIAL]',
+        'Shopee: ' + (f.LINK_SHOPEE || '-'),
+        'Tokopedia: ' + (f.LINK_TOKOPEDIA || '-'),
+        'TikTok Shop: ' + (f.LINK_TIKTOK_SHOP || '-'),
+        'Instagram: ' + (f.LINK_INSTAGRAM || '-'),
+        'Lainnya: ' + (f.LINK_OTHER_SOCIALS || '-'),
+        '',
+        '[5. KONTEN BERANDA, ATURAN ORDER & KEBIJAKAN]',
+        'Hero Slide 1: ' + (f.HERO_SLIDE_1 || '-'),
+        'Hero Slide 2: ' + (f.HERO_SLIDE_2 || '-'),
+        'Perhatikan Sebelum Order:\n' + (f.ORDER_NOTICE_TEXT || '-'),
+        'Mode Kebijakan: ' + (f.POLICY_MODE || '-'),
+        '',
+        '[6. PRODUK AWAL & KUPON]'
+      );
+
+      data.sample_products.forEach((p, i) => {
+        lines.push('Produk #' + (i + 1) + ': ' + (p.name || '-') + ' | Kat: ' + p.category + ' | Harga: ' + (p.price || '-') + ' | Coret: ' + (p.comparePrice || '0') + ' | Berat: ' + (p.weight || '-') + 'g | Bahan: ' + (p.specs || '-') + ' | Varian: ' + (p.variants || '-'));
+      });
+      lines.push('Kupon Awal:\n' + (f.INITIAL_COUPONS || '-'));
+
+      lines.push(
+        '',
+        '[7. STAFF ADMIN, SEO & PIKSEL]',
+        'Super Admin: ' + (f.PIC_SUPER_ADMIN || '-'),
+        'Store Manager: ' + (f.PIC_STORE_MANAGER || '-'),
+        'Customer Service: ' + (f.PIC_CUSTOMER_SERVICE || '-'),
+        'SEO Title: ' + (f.SEO_TITLE || '-'),
+        'Piksel Iklan: ' + (f.MARKETING_PIXELS || '-')
+      );
+
+      const safeBrand = (f.BRAND_NAME || 'klien').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      downloadFile('form-data-website-' + safeBrand + '.txt', 'text/plain;charset=utf-8;', lines.join('\n'));
+    }
+
+    function exportJson() {
+      const data = collectFormData();
+      const safeBrand = (data.fields.BRAND_NAME || 'klien').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      downloadFile('form-data-website-' + safeBrand + '.json', 'application/json;charset=utf-8;', JSON.stringify(data, null, 2));
+    }
+
+    formEl.addEventListener('input', (e) => {
+      const t = e.target;
+      if (t.hasAttribute('data-bank-field')) {
+        const idx = parseInt(t.getAttribute('data-idx'), 10);
+        const key = t.getAttribute('data-bank-field');
+        if (bankRows[idx]) bankRows[idx][key] = t.value;
+      } else if (t.hasAttribute('data-prod-field')) {
+        const idx = parseInt(t.getAttribute('data-idx'), 10);
+        const key = t.getAttribute('data-prod-field');
+        if (productRows[idx]) productRows[idx][key] = t.value;
+      }
+      saveDraft();
+    });
+
+    formEl.addEventListener('click', (e) => {
+      const rmBank = e.target.getAttribute('data-remove-bank');
+      if (rmBank !== null) {
+        bankRows.splice(parseInt(rmBank, 10), 1);
+        renderBanks();
+        saveDraft();
+        return;
+      }
+      const rmProd = e.target.getAttribute('data-remove-prod');
+      if (rmProd !== null) {
+        productRows.splice(parseInt(rmProd, 10), 1);
+        renderProducts();
+        saveDraft();
+      }
+    });
+
+    document.getElementById('btn-add-bank').addEventListener('click', () => {
+      bankRows.push({ bank: '', accountNo: '', holderName: '' });
+      renderBanks();
+      saveDraft();
+    });
+
+    document.getElementById('btn-add-product').addEventListener('click', () => {
+      productRows.push({ name: '', category: 'Outerwear', price: '', comparePrice: '', weight: '', specs: '', variants: '' });
+      renderProducts();
+      saveDraft();
+    });
+
+    document.getElementById('btn-download-txt').addEventListener('click', exportSummaryText);
+    document.getElementById('btn-download-txt-bottom').addEventListener('click', exportSummaryText);
+    document.getElementById('btn-download-json').addEventListener('click', exportJson);
+    document.getElementById('btn-print-form').addEventListener('click', () => window.print());
+    document.getElementById('btn-print-form-bottom').addEventListener('click', () => window.print());
+
+    document.getElementById('btn-reset-form').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      formEl.reset();
+      bankRows = [{ bank: '', accountNo: '', holderName: '' }];
+      productRows = [{ name: '', category: 'Outerwear', price: '', comparePrice: '', weight: '', specs: '', variants: '' }];
+      renderBanks();
+      renderProducts();
+      statusTextEl.textContent = 'Form berhasil dikosongkan.';
+    });
+
+    loadDraft();
+    renderBanks();
+    renderProducts();
+  </script>
+</body>
+</html>

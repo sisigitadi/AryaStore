@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AryaStore : Alur Belanja &amp; Penjualan Website (Editorial Klien)</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Design Read: Fashion Lookbook Editorial Client Infographic for AryaStore Customer & Sales Flow, dial ENERGY 2 / RHYTHM 3 / MOTION 1. */
+    :root {
+      --canvas: #FAF8F5;
+      --card: #FFFFFF;
+      --stone: #F1EEE9;
+      --ink: #1C1C1C;
+      --muted: #4A4A4A;
+      --line: #E2DDD5;
+      --slate: #2D4A63;
+      --slate-soft: #EEF4F8;
+      --sage: #2F5D46;
+      --sage-soft: #ECF5F0;
+      --clay: #9C422B;
+      --clay-soft: #FDF1ED;
+      --ochre: #8A5A12;
+      --ochre-soft: #FCF5E8;
+      --plum: #573B68;
+      --plum-soft: #F5F0F8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sheet {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 28px 36px;
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 26px;
+    }
+    @media (min-width: 960px) {
+      .masthead {
+        grid-template-columns: 1.45fr 1fr;
+        align-items: end;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .wordmark {
+      font-family: 'Archivo', sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .edition-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 4px 10px;
+    }
+
+    h1 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(26px, 3.1vw, 40px);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .masthead-note {
+      background: var(--stone);
+      border-left: 3px solid var(--ink);
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .masthead-note strong {
+      display: block;
+      font-family: 'Archivo', sans-serif;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    /* Asymmetric Editorial Grid (2 rows x 3 spreads with rich visual vignettes) */
+    .flow-spread {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 760px) {
+      .flow-spread {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1160px) {
+      .flow-spread {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .story-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 18px rgba(28, 28, 28, 0.04);
+    }
+
+    /* Visual Vignette Area (Photo + UI Preview Overlay) */
+    .visual-stage {
+      position: relative;
+      height: 186px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .theme-slate .visual-stage { background: var(--slate-soft); border-bottom: 2px solid var(--slate); }
+    .theme-ochre .visual-stage { background: var(--ochre-soft); border-bottom: 2px solid var(--ochre); }
+    .theme-sage .visual-stage { background: var(--sage-soft); border-bottom: 2px solid var(--sage); }
+    .theme-clay .visual-stage { background: var(--clay-soft); border-bottom: 2px solid var(--clay); }
+    .theme-plum .visual-stage { background: var(--plum-soft); border-bottom: 2px solid var(--plum); }
+    .theme-ink .visual-stage { background: var(--stone); border-bottom: 2px solid var(--ink); }
+
+    .photo-frame {
+      width: 116px;
+      height: 148px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: #E2DDD5;
+      position: relative;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-tag {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: #1C1C1C;
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 5px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Mini UI Explanation Mockup beside the Photo */
+    .ui-vignette {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1px solid rgba(28, 28, 28, 0.12);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .ui-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .mini-pill {
+      padding: 2px 6px;
+      border: 1px solid #D4CFC7;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      background: #FAF8F5;
+    }
+    .mini-pill.active {
+      background: #1C1C1C;
+      color: #FFFFFF;
+      border-color: #1C1C1C;
+    }
+    .mini-bar {
+      height: 7px;
+      border-radius: 4px;
+      background: #E5E0D8;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .mini-bar > span {
+      display: block;
+      height: 100%;
+      background: #2F5D46;
+      width: 78%;
+    }
+    .mini-chat {
+      background: #ECF5F0;
+      border-left: 3px solid #2F5D46;
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      color: #1C1C1C;
+    }
+    .mini-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* Card Editorial Copy */
+    .story-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-num {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      color: #FFFFFF;
+    }
+    .theme-slate .step-num { background: var(--slate); }
+    .theme-ochre .step-num { background: var(--ochre); }
+    .theme-sage .step-num { background: var(--sage); }
+    .theme-clay .step-num { background: var(--clay); }
+    .theme-plum .step-num { background: var(--plum); }
+    .theme-ink .step-num { background: var(--ink); }
+
+    .actor-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .story-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      text-transform: uppercase;
+      line-height: 1.22;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .story-text {
+      margin: 0;
+      font-size: 13px;
+      color: #2E2E2E;
+    }
+
+    .detail-points {
+      margin: auto 0 0;
+      padding: 10px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .detail-points li::before {
+      content: "+ ";
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Bottom Narrative Strip */
+    .closing-strip {
+      margin-top: 22px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .closing-strip {
+        grid-template-columns: 1.4fr 1fr;
+        align-items: center;
+      }
+    }
+    .closing-strip h2 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 4px;
+      color: #FFFFFF;
+    }
+    .closing-strip p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #D8D4CD;
+    }
+    .channel-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-start;
+    }
+    @media (min-width: 900px) {
+      .channel-pills { justify-content: flex-end; }
+    }
+    .channel-tag {
+      background: #2E2E2E;
+      border: 1px solid #525252;
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Print & screen utility bar (hidden in print) */
+    .utility-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .utility-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .u-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--stone);
+      color: var(--ink);
+    }
+    .u-btn.primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    @media print {
+      .utility-bar { display: none !important; }
+      body { background: #FFFFFF; }
+      .sheet { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="utility-bar">
+    <span>Materi Presentasi Klien : Konsep Editorial Lookbook AryaStore</span>
+    <div class="utility-actions">
+      <a href="infografis-klien-editorial-admin.html" class="u-btn">Lihat Slide 02 : Alur Kerja Staff</a>
+      <button type="button" class="u-btn primary" onclick="window.print()">Cetak / Simpan PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="masthead">
+      <div>
+        <div class="brand-row">
+          <span class="wordmark">ARYASTORE</span>
+          <span class="edition-pill">Alur Belanja &amp; Penjualan Website</span>
+        </div>
+        <h1>Dari Layar Pilihan Pelanggan Hingga Paket Tiba dengan Aman</h1>
+      </div>
+      <div class="masthead-note">
+        <strong>Ringkasan Pengalaman Pengguna</strong>
+        Dirancang selaras dengan nuansa butik digital AryaStore: pembeli bebas memilih ukuran, menghitung ongkir otomatis, memesan langsung lewat WhatsApp tanpa proses daftar akun yang rumit, lalu memantau pengiriman hingga layanan tukar ukuran.
+      </div>
+    </header>
+
+    <section class="flow-spread" aria-label="6 tahapan alur belanja dan penjualan AryaStore">
+      <!-- Tahap 01 -->
+      <article class="story-card theme-slate">
+        <div class="visual-stage">
+          <div class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=600&q=80" alt="Koleksi jaket editorial AryaStore">
+            <span class="photo-tag">ZOOM 2.25X</span>
+          </div>
+          <div class="ui-vignette">
+            <div class="ui-title">Tampilan Produk &amp; Ukuran</div>
+            <div class="pill-row">
+              <span class="mini-pill active">ID / EN</span>
+              <span class="mini-pill">IDR / USD</span>
+            </div>
+            <div class="pill-row">
+              <span class="mini-pill">S</span>
+              <span class="mini-pill active">M</span>
+              <span class="mini-pill">L</span>
+              <span class="mini-pill">XL</span>
+              <span class="mini-pill">42</span>
+            </div>
+            <div style="color:#4A4A4A; font-size:10px;">Cek detail kain, warna, &amp; rekomendasi ukuran Fit Finder</div>
+          </div>
+        </div>
+        <div class="story-body">
+          <div class="step-header">
+            <span class="step-num">Tahap 01</span>
+            <span class="actor-label">Pelanggan di Etalase</span>
+          </div>
+          <h2 class="story-title">Jelajahi Koleksi &amp; Cek Ukuran Pas</h2>
+          <p class="story-text">Pembeli memilih bahasa Indonesia atau Inggris serta 8 mata uang, lalu melihat detail bahan, harga diskon, dan foto tiap warna.</p>
+          <ul class="detail-points">
+            <li>Arahkan kursor untuk memperbesar serat kain dan jahitan.</li>
+            <li>Bantu tentukan ukuran baju (XS sampai 5XL) atau sepatu (39 sampai 44).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Tahap 02 -->
+      <article class="story-card theme-ochre">
+        <div class="visual-stage">
+          <div class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Koleksi outerwear dan paket bundle AryaStore">
+            <span class="photo-tag">-20%</span>
+          </div>
+          <div class="ui-vignette">
+            <div class="ui-title">Tas Belanja &amp; Estimasi Ongkir</div>
+            <div class="pill-row">
+              <span class="mini-pill active">WELCOME10</span>
+              <span class="mini-pill">HEMAT50K</span>
+            </div>
+            <div style="font-size:10px; font-weight:600;">Progres Gratis Ongkir</div>
+            <div class="mini-bar"><span></span></div>
+            <div style="color:#4A4A4A; font-size:10px;">Tarif kurir otomatis JNE, SiCepat, J&amp;T, Pos, hingga DHL</div>
+          </div>
+        </div>
+        <div class="story-body">
+          <div class="step-header">
+            <span class="step-num">Tahap 02</span>
+            <span class="actor-label">Tas Belanja</span>
+          </div>
+          <h2 class="story-title">Pasang Kupon &amp; Hitung Ongkir Otomatis</h2>
+          <p class="story-text">Di dalam tas belanja, pembeli langsung melihat promo kupon aktif dan menghitung perkiraan ongkos kirim sebelum memesan.</p>
+          <ul class="detail-points">
+            <li>Mendukung alamat seluruh kecamatan di Indonesia maupun pengiriman luar negeri.</li>
+            <li>Jika layanan kurir sedang padat, tarif otomatis memakai daftar zona cadangan toko.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Tahap 03 -->
+      <article class="story-card theme-sage">
+        <div class="visual-stage">
+          <div class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=600&q=80" alt="Busana pilihan siap checkout AryaStore">
+            <span class="photo-tag">TERKUNCI</span>
+          </div>
+          <div class="ui-vignette">
+            <div class="ui-title">Pesan WhatsApp Otomatis</div>
+            <div class="mini-chat">
+              <strong>INV-202612-008</strong><br>
+              Item: Heritage Coat (M) x1<br>
+              Total: Rp 1.290.000<br>
+              <em>Stok langsung diamankan</em>
+            </div>
+            <div class="mini-badge-row">
+              <span>Status Awal:</span>
+              <span style="color:#8A5A12;">Menunggu Pembayaran</span>
+            </div>
+          </div>
+        </div>
+        <div class="story-body">
+          <div class="step-header">
+            <span class="step-num">Tahap 03</span>
+            <span class="actor-label">Checkout &amp; Sistem</span>
+          </div>
+          <h2 class="story-title">Invoice Otomatis &amp; Lanjut WhatsApp</h2>
+          <p class="story-text">Cukup isi nama, nomor WhatsApp, dan alamat. Sistem langsung membuat nomor invoice unik dan memesan stok agar tidak dibeli orang lain.</p>
+          <ul class="detail-points">
+            <li>Mencegah jual beli melebihi stok gudang yang tersisa.</li>
+            <li>Pesan berisi rincian belanja langsung terbuka menuju WhatsApp admin toko.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Tahap 04 -->
+      <article class="story-card theme-clay">
+        <div class="visual-stage">
+          <div class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80" alt="Koleksi kemeja linen AryaStore">
+            <span class="photo-tag">TRACKER</span>
+          </div>
+          <div class="ui-vignette">
+            <div class="ui-title">Lacak Pesanan Mandiri</div>
+            <div style="background:#FAF8F5; border:1px solid #E2DDD5; padding:5px 8px; border-radius:4px; margin-bottom:6px;">
+              <strong>Cari:</strong> INV-202612-008 + No. WA
+            </div>
+            <div style="border:1px dashed #9C422B; padding:6px 8px; border-radius:4px; text-align:center; color:#9C422B; font-weight:700;">
+              Unggah Foto Struk Transfer
+            </div>
+          </div>
+        </div>
+        <div class="story-body">
+          <div class="step-header">
+            <span class="step-num">Tahap 04</span>
+            <span class="actor-label">Pembayaran Pembeli</span>
+          </div>
+          <h2 class="story-title">Transfer &amp; Unggah Bukti di Web</h2>
+          <p class="story-text">Setelah transfer ke rekening toko atau QRIS, pembeli membuka menu Lacak Pesanan untuk mengunggah foto bukti pembayaran.</p>
+          <ul class="detail-points">
+            <li>Foto bukti bayar tersimpan rapi dan aman di folder Google Drive khusus toko.</li>
+            <li>Status pesanan langsung berganti menjadi Bukti Diupload untuk dicek admin.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Tahap 05 -->
+      <article class="story-card theme-plum">
+        <div class="visual-stage">
+          <div class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=600&q=80" alt="Produk dikemas dengan label hangtag AryaStore">
+            <span class="photo-tag">HANGTAG</span>
+          </div>
+          <div class="ui-vignette">
+            <div class="ui-title">Verifikasi &amp; Pengiriman Staff</div>
+            <div style="display:grid; gap:4px;">
+              <div style="display:flex; justify-content:space-between;"><span>1. Cek Mutasi</span><strong style="color:#2F5D46;">Valid</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span>2. Cetak Hangtag</span><strong>QR + Barcode</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span>3. Input Resi</span><strong style="color:#573B68;">JNE882104...</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="story-body">
+          <div class="step-header">
+            <span class="step-num">Tahap 05</span>
+            <span class="actor-label">Tim Toko &amp; Gudang</span>
+          </div>
+          <h2 class="story-title">Verifikasi, Kemas &amp; Input Resi</h2>
+          <p class="story-text">Staff memastikan pembayaran sudah masuk, menyiapkan barang beserta hangtag barcode gudang, lalu menginput kurir dan nomor resi.</p>
+          <ul class="detail-points">
+            <li>Manager atau Pemilik dapat menyesuaikan ongkir manual bila ada permintaan khusus.</li>
+            <li>Nomor resi langsung muncul di halaman Lacak Pesanan milik pembeli.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Tahap 06 -->
+      <article class="story-card theme-ink">
+        <div class="visual-stage">
+          <div class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80" alt="Paket pesanan selesai diterima pelanggan">
+            <span class="photo-tag">SELESAI</span>
+          </div>
+          <div class="ui-vignette">
+            <div class="ui-title">Paket Tiba &amp; Layanan Retur</div>
+            <div class="pill-row">
+              <span class="mini-pill active">Terkirim -&gt; Selesai</span>
+            </div>
+            <div style="font-size:10px; color:#2F5D46; font-weight:700; margin-bottom:4px;">Tukar Ukuran: RTR-202612-001</div>
+            <div style="font-size:10px; color:#9C422B; font-weight:600;">Jika Batal: Stok SKU otomatis kembali</div>
+          </div>
+        </div>
+        <div class="story-body">
+          <div class="step-header">
+            <span class="step-num">Tahap 06</span>
+            <span class="actor-label">Selesai &amp; Purna Jual</span>
+          </div>
+          <h2 class="story-title">Pesanan Tuntas atau Tukar Ukuran</h2>
+          <p class="story-text">Saat paket diterima, transaksi otomatis ditutup sebagai Selesai dan laporan omzet toko langsung terbarui secara nyata.</p>
+          <ul class="detail-points">
+            <li>Pembeli dapat mengajukan tukar ukuran lewat menu Retur dengan nomor tiket khusus.</li>
+            <li>Jika pesanan dibatalkan sebelum kirim, stok otomatis dikembalikan ke etalase.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <footer class="closing-strip">
+      <div>
+        <h2>Jalur Belanja Fleksibel &amp; Terhubung ke Semua Saluran Resmi</h2>
+        <p>Selain belanja langsung melalui WhatsApp website, setiap halaman produk dapat mengarahkan pembeli yang lebih nyaman bertransaksi via marketplace ke akun resmi toko Anda.</p>
+      </div>
+      <div class="channel-pills" aria-label="Saluran penjualan terhubung">
+        <span class="channel-tag">Checkout WhatsApp</span>
+        <span class="channel-tag">Shopee Resmi</span>
+        <span class="channel-tag">Tokopedia Resmi</span>
+        <span class="channel-tag">TikTok Shop</span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

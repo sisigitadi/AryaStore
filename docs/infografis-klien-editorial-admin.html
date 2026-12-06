@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AryaStore : Alur Kerja Staff Admin Console (Editorial Klien)</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Design Read: Fashion Lookbook Editorial Client Infographic for AryaStore RBAC Staff Workflow, dial ENERGY 2 / RHYTHM 3 / MOTION 1. */
+    :root {
+      --canvas: #FAF8F5;
+      --card: #FFFFFF;
+      --stone: #F1EEE9;
+      --ink: #1C1C1C;
+      --muted: #4A4A4A;
+      --line: #E2DDD5;
+      --cs: #2D4A63;
+      --cs-soft: #EEF4F8;
+      --mgr: #2F5D46;
+      --mgr-soft: #ECF5F0;
+      --own: #8A5A12;
+      --own-soft: #FCF5E8;
+      --limit-bg: #FDF1ED;
+      --limit-fg: #9C422B;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .utility-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .utility-actions { display: flex; gap: 8px; }
+    .u-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--stone);
+      color: var(--ink);
+    }
+    .u-btn.primary { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .sheet {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 28px 36px;
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 22px;
+    }
+    @media (min-width: 960px) {
+      .masthead {
+        grid-template-columns: 1.45fr 1fr;
+        align-items: end;
+      }
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .wordmark {
+      font-family: 'Archivo', sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+    .edition-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 4px 10px;
+    }
+    h1 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(25px, 3vw, 38px);
+      line-height: 1.08;
+      margin: 0;
+    }
+
+    .security-banner {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .pin-chip {
+      background: #2E2E2E;
+      border: 1px solid #525252;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+    .security-banner h2 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 4px;
+      color: #FFFFFF;
+    }
+    .security-banner p {
+      margin: 0;
+      font-size: 12px;
+      color: #D8D4CD;
+    }
+
+    /* 3 Editorial Role Columns */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 900px) {
+      .roles-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .role-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 18px rgba(28, 28, 28, 0.04);
+    }
+
+    .role-visual {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .role-cs .role-visual { background: var(--cs-soft); border-bottom: 2px solid var(--cs); }
+    .role-mgr .role-visual { background: var(--mgr-soft); border-bottom: 2px solid var(--mgr); }
+    .role-own .role-visual { background: var(--own-soft); border-bottom: 2px solid var(--own); }
+
+    .avatar-photo {
+      width: 84px;
+      height: 100px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: #E2DDD5;
+    }
+    .avatar-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .role-meta {
+      flex: 1;
+    }
+    .role-badge {
+      display: inline-block;
+      font-family: 'Archivo', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+    .role-cs .role-badge { background: var(--cs); }
+    .role-mgr .role-badge { background: var(--mgr); }
+    .role-own .role-badge { background: var(--own); }
+
+    .role-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      text-transform: uppercase;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+    .role-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .role-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .menu-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .m-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--stone);
+      color: var(--ink);
+    }
+
+    .task-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 12.5px;
+      color: #2A2A2A;
+    }
+    .task-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+    .task-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .guard-box {
+      margin-top: auto;
+      background: var(--limit-bg);
+      border-left: 3px solid var(--limit-fg);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--limit-fg);
+      font-weight: 600;
+    }
+    .guard-box.full {
+      background: var(--own-soft);
+      border-left-color: var(--own);
+      color: var(--own);
+    }
+
+    /* Bottom Daily Collaboration Ribbon */
+    .collab-section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .collab-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .collab-head h2 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+    .collab-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .collab-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 820px) {
+      .collab-steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .c-step {
+      background: var(--stone);
+      border-radius: 8px;
+      padding: 14px;
+      border-top: 3px solid var(--ink);
+    }
+    .c-step.s1 { border-top-color: var(--mgr); }
+    .c-step.s2 { border-top-color: var(--ink); }
+    .c-step.s3 { border-top-color: var(--cs); }
+    .c-step.s4 { border-top-color: var(--own); }
+    .c-step strong {
+      display: block;
+      font-family: 'Archivo', sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .c-step p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media print {
+      .utility-bar { display: none !important; }
+      body { background: #FFFFFF; }
+      .sheet { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="utility-bar">
+    <span>Materi Presentasi Klien : Tata Kelola Tim di Admin Console AryaStore</span>
+    <div class="utility-actions">
+      <a href="infografis-klien-editorial-website.html" class="u-btn">Lihat Slide 01 : Alur Website</a>
+      <button type="button" class="u-btn primary" onclick="window.print()">Cetak / Simpan PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="masthead">
+      <div>
+        <div class="brand-row">
+          <span class="wordmark">ARYASTORE</span>
+          <span class="edition-pill">Alur Kerja Staff &amp; Pembagian Tugas</span>
+        </div>
+        <h1>Satu Konsol Operasional dengan Batasan Tugas yang Aman</h1>
+      </div>
+      <div class="security-banner">
+        <div class="pin-chip">PIN +<br>NAMA</div>
+        <div>
+          <h2>Gerbang Masuk Berbasis Peran &amp; Kunci Otomatis</h2>
+          <p>Setiap staff masuk menggunakan PIN perannya dan wajib mengisi nama. Seluruh tindakan tercatat atas nama petugas tersebut, dan layar terkunci otomatis bila ditinggalkan 30 menit.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="roles-grid" aria-label="Pembagian 3 peran staff Admin Console">
+      <!-- Customer Service -->
+      <article class="role-card role-cs">
+        <div class="role-visual">
+          <div class="avatar-photo">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Ilustrasi tim Customer Service AryaStore">
+          </div>
+          <div class="role-meta">
+            <span class="role-badge">Akses 4 Menu Layanan</span>
+            <h2 class="role-title">Customer Service</h2>
+            <p class="role-sub">Fokus melayani pembeli, cek pembayaran, dan pantau pengiriman.</p>
+          </div>
+        </div>
+        <div class="role-body">
+          <div class="menu-pills">
+            <span class="m-pill">1. Ringkasan</span>
+            <span class="m-pill">3. Pesanan</span>
+            <span class="m-pill">4. Retur</span>
+            <span class="m-pill">6. Pelanggan</span>
+          </div>
+          <ul class="task-list">
+            <li>Mengecek foto bukti transfer yang diunggah pembeli dan meneruskan status ke <strong>Diproses</strong>.</li>
+            <li>Mengisi nama kurir, nomor resi, dan tanggal kirim agar pembeli bisa melacak paket.</li>
+            <li>Menyetujui atau menolak pengajuan tukar ukuran dan mencatat ukuran favorit pelanggan.</li>
+          </ul>
+          <div class="guard-box">
+            Batasan Keamanan: Angka total omzet disembunyikan, tidak bisa mengubah harga, ongkir manual, maupun membatalkan pesanan.
+          </div>
+        </div>
+      </article>
+
+      <!-- Store Manager -->
+      <article class="role-card role-mgr">
+        <div class="role-visual">
+          <div class="avatar-photo">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80" alt="Ilustrasi Store Manager AryaStore">
+          </div>
+          <div class="role-meta">
+            <span class="role-badge">Akses 8 Menu Operasional</span>
+            <h2 class="role-title">Store Manager</h2>
+            <p class="role-sub">Fokus mengelola katalog produk, promo, visual beranda, dan gudang.</p>
+          </div>
+        </div>
+        <div class="role-body">
+          <div class="menu-pills">
+            <span class="m-pill">1. KPI</span>
+            <span class="m-pill">2. Produk</span>
+            <span class="m-pill">3. Pesanan</span>
+            <span class="m-pill">4. Retur</span>
+            <span class="m-pill">5. Kupon</span>
+            <span class="m-pill">7. Bundle</span>
+            <span class="m-pill">8. Konten</span>
+            <span class="m-pill">9. Analitik</span>
+          </div>
+          <ul class="task-list">
+            <li>Menambah produk baru, foto per warna, stok tiap ukuran, harga diskon coret, dan cetak hangtag barcode.</li>
+            <li>Mengatur kupon diskon, timer Flash Sale, paket bundling, serta foto banner utama beranda.</li>
+            <li>Menangani penyesuaian ongkir manual, pembatalan order (stok otomatis kembali), dan grafik penjualan.</li>
+          </ul>
+          <div class="guard-box">
+            Batasan Keamanan: Daftar kontak pribadi pelanggan, log audit seluruh staff, dan pengaturan PIN atau API sistem disembunyikan.
+          </div>
+        </div>
+      </article>
+
+      <!-- Super Admin -->
+      <article class="role-card role-own">
+        <div class="role-visual">
+          <div class="avatar-photo">
+            <img src="https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=500&q=80" alt="Ilustrasi Owner Super Admin AryaStore">
+          </div>
+          <div class="role-meta">
+            <span class="role-badge">Akses 12 Menu Penuh</span>
+            <h2 class="role-title">Owner / Super Admin</h2>
+            <p class="role-sub">Kendali penuh seluruh operasional, keuangan, keamanan, dan sistem.</p>
+          </div>
+        </div>
+        <div class="role-body">
+          <div class="menu-pills">
+            <span class="m-pill">Semua Menu Manager &amp; CS</span>
+            <span class="m-pill">10. Log Audit</span>
+            <span class="m-pill">11. Pengaturan</span>
+            <span class="m-pill">12. Pedoman</span>
+          </div>
+          <ul class="task-list">
+            <li>Memantau riwayat kerja semua staff secara kronologis agar setiap perubahan harga atau order transparan.</li>
+            <li>Mengganti PIN keamanan seluruh staff, mengatur koneksi kurir live, serta memasang piksel iklan.</li>
+            <li>Mengunduh laporan pesanan dan ekspor katalog ke Google Merchant, Meta, serta TikTok Catalog.</li>
+          </ul>
+          <div class="guard-box full">
+            Kendali Penuh Pemilik: Dilengkapi menu Pedoman &amp; Infografis khusus untuk acuan tim dan presentasi.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="collab-section" aria-label="Ritme kerja harian antar peran">
+      <div class="collab-head">
+        <h2>Ritme Kolaborasi Harian dari Buka Toko hingga Tutup Buku</h2>
+        <span>Setiap langkah saling terhubung tanpa risiko salah hapus atau kebocoran akses</span>
+      </div>
+      <div class="collab-steps">
+        <div class="c-step s1">
+          <strong>1. Pagi : Siapkan Etalase</strong>
+          <p>Store Manager memperbarui stok gudang, harga diskon, serta banner promo aktif dari Menu Produk &amp; Konten.</p>
+        </div>
+        <div class="c-step s2">
+          <strong>2. Siang : Pembeli Checkout</strong>
+          <p>Pesanan masuk otomatis mencatat nomor invoice, mengunci stok, dan mengirim ringkasan ke WhatsApp toko.</p>
+        </div>
+        <div class="c-step s3">
+          <strong>3. Sore : Verifikasi &amp; Kirim</strong>
+          <p>CS memeriksa foto bukti bayar, gudang menempel hangtag barcode, lalu nomor resi kurir diinput ke sistem.</p>
+        </div>
+        <div class="c-step s4">
+          <strong>4. Malam : Audit &amp; Laporan</strong>
+          <p>Owner meninjau grafik omzet harian, performa iklan, log kerja staff, dan mengunduh cadangan laporan CSV.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -206,7 +206,7 @@
 5. **Ekspor Feed Katalog Produk CSV**: Ekspor satu-klik untuk 3 saluran iklan utama: **Google Merchant Center CSV**, **Meta Catalog CSV**, dan **TikTok Catalog CSV**.
 6. **Panel Diagnostik Piksel Langsung (Live Diagnostics)**: Panel pemantau status koneksi piksel iklan dan rekaman 10 aktivitas event pelacakan real-time.
 7. **Manajemen Foto & Galeri Varian Warna Google Drive**: Input foto utama dan deretan foto warna pakaian per produk (`+ Tambah Foto Warna Lain`) yang langsung diunggah ke Google Drive dan dinormalisasi ke URL Google CDN berkecepatan tinggi.
-8. **Modul Operasional Lengkap**: Manajemen Kupon, Direktori Pelanggan, Editor Kampanye & Bundling, Antrean Retur/Refund, Cetak Hangtag Massal, dan System Audit Log.
+8. **Modul Operasional Lengkap**: Manajemen Kupon, Direktori Pelanggan, Editor Kampanye & Bundling, Antrean Retur/Refund, Cetak Hangtag Massal, System Audit Log, serta **Tab 12 Panduan & Infografis** (khusus **Super Admin**) yang memuat diagram interaktif alur pembelian/penjualan dan matriks RBAC staff.
 
 ---
 
@@ -228,16 +228,27 @@
 
 ```
 AryaStore/
-├── index.html        # Single Page Application (Storefront Global + Dashboard Admin RBAC)
-├── code.gs           # All-in-One Server-Side Backend API (32+ endpoint GAS, LockService, Google Drive)
-├── setup.gs          # Skrip inisialisasi skema 10 sheet & injeksi 19 produk terkurasi (idempotent seed)
-├── PRD.md            # Product Requirements Document 2-Zona v3.0 (Blueprint & Living Context)
-├── design.md         # Sistem desain visual Monochrome Gallery, token warna & antislop v3.0
-├── AGENTS.md         # Panduan rekayasa sistem, kontrak pengembang, dan konvensi teknis v3.0
-├── robots.txt        # Kebijakan perayapan mesin pencari & pointer ke sitemap
-├── sitemap.xml       # Indeks peta situs XML produk, bundling & halaman statis
-└── README.md         # Dokumentasi arsitektur, panduan konfigurasi & panduan deploy (file ini)
+├── index.html                        # Single Page Application (Storefront Global + Dashboard Admin RBAC 12 Tab)
+├── code.gs                           # All-in-One Server-Side Backend API (32+ endpoint GAS, LockService, Google Drive)
+├── setup.gs                          # Skrip inisialisasi skema 10 sheet & injeksi 19 produk terkurasi (idempotent seed)
+├── PRD.md                            # Product Requirements Document 2-Zona (Blueprint & Living Context)
+├── design.md                         # Sistem desain visual Monochrome Gallery, token warna & antislop
+├── AGENTS.md                         # Panduan rekayasa sistem, kontrak pengembang, dan konvensi teknis
+├── PROJECT_DOCS_CHECKLIST.md         # Peta lengkap dokumen pengembangan proyek (Fase 0 sampai Fase 7)
+├── infografis-alur-transaksi.html    # Infografis interaktif alur pembelian & penjualan website
+├── infografis-alur-admin.html        # Infografis interaktif alur kerja staff & matriks RBAC Admin Console
+├── docs/                             # Paket dokumen klien (SOW, Form Isian Klien, Form Revisi Fitur, UAT, BAST/SLA, SOP, & Visual Editorial)
+├── robots.txt                        # Kebijakan perayapan mesin pencari & pointer ke sitemap
+├── sitemap.xml                       # Indeks peta situs XML produk, bundling & halaman statis
+└── README.md                         # Dokumentasi arsitektur, panduan konfigurasi & panduan deploy (file ini)
 ```
+
+### 📚 Dokumentasi Klien, Presentasi & Tata Kelola Proyek
+- **Peta Dokumen Lengkap**: [PROJECT_DOCS_CHECKLIST.md](./PROJECT_DOCS_CHECKLIST.md)
+- **Infografis Teknis Interaktif (Standalone & Tersemat di Admin Tab 12)**: [infografis-alur-transaksi.html](./infografis-alur-transaksi.html) & [infografis-alur-admin.html](./infografis-alur-admin.html)
+- **Visual Editorial Presentasi Klien (HTML + PNG)**: [infografis-klien-editorial-website.html](./docs/infografis-klien-editorial-website.html) ([PNG](./docs/infografis-klien-editorial-website.png)) & [infografis-klien-editorial-admin.html](./docs/infografis-klien-editorial-admin.html) ([PNG](./docs/infografis-klien-editorial-admin.png))
+- **Formulir Isian Data Toko Klien**: [FORM_ISIAN_DATA_KLIEN.md](./docs/FORM_ISIAN_DATA_KLIEN.md) & versi web interaktif [form-isian-data-klien.html](./docs/form-isian-data-klien.html)
+- **Paket Dokumen Komersial, Revisi & Serah Terima**: [01_PROPOSAL_DAN_SOW_KLIEN.md](./docs/01_PROPOSAL_DAN_SOW_KLIEN.md), [02_CLIENT_ONBOARDING_ASET_DAN_KREDENSIAL.md](./docs/02_CLIENT_ONBOARDING_ASET_DAN_KREDENSIAL.md), [03_FORM_TAMBAH_KURANG_DAN_REVISI_FITUR.md](./docs/03_FORM_TAMBAH_KURANG_DAN_REVISI_FITUR.md), [04_QA_UAT_DAN_SIGN_OFF.md](./docs/04_QA_UAT_DAN_SIGN_OFF.md), [05_BAST_SERAH_TERIMA_AKSES_DAN_SLA.md](./docs/05_BAST_SERAH_TERIMA_AKSES_DAN_SLA.md), dan [06_SOP_OPERASIONAL_STAFF_DAN_INSIDEN.md](./docs/06_SOP_OPERASIONAL_STAFF_DAN_INSIDEN.md)
 
 ---
 

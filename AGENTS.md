@@ -19,9 +19,13 @@ d:\Projects\Website E-commerce\
  ├── README.md            # Dokumentasi arsitektur, panduan konfigurasi deploy & operasional toko
  ├── robots.txt           # Kebijakan perayapan bot mesin pencari & deklarasi peta situs
  ├── sitemap.xml          # Indeks XML sitemap seluruh URL produk, kategori & halaman statis
- ├── setup.gs             # Migrasi skema database 10 sheet & injeksi data awal (idempotent seed)
- ├── code.gs              # Server-side API endpoints, pemetaan indeks kolom, & LockService mutex
- └── index.html           # Single Page Application (Monochrome Gallery Storefront + RBAC Admin Dashboard)
+ ├── setup.gs                       # Migrasi skema database 10 sheet & injeksi data awal (idempotent seed)
+ ├── code.gs                        # Server-side API endpoints, pemetaan indeks kolom, & LockService mutex
+ ├── index.html                     # Single Page Application (Monochrome Gallery Storefront + RBAC Admin Dashboard)
+ ├── PROJECT_DOCS_CHECKLIST.md      # Peta dokumen pengembangan proyek end-to-end (Fase 0 sampai Fase 7)
+ ├── infografis-alur-transaksi.html # Infografis interaktif alur pembelian & penjualan
+ ├── infografis-alur-admin.html     # Infografis interaktif alur kerja staff Admin Console
+ └── docs/                          # Paket dokumen klien, form isian data, form revisi, UAT, BAST/SLA, SOP & visual editorial
 ```
 
 ---
@@ -280,6 +284,7 @@ Fungsi endpoint publik `getPublicConfig()` yang dipanggil oleh antarmuka browser
 | 9. Analitik & Atribusi UTM (`analytics`) | Ya | Ya | Tidak (Tersembunyi) |
 | 10. Log Audit & Event (`audit`) | Ya | Tidak (Tersembunyi) | Tidak (Tersembunyi) |
 | 11. Pengaturan Toko (`settings`) | Ya (PIN, API Carrier, CSV, Piksel, DB Reset) | Tidak (Tersembunyi) | Tidak (Tersembunyi) |
+| 12. Panduan & Infografis (`infographics`) | Ya (Pedoman Development & Presentasi Interaktif) | Tidak (Tersembunyi) | Tidak (Tersembunyi) |
 
 - **Pencatatan Operator & Auto-Lock**: Login admin mewajibkan `operatorName` (dicatat sebagai `Role (Nama Operator)` di `AuditLogs`), dan sesi terkunci otomatis setelah 30 menit tanpa aktivitas.
 
