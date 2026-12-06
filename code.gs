@@ -40,7 +40,9 @@ var COL_PRODUCTS = {
   WEIGHT_GRAM: 10,
   MARKETPLACE_LINKS_JSON: 11,
   COLOR_IMAGES_JSON: 12,
-  COMPARE_AT_PRICE: 13
+  COMPARE_AT_PRICE: 13,
+  MATERIAL_SPECS_JSON: 14,
+  HOVER_IMAGE_URL: 15
 };
 
 var COL_VARIANTS = {
@@ -152,7 +154,7 @@ var SHEET_NAMES = {
 
 var SCHEMA_DEFINITIONS = {
   Products: {
-    headers: ['id', 'name', 'category', 'base_price', 'badge', 'description', 'image_url', 'created_at', 'name_en', 'description_en', 'weight_gram', 'marketplace_links_json', 'color_images_json', 'compare_at_price'],
+    headers: ['id', 'name', 'category', 'base_price', 'badge', 'description', 'image_url', 'created_at', 'name_en', 'description_en', 'weight_gram', 'marketplace_links_json', 'color_images_json', 'compare_at_price', 'material_specs_json', 'hover_image_url'],
     colMap: COL_PRODUCTS
   },
   ProductVariants: {
@@ -396,7 +398,9 @@ function getPublicConfig() {
       'CUSTOMER_CARE_EMAIL',
       'FOOTER_ABOUT_TEXT',
       'FOOTER_ABOUT_TEXT_EN',
-      'VALUE_PROPOSITIONS_JSON'
+      'VALUE_PROPOSITIONS_JSON',
+      'ORDER_NOTICE_TEXT',
+      'ORDER_NOTICE_TEXT_EN'
     ];
 
     var publicConfig = {};
@@ -511,6 +515,16 @@ function getProducts(filters) {
         colorImages = {};
       }
 
+      var materialSpecs = {};
+      try {
+        var msRaw = row.length > COL_PRODUCTS.MATERIAL_SPECS_JSON ? row[COL_PRODUCTS.MATERIAL_SPECS_JSON] : '';
+        if (msRaw) materialSpecs = JSON.parse(msRaw);
+      } catch (e) {
+        materialSpecs = {};
+      }
+
+      var hoverImageUrl = row.length > COL_PRODUCTS.HOVER_IMAGE_URL ? String(row[COL_PRODUCTS.HOVER_IMAGE_URL] || '') : '';
+
       var prodVariants = variantsByProduct[prodId] || [];
 
       var totalStock = 0;
@@ -586,6 +600,9 @@ function getProducts(filters) {
         marketplace_links_json: row[COL_PRODUCTS.MARKETPLACE_LINKS_JSON] || '{}',
         color_images: colorImages,
         color_images_json: (row.length > COL_PRODUCTS.COLOR_IMAGES_JSON ? row[COL_PRODUCTS.COLOR_IMAGES_JSON] : '') || '{}',
+        material_specs: materialSpecs,
+        material_specs_json: (row.length > COL_PRODUCTS.MATERIAL_SPECS_JSON ? row[COL_PRODUCTS.MATERIAL_SPECS_JSON] : '') || '{}',
+        hover_image_url: hoverImageUrl,
         image_url: prodImage,
         created_at: prodCreatedAt,
         total_stock: totalStock,
@@ -713,6 +730,14 @@ function getProductDetail(productId) {
           if (rawCi) ci = JSON.parse(rawCi);
         } catch (e) { ci = {}; }
 
+        var ms = {};
+        try {
+          var rawMs = row.length > COL_PRODUCTS.MATERIAL_SPECS_JSON ? row[COL_PRODUCTS.MATERIAL_SPECS_JSON] : '';
+          if (rawMs) ms = JSON.parse(rawMs);
+        } catch (e) { ms = {}; }
+
+        var hoverUrlDetail = row.length > COL_PRODUCTS.HOVER_IMAGE_URL ? String(row[COL_PRODUCTS.HOVER_IMAGE_URL] || '') : '';
+
         var basePriceDetail = parseFloat(row[COL_PRODUCTS.BASE_PRICE]) || 0;
         var compareAtPriceDetail = row.length > COL_PRODUCTS.COMPARE_AT_PRICE ? (parseFloat(row[COL_PRODUCTS.COMPARE_AT_PRICE]) || 0) : 0;
         var discountPercentDetail = (compareAtPriceDetail > basePriceDetail) ? Math.round(((compareAtPriceDetail - basePriceDetail) / compareAtPriceDetail) * 100) : 0;
@@ -733,6 +758,9 @@ function getProductDetail(productId) {
           marketplace_links_json: row[COL_PRODUCTS.MARKETPLACE_LINKS_JSON] || '{}',
           color_images: ci,
           color_images_json: (row.length > COL_PRODUCTS.COLOR_IMAGES_JSON ? row[COL_PRODUCTS.COLOR_IMAGES_JSON] : '') || '{}',
+          material_specs: ms,
+          material_specs_json: (row.length > COL_PRODUCTS.MATERIAL_SPECS_JSON ? row[COL_PRODUCTS.MATERIAL_SPECS_JSON] : '') || '{}',
+          hover_image_url: hoverUrlDetail,
           image_url: row[COL_PRODUCTS.IMAGE_URL],
           created_at: row[COL_PRODUCTS.CREATED_AT]
         };
@@ -2797,6 +2825,10 @@ function addProduct(productData, role) {
       ? JSON.stringify(productData.color_images)
       : (productData.color_images_json || '{}');
 
+    var materialSpecsJson = typeof productData.material_specs === 'object'
+      ? JSON.stringify(productData.material_specs)
+      : (productData.material_specs_json || '{}');
+
     sheet.appendRow([
       newId,
       productData.name,
@@ -2811,7 +2843,9 @@ function addProduct(productData, role) {
       parseInt(productData.weight_gram, 10) || 300,
       mpJson,
       colorImagesJson,
-      parseFloat(productData.compare_at_price) || 0
+      parseFloat(productData.compare_at_price) || 0,
+      materialSpecsJson,
+      productData.hover_image_url || ''
     ]);
 
     SpreadsheetApp.flush();
@@ -2888,6 +2922,15 @@ function updateProduct(productData, role) {
     }
     if (productData.compare_at_price !== undefined) {
       sheet.getRange(targetRowIdx, COL_PRODUCTS.COMPARE_AT_PRICE + 1).setValue(parseFloat(productData.compare_at_price) || 0);
+    }
+    if (productData.material_specs !== undefined || productData.material_specs_json !== undefined) {
+      var msJson = typeof productData.material_specs === 'object'
+        ? JSON.stringify(productData.material_specs)
+        : (productData.material_specs_json || '{}');
+      sheet.getRange(targetRowIdx, COL_PRODUCTS.MATERIAL_SPECS_JSON + 1).setValue(msJson);
+    }
+    if (productData.hover_image_url !== undefined) {
+      sheet.getRange(targetRowIdx, COL_PRODUCTS.HOVER_IMAGE_URL + 1).setValue(productData.hover_image_url || '');
     }
 
     SpreadsheetApp.flush();
@@ -3214,6 +3257,33 @@ function getCoupons() {
     return { success: true, coupons: list };
   } catch (err) {
     return { success: false, message: 'Gagal mengambil kupon: ' + err.toString(), coupons: [] };
+  }
+}
+
+/**
+ * Returns only active promo coupons safe for public storefront quick-apply chips.
+ */
+function getPublicCoupons() {
+  try {
+    var rows = getSheetDisplayRows(SHEET_NAMES.COUPONS);
+    var active = [];
+
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      if (String(row[COL_COUPONS.IS_ACTIVE]).toUpperCase() === 'TRUE') {
+        active.push({
+          code: row[COL_COUPONS.CODE],
+          discount_type: row[COL_COUPONS.DISCOUNT_TYPE],
+          discount_value: parseFloat(row[COL_COUPONS.DISCOUNT_VALUE]) || 0,
+          min_spend: parseFloat(row[COL_COUPONS.MIN_SPEND]) || 0,
+          description: row[COL_COUPONS.DESCRIPTION]
+        });
+      }
+    }
+
+    return { success: true, coupons: active };
+  } catch (err) {
+    return { success: false, message: 'Gagal mengambil kupon publik: ' + err.toString(), coupons: [] };
   }
 }
 
@@ -4008,7 +4078,8 @@ function updateStorefrontContent(contentSettings, role) {
       'CUSTOMER_CARE_HOURS', 'CUSTOMER_CARE_HOURS_EN',
       'CUSTOMER_CARE_EMAIL',
       'FOOTER_ABOUT_TEXT', 'FOOTER_ABOUT_TEXT_EN',
-      'VALUE_PROPOSITIONS_JSON'
+      'VALUE_PROPOSITIONS_JSON',
+      'ORDER_NOTICE_TEXT', 'ORDER_NOTICE_TEXT_EN'
     ];
 
     var ss = getSpreadsheet();
@@ -4268,7 +4339,7 @@ function seedDatabase() {
       { key: 'DEFAULT_CURRENCY', value: 'IDR', description: 'Mata uang default dasar' },
       { key: 'CURRENCY_AUTO_SYNC', value: 'TRUE', description: 'Sakelar sinkronisasi nilai tukar valas' },
       { key: 'CURRENCY_RATES_JSON', value: '{"IDR":1,"USD":0.000063,"EUR":0.000058,"SGD":0.000085,"MYR":0.00028,"JPY":0.0098,"GBP":0.000050,"AUD":0.000096}', description: 'Nilai tukar 8 valuta dunia' },
-      { key: 'FREE_SHIPPING_THRESHOLD_IDR', value: '500000', description: 'Ambang gratis ongkir domestik (Rp 500.000)' },
+      { key: 'FREE_SHIPPING_THRESHOLD_IDR', value: '1500000', description: 'Ambang gratis ongkir domestik (Rp 1.500.000)' },
       { key: 'SHIPPING_RATES_JSON', value: '{"zones":{"JABODETABEK":{"flat":15000,"perKg":10000},"JAWA_BALI":{"flat":25000,"perKg":15000},"LUAR_JAWA":{"flat":45000,"perKg":25000},"INTERNATIONAL_SEA":{"flat":150000,"perKg":80000},"INTERNATIONAL_GLOBAL":{"flat":350000,"perKg":200000}}}', description: 'Tarif ongkir zona dan berat' },
       { key: 'MARKETPLACE_LINKS_JSON', value: '{"shopee":"https://shopee.co.id/aryastore","tokopedia":"https://tokopedia.com/aryastore","tiktokshop":"https://tiktok.com/@aryastore"}', description: 'Tautan resmi e-commerce eksternal' },
       { key: 'SOCIAL_LINKS_JSON', value: '{"instagram":"https://instagram.com/aryastore.id","tiktok":"https://tiktok.com/@aryastore","facebook":"https://facebook.com/aryastore","youtube":"https://youtube.com/@aryastore","pinterest":"https://pinterest.com/aryastore","whatsapp":"https://wa.me/6281234567890"}', description: 'Tautan saluran media sosial' },
@@ -4345,6 +4416,16 @@ function seedDatabase() {
           }
         ]),
         description: 'Daftar slide carousel editorial hero beranda dalam format JSON array'
+      },
+      {
+        key: 'ORDER_NOTICE_TEXT',
+        value: 'Pesanan terkonfirmasi sebelum 15.00 WIB diproses dan dikirim di hari yang sama (Senin - Sabtu).\nToleransi ukuran jahitan 1 - 2 cm dari tabel panduan ukuran akibat proses potong & cuci bahan alami.\nKemiripan warna foto dan produk asli 95% tergantung kalibrasi layar perangkat Anda.\nGaransi tukar ukuran berlaku 3 hari setelah barang diterima selama hangtag masih utuh & belum dicuci.\nWajib menyertakan video unboxing utuh tanpa jeda untuk klaim cacat produksi atau ketidaksesuaian pesanan.',
+        description: 'Poin PERHATIKAN SEBELUM ORDER pada halaman detail produk (Bahasa Indonesia)'
+      },
+      {
+        key: 'ORDER_NOTICE_TEXT_EN',
+        value: 'Orders confirmed before 15:00 WIB (UTC+7) are dispatched on the same working day (Monday - Saturday).\nAllow a 1 - 2 cm garment measurement tolerance due to natural fibre cutting and pre-wash finishing.\nActual color accuracy is 95% depending on individual screen brightness and calibration.\n3-day size exchange applies upon delivery provided hangtags remain attached and the garment is unworn.\nPlease record a continuous unboxing video to process any quality or fulfillment claim.',
+        description: 'Points for PLEASE READ BEFORE ORDERING on product detail modal (English)'
       }
     ];
 
@@ -4429,12 +4510,18 @@ function seedDatabase() {
         "color_en": "Charcoal Black",
         "size": "XL",
         "stock": 6
-      }
+      },
+      { "variant_id": "VAR-0074", "product_id": "PRD-001", "sku": "COAT-CML-XS", "color": "Camel Hangat", "color_en": "Warm Camel", "size": "XS", "stock": 5 },
+      { "variant_id": "VAR-0075", "product_id": "PRD-001", "sku": "COAT-CML-2XL", "color": "Camel Hangat", "color_en": "Warm Camel", "size": "2XL", "stock": 6 },
+      { "variant_id": "VAR-0076", "product_id": "PRD-001", "sku": "COAT-BLK-3XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "3XL", "stock": 4 },
+      { "variant_id": "VAR-0077", "product_id": "PRD-001", "sku": "COAT-BLK-4XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "4XL", "stock": 3 }
     ],
     "color_images": {
       "Camel Hangat": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80",
-      "Hitam Arang": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80"
-    }
+      "Hitam Arang": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80"
+    },
+    "material_specs": { "fabric": "75% Wol Merino, 25% Poliester Daur Ulang; Furing Satin Viscose", "fabric_en": "75% Merino Wool, 25% Recycled Polyester; Satin Viscose Lining", "weight_gsm": "420 GSM", "fit": "Terstruktur Reguler", "fit_en": "Structured Regular", "care": "Dry clean disarankan, jangan diperas", "care_en": "Dry clean recommended, do not wring", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-002",
@@ -4490,12 +4577,17 @@ function seedDatabase() {
         "color_en": "Pale Sky",
         "size": "XL",
         "stock": 11
-      }
+      },
+      { "variant_id": "VAR-0078", "product_id": "PRD-002", "sku": "LNSH-WHT-XS", "color": "Putih Tulang", "color_en": "Bone White", "size": "XS", "stock": 9 },
+      { "variant_id": "VAR-0079", "product_id": "PRD-002", "sku": "LNSH-WHT-2XL", "color": "Putih Tulang", "color_en": "Bone White", "size": "2XL", "stock": 10 },
+      { "variant_id": "VAR-0080", "product_id": "PRD-002", "sku": "LNSH-SKY-3XL", "color": "Biru Pucat", "color_en": "Pale Sky", "size": "3XL", "stock": 6 }
     ],
     "color_images": {
       "Putih Tulang": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80",
-      "Biru Pucat": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80"
-    }
+      "Biru Pucat": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80"
+    },
+    "material_specs": { "fabric": "100% Linen Flax Alami Eropa", "fabric_en": "100% European Pure Flax Linen", "weight_gsm": "165 GSM", "fit": "Santai (Relaxed Fit)", "fit_en": "Relaxed Fit", "care": "Cuci air dingin lembut, setrika suhu sedang", "care_en": "Gentle cold wash, medium steam iron", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-003",
@@ -4546,14 +4638,19 @@ function seedDatabase() {
       {
         "variant_id": "VAR-0013",
         "product_id": "PRD-003",
-        "sku": "PLTD-BLK-XXL",
+        "sku": "PLTD-BLK-2XL",
         "color": "Hitam Arang",
         "color_en": "Charcoal Black",
-        "size": "XXL",
+        "size": "2XL",
         "stock": 6
-      }
+      },
+      { "variant_id": "VAR-0081", "product_id": "PRD-003", "sku": "PLTD-SND-XS", "color": "Pasir Krem", "color_en": "Sand Cream", "size": "XS", "stock": 7 },
+      { "variant_id": "VAR-0082", "product_id": "PRD-003", "sku": "PLTD-SND-XL", "color": "Pasir Krem", "color_en": "Sand Cream", "size": "XL", "stock": 9 },
+      { "variant_id": "VAR-0083", "product_id": "PRD-003", "sku": "PLTD-BLK-3XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "3XL", "stock": 5 }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "65% Katun Twill Halus, 35% Viscose Drape", "fabric_en": "65% Fine Cotton Twill, 35% Viscose Drape", "weight_gsm": "240 GSM", "fit": "Wide-Leg High Waist", "fit_en": "Wide-Leg High Waist", "care": "Cuci mesin dingin, gantung agar lipit terjaga", "care_en": "Cold gentle wash, hang dry to preserve pleats", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-004",
@@ -4577,41 +4674,45 @@ function seedDatabase() {
       {
         "variant_id": "VAR-0014",
         "product_id": "PRD-004",
-        "sku": "BOOT-ESP-S",
+        "sku": "BOOT-ESP-40",
         "color": "Cokelat Espresso",
         "color_en": "Espresso Brown",
-        "size": "S",
+        "size": "40",
         "stock": 4
       },
       {
         "variant_id": "VAR-0015",
         "product_id": "PRD-004",
-        "sku": "BOOT-ESP-M",
+        "sku": "BOOT-ESP-41",
         "color": "Cokelat Espresso",
         "color_en": "Espresso Brown",
-        "size": "M",
+        "size": "41",
         "stock": 8
       },
       {
         "variant_id": "VAR-0016",
         "product_id": "PRD-004",
-        "sku": "BOOT-ESP-L",
+        "sku": "BOOT-ESP-42",
         "color": "Cokelat Espresso",
         "color_en": "Espresso Brown",
-        "size": "L",
+        "size": "42",
         "stock": 7
       },
       {
         "variant_id": "VAR-0017",
         "product_id": "PRD-004",
-        "sku": "BOOT-BLK-XL",
+        "sku": "BOOT-BLK-43",
         "color": "Hitam Pekat",
         "color_en": "Matte Black",
-        "size": "XL",
+        "size": "43",
         "stock": 5
-      }
+      },
+      { "variant_id": "VAR-0084", "product_id": "PRD-004", "sku": "BOOT-ESP-39", "color": "Cokelat Espresso", "color_en": "Espresso Brown", "size": "39", "stock": 4 },
+      { "variant_id": "VAR-0085", "product_id": "PRD-004", "sku": "BOOT-BLK-44", "color": "Hitam Pekat", "color_en": "Matte Black", "size": "44", "stock": 3 }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "100% Kulit Sapi Full-Grain, Sol Karet Vulkanisir", "fabric_en": "100% Full-Grain Cowhide Leather, Lugged Rubber Sole", "weight_gsm": "1.8mm Upper", "fit": "Standard D-Width (True to EU Size)", "fit_en": "Standard D-Width (True to EU Size)", "care": "Lap kering, gunakan balm kulit berkala", "care_en": "Wipe dry, condition leather periodically", "sizing_range": "EU 39 - 44" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-005",
@@ -4676,12 +4777,18 @@ function seedDatabase() {
         "color_en": "Bone White",
         "size": "5XL",
         "stock": 3
-      }
+      },
+      { "variant_id": "VAR-0086", "product_id": "PRD-005", "sku": "HTEE-WHT-S", "color": "Putih Tulang", "color_en": "Bone White", "size": "S", "stock": 18 },
+      { "variant_id": "VAR-0087", "product_id": "PRD-005", "sku": "HTEE-BLK-XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "XL", "stock": 14 },
+      { "variant_id": "VAR-0088", "product_id": "PRD-005", "sku": "HTEE-BLK-2XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "2XL", "stock": 11 },
+      { "variant_id": "VAR-0089", "product_id": "PRD-005", "sku": "HTEE-WHT-4XL", "color": "Putih Tulang", "color_en": "Bone White", "size": "4XL", "stock": 5 }
     ],
     "color_images": {
       "Putih Tulang": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80",
-      "Hitam Arang": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80"
-    }
+      "Hitam Arang": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80"
+    },
+    "material_specs": { "fabric": "100% Katun Combed 16s Heavyweight", "fabric_en": "100% Combed Heavyweight 16s Cotton", "weight_gsm": "240 GSM", "fit": "Boxy Oversized Drop-Shoulder", "fit_en": "Boxy Oversized Drop-Shoulder", "care": "Cuci terbalik air dingin, jemur teduh", "care_en": "Cold wash inside out, shade dry", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-006",
@@ -4737,9 +4844,14 @@ function seedDatabase() {
         "color_en": "Charcoal Black",
         "size": "XL",
         "stock": 6
-      }
+      },
+      { "variant_id": "VAR-0090", "product_id": "PRD-006", "sku": "BLZR-NVY-XS", "color": "Biru Dongker", "color_en": "Midnight Navy", "size": "XS", "stock": 5 },
+      { "variant_id": "VAR-0091", "product_id": "PRD-006", "sku": "BLZR-BLK-2XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "2XL", "stock": 7 },
+      { "variant_id": "VAR-0092", "product_id": "PRD-006", "sku": "BLZR-BLK-3XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "3XL", "stock": 4 }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "70% Wol Tropical, 30% Poliester; Furing Cupro", "fabric_en": "70% Tropical Wool, 30% Polyester; Cupro Lining", "weight_gsm": "260 GSM", "fit": "Tailored Slim-Regular", "fit_en": "Tailored Slim-Regular", "care": "Dry clean atau uap ringan", "care_en": "Dry clean or light garment steam", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-007",
@@ -4786,9 +4898,15 @@ function seedDatabase() {
         "color_en": "Jet Black",
         "size": "4XL",
         "stock": 4
-      }
+      },
+      { "variant_id": "VAR-0093", "product_id": "PRD-007", "sku": "SLVG-IND-XS", "color": "Indigo Klasik", "color_en": "Classic Indigo", "size": "XS", "stock": 6 },
+      { "variant_id": "VAR-0094", "product_id": "PRD-007", "sku": "SLVG-IND-L", "color": "Indigo Klasik", "color_en": "Classic Indigo", "size": "L", "stock": 14 },
+      { "variant_id": "VAR-0095", "product_id": "PRD-007", "sku": "SLVG-BLK-XL", "color": "Hitam Pekat", "color_en": "Jet Black", "size": "XL", "stock": 9 },
+      { "variant_id": "VAR-0096", "product_id": "PRD-007", "sku": "SLVG-BLK-2XL", "color": "Hitam Pekat", "color_en": "Jet Black", "size": "2XL", "stock": 7 }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "100% Raw Selvedge Denim Ring-Spun", "fabric_en": "100% Ring-Spun Raw Selvedge Denim", "weight_gsm": "14 oz", "fit": "Potongan Lurus (Straight Cut)", "fit_en": "Classic Straight Cut", "care": "Rendam air dingin, hindari pengering mesin", "care_en": "Cold soak wash, avoid tumble dry", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-008",
@@ -4812,32 +4930,34 @@ function seedDatabase() {
       {
         "variant_id": "VAR-0030",
         "product_id": "PRD-008",
-        "sku": "TOTE-TAN-M",
+        "sku": "TOTE-TAN-SM",
         "color": "Cokelat Pasir",
         "color_en": "Sand Tan",
-        "size": "M",
+        "size": "S-M",
         "stock": 22
       },
       {
         "variant_id": "VAR-0031",
         "product_id": "PRD-008",
-        "sku": "TOTE-ECR-M",
+        "sku": "TOTE-ECR-SM",
         "color": "Ecru Natural",
         "color_en": "Natural Ecru",
-        "size": "M",
+        "size": "S-M",
         "stock": 18
       },
       {
         "variant_id": "VAR-0032",
         "product_id": "PRD-008",
-        "sku": "TOTE-BLK-L",
+        "sku": "TOTE-BLK-LXL",
         "color": "Hitam Arang",
         "color_en": "Charcoal Black",
-        "size": "L",
+        "size": "L-XL",
         "stock": 14
       }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "100% Kanvas Katun Duck Tebal, Tali Webbing", "fabric_en": "100% Heavy Cotton Duck Canvas, Woven Webbing", "weight_gsm": "16 oz", "fit": "Kapasitas Laptop 14-15 Inci", "fit_en": "Fits 14-15 Inch Laptop", "care": "Bersihkan titik noda dengan sikat halus", "care_en": "Spot clean with soft brush & mild soap", "sizing_range": "S-M / L-XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-009",
@@ -4861,32 +4981,34 @@ function seedDatabase() {
       {
         "variant_id": "VAR-0033",
         "product_id": "PRD-009",
-        "sku": "BEAN-ESP-M",
+        "sku": "BEAN-ESP-OS",
         "color": "Cokelat Tua",
         "color_en": "Dark Espresso",
-        "size": "M",
+        "size": "One Size",
         "stock": 20
       },
       {
         "variant_id": "VAR-0034",
         "product_id": "PRD-009",
-        "sku": "BEAN-OLV-M",
+        "sku": "BEAN-OLV-OS",
         "color": "Hijau Hutan",
         "color_en": "Forest Green",
-        "size": "M",
+        "size": "One Size",
         "stock": 16
       },
       {
         "variant_id": "VAR-0035",
         "product_id": "PRD-009",
-        "sku": "BEAN-ROS-M",
+        "sku": "BEAN-ROS-OS",
         "color": "Mawar Redup",
         "color_en": "Dusty Rose",
-        "size": "M",
+        "size": "One Size",
         "stock": 12
       }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "80% Wol Merino Halus, 20% Nilon Elastis", "fabric_en": "80% Fine Merino Wool, 20% Stretch Nylon", "weight_gsm": "Rib Knit 7G", "fit": "Adaptif Melingkar Nyaman", "fit_en": "Adaptive Rib-Knit Fit", "care": "Cuci tangan air dingin, keringkan mendatar", "care_en": "Hand wash cold, dry flat", "sizing_range": "One Size" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-010",
@@ -4937,17 +5059,22 @@ function seedDatabase() {
       {
         "variant_id": "VAR-0039",
         "product_id": "PRD-010",
-        "sku": "BMBR-BLK-XXL",
+        "sku": "BMBR-BLK-2XL",
         "color": "Hitam Arang",
         "color_en": "Charcoal Black",
-        "size": "XXL",
+        "size": "2XL",
         "stock": 5
-      }
+      },
+      { "variant_id": "VAR-0097", "product_id": "PRD-010", "sku": "BMBR-TER-XS", "color": "Terracotta", "color_en": "Terracotta", "size": "XS", "stock": 6 },
+      { "variant_id": "VAR-0098", "product_id": "PRD-010", "sku": "BMBR-BLK-XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "XL", "stock": 8 },
+      { "variant_id": "VAR-0099", "product_id": "PRD-010", "sku": "BMBR-BLK-3XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "3XL", "stock": 4 }
     ],
     "color_images": {
       "Terracotta": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
-      "Hitam Arang": "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=800&q=80"
-    }
+      "Hitam Arang": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
+    },
+    "material_specs": { "fabric": "100% Nilon Twill Matte Water-Repellent", "fabric_en": "100% Water-Repellent Matte Nylon Twill", "weight_gsm": "220 GSM", "fit": "Cropped Bomber Terstruktur", "fit_en": "Structured Cropped Bomber", "care": "Lap basah atau cuci tangan lembut", "care_en": "Wipe clean or gentle hand wash", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-011",
@@ -5003,9 +5130,13 @@ function seedDatabase() {
         "color_en": "Dark Indigo",
         "size": "XL",
         "stock": 4
-      }
+      },
+      { "variant_id": "VAR-0100", "product_id": "PRD-011", "sku": "DNJK-LTI-XS", "color": "Indigo Muda", "color_en": "Light Indigo", "size": "XS", "stock": 5 },
+      { "variant_id": "VAR-0101", "product_id": "PRD-011", "sku": "DNJK-IND-2XL", "color": "Indigo Gelap", "color_en": "Dark Indigo", "size": "2XL", "stock": 6 }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "100% Katun Denim 13.5 oz, Kerah Sherpa Fleece", "fabric_en": "100% 13.5 oz Cotton Denim, Sherpa Fleece Collar", "weight_gsm": "13.5 oz", "fit": "Boxy Trucker Reguler", "fit_en": "Regular Boxy Trucker", "care": "Cuci dingin terpisah, jangan disetrika bagian sherpa", "care_en": "Cold wash separately, do not iron sherpa", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-012",
@@ -5061,9 +5192,14 @@ function seedDatabase() {
         "color_en": "Warm Oatmeal",
         "size": "L",
         "stock": 9
-      }
+      },
+      { "variant_id": "VAR-0102", "product_id": "PRD-012", "sku": "TRTL-OAT-XL", "color": "Oatmeal", "color_en": "Warm Oatmeal", "size": "XL", "stock": 8 },
+      { "variant_id": "VAR-0103", "product_id": "PRD-012", "sku": "TRTL-OAT-2XL", "color": "Oatmeal", "color_en": "Warm Oatmeal", "size": "2XL", "stock": 6 },
+      { "variant_id": "VAR-0104", "product_id": "PRD-012", "sku": "TRTL-BLK-3XL", "color": "Hitam Pekat", "color_en": "Jet Black", "size": "3XL", "stock": 4 }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "100% Wol Merino Extra-Fine Combed", "fabric_en": "100% Extra-Fine Combed Merino Wool", "weight_gsm": "Rib Knit 12G", "fit": "Slim Layering Fit", "fit_en": "Clean Slim Layering Fit", "care": "Cuci tangan dingin, keringkan mendatar", "care_en": "Cold hand wash, lay flat to dry", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-013",
@@ -5119,9 +5255,14 @@ function seedDatabase() {
         "color_en": "Stone Grey",
         "size": "3XL",
         "stock": 6
-      }
+      },
+      { "variant_id": "VAR-0105", "product_id": "PRD-013", "sku": "CRWN-WHT-XS", "color": "Putih Bersih", "color_en": "Pure White", "size": "XS", "stock": 9 },
+      { "variant_id": "VAR-0106", "product_id": "PRD-013", "sku": "CRWN-GRY-XL", "color": "Abu Batu", "color_en": "Stone Grey", "size": "XL", "stock": 12 },
+      { "variant_id": "VAR-0107", "product_id": "PRD-013", "sku": "CRWN-GRY-2XL", "color": "Abu Batu", "color_en": "Stone Grey", "size": "2XL", "stock": 8 }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "100% Katun French Terry Loopback", "fabric_en": "100% Loopback Cotton French Terry", "weight_gsm": "340 GSM", "fit": "Relaxed Drop-Shoulder", "fit_en": "Relaxed Drop-Shoulder", "care": "Cuci mesin dingin, jangan pakai pemutih", "care_en": "Machine wash cold, do not bleach", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-014",
@@ -5177,9 +5318,14 @@ function seedDatabase() {
         "color_en": "Stone Khaki",
         "size": "XL",
         "stock": 8
-      }
+      },
+      { "variant_id": "VAR-0108", "product_id": "PRD-014", "sku": "TWLL-SLT-XS", "color": "Biru Slate", "color_en": "Slate Navy", "size": "XS", "stock": 8 },
+      { "variant_id": "VAR-0109", "product_id": "PRD-014", "sku": "TWLL-KHK-2XL", "color": "Khaki Batu", "color_en": "Stone Khaki", "size": "2XL", "stock": 6 },
+      { "variant_id": "VAR-0110", "product_id": "PRD-014", "sku": "TWLL-KHK-3XL", "color": "Khaki Batu", "color_en": "Stone Khaki", "size": "3XL", "stock": 4 }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "98% Katun Twill Tenun Padat, 2% Elastane", "fabric_en": "98% High-Density Cotton Twill, 2% Elastane", "weight_gsm": "280 GSM", "fit": "Straight Tapered Fit", "fit_en": "Straight Tapered Fit", "care": "Cuci mesin dingin terbalik", "care_en": "Cold machine wash inside out", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-015",
@@ -5235,9 +5381,13 @@ function seedDatabase() {
         "color_en": "Muted Olive",
         "size": "L",
         "stock": 10
-      }
+      },
+      { "variant_id": "VAR-0111", "product_id": "PRD-015", "sku": "UTLP-OLV-XL", "color": "Zaitun", "color_en": "Muted Olive", "size": "XL", "stock": 9 },
+      { "variant_id": "VAR-0112", "product_id": "PRD-015", "sku": "UTLP-OLV-2XL", "color": "Zaitun", "color_en": "Muted Olive", "size": "2XL", "stock": 7 }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "70% Katun Ripstop Ringan, 30% Linen", "fabric_en": "70% Lightweight Cotton Ripstop, 30% Linen", "weight_gsm": "210 GSM", "fit": "Relaxed Tapered Elastic", "fit_en": "Relaxed Tapered Elastic", "care": "Cuci air dingin, jemur gantung", "care_en": "Cold wash, line dry", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-016",
@@ -5261,41 +5411,45 @@ function seedDatabase() {
       {
         "variant_id": "VAR-0060",
         "product_id": "PRD-016",
-        "sku": "DRBY-COG-S",
+        "sku": "DRBY-COG-40",
         "color": "Cokelat Cognac",
         "color_en": "Cognac Brown",
-        "size": "S",
+        "size": "40",
         "stock": 7
       },
       {
         "variant_id": "VAR-0061",
         "product_id": "PRD-016",
-        "sku": "DRBY-COG-M",
+        "sku": "DRBY-COG-41",
         "color": "Cokelat Cognac",
         "color_en": "Cognac Brown",
-        "size": "M",
+        "size": "41",
         "stock": 12
       },
       {
         "variant_id": "VAR-0062",
         "product_id": "PRD-016",
-        "sku": "DRBY-COG-L",
+        "sku": "DRBY-COG-42",
         "color": "Cokelat Cognac",
         "color_en": "Cognac Brown",
-        "size": "L",
+        "size": "42",
         "stock": 10
       },
       {
         "variant_id": "VAR-0063",
         "product_id": "PRD-016",
-        "sku": "DRBY-BLK-XL",
+        "sku": "DRBY-BLK-43",
         "color": "Hitam Pekat",
         "color_en": "Matte Black",
-        "size": "XL",
+        "size": "43",
         "stock": 6
-      }
+      },
+      { "variant_id": "VAR-0113", "product_id": "PRD-016", "sku": "DRBY-COG-39", "color": "Cokelat Cognac", "color_en": "Cognac Brown", "size": "39", "stock": 5 },
+      { "variant_id": "VAR-0114", "product_id": "PRD-016", "sku": "DRBY-BLK-44", "color": "Hitam Pekat", "color_en": "Matte Black", "size": "44", "stock": 4 }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "100% Kulit Sapi Full-Grain, Lapisan Dalam Kulit", "fabric_en": "100% Full-Grain Calfskin, Leather Lining", "weight_gsm": "1.6mm Upper", "fit": "Classic Dress Last (True to EU Size)", "fit_en": "Classic Dress Last (True to EU Size)", "care": "Semir netral dan simpan dengan shoe tree", "care_en": "Neutral polish & store with shoe trees", "sizing_range": "EU 39 - 44" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-017",
@@ -5319,41 +5473,45 @@ function seedDatabase() {
       {
         "variant_id": "VAR-0064",
         "product_id": "PRD-017",
-        "sku": "SNKR-WHT-S",
+        "sku": "SNKR-WHT-40",
         "color": "Putih Bersih",
         "color_en": "Pure White",
-        "size": "S",
+        "size": "40",
         "stock": 11
       },
       {
         "variant_id": "VAR-0065",
         "product_id": "PRD-017",
-        "sku": "SNKR-WHT-M",
+        "sku": "SNKR-WHT-41",
         "color": "Putih Bersih",
         "color_en": "Pure White",
-        "size": "M",
+        "size": "41",
         "stock": 18
       },
       {
         "variant_id": "VAR-0066",
         "product_id": "PRD-017",
-        "sku": "SNKR-WHT-L",
+        "sku": "SNKR-WHT-42",
         "color": "Putih Bersih",
         "color_en": "Pure White",
-        "size": "L",
+        "size": "42",
         "stock": 14
       },
       {
         "variant_id": "VAR-0067",
         "product_id": "PRD-017",
-        "sku": "SNKR-ECR-XL",
+        "sku": "SNKR-ECR-43",
         "color": "Putih Tulang",
         "color_en": "Off White",
-        "size": "XL",
+        "size": "43",
         "stock": 9
-      }
+      },
+      { "variant_id": "VAR-0115", "product_id": "PRD-017", "sku": "SNKR-WHT-39", "color": "Putih Bersih", "color_en": "Pure White", "size": "39", "stock": 8 },
+      { "variant_id": "VAR-0116", "product_id": "PRD-017", "sku": "SNKR-ECR-44", "color": "Putih Tulang", "color_en": "Off White", "size": "44", "stock": 6 }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "100% Kanvas Katun Tenun Rapat, Sol Karet Vulkanisir", "fabric_en": "100% Tightly Woven Cotton Canvas, Vulcanized Rubber", "weight_gsm": "14 oz Canvas", "fit": "Low-Top Reguler (True to EU Size)", "fit_en": "Regular Low-Top (True to EU Size)", "care": "Sikat lembut dengan sabun cair ringan", "care_en": "Soft brush with mild liquid soap", "sizing_range": "EU 39 - 44" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-018",
@@ -5377,32 +5535,34 @@ function seedDatabase() {
       {
         "variant_id": "VAR-0068",
         "product_id": "PRD-018",
-        "sku": "SUNG-GLD-M",
+        "sku": "SUNG-GLD-OS",
         "color": "Emas Matte",
         "color_en": "Matte Gold",
-        "size": "M",
+        "size": "One Size",
         "stock": 16
       },
       {
         "variant_id": "VAR-0069",
         "product_id": "PRD-018",
-        "sku": "SUNG-SLV-M",
+        "sku": "SUNG-SLV-OS",
         "color": "Perak Sikat",
         "color_en": "Brushed Silver",
-        "size": "M",
+        "size": "One Size",
         "stock": 12
       },
       {
         "variant_id": "VAR-0070",
         "product_id": "PRD-018",
-        "sku": "SUNG-BLK-M",
+        "sku": "SUNG-BLK-OS",
         "color": "Hitam Matte",
         "color_en": "Matte Black",
-        "size": "M",
+        "size": "One Size",
         "stock": 14
       }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "Bingkai Stainless Steel Tipis, Lensa UV400 Polikarbonat", "fabric_en": "Slim Stainless Steel Frame, UV400 Polycarbonate Lens", "weight_gsm": "24g Frame", "fit": "Lebar Lensa 49mm / Bridge 21mm", "fit_en": "49mm Lens / 21mm Bridge", "care": "Lap dengan kain microfiber yang tersedia", "care_en": "Wipe with included microfiber cloth", "sizing_range": "One Size" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-019",
@@ -5426,32 +5586,34 @@ function seedDatabase() {
       {
         "variant_id": "VAR-0071",
         "product_id": "PRD-019",
-        "sku": "CAP-CHR-M",
+        "sku": "CAP-CHR-SM",
         "color": "Abu Arang",
         "color_en": "Washed Charcoal",
-        "size": "M",
+        "size": "S-M",
         "stock": 21
       },
       {
         "variant_id": "VAR-0072",
         "product_id": "PRD-019",
-        "sku": "CAP-SND-M",
+        "sku": "CAP-SND-SM",
         "color": "Pasir Krem",
         "color_en": "Sand Cream",
-        "size": "M",
+        "size": "S-M",
         "stock": 17
       },
       {
         "variant_id": "VAR-0073",
         "product_id": "PRD-019",
-        "sku": "CAP-BLK-L",
+        "sku": "CAP-BLK-LXL",
         "color": "Hitam Pekat",
         "color_en": "Jet Black",
-        "size": "L",
+        "size": "L-XL",
         "stock": 15
       }
     ],
-    "color_images": {}
+    "color_images": {},
+    "material_specs": { "fabric": "100% Katun Twill Garment-Washed", "fabric_en": "100% Garment-Washed Cotton Twill", "weight_gsm": "260 GSM", "fit": "6-Panel Crown dengan Gesper Adjustable", "fit_en": "6-Panel Crown with Adjustable Clasp", "care": "Cuci tangan dingin, bentuk ulang saat lembap", "care_en": "Cold hand wash, reshape while damp", "sizing_range": "S-M / L-XL" },
+    "hover_image_url": ""
   }
 ];
 
@@ -5473,14 +5635,22 @@ function seedDatabase() {
           prod.weight_gram || 300,
           JSON.stringify(prod.marketplace_links || {}),
           JSON.stringify(prod.color_images || {}),
-          prod.compare_at_price || 0
+          prod.compare_at_price || 0,
+          JSON.stringify(prod.material_specs || {}),
+          prod.hover_image_url || ''
         ]);
         results.productsAdded++;
       } else {
         var rowNum = pIndex + 2;
-        var curCompare = productsSheet.getRange(rowNum, COL_PRODUCTS.COMPARE_AT_PRICE + 1).getValue();
-        if (curCompare === '' || curCompare === null || curCompare === undefined) {
+        var rowVals = productsSheet.getRange(rowNum, 1, 1, 16).getValues()[0];
+        if (rowVals[COL_PRODUCTS.COMPARE_AT_PRICE] === '' || rowVals[COL_PRODUCTS.COMPARE_AT_PRICE] === null || rowVals[COL_PRODUCTS.COMPARE_AT_PRICE] === undefined) {
           productsSheet.getRange(rowNum, COL_PRODUCTS.COMPARE_AT_PRICE + 1).setValue(prod.compare_at_price || 0);
+        }
+        if (!rowVals[COL_PRODUCTS.MATERIAL_SPECS_JSON]) {
+          productsSheet.getRange(rowNum, COL_PRODUCTS.MATERIAL_SPECS_JSON + 1).setValue(JSON.stringify(prod.material_specs || {}));
+        }
+        if (rowVals[COL_PRODUCTS.HOVER_IMAGE_URL] === undefined || rowVals[COL_PRODUCTS.HOVER_IMAGE_URL] === null) {
+          productsSheet.getRange(rowNum, COL_PRODUCTS.HOVER_IMAGE_URL + 1).setValue(prod.hover_image_url || '');
         }
       }
 

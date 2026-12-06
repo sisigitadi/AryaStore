@@ -1,11 +1,26 @@
 # AryaStore : Global Fashion & Apparel E-Commerce Engine
 
-> **Monochrome Gallery Storefront & Operational RBAC Admin Dashboard v3.0.0**  
+> **Monochrome Gallery Storefront & Operational RBAC Admin Dashboard v3.1.0**  
 > Terinspirasi estetika streetwear editorial kontemporer, dibangun di atas arsitektur serverless **Google Apps Script (GAS) + Google Sheets Database**, dan dapat dijalankan langsung sebagai Single Page Application (SPA) di **GitHub Pages**.  
-> Kepatuhan Standar: **RetroBOT Core v3.0** & **antislop Filter**
+> Kepatuhan Standar: **RetroBOT Core v3.1** & **antislop Filter**
 
 **Demo Live:** [https://sisigitadi.github.io/AryaStore/](https://sisigitadi.github.io/AryaStore/)  
 **Repositori:** [https://github.com/sisigitadi/AryaStore](https://github.com/sisigitadi/AryaStore)
+
+---
+
+## Pembaruan Rilis v3.1.0 (Bilingual I18N Purification, Material Specs & Order Notice CMS, Same-Item Hover Detail, Expanded Sizes XS-5XL/EU 39-44, PDP Cursor-Follow Zoom & Fit Finder)
+
+1. **Pemurnian Terjemahan Dwibahasa ID & EN (233 Kunci Terjemahan)**: Seluruh label navigasi, tab katalog, `<option>` sortir, tombol filter, `placeholder`, badge, modal Added-to-Cart, Order Tracker, Return, Size Guide, serta tautan kebijakan footer kini tampil 100% Bahasa Indonesia saat mode `ID` dan 100% English saat mode `EN`.
+2. **Bagian "PERHATIKAN SEBELUM ORDER :" & Spesifikasi Material per Item**:
+   - Skema `Products` diperluas secara non-destruktif (*rightmost-append*) menjadi **16 kolom** (`MATERIAL_SPECS_JSON: 14`, `HOVER_IMAGE_URL: 15`) dan `Settings` diperluas dengan `ORDER_NOTICE_TEXT` & `ORDER_NOTICE_TEXT_EN`.
+   - Modal detail produk (`#product-detail-modal`) menampilkan kartu spesifikasi bahan/gramasi/fit/perawatan dwibahasa serta kotak ketentuan **"PERHATIKAN SEBELUM ORDER :"**, keduanya dapat diedit langsung melalui **Admin Tab 2** dan **Admin Tab 8**.
+3. **Efek Hover Gambar Kartu Produk Item yang Sama + Auto-Zoom PDP**:
+   - Kartu produk di `ALL PRODUCTS` / `DISCOUNT` hanya melakukan crossfade ke sudut kedua item yang sama (`hover_image_url`) atau detail close-up dari foto item aktif beserta badge `DETAIL`, dan ikut terbarukan saat swatch warna diklik.
+   - Modal detail produk dilengkapi **auto-zoom 2.25x mengikuti posisi kursor** saat hover (+ tap-to-zoom di mobile), kontrol panah galeri `<`/`>` (`ArrowLeft`/`ArrowRight`), serta **Sticky Mobile Buy Bar**.
+4. **Ukuran Diperluas, Footwear EU & Fitur Konversi Baru**:
+   - Varian diperluas menjadi 116 SKU (`XS`-`5XL` dengan `2XL` menggantikan `XXL`, Footwear `EU 39`-`44` + tab Alas Kaki `EU 38`-`46` di Size Guide, serta Accessories `S-M`/`L-XL`/`One Size`), dengan chip ukuran dapat diklik langsung di kartu produk menuju Quick-Buy.
+   - Dilengkapi **Interactive Fit Finder** rekomendasi ukuran, **Active Filter Pills** di atas grid produk, dan **1-Click Active Promo Coupon Chips** di laci keranjang (terhubung ke endpoint `getPublicCoupons()`).
 
 ---
 
@@ -248,7 +263,7 @@ Aplikasi ini dapat dipublikasikan menggunakan backend serverless Google Sheets &
 - Pilih fungsi **`setupDatabase`** dari dropdown fungsi di bilah atas Apps Script, lalu klik **Run (Jalankan)**.
 - Izinkan otorisasi akses akun Google Anda.
 - Spreadsheet Anda otomatis terisi 10 sheet lengkap beserta 19 artikel fashion terkurasi awal, varian ukuran XS s.d. 5XL, paket bundling, kupon diskon, dan seluruh parameter pengaturan toko.
-- **Upgrade Database Eksisting (v2.x ke v3.0)**: Menjalankan `setupDatabase()` pada database yang sudah berisi data produksi bersifat aman dan idempoten: sistem tidak memanggil `clear()`, hanya menambahkan kolom ke-14 `compare_at_price` di sisi paling kanan sheet `Products` serta entri `HERO_SLIDES_JSON` di `Settings` tanpa menimpa data toko Anda.
+- **Upgrade Database Eksisting (v2.x / v3.0 ke v3.1)**: Menjalankan `setupDatabase()` pada database yang sudah berisi data produksi bersifat aman dan idempoten: sistem tidak memanggil `clear()`, hanya menambahkan kolom `compare_at_price` (14), `material_specs_json` (15), dan `hover_image_url` (16) di sisi paling kanan sheet `Products` serta entri `HERO_SLIDES_JSON` dan `ORDER_NOTICE_TEXT`/`_EN` di `Settings` tanpa menimpa data toko Anda.
 
 ### 5. Deploy sebagai Web App Publik
 1. Klik tombol **Deploy** di pojok kanan atas > pilih **New deployment**.

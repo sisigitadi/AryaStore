@@ -2,8 +2,8 @@
 
 > **Standar Mutlak Rekayasa Sistem, Tata Kelola Repositori & Kontrak Agen AI Coding**  
 > Mengikat seluruh agen pengembang (*docs-worker*, *setup-worker*, *backend-worker*, *ui-worker*, *verifier*, *catalog-auditor*)  
-> Versi Kontrak: **v3.0.0 (Evilfact-inspired Monochrome Gallery Redesign, Hero Carousel CMS, Compare-At Discount Engine, 21-Modal LIFO ESC & Storefront-Admin Parity)**  
-> Kepatuhan Standar: **RetroBOT Core v3.0 & antislop Filter**
+> Versi Kontrak: **v3.1.0 (Bilingual I18N Purification, Material Specs & Order Notice CMS, Same-Item Hover Detail, Expanded Sizes XS-5XL/EU 39-44, PDP Cursor-Follow Zoom & Fit Finder)**  
+> Kepatuhan Standar: **RetroBOT Core v3.1 & antislop Filter**
 
 ---
 
@@ -49,7 +49,9 @@ const COL_PRODUCTS = {
   WEIGHT_GRAM: 10,
   MARKETPLACE_LINKS_JSON: 11,
   COLOR_IMAGES_JSON: 12,
-  COMPARE_AT_PRICE: 13
+  COMPARE_AT_PRICE: 13,
+  MATERIAL_SPECS_JSON: 14,
+  HOVER_IMAGE_URL: 15
 };
 
 const COL_VARIANTS = {
@@ -169,7 +171,7 @@ const COL_SETTINGS = {
   Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss');
   ```
 
-### 2.4 Aturan Migrasi Aman di `setup.gs` & `code.gs` (Safe Migration Standards v3.0)
+### 2.4 Aturan Migrasi Aman di `setup.gs` & `code.gs` (Safe Migration Standards v3.1)
 1. **Nama Tab Lembar Kerja**: DILARANG menggunakan karakter garis bawah (*underscore*). Nama tab resmi (10 tab):
    `Products`, `ProductVariants`, `CampaignsAndBundles`, `Orders`, `Customers`, `Coupons`, `Returns`, `AuditLogs`, `EventLogs`, `Settings`.
 2. **Idempotensi**: Fungsi setup dapat dijalankan berulang kali tanpa merusak data yang telah ada.
@@ -178,11 +180,12 @@ const COL_SETTINGS = {
    - Tambahkan baris header hanya jika lembar kerja baru dibuat atau dalam kondisi kosong.
 3. **Sinkronisasi Kolom Baru (Rightmost-Append)**:
    - Seluruh kolom tambahan skema baru diletakkan di posisi paling kanan (*rightmost append*).
-   - Pada v3.0, `Products` diperluas menjadi **14 kolom (`0..13`)** dengan penambahan kolom `compare_at_price` pada indeks `13` (`COL_PRODUCTS.COMPARE_AT_PRICE`).
+   - Pada v3.0, `Products` diperluas ke kolom ke-14 (`compare_at_price`, indeks `13`), dan pada v3.1 diperluas menjadi **16 kolom (`0..15`)** dengan `material_specs_json` (`COL_PRODUCTS.MATERIAL_SPECS_JSON: 14`) dan `hover_image_url` (`COL_PRODUCTS.HOVER_IMAGE_URL: 15`).
    - Pastikan fungsi `setupDatabase()`/`seedDatabase()` di `setup.gs` dan blok tertanam di `code.gs` tetap **100% identik** baik pada definisi skema maupun data awal.
-4. **Data Awal (Seed Data Baseline 19 Produk + Compare-At Price + Hero Carousel)**:
+4. **Data Awal (Seed Data Baseline 19 Produk + Compare-At Price + Material Specs + Expanded Sizes + Hero Carousel)**:
    - Injeksi 19 artikel busana (5 Kategori: `Outerwear`, `Tops`, `Bottoms`, `Footwear`, `Accessories`), dengan 8 produk memiliki nilai `compare_at_price` diskon awal: `PRD-001` (`1590000`), `PRD-003` (`740000`), `PRD-005` (`320000`), `PRD-006` (`1250000`), `PRD-008` (`450000`), `PRD-010` (`920000`), `PRD-014` (`620000`), `PRD-017` (`750000`), dan 11 produk lainnya `0`.
-   - Matriks varian lengkap ukuran `XS` s.d. `5XL` dan warna editorial.
+   - Setiap produk dilengkapi `material_specs` terstruktur dwibahasa (`fabric`, `fabric_en`, `weight_gsm`, `fit`, `fit_en`, `care`, `care_en`, `sizing_range`), `hover_image_url` opsional, dan `color_images` yang konsisten dengan foto item yang sama.
+   - Matriks varian lengkap (116 SKU awal): apparel `XS` s.d. `5XL` (mengganti `XXL` menjadi `2XL`), footwear `39` s.d. `44`, serta aksesoris `S-M` / `L-XL` / `One Size`.
    - 2 paket bundling busana (`BND-001`, `BND-002`) dan kupon promo (`WELCOME10`, `HEMAT50K`, `GLOBALSHIP`).
    - Entri `HERO_SLIDES_JSON` pada `Settings` dengan 3 slide kampanye editorial terkurasi (`id`, `title`, `title_en`, `subtitle`, `subtitle_en`, `cta_label`, `cta_label_en`, `cta_action`, `image_url`, `is_active: true`) tanpa em dash.
 5. **Menu Akses Cepat**: Sediakan fungsi `onOpen()` yang menambahkan menu kustom di Google Sheets: `🛍️ AryaStore > Inisialisasi Database`.
@@ -242,11 +245,13 @@ Lembar kerja `Settings` pada v3.0 memuat kunci konfigurasi komprehensif:
 | `CUSTOMER_CARE_EMAIL` | `concierge@aryastore.id` | Email resmi layanan pelanggan |
 | `FOOTER_ABOUT_TEXT` / `_EN` | `Studio busana kontemporer independen yang berdedikasi...` | Teks profil atelier di footer |
 | `VALUE_PROPOSITIONS_JSON` | `[{"title":"Pengiriman Seluruh Dunia",...}]` | Konfigurasi 4 kartu nilai kepercayaan (Trust Bar) |
+| `ORDER_NOTICE_TEXT` / `_EN` | `Pesanan terkonfirmasi sebelum 15.00 WIB...` | Daftar poin "PERHATIKAN SEBELUM ORDER :" dwibahasa pada PDP (PUBLIK) |
 
 #### Aturan Keamanan Mutlak `getPublicConfig()`
 Fungsi endpoint publik `getPublicConfig()` yang dipanggil oleh antarmuka browser (`index.html`) **WAJIB MENYARING DAN MENIADAKAN** kunci PIN otorisasi, kunci rahasia API eksternal, dan nama folder Google Drive internal:
 - **DILARANG KERAS**: Membocorkan `PIN_SUPER_ADMIN`, `PIN_STORE_MANAGER`, `PIN_CUSTOMER_SERVICE`, `RAJAONGKIR_API_KEY`, `BITESHIP_API_KEY`, `DRIVE_FOLDER_NAME`, atau `DRIVE_PRODUCTS_FOLDER_NAME` ke respon publik.
-- **WHITELIST `HERO_SLIDES_JSON`**: Wajib menyertakan `'HERO_SLIDES_JSON'` dalam array `publicKeys` agar Hero Campaign Carousel terisi dinamis di storefront.
+- **WHITELIST `HERO_SLIDES_JSON` & `ORDER_NOTICE_TEXT`**: Wajib menyertakan `'HERO_SLIDES_JSON'`, `'ORDER_NOTICE_TEXT'`, dan `'ORDER_NOTICE_TEXT_EN'` dalam array `publicKeys` agar carousel hero dan catatan order PDP terisi dinamis di storefront.
+- **ENDPOINT KUPON PUBLIK (`getPublicCoupons`)**: Hanya mengembalikan kupon dengan `is_active === true` untuk fitur chip promo 1-klik di laci keranjang.
 - **FLAG BOOLEAN STATUS**: Sertakan boolean `RAJAONGKIR_CONFIGURED: !!settings.RAJAONGKIR_API_KEY` dan `BITESHIP_CONFIGURED: !!settings.BITESHIP_API_KEY` tanpa mengekspos API key.
 
 ### 2.6 Penyimpanan Bukti Pembayaran Menggunakan Google Drive
@@ -280,18 +285,18 @@ Fungsi endpoint publik `getPublicConfig()` yang dipanggil oleh antarmuka browser
 
 ### 2.9 Arsitektur Konten Etalase Dinamis & Hero Campaign Carousel (`HERO_SLIDES_JSON`)
 - Seluruh elemen tekstual etalase terikat ke `Settings` via `getPublicConfig()` secara dwibahasa (ID/EN).
-- **`updateStorefrontContent(contentSettings, role)`**: Wajib menyertakan `'HERO_SLIDES_JSON'` dalam `allowedCmsKeys`.
+- **`updateStorefrontContent(contentSettings, role)`**: Wajib menyertakan `'HERO_SLIDES_JSON'`, `'ORDER_NOTICE_TEXT'`, dan `'ORDER_NOTICE_TEXT_EN'` dalam `allowedCmsKeys`.
 - **`uploadHeroImage(base64Data, mimeType, fileName, role, skipOverwriteMain)`**:
   - Ketika `skipOverwriteMain === true` (digunakan oleh Hero Carousel Slide Manager di Tab 8), unggah gambar ke Google Drive folder `DRIVE_PRODUCTS_FOLDER_NAME` dan kembalikan `imageUrl` / `thumbnailUrl` **TANPA** menimpa kunci `HERO_IMAGE_URL` di `Settings`, serta catat ke `AuditLogs`.
 
-### 2.10 Mesin Katalog, Harga Diskon Compare-At, Filter & Sortir (`code.gs`)
+### 2.10 Mesin Katalog, Harga Diskon Compare-At, Material Specs, Filter & Sortir (`code.gs`)
 1. **`getProducts(filters)` & `getProductDetail(productId)`**:
-   - Wajib membaca `compareAtPrice = row.length > COL_PRODUCTS.COMPARE_AT_PRICE ? (parseFloat(row[COL_PRODUCTS.COMPARE_AT_PRICE]) || 0) : 0`.
+   - Wajib membaca `compareAtPrice` (`COL_PRODUCTS.COMPARE_AT_PRICE`), mem-parsing `material_specs` (`COL_PRODUCTS.MATERIAL_SPECS_JSON`), serta membaca `hover_image_url` (`COL_PRODUCTS.HOVER_IMAGE_URL`).
    - Hitung `discountPercent = (compareAtPrice > basePrice) ? Math.round(((compareAtPrice - basePrice) / compareAtPrice) * 100) : 0`.
-   - Sertakan properti `compare_at_price: compareAtPrice` dan `discount_percent: discountPercent` pada setiap objek produk yang dikembalikan.
-   - `getProducts(filters)` wajib mendukung: `filters.onlyDiscount` (hanya `compareAtPrice > basePrice`), `filters.inStockOnly` (hanya `totalStock > 0`), `filters.minPrice` (`basePrice >= minPrice`), serta 8 mode sortir: `'featured'`, `'newest'` (default), `'oldest'`, `'popular'`, `'price_asc'`, `'price_desc'`, `'name_asc'`, `'name_desc'`.
+   - Sertakan properti `compare_at_price`, `discount_percent`, `material_specs`, `material_specs_json`, dan `hover_image_url` pada setiap objek produk yang dikembalikan.
+   - `getProducts(filters)` wajib mendukung: `filters.onlyDiscount`, `filters.inStockOnly`, `filters.minPrice`, serta 8 mode sortir: `'featured'`, `'newest'` (default), `'oldest'`, `'popular'`, `'price_asc'`, `'price_desc'`, `'name_asc'`, `'name_desc'`.
 2. **`addProduct(productData, role)` & `updateProduct(productData, role)`**:
-   - Wajib menyimpan `parseFloat(productData.compare_at_price) || 0` ke indeks kolom ke-14 berbasis 1 (`COL_PRODUCTS.COMPARE_AT_PRICE + 1`).
+   - Wajib menyimpan `compare_at_price` ke kolom `COL_PRODUCTS.COMPARE_AT_PRICE + 1` (14), `material_specs_json` ke kolom `COL_PRODUCTS.MATERIAL_SPECS_JSON + 1` (15), dan `hover_image_url` ke kolom `COL_PRODUCTS.HOVER_IMAGE_URL + 1` (16).
 3. **Siklus Hidup Hapus & Stok Cepat**: `deleteProduct` (bottom-up deletion di `ProductVariants`), `deleteVariant`, dan `updateVariantStock` tetap berjalan deterministik dengan `SpreadsheetApp.flush()` dan pencatatan `AuditLogs`.
 
 ### 2.11 Standar Navigasi Konsol Web & Integritas Inventaris Transaksional
@@ -320,13 +325,20 @@ Fungsi endpoint publik `getPublicConfig()` yang dipanggil oleh antarmuka browser
 - Satu pendengar global fase penangkapan: `window.addEventListener('keydown', handleGlobalEscapeKey, true);` dengan `document.activeElement.blur()` saat menutup lapisan teratas.
 - **`MODAL_ESC_REGISTRY` (21 Elemen LIFO)**: Wajib mencakup seluruh 21 overlay/modal/drawer secara terurut (konfirmasi admin/hapus, hangtag, modal admin shipping/bundle/variant/product, policy modal, added-to-cart, quick-buy, product-detail, size-guide, locale, return, order-tracker, wishlist, admin-login, search-overlay, cart-drawer, mobile-filter-drawer, mobile-nav-drawer, collections dropdown).
 
-### 3.3 Penyelarasan Storefront <-> Admin Console & Parity `MockDB`
+### 3.3 Penyelarasan Storefront <-> Admin Console & Parity `MockDB` (v3.1)
 1. **Sinkronisasi Reaktif Tanpa Reload**:
-   - Menyimpan produk dari Tab 2 (`#admin-product-modal`, termasuk `#prod-form-compare-price`) wajib langsung memperbarui `AppState.products` dan merender ulang kartu etalase, lencana `%`, serta tab `DISCOUNT`.
-   - Menyimpan slide Hero Carousel dari Tab 8 (`HERO_SLIDES_JSON`) wajib langsung memperbarui `AppState.config.HERO_SLIDES_JSON` dan memanggil `renderHeroCarousel()`.
-2. **Parity Mode Pratinjau Lokal (`MockDB`)**:
-   - `MockDB` di `index.html` wajib memuat nilai `compare_at_price` untuk 8 produk dan seed `HERO_SLIDES_JSON` 3 slide yang identik dengan `setup.gs`/`code.gs`, serta handler untuk `compare_at_price`, `HERO_SLIDES_JSON`, dan `uploadHeroImage(..., true)`.
-3. **Ekspor Handler & Validasi**:
+   - Menyimpan produk dari Tab 2 (`#admin-product-modal`, termasuk `#prod-form-compare-price`, `#prod-form-hover-image`, dan `#prod-spec-*`) wajib langsung memperbarui `AppState.products` dan merender ulang kartu etalase, lencana `%`, serta tab `DISCOUNT`.
+   - Menyimpan slide Hero Carousel dari Tab 8 (`HERO_SLIDES_JSON`) serta `ORDER_NOTICE_TEXT` / `ORDER_NOTICE_TEXT_EN` wajib langsung memperbarui `AppState.publicConfig` dan memanggil `renderHeroCarousel()` / me-render ulang modal PDP bila terbuka.
+   - Menambah kupon promo baru di Tab 5 wajib ikut menyegarkan daftar chip kupon publik di laci keranjang (`loadCartAvailableCoupons()`).
+2. **Same-Item Hover Swap & PDP Cursor-Follow Zoom**:
+   - Hover pada kartu produk di `ALL PRODUCTS` / `DISCOUNT` dilarang menampilkan foto item lain: tampilkan `hover_image_url` item bersangkutan bila tersedia atau zoom detail terfokus pada foto yang sama dengan badge `DETAIL`, dan sinkronkan saat swatch warna diklik.
+   - Modal detail produk (`#product-detail-modal`) menyediakan **auto-zoom mengikuti kursor** (`scale(2.25)`) saat hover + tap-to-zoom di perangkat sentuh + tombol panah galeri `<`/`>` (`ArrowLeft`/`ArrowRight`), tabel **Spesifikasi Material**, daftar **"PERHATIKAN SEBELUM ORDER :"**, **Fit Finder** interaktif, dan sticky buy bar di mobile.
+3. **Kepatuhan Terjemahan Murni & Ukuran Diperluas**:
+   - Kamus `I18N.id` wajib 100% Bahasa Indonesia murni dan `I18N.en` 100% English (termasuk `<option>` dan `[data-i18n-placeholder]`).
+   - Gunakan `2XL` (bukan `XXL`), ukuran Footwear `39`..`44` (dengan tab panduan ukuran EU 38-46), dan chip ukuran dapat diklik langsung pada kartu produk.
+4. **Parity Mode Pratinjau Lokal (`MockDB`)**:
+   - `MockDB` di `index.html` wajib memuat nilai `compare_at_price`, `material_specs`, `hover_image_url`, varian `VAR-0001..VAR-0116`, dan `ORDER_NOTICE_TEXT`/`_EN` yang identik dengan `setup.gs`/`code.gs`, serta handler untuk `getPublicCoupons`.
+5. **Ekspor Handler & Validasi**:
    - Seluruh fungsi handler UI baru wajib diekspor pada `window.*` di bagian bawah `index.html`.
    - Sebelum menandai tugas selesai, verifikasi skrip dengan `node --check` dan pastikan tidak ada duplikasi `id="..."` di DOM.
 

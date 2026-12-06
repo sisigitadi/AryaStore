@@ -1,9 +1,9 @@
 # Sistem Desain Visual & Token Desain: AryaStore
 
-> **Panduan Resmi Sistem Desain Antarmuka (Design System & Tokens v3.0)**  
+> **Panduan Resmi Sistem Desain Antarmuka (Design System & Tokens v3.1)**  
 > Estetika: **Monochrome Gallery & Streetwear Editorial (Evilfact-inspired)**  
 > Dials: **ENERGY 2 / RHYTHM 2 / MOTION 2**  
-> Kepatuhan Standar: **RetroBOT Core v3.0 & antislop Core Filter**
+> Kepatuhan Standar: **RetroBOT Core v3.1 & antislop Core Filter**
 
 ---
 
@@ -94,7 +94,7 @@ Teks Isi, Label UI, Formulir & Angka Tabel: 'Plus Jakarta Sans', system-ui, -app
 
 ---
 
-## BAGIAN C: ARSITEKTUR KOMPONEN STOREFRONT & ADMIN v3.0
+## BAGIAN C: ARSITEKTUR KOMPONEN STOREFRONT & ADMIN v3.1
 
 ### 1. Header Bertingkat & Overlay Global (`#main-header`)
 - **Conditional Slim Flash Sale Strip (`#top-announcement-bar`)**: Latar `#1C1C1C` teks `#FFFFFF`, menampilkan judul promo berjalan dan hitung mundur hanya saat ada kampanye aktif (`CampaignsAndBundles`), dan tersembunyi bersih saat tidak ada promo aktif.
@@ -120,16 +120,17 @@ Teks Isi, Label UI, Formulir & Angka Tabel: 'Plus Jakarta Sans', system-ui, -app
 - **Panel Akordeon Filter**: Pencarian kata kunci, Tipe Produk (`All` / `Discount`), Ketersediaan (`All` / `In Stock`), Kategori, Rentang Harga Min/Maks + slider, dan pill ukuran (`XS`-`5XL`), dilengkapi tombol `Apply` dan `Reset`.
 - **Paginasi Progresif**: Menampilkan 12 item awal dengan tombol `View More` (`+12` item per klik).
 - **Anatomi Kartu Produk (`.shadow-card`, `rounded-lg`)**:
-  - Bingkai foto rasio `4/5` berlatar `#F5F5F5` dengan efek **second-image hover crossfade** (otomatis memilih foto berbeda kedua dari `color_images_json` atau `variants` jika tersedia).
+  - Bingkai foto rasio `4/5` berlatar `#F5F5F5` dengan efek **same-item hover detail swap** (menampilkan `hover_image_url` item yang sama jika diunggah, atau crossfade ke close-up detail zoom `1.42x` dari foto aktif beserta micro-label `DETAIL`; ikut terbarukan saat swatch warna diklik).
   - Sudut kanan atas: lencana diskon `%` tajam `0px` (`#1C1C1C`) bila `compare_at_price > base_price`, atau `SOLD OUT` (`#B91C1C`).
   - Sudut kanan bawah bingkai foto: tombol Wishlist hati berarea sentuh `44x44px`.
-  - Di bawah foto: titik swatch warna interaktif (mengubah foto kartu secara langsung), judul produk ALL-CAPS `Archivo`, harga coret `compare_at_price` (`#737373`) + harga aktif (`#525252`), dan tombol outlined `Buy` (`rounded-xl`, `min-h-[44px]`) yang membuka `#quick-buy-modal`.
+  - Di bawah foto: titik swatch warna interaktif, pill ukuran cepat dapat diklik (`XS`-`5XL`, `39`-`44`, `S-M`/`L-XL`/`One Size` -> membuka Quick-Buy dengan ukuran terpilih), judul produk ALL-CAPS `Archivo`, harga coret `compare_at_price` (`#737373`) + harga aktif (`#525252`), dan tombol outlined `Beli` / `Buy` (`rounded-xl`, `min-h-[44px]`).
+- **Active Filter Chips (`#active-filter-pills`)**: Bilah tag filter aktif dapat dilepas 1-klik di atas grid produk.
 
 ### 4. Quick-Buy, PDP Terpadu, Added-to-Cart, Cart Drawer, FAB & Footer
 - **Quick-Buy Modal (`#quick-buy-modal`)**: Header produk dapat diklik untuk membuka PDP penuh, swatch warna dengan ganti foto langsung, pill ukuran `XS`-`5XL`, stepper kuantitas berbasis stok riil, dan tombol `#5E5D5D` `Add to Cart`.
-- **Product Detail Modal (`#product-detail-modal`)**: Penampil utama rasio 4:5 + deretan thumbnail warna (swipe & titik di mobile), lencana `In Stock` (`#E5E5E5`/`#1C1C1C`) atau `Out of Stock`, judul ALL-CAPS, harga coret + harga aktif + tombol Wishlist, pemilih warna & ukuran + tautan `Size Guide`, stepper kuantitas terkunci stok, dua tombol bertumpuk `Add to Cart` (outlined) dan `Buy It Now` (solid `#5E5D5D`, langsung menambah item & membuka laci keranjang pada form checkout), deskripsi dwibahasa, **Delivery Estimator Box** tersemat (terhubung ke Hybrid Shipping + `weight_gram`), tautan Marketplace resmi, karusel **You Might Also Like**, dan strip **Recently Viewed**.
-- **Added-to-Cart Confirmation Modal (`#added-to-cart-modal`)**: Muncul saat `Add to Cart` ditekan; menampilkan pratinjau item, penghematan harga, jumlah total tas, serta tombol `View Cart` (outlined) dan `Buy It Now` (solid `#5E5D5D`).
-- **Monochrome Cart Drawer (`#cart-drawer`)**: Lencana hemat garis putus-putus, tombol `Move to wishlist`, `Remove`, stepper pill kuantitas, strip kepercayaan, bilah total menempel `#F5F5F5` dengan rincian penghematan, mempertahankan 100% Bilah Progres Bebas Ongkir, Kupon Promo, Ekspedisi Hibrida (RajaOngkir/Biteship/Matrix), Form Pelanggan, Catatan Pesanan, dan Checkout Invoice WhatsApp.
+- **Product Detail Modal (`#product-detail-modal`)**: Penampil utama rasio 4:5 dilengkapi **auto-zoom mengikuti kursor (`2.25x`)** saat mouse hover (+ tap-to-zoom di perangkat sentuh), panah galeri `<`/`>` (`ArrowLeft`/`ArrowRight`) & deretan thumbnail, lencana `Tersedia` / `In Stock` atau `Stok Habis` / `Sold Out`, judul ALL-CAPS, harga coret + harga aktif + tombol Wishlist, blok **Spesifikasi Material & Detail** (`<dl>` 2 kolom), blok berbatas kiri gelap **"PERHATIKAN SEBELUM ORDER :"** (diambil dinamis dari `ORDER_NOTICE_TEXT`/`_EN`), pemilih warna & ukuran + tautan `Panduan Ukuran` (termasuk tab Alas Kaki EU 38-46) + **Fit Finder** interaktif, stepper kuantitas terkunci stok, dua tombol bertumpuk `Add to Cart` dan `Buy It Now`, **Delivery Estimator Box**, tautan Marketplace resmi, karusel rekomendasi, strip **Baru Saja Dilihat**, serta **Sticky Mobile Buy Bar**.
+- **Added-to-Cart Confirmation Modal (`#added-to-cart-modal`)**: Muncul saat `Add to Cart` ditekan; menampilkan pratinjau item, penghematan harga, jumlah total tas, serta tombol `Lihat Tas Belanja` / `View Cart` dan `Beli Sekarang` / `Buy It Now`.
+- **Monochrome Cart Drawer (`#cart-drawer`)**: Lencana hemat garis putus-putus, chip **1-klik kode promo aktif** (`#cart-available-coupons` dari `getPublicCoupons()`), tombol `Move to wishlist`, `Hapus`, stepper pill kuantitas, bilah total menempel `#F5F5F5`, mempertahankan 100% Bilah Progres Bebas Ongkir, Kupon Promo, Ekspedisi Hibrida, Form Pelanggan, dan Checkout Invoice WhatsApp.
 - **Quick Account FAB (`#quick-account-fab`)**: Tombol mengambang `44x44px` di pojok kiri bawah (`#1C1C1C`, `rounded-xl`) untuk membuka `#order-tracker-modal` (dilengkapi akses cepat ke Ajukan Retur dan Konsol Admin).
 - **4-Column Dark Footer (`#1C1C1C`)**:
   - *Kolom 1*: Wordmark `ARYASTORE`, deskripsi atelier (`FOOTER_ABOUT_TEXT`), dan alamat studio (`ATELIER_ADDRESS`).
@@ -141,8 +142,8 @@ Teks Isi, Label UI, Formulir & Angka Tabel: 'Plus Jakarta Sans', system-ui, -app
 ### 5. Konsol Admin RBAC 11-Tab Terpadu (Monochrome Gallery)
 Seluruh `#admin-view` dan 5 jendela modal admin (`#admin-product-modal`, `#admin-variant-modal`, `#admin-bundle-modal`, `#admin-shipping-modal`, `#hangtag-modal`) diselaraskan dengan token `#FFFFFF`, `#F5F5F5`, `#1C1C1C`, `#E5E5E5`, `Archivo`, dan `Plus Jakarta Sans`:
 - Mempertahankan penuh selektor dropdown mobile (`#mobile-admin-tab-select`), navigasi vertikal desktop, grafik KPI SVG RBAC, pemilih tanggal terstruktur `dd:mm:yyyy`, manajemen resi, ekspor CSV feed katalog, dan diagnostik piksel.
-- **Tab 2 (`#admin-product-modal`)**: Menambahkan input `Harga Coret / Asli (IDR)` (`#prod-form-compare-price`) dengan pratinjau `%` diskon langsung, kolom persentase diskon pada tabel produk admin, dan pembaruan instan ke etalase.
-- **Tab 8 (`#admin-panel-content`)**: Menambahkan **Hero Campaign Carousel Manager (`HERO_SLIDES_JSON`)** untuk menambah, menghapus, mengubah urutan, mengaktifkan/menonaktifkan slide, mengisi teks ID/EN dan `cta_action`, serta mengunggah gambar per slide ke Google Drive.
+- **Tab 2 (`#admin-product-modal`)**: Menambahkan input `Harga Coret / Asli (IDR)` (`#prod-form-compare-price`), pengunggah **Foto Hover / Sudut Kedua** ke Google Drive (`#prod-form-hover-image`), dan bidang **Spesifikasi Material & Perawatan** dwibahasa (`#prod-spec-*`) yang langsung tersinkronisasi ke etalase.
+- **Tab 8 (`#admin-panel-content`)**: Dilengkapi **Hero Campaign Carousel Manager (`HERO_SLIDES_JSON`)** serta bagian ke-6 untuk mengelola daftar poin **"PERHATIKAN SEBELUM ORDER :"** (`ORDER_NOTICE_TEXT` & `ORDER_NOTICE_TEXT_EN`) secara dwibahasa.
 
 ---
 

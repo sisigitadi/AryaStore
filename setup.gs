@@ -42,7 +42,9 @@ var COL_PRODUCTS = {
   WEIGHT_GRAM: 10,
   MARKETPLACE_LINKS_JSON: 11,
   COLOR_IMAGES_JSON: 12,
-  COMPARE_AT_PRICE: 13
+  COMPARE_AT_PRICE: 13,
+  MATERIAL_SPECS_JSON: 14,
+  HOVER_IMAGE_URL: 15
 };
 
 var COL_VARIANTS = {
@@ -159,7 +161,9 @@ var SCHEMA_DEFINITIONS = {
       'weight_gram',
       'marketplace_links_json',
       'color_images_json',
-      'compare_at_price'
+      'compare_at_price',
+      'material_specs_json',
+      'hover_image_url'
     ],
     colMap: COL_PRODUCTS
   },
@@ -810,6 +814,16 @@ function seedDatabase() {
           }
         ]),
         description: 'Konfigurasi 4 kartu keunggulan atelier (Trust Bar) dwibahasa'
+      },
+      {
+        key: 'ORDER_NOTICE_TEXT',
+        value: 'Pesanan terkonfirmasi sebelum 15.00 WIB diproses dan dikirim di hari yang sama (Senin - Sabtu).\nToleransi ukuran jahitan 1 - 2 cm dari tabel panduan ukuran akibat proses potong & cuci bahan alami.\nKemiripan warna foto dan produk asli 95% tergantung kalibrasi layar perangkat Anda.\nGaransi tukar ukuran berlaku 3 hari setelah barang diterima selama hangtag masih utuh & belum dicuci.\nWajib menyertakan video unboxing utuh tanpa jeda untuk klaim cacat produksi atau ketidaksesuaian pesanan.',
+        description: 'Poin PERHATIKAN SEBELUM ORDER pada halaman detail produk (Bahasa Indonesia)'
+      },
+      {
+        key: 'ORDER_NOTICE_TEXT_EN',
+        value: 'Orders confirmed before 15:00 WIB (UTC+7) are dispatched on the same working day (Monday - Saturday).\nAllow a 1 - 2 cm garment measurement tolerance due to natural fibre cutting and pre-wash finishing.\nActual color accuracy is 95% depending on individual screen brightness and calibration.\n3-day size exchange applies upon delivery provided hangtags remain attached and the garment is unworn.\nPlease record a continuous unboxing video to process any quality or fulfillment claim.',
+        description: 'Points for PLEASE READ BEFORE ORDERING on product detail modal (English)'
       }
     ];
 
@@ -849,8 +863,10 @@ function seedDatabase() {
     "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Mantel+Wol+Terstruktur+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Mantel+Wol+Terstruktur+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Mantel+Wol+Terstruktur+Atelier\"}",
     "color_images": {
       "Camel Hangat": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80",
-      "Hitam Arang": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80"
-    }
+      "Hitam Arang": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80"
+    },
+    "material_specs": { "fabric": "75% Wol Merino, 25% Poliester Daur Ulang; Furing Satin Viscose", "fabric_en": "75% Merino Wool, 25% Recycled Polyester; Satin Viscose Lining", "weight_gsm": "420 GSM", "fit": "Terstruktur Reguler", "fit_en": "Structured Regular", "care": "Dry clean disarankan, jangan diperas", "care_en": "Dry clean recommended, do not wring", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-002",
@@ -868,8 +884,10 @@ function seedDatabase() {
     "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Kemeja+Linen+Santai+Minimalis\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Kemeja+Linen+Santai+Minimalis\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Kemeja+Linen+Santai+Minimalis\"}",
     "color_images": {
       "Putih Tulang": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80",
-      "Biru Pucat": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80"
-    }
+      "Biru Pucat": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80"
+    },
+    "material_specs": { "fabric": "100% Linen Flax Alami Eropa", "fabric_en": "100% European Pure Flax Linen", "weight_gsm": "165 GSM", "fit": "Santai (Relaxed Fit)", "fit_en": "Relaxed Fit", "care": "Cuci air dingin lembut, setrika suhu sedang", "care_en": "Gentle cold wash, medium steam iron", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-003",
@@ -884,7 +902,9 @@ function seedDatabase() {
     "name_en": "Pleated Wide-Leg Trousers",
     "description_en": "High-waisted trousers with tailored front pleats and a fluid wide-leg drape. Woven from a soft cotton-viscose blend for clean daily movement.",
     "weight_gram": 460,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Celana+Lipit+Wide-Leg+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Celana+Lipit+Wide-Leg+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Celana+Lipit+Wide-Leg+Atelier\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Celana+Lipit+Wide-Leg+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Celana+Lipit+Wide-Leg+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Celana+Lipit+Wide-Leg+Atelier\"}",
+    "material_specs": { "fabric": "65% Katun Twill Halus, 35% Viscose Drape", "fabric_en": "65% Fine Cotton Twill, 35% Viscose Drape", "weight_gsm": "240 GSM", "fit": "Wide-Leg High Waist", "fit_en": "Wide-Leg High Waist", "care": "Cuci mesin dingin, gantung agar lipit terjaga", "care_en": "Cold gentle wash, hang dry to preserve pleats", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-004",
@@ -899,7 +919,9 @@ function seedDatabase() {
     "name_en": "Minimalist Leather Heritage Boots",
     "description_en": "Ankle-high service boots handcrafted from full-grain leather featuring classic cap-toe stitching, brushed metal eyelets, and a durable rubber outsole.",
     "weight_gram": 1120,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Sepatu+Bot+Kulit+Heritage\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Sepatu+Bot+Kulit+Heritage\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Sepatu+Bot+Kulit+Heritage\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Sepatu+Bot+Kulit+Heritage\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Sepatu+Bot+Kulit+Heritage\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Sepatu+Bot+Kulit+Heritage\"}",
+    "material_specs": { "fabric": "100% Kulit Sapi Full-Grain, Sol Karet Vulkanisir", "fabric_en": "100% Full-Grain Cowhide Leather, Lugged Rubber Sole", "weight_gsm": "1.8mm Upper", "fit": "Standard D-Width (True to EU Size)", "fit_en": "Standard D-Width (True to EU Size)", "care": "Lap kering, gunakan balm kulit berkala", "care_en": "Wipe dry, condition leather periodically", "sizing_range": "EU 39 - 44" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-005",
@@ -917,8 +939,10 @@ function seedDatabase() {
     "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Kaos+Katun+Tebal+Oversized\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Kaos+Katun+Tebal+Oversized\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Kaos+Katun+Tebal+Oversized\"}",
     "color_images": {
       "Putih Tulang": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80",
-      "Hitam Arang": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80"
-    }
+      "Hitam Arang": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80"
+    },
+    "material_specs": { "fabric": "100% Katun Combed 16s Heavyweight", "fabric_en": "100% Combed Heavyweight 16s Cotton", "weight_gsm": "240 GSM", "fit": "Boxy Oversized Drop-Shoulder", "fit_en": "Boxy Oversized Drop-Shoulder", "care": "Cuci terbalik air dingin, jemur teduh", "care_en": "Cold wash inside out, shade dry", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-006",
@@ -933,7 +957,9 @@ function seedDatabase() {
     "name_en": "Tailored Single-Breasted Blazer",
     "description_en": "Precision-cut single-breasted blazer with structured shoulders, crisp notch lapels, and breathable lining built for modern office and evening wear.",
     "weight_gram": 780,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Blazer+Single-Breasted+Terstruktur\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Blazer+Single-Breasted+Terstruktur\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Blazer+Single-Breasted+Terstruktur\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Blazer+Single-Breasted+Terstruktur\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Blazer+Single-Breasted+Terstruktur\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Blazer+Single-Breasted+Terstruktur\"}",
+    "material_specs": { "fabric": "70% Wol Tropical, 30% Poliester; Furing Cupro", "fabric_en": "70% Tropical Wool, 30% Polyester; Cupro Lining", "weight_gsm": "260 GSM", "fit": "Tailored Slim-Regular", "fit_en": "Tailored Slim-Regular", "care": "Dry clean atau uap ringan", "care_en": "Dry clean or light garment steam", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-007",
@@ -948,7 +974,9 @@ function seedDatabase() {
     "name_en": "Raw Selvedge Straight Cut Jeans",
     "description_en": "14 oz selvedge denim crafted in a timeless straight-leg cut with durable contrast stitching designed to develop personal patina over time.",
     "weight_gram": 540,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Celana+Jeans+Selvedge+Lurus\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Celana+Jeans+Selvedge+Lurus\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Celana+Jeans+Selvedge+Lurus\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Celana+Jeans+Selvedge+Lurus\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Celana+Jeans+Selvedge+Lurus\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Celana+Jeans+Selvedge+Lurus\"}",
+    "material_specs": { "fabric": "100% Raw Selvedge Denim Ring-Spun", "fabric_en": "100% Ring-Spun Raw Selvedge Denim", "weight_gsm": "14 oz", "fit": "Potongan Lurus (Straight Cut)", "fit_en": "Classic Straight Cut", "care": "Rendam air dingin, hindari pengering mesin", "care_en": "Cold soak wash, avoid tumble dry", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-008",
@@ -963,7 +991,9 @@ function seedDatabase() {
     "name_en": "Canvas Atelier Weekender Tote",
     "description_en": "Structured everyday tote sewn from heavyweight 16 oz cotton canvas with wide webbing handles and ample room for a 14-inch laptop and essentials.",
     "weight_gram": 450,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Tas+Tote+Kanvas+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Tas+Tote+Kanvas+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Tas+Tote+Kanvas+Atelier\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Tas+Tote+Kanvas+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Tas+Tote+Kanvas+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Tas+Tote+Kanvas+Atelier\"}",
+    "material_specs": { "fabric": "100% Kanvas Katun Duck Tebal, Tali Webbing", "fabric_en": "100% Heavy Cotton Duck Canvas, Woven Webbing", "weight_gsm": "16 oz", "fit": "Kapasitas Laptop 14-15 Inci", "fit_en": "Fits 14-15 Inch Laptop", "care": "Bersihkan titik noda dengan sikat halus", "care_en": "Spot clean with soft brush & mild soap", "sizing_range": "S-M / L-XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-009",
@@ -978,7 +1008,9 @@ function seedDatabase() {
     "name_en": "Merino Wool Ribbed Beanie",
     "description_en": "Rib-knit cuffed beanie spun from soft merino wool blend for itch-free warmth. Flexible double-fold construction adapts comfortably to any fit.",
     "weight_gram": 180,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Kupluk+Rajut+Wol+Merino\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Kupluk+Rajut+Wol+Merino\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Kupluk+Rajut+Wol+Merino\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Kupluk+Rajut+Wol+Merino\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Kupluk+Rajut+Wol+Merino\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Kupluk+Rajut+Wol+Merino\"}",
+    "material_specs": { "fabric": "80% Wol Merino Halus, 20% Nilon Elastis", "fabric_en": "80% Fine Merino Wool, 20% Stretch Nylon", "weight_gsm": "Rib Knit 7G", "fit": "Adaptif Melingkar Nyaman", "fit_en": "Adaptive Rib-Knit Fit", "care": "Cuci tangan air dingin, keringkan mendatar", "care_en": "Hand wash cold, dry flat", "sizing_range": "One Size" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-010",
@@ -996,8 +1028,10 @@ function seedDatabase() {
     "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Jaket+Bomber+Terracotta+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Jaket+Bomber+Terracotta+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Jaket+Bomber+Terracotta+Atelier\"}",
     "color_images": {
       "Terracotta": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
-      "Hitam Arang": "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=800&q=80"
-    }
+      "Hitam Arang": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
+    },
+    "material_specs": { "fabric": "100% Nilon Twill Matte Water-Repellent", "fabric_en": "100% Water-Repellent Matte Nylon Twill", "weight_gsm": "220 GSM", "fit": "Cropped Bomber Terstruktur", "fit_en": "Structured Cropped Bomber", "care": "Lap basah atau cuci tangan lembut", "care_en": "Wipe clean or gentle hand wash", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-011",
@@ -1012,7 +1046,9 @@ function seedDatabase() {
     "name_en": "Studio Sherpa Collar Denim Jacket",
     "description_en": "Heavyweight cotton trucker denim jacket accented with a soft cream sherpa collar, chest flap pockets, and a clean light-indigo studio wash.",
     "weight_gram": 860,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Jaket+Denim+Kerah+Sherpa\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Jaket+Denim+Kerah+Sherpa\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Jaket+Denim+Kerah+Sherpa\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Jaket+Denim+Kerah+Sherpa\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Jaket+Denim+Kerah+Sherpa\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Jaket+Denim+Kerah+Sherpa\"}",
+    "material_specs": { "fabric": "100% Katun Denim 13.5 oz, Kerah Sherpa Fleece", "fabric_en": "100% 13.5 oz Cotton Denim, Sherpa Fleece Collar", "weight_gsm": "13.5 oz", "fit": "Boxy Trucker Reguler", "fit_en": "Regular Boxy Trucker", "care": "Cuci dingin terpisah, jangan disetrika bagian sherpa", "care_en": "Cold wash separately, do not iron sherpa", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-012",
@@ -1027,7 +1063,9 @@ function seedDatabase() {
     "name_en": "Merino Ribbed Turtleneck Sweater",
     "description_en": "Fine-ribbed turtleneck sweater knitted from soft merino wool. Delivers balanced warmth and a clean silhouette made for layering under coats or blazers.",
     "weight_gram": 420,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Sweater+Turtleneck+Rajut+Merino\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Sweater+Turtleneck+Rajut+Merino\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Sweater+Turtleneck+Rajut+Merino\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Sweater+Turtleneck+Rajut+Merino\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Sweater+Turtleneck+Rajut+Merino\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Sweater+Turtleneck+Rajut+Merino\"}",
+    "material_specs": { "fabric": "100% Wol Merino Extra-Fine Combed", "fabric_en": "100% Extra-Fine Combed Merino Wool", "weight_gsm": "Rib Knit 12G", "fit": "Slim Layering Fit", "fit_en": "Clean Slim Layering Fit", "care": "Cuci tangan dingin, keringkan mendatar", "care_en": "Cold hand wash, lay flat to dry", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-013",
@@ -1042,7 +1080,9 @@ function seedDatabase() {
     "name_en": "Atelier Cotton Crewneck Pullover",
     "description_en": "Clean unbranded crewneck pullover cut from 340 GSM cotton French terry, featuring relaxed shoulders and structured ribbed cuffs and hem.",
     "weight_gram": 410,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Pullover+Crewneck+Katun+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Pullover+Crewneck+Katun+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Pullover+Crewneck+Katun+Atelier\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Pullover+Crewneck+Katun+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Pullover+Crewneck+Katun+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Pullover+Crewneck+Katun+Atelier\"}",
+    "material_specs": { "fabric": "100% Katun French Terry Loopback", "fabric_en": "100% Loopback Cotton French Terry", "weight_gsm": "340 GSM", "fit": "Relaxed Drop-Shoulder", "fit_en": "Relaxed Drop-Shoulder", "care": "Cuci mesin dingin, jangan pakai pemutih", "care_en": "Machine wash cold, do not bleach", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-014",
@@ -1057,7 +1097,9 @@ function seedDatabase() {
     "name_en": "Minimalist 5-Pocket Twill Pants",
     "description_en": "Five-pocket straight pants tailored from dense cotton twill with understated copper rivets for a versatile smart-casual staple.",
     "weight_gram": 450,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Celana+Twill+5-Pocket+Minimalis\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Celana+Twill+5-Pocket+Minimalis\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Celana+Twill+5-Pocket+Minimalis\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Celana+Twill+5-Pocket+Minimalis\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Celana+Twill+5-Pocket+Minimalis\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Celana+Twill+5-Pocket+Minimalis\"}",
+    "material_specs": { "fabric": "98% Katun Twill Tenun Padat, 2% Elastane", "fabric_en": "98% High-Density Cotton Twill, 2% Elastane", "weight_gsm": "280 GSM", "fit": "Straight Tapered Fit", "fit_en": "Straight Tapered Fit", "care": "Cuci mesin dingin terbalik", "care_en": "Cold machine wash inside out", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-015",
@@ -1072,7 +1114,9 @@ function seedDatabase() {
     "name_en": "Relaxed Utility Tapered Trousers",
     "description_en": "Tapered relaxed trousers with an elasticized waistband, ankle cuffs, and front flap utility pockets sewn in lightweight cotton-linen.",
     "weight_gram": 420,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Celana+Utility+Tapered+Santai\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Celana+Utility+Tapered+Santai\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Celana+Utility+Tapered+Santai\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Celana+Utility+Tapered+Santai\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Celana+Utility+Tapered+Santai\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Celana+Utility+Tapered+Santai\"}",
+    "material_specs": { "fabric": "70% Katun Ripstop Ringan, 30% Linen", "fabric_en": "70% Lightweight Cotton Ripstop, 30% Linen", "weight_gsm": "210 GSM", "fit": "Relaxed Tapered Elastic", "fit_en": "Relaxed Tapered Elastic", "care": "Cuci air dingin, jemur gantung", "care_en": "Cold wash, line dry", "sizing_range": "XS - 5XL" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-016",
@@ -1087,7 +1131,9 @@ function seedDatabase() {
     "name_en": "Full-Grain Leather Derby Shoes",
     "description_en": "Cognac full-grain leather derby shoes detailed with fine micro-textured vamp panels, clean tonal stitching, and a cushioned insole for all-day formal wear.",
     "weight_gram": 1050,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Sepatu+Derby+Kulit+Full-Grain\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Sepatu+Derby+Kulit+Full-Grain\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Sepatu+Derby+Kulit+Full-Grain\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Sepatu+Derby+Kulit+Full-Grain\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Sepatu+Derby+Kulit+Full-Grain\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Sepatu+Derby+Kulit+Full-Grain\"}",
+    "material_specs": { "fabric": "100% Kulit Sapi Full-Grain, Lapisan Dalam Kulit", "fabric_en": "100% Full-Grain Calfskin, Leather Lining", "weight_gsm": "1.6mm Upper", "fit": "Classic Dress Last (True to EU Size)", "fit_en": "Classic Dress Last (True to EU Size)", "care": "Semir netral dan simpan dengan shoe tree", "care_en": "Neutral polish & store with shoe trees", "sizing_range": "EU 39 - 44" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-017",
@@ -1102,7 +1148,9 @@ function seedDatabase() {
     "name_en": "Minimalist Low-Top Canvas Sneakers",
     "description_en": "Clean unbranded white low-top sneakers constructed from tightly woven cotton canvas on a flexible vulcanized rubber sole for daily casual pairing.",
     "weight_gram": 950,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Sneakers+Kanvas+Low-Top+Minimalis\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Sneakers+Kanvas+Low-Top+Minimalis\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Sneakers+Kanvas+Low-Top+Minimalis\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Sneakers+Kanvas+Low-Top+Minimalis\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Sneakers+Kanvas+Low-Top+Minimalis\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Sneakers+Kanvas+Low-Top+Minimalis\"}",
+    "material_specs": { "fabric": "100% Kanvas Katun Tenun Rapat, Sol Karet Vulkanisir", "fabric_en": "100% Tightly Woven Cotton Canvas, Vulcanized Rubber", "weight_gsm": "14 oz Canvas", "fit": "Low-Top Reguler (True to EU Size)", "fit_en": "Regular Low-Top (True to EU Size)", "care": "Sikat lembut dengan sabun cair ringan", "care_en": "Soft brush with mild liquid soap", "sizing_range": "EU 39 - 44" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-018",
@@ -1117,7 +1165,9 @@ function seedDatabase() {
     "name_en": "Atelier Minimalist Round Sunglasses",
     "description_en": "Slim gold-wire round sunglasses fitted with anti-glare dark slate-green UV400 lenses. Featherweight balance complete with a protective canvas sleeve.",
     "weight_gram": 190,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Kacamata+Hitam+Bingkai+Tipis\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Kacamata+Hitam+Bingkai+Tipis\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Kacamata+Hitam+Bingkai+Tipis\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Kacamata+Hitam+Bingkai+Tipis\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Kacamata+Hitam+Bingkai+Tipis\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Kacamata+Hitam+Bingkai+Tipis\"}",
+    "material_specs": { "fabric": "Bingkai Stainless Steel Tipis, Lensa UV400 Polikarbonat", "fabric_en": "Slim Stainless Steel Frame, UV400 Polycarbonate Lens", "weight_gsm": "24g Frame", "fit": "Lebar Lensa 49mm / Bridge 21mm", "fit_en": "49mm Lens / 21mm Bridge", "care": "Lap dengan kain microfiber yang tersedia", "care_en": "Wipe with included microfiber cloth", "sizing_range": "One Size" },
+    "hover_image_url": ""
   },
   {
     "id": "PRD-019",
@@ -1132,7 +1182,9 @@ function seedDatabase() {
     "name_en": "Structured Cotton Twill Cap",
     "description_en": "Six-panel baseball cap crafted from garment-washed charcoal cotton twill with a pre-curved brim and adjustable back strap clasp.",
     "weight_gram": 185,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Topi+Twill+Katun+Minimalis\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Topi+Twill+Katun+Minimalis\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Topi+Twill+Katun+Minimalis\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Topi+Twill+Katun+Minimalis\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Topi+Twill+Katun+Minimalis\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Topi+Twill+Katun+Minimalis\"}",
+    "material_specs": { "fabric": "100% Katun Twill Garment-Washed", "fabric_en": "100% Garment-Washed Cotton Twill", "weight_gsm": "260 GSM", "fit": "6-Panel Crown dengan Gesper Adjustable", "fit_en": "6-Panel Crown with Adjustable Clasp", "care": "Cuci tangan dingin, bentuk ulang saat lembap", "care_en": "Cold hand wash, reshape while damp", "sizing_range": "S-M / L-XL" },
+    "hover_image_url": ""
   }
 ];
     var sampleVariants = [
@@ -1235,41 +1287,41 @@ function seedDatabase() {
   {
     "variant_id": "VAR-0013",
     "product_id": "PRD-003",
-    "sku": "PLTD-BLK-XXL",
+    "sku": "PLTD-BLK-2XL",
     "color": "Hitam Arang",
-    "size": "XXL",
+    "size": "2XL",
     "stock": 6
   },
   {
     "variant_id": "VAR-0014",
     "product_id": "PRD-004",
-    "sku": "BOOT-ESP-S",
+    "sku": "BOOT-ESP-40",
     "color": "Cokelat Espresso",
-    "size": "S",
+    "size": "40",
     "stock": 4
   },
   {
     "variant_id": "VAR-0015",
     "product_id": "PRD-004",
-    "sku": "BOOT-ESP-M",
+    "sku": "BOOT-ESP-41",
     "color": "Cokelat Espresso",
-    "size": "M",
+    "size": "41",
     "stock": 8
   },
   {
     "variant_id": "VAR-0016",
     "product_id": "PRD-004",
-    "sku": "BOOT-ESP-L",
+    "sku": "BOOT-ESP-42",
     "color": "Cokelat Espresso",
-    "size": "L",
+    "size": "42",
     "stock": 7
   },
   {
     "variant_id": "VAR-0017",
     "product_id": "PRD-004",
-    "sku": "BOOT-BLK-XL",
+    "sku": "BOOT-BLK-43",
     "color": "Hitam Pekat",
-    "size": "XL",
+    "size": "43",
     "stock": 5
   },
   {
@@ -1371,49 +1423,49 @@ function seedDatabase() {
   {
     "variant_id": "VAR-0030",
     "product_id": "PRD-008",
-    "sku": "TOTE-TAN-M",
+    "sku": "TOTE-TAN-SM",
     "color": "Cokelat Pasir",
-    "size": "M",
+    "size": "S-M",
     "stock": 22
   },
   {
     "variant_id": "VAR-0031",
     "product_id": "PRD-008",
-    "sku": "TOTE-ECR-M",
+    "sku": "TOTE-ECR-SM",
     "color": "Ecru Natural",
-    "size": "M",
+    "size": "S-M",
     "stock": 18
   },
   {
     "variant_id": "VAR-0032",
     "product_id": "PRD-008",
-    "sku": "TOTE-BLK-L",
+    "sku": "TOTE-BLK-LXL",
     "color": "Hitam Arang",
-    "size": "L",
+    "size": "L-XL",
     "stock": 14
   },
   {
     "variant_id": "VAR-0033",
     "product_id": "PRD-009",
-    "sku": "BEAN-ESP-M",
+    "sku": "BEAN-ESP-OS",
     "color": "Cokelat Tua",
-    "size": "M",
+    "size": "One Size",
     "stock": 20
   },
   {
     "variant_id": "VAR-0034",
     "product_id": "PRD-009",
-    "sku": "BEAN-OLV-M",
+    "sku": "BEAN-OLV-OS",
     "color": "Hijau Hutan",
-    "size": "M",
+    "size": "One Size",
     "stock": 16
   },
   {
     "variant_id": "VAR-0035",
     "product_id": "PRD-009",
-    "sku": "BEAN-ROS-M",
+    "sku": "BEAN-ROS-OS",
     "color": "Mawar Redup",
-    "size": "M",
+    "size": "One Size",
     "stock": 12
   },
   {
@@ -1443,9 +1495,9 @@ function seedDatabase() {
   {
     "variant_id": "VAR-0039",
     "product_id": "PRD-010",
-    "sku": "BMBR-BLK-XXL",
+    "sku": "BMBR-BLK-2XL",
     "color": "Hitam Arang",
-    "size": "XXL",
+    "size": "2XL",
     "stock": 5
   },
   {
@@ -1611,115 +1663,158 @@ function seedDatabase() {
   {
     "variant_id": "VAR-0060",
     "product_id": "PRD-016",
-    "sku": "DRBY-COG-S",
+    "sku": "DRBY-COG-40",
     "color": "Cokelat Cognac",
-    "size": "S",
+    "size": "40",
     "stock": 7
   },
   {
     "variant_id": "VAR-0061",
     "product_id": "PRD-016",
-    "sku": "DRBY-COG-M",
+    "sku": "DRBY-COG-41",
     "color": "Cokelat Cognac",
-    "size": "M",
+    "size": "41",
     "stock": 12
   },
   {
     "variant_id": "VAR-0062",
     "product_id": "PRD-016",
-    "sku": "DRBY-COG-L",
+    "sku": "DRBY-COG-42",
     "color": "Cokelat Cognac",
-    "size": "L",
+    "size": "42",
     "stock": 10
   },
   {
     "variant_id": "VAR-0063",
     "product_id": "PRD-016",
-    "sku": "DRBY-BLK-XL",
+    "sku": "DRBY-BLK-43",
     "color": "Hitam Pekat",
-    "size": "XL",
+    "size": "43",
     "stock": 6
   },
   {
     "variant_id": "VAR-0064",
     "product_id": "PRD-017",
-    "sku": "SNKR-WHT-S",
+    "sku": "SNKR-WHT-40",
     "color": "Putih Bersih",
-    "size": "S",
+    "size": "40",
     "stock": 11
   },
   {
     "variant_id": "VAR-0065",
     "product_id": "PRD-017",
-    "sku": "SNKR-WHT-M",
+    "sku": "SNKR-WHT-41",
     "color": "Putih Bersih",
-    "size": "M",
+    "size": "41",
     "stock": 18
   },
   {
     "variant_id": "VAR-0066",
     "product_id": "PRD-017",
-    "sku": "SNKR-WHT-L",
+    "sku": "SNKR-WHT-42",
     "color": "Putih Bersih",
-    "size": "L",
+    "size": "42",
     "stock": 14
   },
   {
     "variant_id": "VAR-0067",
     "product_id": "PRD-017",
-    "sku": "SNKR-ECR-XL",
+    "sku": "SNKR-ECR-43",
     "color": "Putih Tulang",
-    "size": "XL",
+    "size": "43",
     "stock": 9
   },
   {
     "variant_id": "VAR-0068",
     "product_id": "PRD-018",
-    "sku": "SUNG-GLD-M",
+    "sku": "SUNG-GLD-OS",
     "color": "Emas Matte",
-    "size": "M",
+    "size": "One Size",
     "stock": 16
   },
   {
     "variant_id": "VAR-0069",
     "product_id": "PRD-018",
-    "sku": "SUNG-SLV-M",
+    "sku": "SUNG-SLV-OS",
     "color": "Perak Sikat",
-    "size": "M",
+    "size": "One Size",
     "stock": 12
   },
   {
     "variant_id": "VAR-0070",
     "product_id": "PRD-018",
-    "sku": "SUNG-BLK-M",
+    "sku": "SUNG-BLK-OS",
     "color": "Hitam Matte",
-    "size": "M",
+    "size": "One Size",
     "stock": 14
   },
   {
     "variant_id": "VAR-0071",
     "product_id": "PRD-019",
-    "sku": "CAP-CHR-M",
+    "sku": "CAP-CHR-SM",
     "color": "Abu Arang",
-    "size": "M",
+    "size": "S-M",
     "stock": 21
   },
   {
     "variant_id": "VAR-0072",
     "product_id": "PRD-019",
-    "sku": "CAP-SND-M",
+    "sku": "CAP-SND-SM",
     "color": "Pasir Krem",
-    "size": "M",
+    "size": "S-M",
     "stock": 17
   },
   {
     "variant_id": "VAR-0073",
     "product_id": "PRD-019",
-    "sku": "CAP-BLK-L",
+    "sku": "CAP-BLK-LXL",
     "color": "Hitam Pekat",
-    "size": "L",
+    "size": "L-XL",
     "stock": 15
-  }
+  },
+  { "variant_id": "VAR-0074", "product_id": "PRD-001", "sku": "COAT-CML-XS", "color": "Camel Hangat", "size": "XS", "stock": 5 },
+  { "variant_id": "VAR-0075", "product_id": "PRD-001", "sku": "COAT-CML-2XL", "color": "Camel Hangat", "size": "2XL", "stock": 6 },
+  { "variant_id": "VAR-0076", "product_id": "PRD-001", "sku": "COAT-BLK-3XL", "color": "Hitam Arang", "size": "3XL", "stock": 4 },
+  { "variant_id": "VAR-0077", "product_id": "PRD-001", "sku": "COAT-BLK-4XL", "color": "Hitam Arang", "size": "4XL", "stock": 3 },
+  { "variant_id": "VAR-0078", "product_id": "PRD-002", "sku": "LNSH-WHT-XS", "color": "Putih Tulang", "size": "XS", "stock": 9 },
+  { "variant_id": "VAR-0079", "product_id": "PRD-002", "sku": "LNSH-WHT-2XL", "color": "Putih Tulang", "size": "2XL", "stock": 10 },
+  { "variant_id": "VAR-0080", "product_id": "PRD-002", "sku": "LNSH-SKY-3XL", "color": "Biru Pucat", "size": "3XL", "stock": 6 },
+  { "variant_id": "VAR-0081", "product_id": "PRD-003", "sku": "PLTD-SND-XS", "color": "Pasir Krem", "size": "XS", "stock": 7 },
+  { "variant_id": "VAR-0082", "product_id": "PRD-003", "sku": "PLTD-SND-XL", "color": "Pasir Krem", "size": "XL", "stock": 9 },
+  { "variant_id": "VAR-0083", "product_id": "PRD-003", "sku": "PLTD-BLK-3XL", "color": "Hitam Arang", "size": "3XL", "stock": 5 },
+  { "variant_id": "VAR-0084", "product_id": "PRD-004", "sku": "BOOT-ESP-39", "color": "Cokelat Espresso", "size": "39", "stock": 4 },
+  { "variant_id": "VAR-0085", "product_id": "PRD-004", "sku": "BOOT-BLK-44", "color": "Hitam Pekat", "size": "44", "stock": 3 },
+  { "variant_id": "VAR-0086", "product_id": "PRD-005", "sku": "HTEE-WHT-S", "color": "Putih Tulang", "size": "S", "stock": 18 },
+  { "variant_id": "VAR-0087", "product_id": "PRD-005", "sku": "HTEE-BLK-XL", "color": "Hitam Arang", "size": "XL", "stock": 14 },
+  { "variant_id": "VAR-0088", "product_id": "PRD-005", "sku": "HTEE-BLK-2XL", "color": "Hitam Arang", "size": "2XL", "stock": 11 },
+  { "variant_id": "VAR-0089", "product_id": "PRD-005", "sku": "HTEE-WHT-4XL", "color": "Putih Tulang", "size": "4XL", "stock": 5 },
+  { "variant_id": "VAR-0090", "product_id": "PRD-006", "sku": "BLZR-NVY-XS", "color": "Biru Dongker", "size": "XS", "stock": 5 },
+  { "variant_id": "VAR-0091", "product_id": "PRD-006", "sku": "BLZR-BLK-2XL", "color": "Hitam Arang", "size": "2XL", "stock": 7 },
+  { "variant_id": "VAR-0092", "product_id": "PRD-006", "sku": "BLZR-BLK-3XL", "color": "Hitam Arang", "size": "3XL", "stock": 4 },
+  { "variant_id": "VAR-0093", "product_id": "PRD-007", "sku": "SLVG-IND-XS", "color": "Indigo Klasik", "size": "XS", "stock": 6 },
+  { "variant_id": "VAR-0094", "product_id": "PRD-007", "sku": "SLVG-IND-L", "color": "Indigo Klasik", "size": "L", "stock": 14 },
+  { "variant_id": "VAR-0095", "product_id": "PRD-007", "sku": "SLVG-BLK-XL", "color": "Hitam Pekat", "size": "XL", "stock": 9 },
+  { "variant_id": "VAR-0096", "product_id": "PRD-007", "sku": "SLVG-BLK-2XL", "color": "Hitam Pekat", "size": "2XL", "stock": 7 },
+  { "variant_id": "VAR-0097", "product_id": "PRD-010", "sku": "BMBR-TER-XS", "color": "Terracotta", "size": "XS", "stock": 6 },
+  { "variant_id": "VAR-0098", "product_id": "PRD-010", "sku": "BMBR-BLK-XL", "color": "Hitam Arang", "size": "XL", "stock": 8 },
+  { "variant_id": "VAR-0099", "product_id": "PRD-010", "sku": "BMBR-BLK-3XL", "color": "Hitam Arang", "size": "3XL", "stock": 4 },
+  { "variant_id": "VAR-0100", "product_id": "PRD-011", "sku": "DNJK-LTI-XS", "color": "Indigo Muda", "size": "XS", "stock": 5 },
+  { "variant_id": "VAR-0101", "product_id": "PRD-011", "sku": "DNJK-IND-2XL", "color": "Indigo Gelap", "size": "2XL", "stock": 6 },
+  { "variant_id": "VAR-0102", "product_id": "PRD-012", "sku": "TRTL-OAT-XL", "color": "Oatmeal", "size": "XL", "stock": 8 },
+  { "variant_id": "VAR-0103", "product_id": "PRD-012", "sku": "TRTL-OAT-2XL", "color": "Oatmeal", "size": "2XL", "stock": 6 },
+  { "variant_id": "VAR-0104", "product_id": "PRD-012", "sku": "TRTL-BLK-3XL", "color": "Hitam Pekat", "size": "3XL", "stock": 4 },
+  { "variant_id": "VAR-0105", "product_id": "PRD-013", "sku": "CRWN-WHT-XS", "color": "Putih Bersih", "size": "XS", "stock": 9 },
+  { "variant_id": "VAR-0106", "product_id": "PRD-013", "sku": "CRWN-GRY-XL", "color": "Abu Batu", "size": "XL", "stock": 12 },
+  { "variant_id": "VAR-0107", "product_id": "PRD-013", "sku": "CRWN-GRY-2XL", "color": "Abu Batu", "size": "2XL", "stock": 8 },
+  { "variant_id": "VAR-0108", "product_id": "PRD-014", "sku": "TWLL-SLT-XS", "color": "Biru Slate", "size": "XS", "stock": 8 },
+  { "variant_id": "VAR-0109", "product_id": "PRD-014", "sku": "TWLL-KHK-2XL", "color": "Khaki Batu", "size": "2XL", "stock": 6 },
+  { "variant_id": "VAR-0110", "product_id": "PRD-014", "sku": "TWLL-KHK-3XL", "color": "Khaki Batu", "size": "3XL", "stock": 4 },
+  { "variant_id": "VAR-0111", "product_id": "PRD-015", "sku": "UTLP-OLV-XL", "color": "Zaitun", "size": "XL", "stock": 9 },
+  { "variant_id": "VAR-0112", "product_id": "PRD-015", "sku": "UTLP-OLV-2XL", "color": "Zaitun", "size": "2XL", "stock": 7 },
+  { "variant_id": "VAR-0113", "product_id": "PRD-016", "sku": "DRBY-COG-39", "color": "Cokelat Cognac", "size": "39", "stock": 5 },
+  { "variant_id": "VAR-0114", "product_id": "PRD-016", "sku": "DRBY-BLK-44", "color": "Hitam Pekat", "size": "44", "stock": 4 },
+  { "variant_id": "VAR-0115", "product_id": "PRD-017", "sku": "SNKR-WHT-39", "color": "Putih Bersih", "size": "39", "stock": 8 },
+  { "variant_id": "VAR-0116", "product_id": "PRD-017", "sku": "SNKR-ECR-44", "color": "Putih Tulang", "size": "44", "stock": 6 }
 ];
 
     for (var p = 0; p < sampleProducts.length; p++) {
@@ -1741,27 +1836,40 @@ function seedDatabase() {
           prod.weight_gram,
           prod.marketplace_links_json,
           JSON.stringify(prod.color_images || {}),
-          prod.compare_at_price || 0
+          prod.compare_at_price || 0,
+          JSON.stringify(prod.material_specs || {}),
+          prod.hover_image_url || ''
         ]);
         results.productsAdded++;
       } else {
         // Safely backfill missing rightmost schema columns on existing product rows.
         var rowNum = pIndex + 2;
-        var productRowData = productsSheet.getRange(rowNum, 1, 1, 14).getValues()[0];
+        var productRowData = productsSheet.getRange(rowNum, 1, 1, 16).getValues()[0];
 
         if (!productRowData[COL_PRODUCTS.NAME_EN] || !productRowData[COL_PRODUCTS.WEIGHT_GRAM] || !productRowData[COL_PRODUCTS.COLOR_IMAGES_JSON]) {
-          productsSheet.getRange(rowNum, COL_PRODUCTS.NAME_EN + 1, 1, 6).setValues([[
+          productsSheet.getRange(rowNum, COL_PRODUCTS.NAME_EN + 1, 1, 8).setValues([[
             prod.name_en,
             prod.description_en,
             prod.weight_gram,
             prod.marketplace_links_json,
             JSON.stringify(prod.color_images || {}),
-            prod.compare_at_price || 0
+            prod.compare_at_price || 0,
+            JSON.stringify(prod.material_specs || {}),
+            prod.hover_image_url || ''
           ]]);
           results.productsUpdated++;
-        } else if (productRowData[COL_PRODUCTS.COMPARE_AT_PRICE] === '' || productRowData[COL_PRODUCTS.COMPARE_AT_PRICE] === undefined || productRowData[COL_PRODUCTS.COMPARE_AT_PRICE] === null) {
-          productsSheet.getRange(rowNum, COL_PRODUCTS.COMPARE_AT_PRICE + 1).setValue(prod.compare_at_price || 0);
-          results.productsUpdated++;
+        } else {
+          if (productRowData[COL_PRODUCTS.COMPARE_AT_PRICE] === '' || productRowData[COL_PRODUCTS.COMPARE_AT_PRICE] === undefined || productRowData[COL_PRODUCTS.COMPARE_AT_PRICE] === null) {
+            productsSheet.getRange(rowNum, COL_PRODUCTS.COMPARE_AT_PRICE + 1).setValue(prod.compare_at_price || 0);
+            results.productsUpdated++;
+          }
+          if (!productRowData[COL_PRODUCTS.MATERIAL_SPECS_JSON]) {
+            productsSheet.getRange(rowNum, COL_PRODUCTS.MATERIAL_SPECS_JSON + 1).setValue(JSON.stringify(prod.material_specs || {}));
+            results.productsUpdated++;
+          }
+          if (productRowData[COL_PRODUCTS.HOVER_IMAGE_URL] === undefined || productRowData[COL_PRODUCTS.HOVER_IMAGE_URL] === null) {
+            productsSheet.getRange(rowNum, COL_PRODUCTS.HOVER_IMAGE_URL + 1).setValue(prod.hover_image_url || '');
+          }
         }
       }
     }
