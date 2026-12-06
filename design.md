@@ -1,187 +1,166 @@
 # Sistem Desain Visual & Token Desain: AryaStore
 
-> **Panduan Resmi Sistem Desain Antarmuka (Design System & Tokens v2.0)**  
-> Estetika: **Editorial Minimalist Fashion**  
-> Dials: **ENERGY 2 / RHYTHM 2 / MOTION 1**  
-> Kepatuhan Standar: **RetroBOT v3.0 & antislop Core Filter**
+> **Panduan Resmi Sistem Desain Antarmuka (Design System & Tokens v3.0)**  
+> Estetika: **Monochrome Gallery & Streetwear Editorial (Evilfact-inspired)**  
+> Dials: **ENERGY 2 / RHYTHM 2 / MOTION 2**  
+> Kepatuhan Standar: **RetroBOT Core v3.0 & antislop Core Filter**
 
 ---
 
-## BAGIAN A: STRATEGI & ANATOMI KONVERSI EDITORIAL
+## BAGIAN A: STRATEGI & ANATOMI KONVERSI MONOCHROME GALLERY
 
 ### 1. Karakter Visual & Filosofi Produk
-Platform **AryaStore** mengusung filosofi desain editorial busana kontemporer. Antarmuka dirancang menyerupai majalah mode cetak kelas atas (*high-fashion lookbook*) yang dipadukan dengan kepraktisan transaksi global modern.
+Platform **AryaStore v3.0** mengusung estetika **Monochrome Gallery** bergaya streetwear editorial kontemporer. Antarmuka menempatkan fotografi busana beresolusi tinggi sebagai pusat perhatian di atas kanvas putih bersih (`#FFFFFF`), dibingkai oleh permukaan abu netral lembut (`#F5F5F5`), teks hitam pekat (`#000000`), aksen arang gelap (`#1C1C1C`), dan tombol aksi utama abu solid (`#5E5D5D`). Seluruh etalase toko dan Konsol Admin RBAC 11-tab menggunakan satu sistem token visual terpadu agar pengalaman operasional internal dan pengalaman belanja pelanggan konsisten tanpa celah visual.
 
 Prinsip panduan visual:
-- **Ketegasan Ruang (Intentional Whitespace)**: Elemen katalog diberikan ruang bernapas yang lega untuk menonjolkan detail material pakaian.
-- **Tipografi Kontras Tinggi**: Perpaduan tipografi serif klasik yang elegan pada judul utama dengan sans-serif modern yang sangat mudah dibaca pada data dan label navigasi.
-- **Tujuan Tunggal Setiap Warna**: Warna aksen terracotta (#C2410C) dibatasi secara ketat hanya untuk tindakan berkonversi tinggi (*Call to Action* utama, badge eksklusif, dan penanda status krusial), menghindari kejenuhan warna.
-- **Kenyamanan di Seluruh Ukuran Layar**: Grid adaptif 2 kolom pada layar ponsel dan 4 kolom pada layar komputer meja, memastikan navigasi satu tangan yang nyaman di ponsel.
+- **Kanvas Galeri Monokrom**: Latar utama `#FFFFFF` dengan permukaan sekunder `#F5F5F5` untuk sidebar filter, bingkai foto produk rasio 4:5, bilah ringkasan keranjang, serta header tabel konsol admin.
+- **Tipografi Streetwear Kontras Tinggi**: Perpaduan `Archivo` (ALL-CAPS, tegas, bold/italic untuk wordmark, judul produk, navigasi, dan tajuk seksi) dengan `Plus Jakarta Sans` (`tabular-nums` untuk harga, kode SKU, formulir, dan teks bacaan).
+- **Tujuan Tunggal Setiap Warna**: Palet monokrom menahan distraksi agar foto pakaian menonjol. Warna merah `#B91C1C` hanya muncul untuk status `SOLD OUT` atau bahaya, sedangkan hijau `#166534` dan kuning `#854D0E` hanya digunakan pada lencana semantik status pesanan/stok.
+- **Disiplin Radius & Geometri**: Lencana persentase diskon menggunakan sudut tajam `0px`, kartu produk (`.shadow-card`) dan jendela modal menggunakan `8px` (`rounded-lg`), sedangkan tombol CTA primer (`Buy`, `Add to Cart`, `Buy It Now`, dan FAB `#quick-account-fab`) menggunakan `12px` (`rounded-xl`).
 
 ### 2. Kalibrasi Dial Desain (Dials Calibration)
 
 | Parameter Dial | Level | Karakteristik & Penerapan Konkret |
 |---|---|---|
-| **ENERGY** | **2 (Subtle & Restrained)** | Nuansa tenang, berwibawa, dan elegan. Menghindari banner heboh atau gradasi warna mencolok. Seluruh daya tarik berakar pada fotografi produk busana dan tipografi tajam. Warna aksen hangat hanya hadir pada momen interaksi penting. |
-| **RHYTHM** | **2 (Balanced Pacing)** | Irama tata letak teratur dengan kelipatan spasi 8px. Jarak antar kartu katalog seragam, pembagian seksi halaman konsisten, dan struktur tabel pesanan rapi dengan padding yang lapang. |
-| **MOTION** | **1 (Snappy & Purposeful)** | Animasi transisi instan dan fungsional (durasi 150ms sampai 250ms dengan kurva `cubic-bezier(0.2, 0, 0, 1)`). Digunakan secara fungsional pada geser keranjang (*drawer slide*), munculnya modal dialog (*fade-in*), dan indikator muat (*spinner*). Tanpa efek pantulan (*bouncy*) yang tidak perlu. |
+| **ENERGY** | **2 (Subtle & Restrained)** | Nuansa galeri modern yang tenang, kontras tajam hitam-putih, dan bebas dari gradasi warna mencolok. Daya tarik berakar pada fotografi busana 4:5, tipografi ALL-CAPS `Archivo`, dan penanda promo terstruktur. |
+| **RHYTHM** | **2 (Balanced Pacing)** | Irama tata letak teratur berbasis kelipatan 8px: 2 kolom di ponsel, 3 kolom di tablet/desktop dengan sidebar, dan 4 kolom di desktop penuh, serta tabel admin yang lapang. |
+| **MOTION** | **2 (Expressive & Purposeful)** | Animasi transisi responsif dan terukur (durasi 150ms hingga 250ms, kurva `cubic-bezier(0.2, 0, 0, 1)`): hover card lift (`-3px`), crossfade foto kedua pada hover kartu produk, smooth image zoom (`105%`), slide-in drawer keranjang dan navigasi, pop lencana keranjang/wishlist, scroll reveal via `IntersectionObserver`, dan feedback tekan `active:scale-95`. Menghormati `@media (prefers-reduced-motion: reduce)`. |
 
 ---
 
 ## BAGIAN B: SISTEM TOKEN VISUAL & ATURAN ANTI-AI
 
-### 1. Palet Warna Resmi (Color Tokens v2.0)
+### 1. Palet Warna Resmi Monochrome Gallery (WCAG AA Verified)
 
-Sistem warna menggunakan palet netral hangat (*warm stone*) yang dipadukan dengan aksen terracotta terbakar (*burnt terracotta*). Menghilangkan gradasi ungu/biru generik khas kecerdasan buatan.
+Sistem warna v3.0 mengunci seluruh kombinasi teks dan latar belakang agar memenuhi standar aksesibilitas **WCAG 2.1 Level AA** (minimal rasio 4.5:1 untuk teks normal, 3.0:1 untuk teks besar dan batas komponen):
 
 ```
-[#FAFAF9] Base Background (Warm Paper / Stone 50)
- ├── [#FFFFFF] Surface / Card Background
- ├── [#E7E5E4] Border & Divider (Stone 200)
- ├── [#A8A29E] Muted Border & Subtle Icon (Stone 400)
- ├── [#78716C] Secondary Text (Stone 500)
- ├── [#57534E] High-Contrast Micro Labels (Stone 600 - WCAG AA Lock)
- ├── [#1C1917] Primary Text & Button Dark (Stone 900)
- └── [#C2410C] Primary Accent (Burnt Terracotta / Orange 700)
-      ├── [#9A3412] Accent Hover (Orange 800)
-      └── [#FFF7ED] Accent Subtle Surface (Orange 50)
+[#FFFFFF] Canvas, Product Cards & Modals
+ ├── [#F5F5F5] Subtle Surface (Filter Sidebar, 4:5 Image Frame, Cart Summary Bar, Admin Table Headers)
+ ├── [#E5E5E5] Hairline Divider & In Stock Neutral Chip (#1C1C1C text -> 13.53:1)
+ ├── [#737373] Strikethrough Price & Subtle Border (#737373 on #FFFFFF -> 4.74:1)
+ ├── [#525252] Muted Text & Active Sale Price (#525252 on #FFFFFF -> 7.81:1)
+ ├── [#5E5D5D] Primary CTA Button (#FFFFFF text -> 6.56:1) | Hover: [#404040] (10.37:1)
+ ├── [#1C1C1C] Charcoal Nav, Headings, Dark Surface (Footer, Conditional Flash Sale Strip, Sharp % Badge, Active Dark Tabs -> 17.04:1 on #FFFFFF)
+ └── [#000000] Primary Ink & Focus Outline (21.00:1 on #FFFFFF)
 ```
 
-#### Spesifikasi Nilai Hex Warna & Kunci Kontras Teks (WCAG AA Lock):
-- **Latar Belakang Dasar (`--bg-base`)**: `#FAFAF9` (Stone-50). Memberikan sensasi kertas cetak majalah fashion yang hangat, jauh dari kesan putih silau rumah sakit.
-- **Latar Permukaan Kartu & Modal (`--bg-surface`)**: `#FFFFFF` (Pure White). Digunakan pada kartu produk, panel modal, dan drawer keranjang dengan pembatas garis rambut (*hairline border*).
-- **Teks Utama (`--text-primary`)**: `#1C1917` (Stone-900 / Deep Charcoal). Kontras tinggi rasio 13.8:1 terhadap latar belakang dasar, melampaui standar aksesibilitas WCAG AAA.
-- **Teks Sekunder (`--text-secondary`)**: `#78716C` (Stone-500). Digunakan pada deskripsi material, tanggal pesanan, dan teks bantuan form (rasio kontras 4.7:1, lolos WCAG AA).
-- **Kunci Kontras Label Mikro 11px-12px (`--text-micro-lock`)**: `#57534E` (Stone-600). Digunakan khusus untuk teks berukuran 10px hingga 12px (badge kategori, indikator stok, label form kecil) pada latar `#FAFAF9` untuk mengunci rasio kontras tinggi 6.8:1, menjamin kepatuhan mutlak WCAG AA pada tipografi kecil.
-- **Garis Pembatas Halus (`--border-subtle`)**: `#E7E5E4` (Stone-200). Garis batas 1px bersih tanpa bayangan kabur berlebih.
-- **Garis Pembatas Fokus / Ikon (`--border-focus`)**: `#A8A29E` (Stone-400). Digunakan pada border elemen interaktif yang sedang aktif atau dipilih.
-- **Warna Aksen Utama (`--accent-primary`)**: `#C2410C` (Terracotta / Orange-700). Warna hangat alami yang melambangkan keahlian kriya busana (*craftsmanship*). Diterapkan pada tombol checkout, tombol tambah bundle, dan badge edisi terbatas.
-- **Aksen Saat Disentuh (`--accent-hover`)**: `#9A3412` (Orange-800). Respon visual tombol ketika kursor berada di atasnya.
-- **Warna Status Fungsional**:
-  - **Berhasil / Selesai (`--status-success`)**: `#166534` (Teks Green-800) di atas `#DCFCE7` (Latar Green-100).
-  - **Peringatan / Stok Menipis (`--status-warning`)**: `#854D0E` (Teks Amber-800) di atas `#FEF9C3` (Latar Amber-100).
-  - **Bahaya / Stok Habis / Dibatalkan (`--status-danger`)**: `#991B1B` (Teks Red-800) di atas `#FEE2E2` (Latar Red-100).
+#### Spesifikasi Nilai Hex Warna & Kunci Kontras (WCAG AA Lock):
+- **Kanvas & Kartu Utama (`--bg-canvas` / `--bg-card`)**: `#FFFFFF` (Pure White).
+- **Permukaan Lembut (`--bg-subtle`)**: `#F5F5F5` (Neutral 100). Digunakan pada sidebar filter kiri, latar bingkai gambar produk, bilah total keranjang menempel (*sticky total bar*), dan header tabel admin.
+- **Permukaan Gelap (`--bg-dark`)**: `#1C1C1C` (Deep Charcoal). Digunakan pada footer 4 kolom, bilah pengumuman flash sale kondisional di bagian paling atas, lencana persentase diskon bersudut tajam `0px`, dan tab gelap aktif.
+- **Tinta Utama (`--text-primary`)**: `#000000` (Pure Black). Rasio kontras **21.00:1** terhadap `#FFFFFF`.
+- **Teks Navigasi & Tajuk (`--text-charcoal`)**: `#1C1C1C`. Rasio kontras **17.04:1** terhadap `#FFFFFF`.
+- **Tombol CTA Primer (`--btn-primary`)**: `#5E5D5D` dengan teks `#FFFFFF` (rasio **6.56:1**). Keadaan hover `#404040` dengan teks `#FFFFFF` (rasio **10.37:1**). Diterapkan pada CTA utama konversi tinggi (`Add to Cart` di Quick-Buy, `Buy It Now`, tombol simpan aksi utama).
+- **Teks Sekunder & Harga Diskon (`--text-muted`)**: `#525252` di atas `#FFFFFF` (rasio **7.81:1**).
+- **Harga Coret & Garis Tepi Halus (`--text-strike` / `--border-subtle`)**: `#737373` di atas `#FFFFFF` (rasio **4.74:1**).
+- **Lencana In Stock & Chip Netral (`--chip-neutral`)**: Latar `#E5E5E5` dengan teks `#1C1C1C` (rasio **13.53:1**).
+- **Teks & Tautan Sekunder di Footer Gelap**: `#D4D4D4` (rasio **11.50:1** di atas `#1C1C1C`) dan `#A3A3A3` (rasio **6.76:1** di atas `#1C1C1C`).
+- **Status Bahaya & Sold Out (`--status-soldout`)**: `#B91C1C` (rasio **6.47:1** di atas `#FFFFFF`, atau latar `#B91C1C` dengan teks putih `#FFFFFF`).
+- **Lencana Status Semantik (Order, Return, Stok, Log)**:
+  - **Sukses (`--status-success`)**: Teks `#166534` di atas latar `#DCFCE7`.
+  - **Peringatan (`--status-warning`)**: Teks `#854D0E` di atas latar `#FEF9C3`.
+  - **Bahaya / Dibatalkan (`--status-danger`)**: Teks `#991B1B` di atas latar `#FEE2E2`.
 
 ### 2. Sistem Tipografi (Typography Hierarchy)
 
-Perpaduan tipografi mengedepankan keterbacaan tinggi dan karakter editorial yang kuat:
-
+Perpaduan dua keluarga font Google Fonts:
 ```
-Display & Judul Utama: 'Playfair Display', Georgia, serif
-Teks Konten, Label & UI: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif
-Angka Finansial & Kode SKU: 'Plus Jakarta Sans', tabular-nums
+Display, Wordmark, Navigasi & Judul Produk (ALL-CAPS): 'Archivo', system-ui, sans-serif (weights: 500, 600, 700, 800; italic 700, 800)
+Teks Isi, Label UI, Formulir & Angka Tabel: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif (weights: 400, 500, 600, 700; font-variant-numeric: tabular-nums)
 ```
 
 #### Skala Ukuran Tipografi:
-- **Display 1 (Hero Title)**: `font-serif text-3xl sm:text-5xl font-normal tracking-tight leading-tight` (36px s.d. 48px).
-- **Heading 1 (Section Title)**: `font-serif text-2xl sm:text-3xl font-medium tracking-tight` (24px s.d. 30px).
-- **Heading 2 (Card / Modal Title)**: `font-serif text-lg sm:text-xl font-medium leading-snug` (18px s.d. 20px).
-- **Subheading & Section Header**: `font-sans text-xs uppercase tracking-widest font-semibold text-stone-600` (11px s.d. 12px).
-- **Body Regular**: `font-sans text-sm font-normal text-stone-800 leading-relaxed` (14px).
-- **Body Small / Data Table**: `font-sans text-xs font-normal text-stone-600 leading-normal` (12px).
-- **Micro Label / Badge**: `font-sans text-[11px] font-medium tracking-wider uppercase text-stone-600` (10px s.d. 11px).
+- **Wordmark Brand (`ARYASTORE`)**: `Archivo`, italic 800, uppercase, tracking rapat.
+- **Display Hero Title**: `Archivo`, 700/800, uppercase, `text-3xl sm:text-5xl tracking-tight leading-tight` di atas gradient scrim gelap pada carousel.
+- **Section & Modal Heading**: `Archivo`, 700, uppercase, `tracking-wide text-xl sm:text-2xl` (`#1C1C1C` / `#000000`).
+- **Navigasi Header & Tab Katalog**: `Archivo`, 600/700, uppercase, `text-xs tracking-wider`.
+- **Judul Kartu Produk**: `Archivo`, 700, uppercase, `text-xs sm:text-sm tracking-wide text-[#000000]`.
+- **Body Regular**: `Plus Jakarta Sans`, 400/500, `text-sm text-[#1C1C1C] leading-relaxed` (14px).
+- **Harga, SKU & Nomor Resi**: `Plus Jakarta Sans`, `tabular-nums`, harga aktif `#525252` atau `#000000`, harga coret `line-through text-[#737373]`.
+- **Micro Label / Badge**: `Plus Jakarta Sans`, 600/700, `text-[11px] uppercase tracking-wider`.
 
-> **Kepatuhan Aturan antislop R-02**: Seluruh teks antarmuka dan salinan promosi dilarang menggunakan tanda pisah panjang (*em dash* / U+2014). Gunakan tanda titik dua (`:`), tanda koma (`,`), atau tanda kurung (`()`) sebagai pengganti pemisah klausa.
+> **Kepatuhan Aturan antislop R-02**: Seluruh teks antarmuka, salinan promosi, deskripsi produk, dan kebijakan toko dilarang keras menggunakan tanda pisah panjang (*em dash* / U+2014). Gunakan tanda titik dua (`:`), tanda koma (`,`), atau tanda kurung (`()`).
 
-### 3. Standar Sentuh Seluler & Ergonomi Interaksi (Mobile Ergonomics v2.1)
-- **Pencegahan Auto-Zoom iOS Safari**: Seluruh formulir input, textarea, dan select pada viewport layar kecil (< 640px) diwajibkan menggunakan `font-size: 16px !important; touch-action: manipulation;` guna mencegah lonjakan pembesaran otomatis browser mobile yang merusak layout editorial.
-- **Standar Touch Target Minimal 44x44px**: Seluruh tombol interaktif utama, tombol penutup modal, filter kategori, chip varian ukuran/warna, dan kontrol kuantitas keranjang belanja memenuhi standar ergonomi tap minimum 40px hingga 48px dengan umpan balik sentuh mikro (`active:scale-95`).
-- **Tab Bar Horizontal Admin Mobile**: Bilah menu konsol admin pada perangkat mobile bergeser dari tumpukan vertikal yang menghabiskan ruang menjadi deretan tab pill horizontal yang dapat digulir dengan mulus (`overflow-x-auto scrollbar-none`).
-- **Dynamic Lookbook Hero Imagery**: Foto utama lookbook hero beranda dikelola dinamis melalui antarmuka admin dengan rasio aspek editorial 3:4 dan transisi skala mikro pada interaksi hover.
-
-
-- **Target Sentuh Minimum 44x44px**: Seluruh elemen yang dapat diklik atau disentuh pada perangkat bergerak (tombol navigasi, chip ukuran baju, switcher bahasa/valas, tombol kuantitas keranjang, penutup modal) wajib memiliki luas tap area minimal 44x44 piksel (`min-h-[44px] min-w-[44px] flex items-center justify-center`).
-- **Geometri Sudut Tegas (Border Radius)**:
-  - Tombol dan Input: `rounded-sm` (2px) hingga `rounded` (4px).
-  - Kartu & Modal: `rounded-md` (6px).
-  - DILARANG menerapkan bentuk kapsul lonjong (`rounded-full`) pada tombol aksi utama. Bentuk lingkaran hanya diizinkan untuk lingkaran warna baju (color swatches).
+### 3. Geometri Sudut, Aksesibilitas & Ergonomi Mobile
+- **Radius Sudut Terkontrol**:
+  - **0px (`rounded-none`)**: Lencana persentase diskon (`-21%`) dan lencana `SOLD OUT` di sudut kanan atas foto kartu produk.
+  - **8px (`rounded-lg`)**: Kartu produk (`.shadow-card`), kontainer modal, kartu bundle, dan panel admin.
+  - **12px (`rounded-xl`)**: Seluruh tombol CTA primer (`Buy`, `Add to Cart`, `Buy It Now`, tombol simpan konversi) serta FAB pojok kiri bawah (`#quick-account-fab`).
+  - **Lingkaran (`rounded-full`)**: Khusus untuk titik swatch warna produk (*color swatch dots*), ikon media sosial di footer gelap, dan lencana angka kecil pada ikon wishlist/keranjang.
+- **Indikator Fokus Keyboard**: Wajib menerapkan `outline: 2px solid #000000; outline-offset: 2px;` pada `:focus-visible` untuk seluruh elemen interaktif.
+- **Target Sentuh Minimum 44x44px**: Tombol navigasi mobile (`Menu`), ikon header (Search, Wishlist, Cart, Account), Prev/Next carousel hero, tombol wishlist hati di kartu produk, chip ukuran `XS`-`5XL`, tombol `Buy`, stepper kuantitas, dan tombol penutup modal wajib memenuhi luas area sentuh minimal 44x44 piksel.
+- **Pencegahan Auto-Zoom iOS Safari**: Input, textarea, dan select pada viewport `< 640px` menggunakan `font-size: 16px !important; touch-action: manipulation;`.
 
 ---
 
-## BAGIAN C: KOMPONEN GLOBAL & FITUR EXPANSION v2.0
+## BAGIAN C: ARSITEKTUR KOMPONEN STOREFRONT & ADMIN v3.0
 
-### 1. Pengalih Bahasa & Mata Uang Ringkas (Language & Currency Switchers)
-- **Komponen Pengalih Bahasa (ID / EN)**:
-  - Sakelar 2 opsi ringkas berbasis tombol segmen (`id` / `en`).
-  - Mengubah seluruh label antarmuka secara instan melalui kamus terjemahan lokal (*client-side i18n dictionary*).
-  - Menyimpan preferensi ke `localStorage` browser.
-- **Komponen Pengalih Mata Uang (Currency Switcher)**:
-  - Menu pilihan ringkas untuk 8 mata uang dunia: `IDR` (Rp), `USD` ($), `EUR` (€), `SGD` (S$), `MYR` (RM), `JPY` (¥), `GBP` (£), `AUD` (A$).
-  - Mengonversi nominal harga produk dan total belanja secara dinamis sesuai nilai tukar pada konfigurasi sistem.
+### 1. Header Bertingkat & Overlay Global (`#main-header`)
+- **Conditional Slim Flash Sale Strip (`#top-announcement-bar`)**: Latar `#1C1C1C` teks `#FFFFFF`, menampilkan judul promo berjalan dan hitung mundur hanya saat ada kampanye aktif (`CampaignsAndBundles`), dan tersembunyi bersih saat tidak ada promo aktif.
+- **Desktop Sticky 2-Row White Header (`#FFFFFF`, hairline border `#E5E5E5`)**:
+  - *Baris 1*: Wordmark `ARYASTORE` (terhubung ke `BRAND_NAME`) di posisi tengah; deretan utilitas kanan berisi pemicu Locale Modal (`[ID · IDR ▾]`), ikon Pencarian (`#open-search-btn`), ikon Wishlist beserta lencana angka, ikon Tas Belanja beserta lencana angka, dan ikon Akun/Admin.
+  - *Baris 2*: Navigasi utama `Archivo` uppercase (`NEW ARRIVAL`, `BUNDLES & SET`, `COLLECTIONS ▾`, `DISCOUNT`, `SIZE GUIDE`, `TRACK ORDER`). Menu `COLLECTIONS ▾` membuka popover dropdown interaktif (hover, klik, serta keyboard accessible) berisi kategori (`Outerwear`, `Tops`, `Bottoms`, `Footwear`, `Accessories`) dan koleksi (`Best Seller`, `Limited Edition`).
+- **Mobile Header (`56px`) & `#mobile-nav-drawer`**: Tombol berlabel `Menu` dan wordmark di sisi kiri; ikon Search, Wishlist, Cart, dan Account di sisi kanan; `#mobile-nav-drawer` memuat akordeon `Collections` yang dapat dilipat serta kontrol pengalih bahasa/valas.
+- **Search Overlay (`#search-overlay`)**: Overlay layar penuh lebar dengan kotak input pencarian langsung, tag **Popular Search Terms** yang diturunkan dari kategori/badge katalog nyata, hasil pencarian produk instan, dan strip **Recently Viewed** persisten (`localStorage`).
+- **Locale Modal (`#locale-modal`)**: Memilih wilayah pengiriman (*Deliver Region*), bahasa (`ID` / `EN`), dan 8 mata uang (`IDR`, `USD`, `EUR`, `SGD`, `MYR`, `JPY`, `GBP`, `AUD`) dengan tombol `Save`.
 
-### 2. Laci Navigasi Seluler (Mobile Menu Drawer)
-- Menghadirkan laci navigasi samping (*slide-over drawer*) yang mulus dari sisi kiri layar pada perangkat ponsel.
-- Memuat navigasi kategori koleksi, switcher bahasa & valas, tautan pelacakan pesanan, serta tautan kanal media sosial dan marketplace eksternal.
+### 2. Full-Bleed Hero Campaign Carousel (`#hero-carousel-section`)
+- Dirender dinamis dari `HERO_SLIDES_JSON` (fallback ke `HERO_IMAGE_URL` dan `HERO_TITLE` jika JSON kosong).
+- Tinggi responsif tanpa jebakan `100vh`: `min-h-[340px] sm:min-h-[500px] lg:min-h-[600px]`.
+- Lapisan gradient scrim gelap di belakang teks putih agar rasio kontras tetap minimal 4.5:1 di atas foto apa pun.
+- Kontrol navigasi Prev/Next (`>= 44x44px`), indikator titik slide, jeda otomatis saat hover atau fokus keyboard, serta perutean aksi CTA (`tab:all`, `tab:discount`, `tab:bundles`, `category:...`, `modal:size-guide`).
 
-### 3. Estimator Tarif Ongkir Domestik & Internasional (Shipping Rate Estimator)
-- **Kartu Estimasi Cepat**: Menyediakan kalkulator tarif pengiriman sebelum checkout berdasarkan zona penerima dan total berat pesanan dalam gram.
-- **Bilah Progres Bebas Ongkir (Free Shipping Bar)**:
-  - Menampilkan progres belanja menuju batas gratis ongkir (contoh: batas Rp 500.000).
-  - Menampilkan pesan dinamis: "Tambahkan Rp XX.XXX lagi untuk mendapatkan Bebas Ongkir!".
+### 3. Tabbed Catalog, 3-State Filter Sidebar & Product Cards (`#katalog-section`)
+- **Tab Katalog & Sortir**: Tab `ALL PRODUCTS` | `DISCOUNT` | `BUNDLES` dengan garis bawah aktif `#000000`, bersanding dengan dropdown Sortir 8 opsi di sisi kanan (`featured`, `newest`, `oldest`, `popular`, `price_asc`, `price_desc`, `name_asc`, `name_desc`).
+- **Tata Letak Filter 3-Keadaan**:
+  - *Mobile (`< 640px`)*: Bilah terpadu `Filter | Sort` yang membuka `#mobile-filter-drawer`, grid katalog 2 kolom.
+  - *Tablet (`640px - 1023px`)*: Grid 3 kolom dengan tombol pembuka drawer filter.
+  - *Desktop (`>= 1024px`)*: Sidebar filter kiri `240px` berlatar `#F5F5F5` yang dapat dilipat (*collapsible*) bersanding dengan grid 3 atau 4 kolom.
+- **Panel Akordeon Filter**: Pencarian kata kunci, Tipe Produk (`All` / `Discount`), Ketersediaan (`All` / `In Stock`), Kategori, Rentang Harga Min/Maks + slider, dan pill ukuran (`XS`-`5XL`), dilengkapi tombol `Apply` dan `Reset`.
+- **Paginasi Progresif**: Menampilkan 12 item awal dengan tombol `View More` (`+12` item per klik).
+- **Anatomi Kartu Produk (`.shadow-card`, `rounded-lg`)**:
+  - Bingkai foto rasio `4/5` berlatar `#F5F5F5` dengan efek **second-image hover crossfade** (otomatis memilih foto berbeda kedua dari `color_images_json` atau `variants` jika tersedia).
+  - Sudut kanan atas: lencana diskon `%` tajam `0px` (`#1C1C1C`) bila `compare_at_price > base_price`, atau `SOLD OUT` (`#B91C1C`).
+  - Sudut kanan bawah bingkai foto: tombol Wishlist hati berarea sentuh `44x44px`.
+  - Di bawah foto: titik swatch warna interaktif (mengubah foto kartu secara langsung), judul produk ALL-CAPS `Archivo`, harga coret `compare_at_price` (`#737373`) + harga aktif (`#525252`), dan tombol outlined `Buy` (`rounded-xl`, `min-h-[44px]`) yang membuka `#quick-buy-modal`.
 
-### 4. Bilah Kanal Marketplace & Sosial (Marketplace & Social Link Strip)
-- Bilah minimalis pada footer dan menu drawer yang menampilkan tautan resmi ke toko Shopee, Tokopedia, dan TikTok Shop AryaStore.
-- Dilengkapi lencana ikon tajam untuk saluran Instagram, TikTok, Facebook, YouTube, dan Pinterest.
+### 4. Quick-Buy, PDP Terpadu, Added-to-Cart, Cart Drawer, FAB & Footer
+- **Quick-Buy Modal (`#quick-buy-modal`)**: Header produk dapat diklik untuk membuka PDP penuh, swatch warna dengan ganti foto langsung, pill ukuran `XS`-`5XL`, stepper kuantitas berbasis stok riil, dan tombol `#5E5D5D` `Add to Cart`.
+- **Product Detail Modal (`#product-detail-modal`)**: Penampil utama rasio 4:5 + deretan thumbnail warna (swipe & titik di mobile), lencana `In Stock` (`#E5E5E5`/`#1C1C1C`) atau `Out of Stock`, judul ALL-CAPS, harga coret + harga aktif + tombol Wishlist, pemilih warna & ukuran + tautan `Size Guide`, stepper kuantitas terkunci stok, dua tombol bertumpuk `Add to Cart` (outlined) dan `Buy It Now` (solid `#5E5D5D`, langsung menambah item & membuka laci keranjang pada form checkout), deskripsi dwibahasa, **Delivery Estimator Box** tersemat (terhubung ke Hybrid Shipping + `weight_gram`), tautan Marketplace resmi, karusel **You Might Also Like**, dan strip **Recently Viewed**.
+- **Added-to-Cart Confirmation Modal (`#added-to-cart-modal`)**: Muncul saat `Add to Cart` ditekan; menampilkan pratinjau item, penghematan harga, jumlah total tas, serta tombol `View Cart` (outlined) dan `Buy It Now` (solid `#5E5D5D`).
+- **Monochrome Cart Drawer (`#cart-drawer`)**: Lencana hemat garis putus-putus, tombol `Move to wishlist`, `Remove`, stepper pill kuantitas, strip kepercayaan, bilah total menempel `#F5F5F5` dengan rincian penghematan, mempertahankan 100% Bilah Progres Bebas Ongkir, Kupon Promo, Ekspedisi Hibrida (RajaOngkir/Biteship/Matrix), Form Pelanggan, Catatan Pesanan, dan Checkout Invoice WhatsApp.
+- **Quick Account FAB (`#quick-account-fab`)**: Tombol mengambang `44x44px` di pojok kiri bawah (`#1C1C1C`, `rounded-xl`) untuk membuka `#order-tracker-modal` (dilengkapi akses cepat ke Ajukan Retur dan Konsol Admin).
+- **4-Column Dark Footer (`#1C1C1C`)**:
+  - *Kolom 1*: Wordmark `ARYASTORE`, deskripsi atelier (`FOOTER_ABOUT_TEXT`), dan alamat studio (`ATELIER_ADDRESS`).
+  - *Kolom 2*: Tautan `Terms & Conditions` (`terms`, `privacy`, `shipping`, `refund`) yang membuka `#policy-modal` berisi kebijakan dwibahasa dinamis.
+  - *Kolom 3*: Lencana metode pembayaran monokrom dan tautan Marketplace resmi.
+  - *Kolom 4*: Ikon media sosial bulat putih, kartu QR Website dengan unduh PNG, tombol `Cookie Settings`, serta hak cipta `&copy; 2026 sigitadi.id`.
+- **Dual QR + Code128 Hangtag (`@media print`)**: Dipertahankan utuh ukuran `50mm x 90mm` untuk manajemen stok gudang.
 
-### 5. Kartu Hangtag Busana Ganda (Dual QR + Code128 Barcode Hangtag)
-Fitur cetak label pakaian fisik untuk manajemen gudang dan identitas produk:
-- **Layout Hangtag Standar Industri**: Rasio proporsional 50mm x 90mm dengan border hairline presisi.
-- **Informasi Produk Lengkap**: Nama brand AryaStore, kode SKU varian, nama artikel busana, ukuran (`XS` s.d. `5XL`), warna pakaian, dan harga resmi.
-- **Elemen Identifikasi Ganda**:
-  - **Kode QR Interaktif**: Menghubungkan pembeli langsung ke halaman detail produk di website toko.
-  - **Barcode Code128**: Menampilkan representasi visual barcode SKU untuk pemindaian instan oleh pemindai optik (*optical scanner*) di gudang.
-- **Aturan Cetak (@media print rules)**:
-  ```css
-  @media print {
-    body * {
-      visibility: hidden;
-    }
-    #hangtag-print-area, #hangtag-print-area * {
-      visibility: visible;
-    }
-    #hangtag-print-area {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 50mm;
-      height: 90mm;
-      padding: 4mm;
-      page-break-inside: avoid;
-      background: #FFFFFF !important;
-      color: #000000 !important;
-      border: 1px dashed #78716C;
-    }
-    .no-print {
-      display: none !important;
-    }
-  }
-  ```
-
-### 6. Banner Persetujuan Cookie Minimalis (Cookie Consent Banner)
-- Banner ramping non-intrusif di bagian bawah layar (*bottom strip*) dengan latar belakang `#1C1917` dan teks kontras `#FAFAF9`.
-- Menyampaikan pesan privasi ringkas dan tombol persetujuan tegas `Setuju` serta tautan kebijakan privasi.
-- Menyimpan status persetujuan di `localStorage` agar tidak muncul berulang kali.
+### 5. Konsol Admin RBAC 11-Tab Terpadu (Monochrome Gallery)
+Seluruh `#admin-view` dan 5 jendela modal admin (`#admin-product-modal`, `#admin-variant-modal`, `#admin-bundle-modal`, `#admin-shipping-modal`, `#hangtag-modal`) diselaraskan dengan token `#FFFFFF`, `#F5F5F5`, `#1C1C1C`, `#E5E5E5`, `Archivo`, dan `Plus Jakarta Sans`:
+- Mempertahankan penuh selektor dropdown mobile (`#mobile-admin-tab-select`), navigasi vertikal desktop, grafik KPI SVG RBAC, pemilih tanggal terstruktur `dd:mm:yyyy`, manajemen resi, ekspor CSV feed katalog, dan diagnostik piksel.
+- **Tab 2 (`#admin-product-modal`)**: Menambahkan input `Harga Coret / Asli (IDR)` (`#prod-form-compare-price`) dengan pratinjau `%` diskon langsung, kolom persentase diskon pada tabel produk admin, dan pembaruan instan ke etalase.
+- **Tab 8 (`#admin-panel-content`)**: Menambahkan **Hero Campaign Carousel Manager (`HERO_SLIDES_JSON`)** untuk menambah, menghapus, mengubah urutan, mengaktifkan/menonaktifkan slide, mengisi teks ID/EN dan `cta_action`, serta mengunggah gambar per slide ke Google Drive.
 
 ---
 
-## BAGIAN D: CHECKLIST KEPATUHAN DELIVERY GATE (ANTISLOP AUDIT v2.0)
-
-Sebelum menyerahkan berkas antarmuka ke tahap akhir, lakukan audit terhadap 4 blok standar antislop:
+## BAGIAN D: CHECKLIST KEPATUHAN DELIVERY GATE (ANTISLOP AUDIT v3.0)
 
 - [x] **Blok 1 (Eliminasi AI Slop Klise)**:
-  - Bebas dari tanda pisah panjang (*em dash* / U+2014).
-  - Bebas dari testimoni palsu atau foto profil buatan.
-  - Bebas dari tombol kapsul lonjong (*pill-shaped buttons*) pada aksi utama.
-  - Bebas dari gradasi ungu-ke-biru neon (*generic blue-purple gradient*).
+  - Bebas 100% dari tanda pisah panjang (*em dash* / U+2014) di seluruh teks antarmuka, deskripsi produk, kebijakan, dan dokumentasi.
+  - Bebas dari testimoni palsu, statistik buatan, tombol mati, atau placeholder `// TODO`.
+  - Bebas dari gradasi neon biru-ungu atau dekorasi emoji berlebihan pada tombol.
 - [x] **Blok 2 (Uji Tujuan Visual / Purpose-Gated Styles)**:
-  - Setiap warna aksen (#C2410C) memiliki alasan konversi yang jelas.
-  - Setiap garis pembatas memperjelas pemisahan hierarki informasi.
+  - Warna `#5E5D5D` hanya untuk tombol aksi konversi utama (`Buy It Now`, `Add to Cart` Quick-Buy, aksi primer), `#B91C1C` hanya untuk `SOLD OUT` atau bahaya, `#1C1C1C` hanya untuk struktur kontras tinggi dan lencana diskon tajam `0px`.
+  - Lapisan scrim gelap pada carousel hero menjaga keterbacaan teks putih minimal 4.5:1 di segala foto.
 - [x] **Blok 3 (Kesesuaian Dial)**:
-  - ENERGY 2: Ketenangan visual terjaga, estetika editorial majalah busana berkelas.
-  - RHYTHM 2: Harmoni jarak 8px konsisten di seluruh seksi antarmuka.
-  - MOTION 2: Animasi interaktif aktif namun terukur proporsional: hover card lift (-3px), smooth image zoom (105%), quick view overlay, badge pop bounce, smooth scroll reveal via IntersectionObserver (14px slide-up), modal scale enter, drawer slide-in, dan feedback taktil tombol active scale-95. Bebas dari loop tanpa henti atau animasi template bertumpuk.
+  - **ENERGY 2**: Estetika galeri monokrom yang tegas, tenang, dan berpusat pada fotografi produk.
+  - **RHYTHM 2**: Spasi kelipatan 8px teratur pada sidebar filter, grid katalog, kartu bundle, dan tabel admin.
+  - **MOTION 2**: Hover lift `-3px`, second-image hover crossfade, zoom `105%`, scroll reveal via `IntersectionObserver`, pop lencana keranjang/wishlist, slide drawer, serta patuh pada `prefers-reduced-motion`.
 - [x] **Blok 4 (Standar Keahlian Kriya / Craftsmanship Locks)**:
-  - Seluruh tombol memiliki keadaan loading spinner dan pencegah klik ganda.
-  - Target sentuh seluler berukuran minimal 44x44px.
-  - Teks nomor invoice dan SKU tidak pernah terpotong elipsis.
-  - Kontras teks kecil 11px-12px memenuhi standar minimum rasio 4.5:1 (Stone-600 #57534E memiliki rasio 6.8:1).
+  - Seluruh kombinasi warna lolos audit WCAG AA (minimal 4.5:1 teks normal, termasuk `#737373` pada `#FFFFFF` sebesar 4.74:1 dan `#525252` pada `#FFFFFF` sebesar 7.81:1).
+  - Global `MODAL_ESC_REGISTRY` LIFO mencakup seluruh 21 modal dan drawer dengan `document.activeElement.blur()`.
+  - Target sentuh mobile minimal 44x44px dan input mobile `16px` bebas auto-zoom iOS Safari.
+  - Nomor invoice, SKU, dan resi menggunakan `tabular-nums` tanpa terpotong elipsis.

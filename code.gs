@@ -39,7 +39,8 @@ var COL_PRODUCTS = {
   DESCRIPTION_EN: 9,
   WEIGHT_GRAM: 10,
   MARKETPLACE_LINKS_JSON: 11,
-  COLOR_IMAGES_JSON: 12
+  COLOR_IMAGES_JSON: 12,
+  COMPARE_AT_PRICE: 13
 };
 
 var COL_VARIANTS = {
@@ -151,7 +152,7 @@ var SHEET_NAMES = {
 
 var SCHEMA_DEFINITIONS = {
   Products: {
-    headers: ['id', 'name', 'category', 'base_price', 'badge', 'description', 'image_url', 'created_at', 'name_en', 'description_en', 'weight_gram', 'marketplace_links_json', 'color_images_json'],
+    headers: ['id', 'name', 'category', 'base_price', 'badge', 'description', 'image_url', 'created_at', 'name_en', 'description_en', 'weight_gram', 'marketplace_links_json', 'color_images_json', 'compare_at_price'],
     colMap: COL_PRODUCTS
   },
   ProductVariants: {
@@ -376,6 +377,7 @@ function getPublicConfig() {
       'HERO_DESC',
       'HERO_DESC_EN',
       'HERO_IMAGE_URL',
+      'HERO_SLIDES_JSON',
       'HERO_CAPTION_TITLE',
       'HERO_CAPTION_TITLE_EN',
       'HERO_CAPTION_DESC',
@@ -442,7 +444,10 @@ function getProducts(filters) {
     filters = filters || {};
     var search = (filters.search || '').trim().toLowerCase();
     var category = filters.category || 'All';
+    var minPrice = filters.minPrice ? parseFloat(filters.minPrice) : 0;
     var maxPrice = filters.maxPrice ? parseFloat(filters.maxPrice) : 0;
+    var onlyDiscount = filters.onlyDiscount === true || filters.onlyDiscount === 'true';
+    var inStockOnly = filters.inStockOnly === true || filters.inStockOnly === 'true';
     var size = filters.size || 'All';
     var badge = filters.badge || 'All';
     var sortBy = filters.sortBy || 'newest';
@@ -480,6 +485,8 @@ function getProducts(filters) {
       var prodName = row[COL_PRODUCTS.NAME];
       var prodCat = row[COL_PRODUCTS.CATEGORY];
       var basePrice = parseFloat(row[COL_PRODUCTS.BASE_PRICE]) || 0;
+      var compareAtPrice = row.length > COL_PRODUCTS.COMPARE_AT_PRICE ? (parseFloat(row[COL_PRODUCTS.COMPARE_AT_PRICE]) || 0) : 0;
+      var discountPercent = (compareAtPrice > basePrice) ? Math.round(((compareAtPrice - basePrice) / compareAtPrice) * 100) : 0;
       var prodBadge = row[COL_PRODUCTS.BADGE];
       var prodDesc = row[COL_PRODUCTS.DESCRIPTION];
       var prodImage = row[COL_PRODUCTS.IMAGE_URL];
@@ -525,7 +532,19 @@ function getProducts(filters) {
         continue;
       }
 
+      if (minPrice > 0 && basePrice < minPrice) {
+        continue;
+      }
+
       if (maxPrice > 0 && basePrice > maxPrice) {
+        continue;
+      }
+
+      if (onlyDiscount && !(compareAtPrice > basePrice)) {
+        continue;
+      }
+
+      if (inStockOnly && totalStock <= 0) {
         continue;
       }
 
@@ -557,6 +576,8 @@ function getProducts(filters) {
         name_en: prodNameEn,
         category: prodCat,
         base_price: basePrice,
+        compare_at_price: compareAtPrice,
+        discount_percent: discountPercent,
         badge: prodBadge,
         description: prodDesc,
         description_en: prodDescEn,
@@ -574,10 +595,63 @@ function getProducts(filters) {
       });
     }
 
+    var salesByProduct = {};
+    if (sortBy === 'popular') {
+      var orderRows = getSheetDisplayRows(SHEET_NAMES.ORDERS);
+      for (var o = 0; o < orderRows.length; o++) {
+        if (orderRows[o][COL_ORDERS.STATUS] === 'Dibatalkan') continue;
+        try {
+          var orderItems = JSON.parse(orderRows[o][COL_ORDERS.ITEMS_JSON] || '[]');
+          for (var oi = 0; oi < orderItems.length; oi++) {
+            var itemPid = orderItems[oi].product_id;
+            var itemQty = parseInt(orderItems[oi].quantity, 10) || 1;
+            if (itemPid) {
+              salesByProduct[itemPid] = (salesByProduct[itemPid] || 0) + itemQty;
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
     if (sortBy === 'price_asc') {
       filtered.sort(function(a, b) { return a.base_price - b.base_price; });
     } else if (sortBy === 'price_desc') {
       filtered.sort(function(a, b) { return b.base_price - a.base_price; });
+    } else if (sortBy === 'name_asc') {
+      filtered.sort(function(a, b) { return String(a.name || '').localeCompare(String(b.name || '')); });
+    } else if (sortBy === 'name_desc') {
+      filtered.sort(function(a, b) { return String(b.name || '').localeCompare(String(a.name || '')); });
+    } else if (sortBy === 'oldest') {
+      filtered.sort(function(a, b) {
+        if (a.created_at && b.created_at) {
+          return a.created_at.localeCompare(b.created_at);
+        }
+        return a.id.localeCompare(b.id);
+      });
+    } else if (sortBy === 'popular') {
+      filtered.sort(function(a, b) {
+        var diff = (salesByProduct[b.id] || 0) - (salesByProduct[a.id] || 0);
+        if (diff !== 0) return diff;
+        var badgeScore = function(badgeVal) {
+          return badgeVal === 'Best Seller' ? 3 : (badgeVal === 'Limited Edition' ? 2 : (badgeVal === 'New Arrival' ? 1 : 0));
+        };
+        var bDiff = badgeScore(b.badge) - badgeScore(a.badge);
+        if (bDiff !== 0) return bDiff;
+        if (b.created_at && a.created_at) return b.created_at.localeCompare(a.created_at);
+        return b.id.localeCompare(a.id);
+      });
+    } else if (sortBy === 'featured') {
+      var featuredScore = function(item) {
+        var badgeScore = item.badge === 'Best Seller' ? 3 : (item.badge === 'Limited Edition' ? 2 : (item.badge === 'New Arrival' ? 1 : 0));
+        var discountBonus = item.discount_percent > 0 ? 1 : 0;
+        return badgeScore * 2 + discountBonus;
+      };
+      filtered.sort(function(a, b) {
+        var scoreDiff = featuredScore(b) - featuredScore(a);
+        if (scoreDiff !== 0) return scoreDiff;
+        if (b.created_at && a.created_at) return b.created_at.localeCompare(a.created_at);
+        return b.id.localeCompare(a.id);
+      });
     } else {
       filtered.sort(function(a, b) {
         if (b.created_at && a.created_at) {
@@ -639,12 +713,18 @@ function getProductDetail(productId) {
           if (rawCi) ci = JSON.parse(rawCi);
         } catch (e) { ci = {}; }
 
+        var basePriceDetail = parseFloat(row[COL_PRODUCTS.BASE_PRICE]) || 0;
+        var compareAtPriceDetail = row.length > COL_PRODUCTS.COMPARE_AT_PRICE ? (parseFloat(row[COL_PRODUCTS.COMPARE_AT_PRICE]) || 0) : 0;
+        var discountPercentDetail = (compareAtPriceDetail > basePriceDetail) ? Math.round(((compareAtPriceDetail - basePriceDetail) / compareAtPriceDetail) * 100) : 0;
+
         product = {
           id: row[COL_PRODUCTS.ID],
           name: row[COL_PRODUCTS.NAME],
           name_en: row[COL_PRODUCTS.NAME_EN] || row[COL_PRODUCTS.NAME],
           category: row[COL_PRODUCTS.CATEGORY],
-          base_price: parseFloat(row[COL_PRODUCTS.BASE_PRICE]) || 0,
+          base_price: basePriceDetail,
+          compare_at_price: compareAtPriceDetail,
+          discount_percent: discountPercentDetail,
           badge: row[COL_PRODUCTS.BADGE],
           description: row[COL_PRODUCTS.DESCRIPTION],
           description_en: row[COL_PRODUCTS.DESCRIPTION_EN] || row[COL_PRODUCTS.DESCRIPTION],
@@ -2687,7 +2767,7 @@ function updateOrderShipping(invoiceNo, shippingPayload, role) {
 }
 
 /**
- * Creates a new fashion catalog product (full 13 columns v2.0 including color_images_json).
+ * Creates a new fashion catalog product (full 14 columns including color_images_json and compare_at_price).
  */
 function addProduct(productData, role) {
   try {
@@ -2730,7 +2810,8 @@ function addProduct(productData, role) {
       productData.description_en || productData.description || '',
       parseInt(productData.weight_gram, 10) || 300,
       mpJson,
-      colorImagesJson
+      colorImagesJson,
+      parseFloat(productData.compare_at_price) || 0
     ]);
 
     SpreadsheetApp.flush();
@@ -2804,6 +2885,9 @@ function updateProduct(productData, role) {
         ? JSON.stringify(productData.color_images)
         : (productData.color_images_json || '{}');
       sheet.getRange(targetRowIdx, COL_PRODUCTS.COLOR_IMAGES_JSON + 1).setValue(ciJson);
+    }
+    if (productData.compare_at_price !== undefined) {
+      sheet.getRange(targetRowIdx, COL_PRODUCTS.COMPARE_AT_PRICE + 1).setValue(parseFloat(productData.compare_at_price) || 0);
     }
 
     SpreadsheetApp.flush();
@@ -3913,6 +3997,7 @@ function updateStorefrontContent(contentSettings, role) {
       'HERO_TITLE', 'HERO_TITLE_EN',
       'HERO_DESC', 'HERO_DESC_EN',
       'HERO_IMAGE_URL',
+      'HERO_SLIDES_JSON',
       'HERO_CAPTION_TITLE', 'HERO_CAPTION_TITLE_EN',
       'HERO_CAPTION_DESC', 'HERO_CAPTION_DESC_EN',
       'HERO_CTA_EXPLORE', 'HERO_CTA_EXPLORE_EN',
@@ -3974,10 +4059,10 @@ function updateStorefrontContent(contentSettings, role) {
 }
 
 /**
- * Uploads a custom Lookbook Hero image to Google Drive and updates HERO_IMAGE_URL in Settings.
+ * Uploads a custom Lookbook Hero image to Google Drive and optionally updates HERO_IMAGE_URL in Settings.
  * Accessible to Super Admin and Store Manager.
  */
-function uploadHeroImage(base64Data, mimeType, fileName, role) {
+function uploadHeroImage(base64Data, mimeType, fileName, role, skipOverwriteMain) {
   try {
     if (!verifyRoleAuthorization(role, ['Super Admin', 'Store Manager'])) {
       return { success: false, message: 'Otorisasi ditolak. Pengunggahan foto lookbook hero hanya untuk Admin/Store Manager.' };
@@ -4029,36 +4114,40 @@ function uploadHeroImage(base64Data, mimeType, fileName, role) {
       directThumbUrl = directImageUrl;
     }
 
-    // Update Settings sheet directly with the new HERO_IMAGE_URL
-    var ss = getSpreadsheet();
-    if (ss) {
-      var settingsSheet = ss.getSheetByName(SHEET_NAMES.SETTINGS);
-      if (settingsSheet) {
-        var lastRow = settingsSheet.getLastRow();
-        var keys = settingsSheet.getRange(1, 1, lastRow, 1).getValues();
-        var found = false;
-        for (var r = 0; r < keys.length; r++) {
-          if (String(keys[r][0]).trim().toUpperCase() === 'HERO_IMAGE_URL') {
-            settingsSheet.getRange(r + 1, 2).setValue(directImageUrl);
-            found = true;
-            break;
+    if (skipOverwriteMain !== true) {
+      var ss = getSpreadsheet();
+      if (ss) {
+        var settingsSheet = ss.getSheetByName(SHEET_NAMES.SETTINGS);
+        if (settingsSheet) {
+          var lastRow = settingsSheet.getLastRow();
+          var keys = settingsSheet.getRange(1, 1, lastRow, 1).getValues();
+          var found = false;
+          for (var r = 0; r < keys.length; r++) {
+            if (String(keys[r][0]).trim().toUpperCase() === 'HERO_IMAGE_URL') {
+              settingsSheet.getRange(r + 1, 2).setValue(directImageUrl);
+              found = true;
+              break;
+            }
           }
+          if (!found) {
+            settingsSheet.appendRow(['HERO_IMAGE_URL', directImageUrl, 'URL foto utama Hero Lookbook']);
+          }
+          SpreadsheetApp.flush();
         }
-        if (!found) {
-          settingsSheet.appendRow(['HERO_IMAGE_URL', directImageUrl, 'URL foto utama Hero Lookbook']);
-        }
-        SpreadsheetApp.flush();
       }
+      logAudit(role, 'CMS', 'Foto Lookbook Hero diperbarui di Google Drive: ' + fileName + ' (ID: ' + fileId + ')');
+    } else {
+      logAudit(role, 'CMS', 'Foto slide campaign hero diunggah ke Google Drive: ' + fileName + ' (ID: ' + fileId + ')');
     }
-
-    logAudit(role, 'CMS', 'Foto Lookbook Hero diperbarui di Google Drive: ' + fileName + ' (ID: ' + fileId + ')');
 
     return {
       success: true,
       fileId: fileId,
       imageUrl: directImageUrl,
       thumbnailUrl: directThumbUrl,
-      message: 'Foto Lookbook Hero berhasil diunggah ke Google Drive dan konfigurasi diperbarui.'
+      message: skipOverwriteMain === true
+        ? 'Foto slide campaign hero berhasil diunggah ke Google Drive.'
+        : 'Foto Lookbook Hero berhasil diunggah ke Google Drive dan konfigurasi diperbarui.'
     };
   } catch (err) {
     return {
@@ -4214,7 +4303,49 @@ function seedDatabase() {
       { key: 'RAJAONGKIR_COURIERS_INTL', value: 'pos:jne:tiki', description: 'Daftar kode kurir internasional RajaOngkir Komerce' },
       { key: 'BITESHIP_API_KEY', value: '', description: 'Kunci API Biteship v1 (RAHASIA)' },
       { key: 'BITESHIP_ORIGIN_POSTAL_CODE', value: '12190', description: 'Kode Pos Asal Toko untuk Biteship (default Jakarta Selatan 12190)' },
-      { key: 'BITESHIP_COURIERS', value: 'jne,jnt,sicepat,paxel,anteraja,pos,dhl,tlx,rayspeed', description: 'Daftar kode kurir Biteship' }
+      { key: 'BITESHIP_COURIERS', value: 'jne,jnt,sicepat,paxel,anteraja,pos,dhl,tlx,rayspeed', description: 'Daftar kode kurir Biteship' },
+      {
+        key: 'HERO_SLIDES_JSON',
+        value: JSON.stringify([
+          {
+            id: 'SLIDE-001',
+            title: 'SILUET MONOKROM ATELIER 2026',
+            title_en: 'ATELIER MONOCHROME ARCHIVE 2026',
+            subtitle: 'Koleksi busana kontemporer berpotongan presisi dengan material serat alami pilihan.',
+            subtitle_en: 'Precision-tailored contemporary apparel crafted from curated natural fibres.',
+            cta_label: 'Jelajahi Katalog',
+            cta_label_en: 'Explore Catalog',
+            cta_action: 'tab:all',
+            image_url: 'https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=1400&q=80',
+            is_active: true
+          },
+          {
+            id: 'SLIDE-002',
+            title: 'KURASI PENAWARAN MUSIMAN',
+            title_en: 'SEASONAL ARCHIVE REDUCTIONS',
+            subtitle: 'Potongan harga khusus untuk artikel pilihan Outerwear, Tops, Bottoms, dan Footwear.',
+            subtitle_en: 'Selected price reductions across signature Outerwear, Tops, Bottoms, and Footwear.',
+            cta_label: 'Lihat Penawaran',
+            cta_label_en: 'Shop Discount',
+            cta_action: 'tab:discount',
+            image_url: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=80',
+            is_active: true
+          },
+          {
+            id: 'SLIDE-003',
+            title: 'SET PADANAN BUNDLE TERKURASI',
+            title_en: 'CURATED OUTFIT BUNDLES',
+            subtitle: 'Kombinasi setelan siap pakai dengan harga paket lebih hemat dan pengiriman ke seluruh dunia.',
+            subtitle_en: 'Ready-to-wear monochrome pairings with bundled savings and worldwide dispatch.',
+            cta_label: 'Lihat Set Bundle',
+            cta_label_en: 'View Bundles',
+            cta_action: 'tab:bundles',
+            image_url: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1400&q=80',
+            is_active: true
+          }
+        ]),
+        description: 'Daftar slide carousel editorial hero beranda dalam format JSON array'
+      }
     ];
 
     for (var s = 0; s < defaultSettings.length; s++) {
@@ -4241,6 +4372,7 @@ function seedDatabase() {
     "name_en": "Atelier Structured Wool Coat",
     "category": "Outerwear",
     "base_price": 1250000,
+    "compare_at_price": 1590000,
     "badge": "Best Seller",
     "description": "Mantel wol potongan terstruktur dengan kerah takik lebar, ikat pinggang senada, dan lapisan furing satin halus untuk kenyamanan maksimal.",
     "description_en": "Structured wool-blend coat tailored with wide notch lapels, a matching waist tie belt, and smooth satin lining for elevated layering.",
@@ -4310,6 +4442,7 @@ function seedDatabase() {
     "name_en": "Minimalist Relaxed Linen Shirt",
     "category": "Tops",
     "base_price": 420000,
+    "compare_at_price": 0,
     "badge": "New Arrival",
     "description": "Kemeja lengan panjang dari serat linen alami yang sejuk dan bernapas. Dirancang berpotongan santai dengan kancing mutiara minimalis untuk iklim tropis.",
     "description_en": "Long-sleeve button-down crafted from breathable pure flax linen. Cut in a relaxed silhouette with understated pearl buttons suited for warm climates.",
@@ -4370,6 +4503,7 @@ function seedDatabase() {
     "name_en": "Pleated Wide-Leg Trousers",
     "category": "Bottoms",
     "base_price": 580000,
+    "compare_at_price": 740000,
     "badge": "Best Seller",
     "description": "Celana panjang berlipit ganda dengan pinggang tinggi dan potongan wide-leg yang jatuh rapi. Menggunakan bahan katun-viscose bertekstur lembut.",
     "description_en": "High-waisted trousers with tailored front pleats and a fluid wide-leg drape. Woven from a soft cotton-viscose blend for clean daily movement.",
@@ -4427,6 +4561,7 @@ function seedDatabase() {
     "name_en": "Minimalist Leather Heritage Boots",
     "category": "Footwear",
     "base_price": 1150000,
+    "compare_at_price": 0,
     "badge": "Limited Edition",
     "description": "Sepatu bot semata kaki dari kulit sapi asli full-grain dengan detail cap-toe klasik, lubang tali logam tahan karat, dan sol karet anti-selip.",
     "description_en": "Ankle-high service boots handcrafted from full-grain leather featuring classic cap-toe stitching, brushed metal eyelets, and a durable rubber outsole.",
@@ -4484,6 +4619,7 @@ function seedDatabase() {
     "name_en": "Heavyweight Cotton Oversized Tee",
     "category": "Tops",
     "base_price": 240000,
+    "compare_at_price": 320000,
     "badge": "Best Seller",
     "description": "Kaos potongan oversized berbahan 100% katun combed 240 GSM dengan kerah rib tebal anti-melar. Jatuh rapi di tubuh dan nyaman dikenakan sepanjang hari.",
     "description_en": "Oversized crewneck tee knit from 240 GSM combed cotton with a dense ribbed neckline. Holds a clean architectural drape wash after wash.",
@@ -4553,6 +4689,7 @@ function seedDatabase() {
     "name_en": "Tailored Single-Breasted Blazer",
     "category": "Outerwear",
     "base_price": 980000,
+    "compare_at_price": 1250000,
     "badge": "New Arrival",
     "description": "Blazer formal dan smart-casual berpotongan presisi dengan bahu berstruktur, kerah takik bersih, serta furing bernapas untuk kenyamanan kerja maupun acara malam.",
     "description_en": "Precision-cut single-breasted blazer with structured shoulders, crisp notch lapels, and breathable lining built for modern office and evening wear.",
@@ -4610,6 +4747,7 @@ function seedDatabase() {
     "name_en": "Raw Selvedge Straight Cut Jeans",
     "category": "Bottoms",
     "base_price": 650000,
+    "compare_at_price": 0,
     "badge": "Limited Edition",
     "description": "Celana denim tenun selvedge 14 oz dengan jahitan kontras kokoh dan potongan lurus klasik yang membentuk karakter warna alami seiring pemakaian.",
     "description_en": "14 oz selvedge denim crafted in a timeless straight-leg cut with durable contrast stitching designed to develop personal patina over time.",
@@ -4658,6 +4796,7 @@ function seedDatabase() {
     "name_en": "Canvas Atelier Weekender Tote",
     "category": "Accessories",
     "base_price": 350000,
+    "compare_at_price": 450000,
     "badge": "Best Seller",
     "description": "Tas tote berstruktur kokoh dari kanvas katun tebal 16 oz dengan tali bahu anyaman lebar dan ruang luas untuk laptop 14 inci serta perlengkapan harian.",
     "description_en": "Structured everyday tote sewn from heavyweight 16 oz cotton canvas with wide webbing handles and ample room for a 14-inch laptop and essentials.",
@@ -4706,6 +4845,7 @@ function seedDatabase() {
     "name_en": "Merino Wool Ribbed Beanie",
     "category": "Accessories",
     "base_price": 180000,
+    "compare_at_price": 0,
     "badge": "None",
     "description": "Topi kupluk rajut rib dari campuran wol merino halus yang hangat tanpa rasa gatal. Lipatan ganda elastis menyesuaikan bentuk kepala secara nyaman.",
     "description_en": "Rib-knit cuffed beanie spun from soft merino wool blend for itch-free warmth. Flexible double-fold construction adapts comfortably to any fit.",
@@ -4754,6 +4894,7 @@ function seedDatabase() {
     "name_en": "Atelier Terracotta Bomber Jacket",
     "category": "Outerwear",
     "base_price": 720000,
+    "compare_at_price": 920000,
     "badge": "New Arrival",
     "description": "Jaket bomber minimalis berwarna terracotta hangat berbahan twill nilon matte tahan angin, dilengkapi saku ritsleting lengan dan rib elastis rapi.",
     "description_en": "Minimalist zip-up bomber jacket in signature warm terracotta matte nylon twill, finished with a utility sleeve pocket and structured ribbed trims.",
@@ -4814,6 +4955,7 @@ function seedDatabase() {
     "name_en": "Studio Sherpa Collar Denim Jacket",
     "category": "Outerwear",
     "base_price": 790000,
+    "compare_at_price": 0,
     "badge": "Limited Edition",
     "description": "Jaket trucker denim katun tebal dengan aksen kerah sherpa krem lembut, saku dada berkancing logam, dan pencucian indigo muda bergaya kasual terkurasi.",
     "description_en": "Heavyweight cotton trucker denim jacket accented with a soft cream sherpa collar, chest flap pockets, and a clean light-indigo studio wash.",
@@ -4871,6 +5013,7 @@ function seedDatabase() {
     "name_en": "Merino Ribbed Turtleneck Sweater",
     "category": "Tops",
     "base_price": 640000,
+    "compare_at_price": 0,
     "badge": "Best Seller",
     "description": "Sweater kerah tinggi (turtleneck) rajut rib rapat berbahan wol merino lembut. Memberikan kehangatan seimbang dan profil ramping untuk layering di bawah blazer atau mantel.",
     "description_en": "Fine-ribbed turtleneck sweater knitted from soft merino wool. Delivers balanced warmth and a clean silhouette made for layering under coats or blazers.",
@@ -4928,6 +5071,7 @@ function seedDatabase() {
     "name_en": "Atelier Cotton Crewneck Pullover",
     "category": "Tops",
     "base_price": 480000,
+    "compare_at_price": 0,
     "badge": "None",
     "description": "Sweatshirt crewneck polos berbahan katun French terry 340 GSM dengan jahitan bahu santai serta rib elastis pada kerah, manset, dan pinggang.",
     "description_en": "Clean unbranded crewneck pullover cut from 340 GSM cotton French terry, featuring relaxed shoulders and structured ribbed cuffs and hem.",
@@ -4985,6 +5129,7 @@ function seedDatabase() {
     "name_en": "Minimalist 5-Pocket Twill Pants",
     "category": "Bottoms",
     "base_price": 490000,
+    "compare_at_price": 620000,
     "badge": "New Arrival",
     "description": "Celana panjang 5-pocket berbahan katun twill tenun padat dengan paku keling tembaga halus dan potongan lurus ramping untuk gaya smart-casual.",
     "description_en": "Five-pocket straight pants tailored from dense cotton twill with understated copper rivets for a versatile smart-casual staple.",
@@ -5042,6 +5187,7 @@ function seedDatabase() {
     "name_en": "Relaxed Utility Tapered Trousers",
     "category": "Bottoms",
     "base_price": 440000,
+    "compare_at_price": 0,
     "badge": "None",
     "description": "Celana potongan tapered dengan pinggang dan pergelangan elastis, dilengkapi saku tempel depan bergaya utility dari kain katun-linen ringan yang nyaman.",
     "description_en": "Tapered relaxed trousers with an elasticized waistband, ankle cuffs, and front flap utility pockets sewn in lightweight cotton-linen.",
@@ -5099,6 +5245,7 @@ function seedDatabase() {
     "name_en": "Full-Grain Leather Derby Shoes",
     "category": "Footwear",
     "base_price": 950000,
+    "compare_at_price": 0,
     "badge": "Best Seller",
     "description": "Sepatu derby kulit sapi full-grain berwarna cokelat cognac dengan panel tekstur mikro yang halus, jahitan rapi, dan bantalan insole empuk untuk kenyamanan formal.",
     "description_en": "Cognac full-grain leather derby shoes detailed with fine micro-textured vamp panels, clean tonal stitching, and a cushioned insole for all-day formal wear.",
@@ -5156,6 +5303,7 @@ function seedDatabase() {
     "name_en": "Minimalist Low-Top Canvas Sneakers",
     "category": "Footwear",
     "base_price": 590000,
+    "compare_at_price": 750000,
     "badge": "New Arrival",
     "description": "Sepatu sneakers low-top putih bersih tanpa logo berlebihan, terbuat dari kanvas katun tenun rapat dengan sol karet vulkanisir fleksibel untuk padanan kasual.",
     "description_en": "Clean unbranded white low-top sneakers constructed from tightly woven cotton canvas on a flexible vulcanized rubber sole for daily casual pairing.",
@@ -5213,6 +5361,7 @@ function seedDatabase() {
     "name_en": "Atelier Minimalist Round Sunglasses",
     "category": "Accessories",
     "base_price": 320000,
+    "compare_at_price": 0,
     "badge": "New Arrival",
     "description": "Kacamata hitam berbingkai logam bulat tipis warna emas lembut dengan lensa UV400 hijau arang anti-silau. Ringan dan dilengkapi sarung pelindung kanvas.",
     "description_en": "Slim gold-wire round sunglasses fitted with anti-glare dark slate-green UV400 lenses. Featherweight balance complete with a protective canvas sleeve.",
@@ -5261,6 +5410,7 @@ function seedDatabase() {
     "name_en": "Structured Cotton Twill Cap",
     "category": "Accessories",
     "base_price": 210000,
+    "compare_at_price": 0,
     "badge": "None",
     "description": "Topi 6-panel berbahan katun twill washed berwarna abu arang dengan visor melengkung klasik dan pengait gesper belakang yang mudah disesuaikan.",
     "description_en": "Six-panel baseball cap crafted from garment-washed charcoal cotton twill with a pre-curved brim and adjustable back strap clasp.",
@@ -5307,7 +5457,8 @@ function seedDatabase() {
 
     for (var p = 0; p < canonicalProducts.length; p++) {
       var prod = canonicalProducts[p];
-      if (existingProductIds.indexOf(prod.id) === -1) {
+      var pIndex = existingProductIds.indexOf(prod.id);
+      if (pIndex === -1) {
         productsSheet.appendRow([
           prod.id,
           prod.name,
@@ -5321,9 +5472,16 @@ function seedDatabase() {
           prod.description_en || prod.description,
           prod.weight_gram || 300,
           JSON.stringify(prod.marketplace_links || {}),
-          JSON.stringify(prod.color_images || {})
+          JSON.stringify(prod.color_images || {}),
+          prod.compare_at_price || 0
         ]);
         results.productsAdded++;
+      } else {
+        var rowNum = pIndex + 2;
+        var curCompare = productsSheet.getRange(rowNum, COL_PRODUCTS.COMPARE_AT_PRICE + 1).getValue();
+        if (curCompare === '' || curCompare === null || curCompare === undefined) {
+          productsSheet.getRange(rowNum, COL_PRODUCTS.COMPARE_AT_PRICE + 1).setValue(prod.compare_at_price || 0);
+        }
       }
 
       for (var v = 0; v < prod.variants.length; v++) {

@@ -1,11 +1,35 @@
-# 🛍️ AryaStore : Global Fashion & Apparel E-Commerce Engine
+# AryaStore : Global Fashion & Apparel E-Commerce Engine
 
-> **Editorial Minimalist Fashion Storefront & Operational RBAC Admin Dashboard v2.4**  
-> Dibangun dengan arsitektur serverless **Google Apps Script (GAS) + Google Sheets Database** dan dapat dijalankan langsung sebagai Single Page Application (SPA) di **GitHub Pages**.  
+> **Monochrome Gallery Storefront & Operational RBAC Admin Dashboard v3.0.0**  
+> Terinspirasi estetika streetwear editorial kontemporer, dibangun di atas arsitektur serverless **Google Apps Script (GAS) + Google Sheets Database**, dan dapat dijalankan langsung sebagai Single Page Application (SPA) di **GitHub Pages**.  
 > Kepatuhan Standar: **RetroBOT Core v3.0** & **antislop Filter**
 
-🌐 **Demo Live:** [https://sisigitadi.github.io/AryaStore/](https://sisigitadi.github.io/AryaStore/)  
-📦 **Repositori:** [https://github.com/sisigitadi/AryaStore](https://github.com/sisigitadi/AryaStore)
+**Demo Live:** [https://sisigitadi.github.io/AryaStore/](https://sisigitadi.github.io/AryaStore/)  
+**Repositori:** [https://github.com/sisigitadi/AryaStore](https://github.com/sisigitadi/AryaStore)
+
+---
+
+## Pembaruan Rilis v3.0.0 (Monochrome Gallery Redesign, Hero Carousel CMS, Compare-At Discount Engine & Storefront-Admin Parity)
+
+1. **Sistem Desain Monochrome Gallery (Terverifikasi WCAG AA)**:
+   - **Palet Warna Kontras Tinggi**: Kanvas & kartu putih murni (`#FFFFFF`), permukaan sekunder (`#F5F5F5`), footer & strip gelap matte (`#1C1C1C`), tinta utama hitam pekat (`#000000`, 21.00:1), CTA charcoal (`#5E5D5D` dengan hover `#404040`), teks muted & harga promo (`#525252`, 7.81:1), harga coret (`#737373`, 4.74:1), badge `In Stock` (`#E5E5E5` / `#1C1C1C`, 13.53:1), serta badge `SOLD OUT` & error (`#B91C1C`, 6.47:1).
+   - **Tipografi & Geometri Sudut**: Display uppercase **Archivo** dipadukan dengan UI & angka `tabular-nums` **Plus Jakarta Sans**; radius 3 tingkat (`0px` badge persentase diskon tajam, `8px`/`rounded-lg` kartu `.shadow-card` & modal, `12px`/`rounded-xl` CTA primer & FAB); dial **ENERGY 2 / RHYTHM 2 / MOTION 2**; serta `:focus-visible` `2px solid #000000` dan dukungan `prefers-reduced-motion`.
+
+2. **Pengalaman Storefront v3.0**:
+   - **Header 2-Baris Sticky & Announcement Kondisional**: Strip Flash Sale `#1C1C1C` tampil otomatis saat kampanye aktif; header putih 2 baris di desktop (wordmark tengah, tombol Locale -> `#locale-modal` ID/EN + 8 valas, `#search-overlay` dengan *Popular Search Terms* & strip `Recently Viewed`, Wishlist, Cart, Account/Admin, dan dropdown `COLLECTIONS` interaktif); header mobile `56px` lengkap dengan `#mobile-nav-drawer`.
+   - **Hero Campaign Carousel (`HERO_SLIDES_JSON`)**: Carousel multi-slide full-bleed dengan scrim gelap kontras tinggi, tombol prev/next, indikator titik, jeda saat hover/fokus, dan aksi rute CTA dinamis (`tab:all`, `tab:discount`, `tab:bundles`, `category:...`, `modal:size-guide`).
+   - **Katalog Bertab, Sidebar Filter 3-State & Kartu Produk `4/5`**: Tab `ALL PRODUCTS | DISCOUNT | BUNDLES`, dropdown sortir 8 opsi (`featured`, `newest`, `oldest`, `popular`, `price_asc`, `price_desc`, `name_asc`, `name_desc`), Filter Sidebar desktop yang dapat dilipat (toolbar `Filter | Sort` + `#mobile-filter-drawer` di mobile), tombol `View More` bertahap (12 item awal), crossfade foto kedua saat hover, lencana `%` diskon / `SOLD OUT`, swatch warna live swap, dan tombol `Buy` menuju `#quick-buy-modal`.
+   - **Alur Belanja, PDP, Keranjang Monochrome, FAB & Footer**: `#product-detail-modal` kini dilengkapi `Add to Cart` + `Buy It Now`, kotak **Delivery Estimator** terintegrasi ongkir hibrida & bobot gram, carousel `You Might Also Like`, dan strip `Recently Viewed`; `#added-to-cart-modal` (*View Cart* / *Buy It Now*); `#cart-drawer` monochrome (lencana hemat, `Move to wishlist`, sticky summary bar + seluruh fitur Free Shipping Bar, Kupon, Ongkir Hibrida, dan Checkout WhatsApp Invoice); `#quick-account-fab` kiri-bawah; footer `#1C1C1C` 4-kolom dengan `#policy-modal` dwibahasa (`Terms`, `Privacy`, `Shipping`, `Refund`), metode pembayaran, marketplace, sosial media, dan QR Website; serta `MODAL_ESC_REGISTRY` LIFO 21 modal/drawer.
+
+3. **Backend Schema v3.0 (`setup.gs` & `code.gs`)**:
+   - Penambahan kolom ke-14 *rightmost-append* non-destruktif `compare_at_price` (`COL_PRODUCTS.COMPARE_AT_PRICE: 13`) dengan seed harga coret pada 8 produk promo (`PRD-001`, `PRD-003`, `PRD-005`, `PRD-006`, `PRD-008`, `PRD-010`, `PRD-014`, `PRD-017`) dan `0` pada 11 produk lainnya.
+   - Penambahan `HERO_SLIDES_JSON` pada `Settings` dan whitelist `getPublicConfig()` (tetap menyaring PIN, API key ekspedisi, dan nama folder Google Drive), dukungan filter `onlyDiscount`/`inStockOnly`/`minPrice` & 8 mode sortir pada `getProducts()`, serta parameter `skipOverwriteMain` pada `uploadHeroImage()` untuk unggah foto per-slide ke Google Drive.
+
+4. **Keselarasan Penuh Storefront <-> Admin Console 11-Tab RBAC**:
+   - Seluruh 11 tab RBAC, grafik KPI SVG, dan 5 modal admin diselaraskan ke estetika Monochrome Gallery tanpa mengurangi kontrol akses (`Super Admin`, `Store Manager`, `Customer Service`), pemilih tanggal `dd:mm:yyyy`, manajemen resi, hangtag QR+Code128 `@media print`, maupun ekspor feed CSV.
+   - **Tab 2 Produk (`#admin-product-modal`)**: Input `compare_at_price` dengan pratinjau otomatis `%` diskon yang langsung menyinkronkan kartu produk dan tab `DISCOUNT` di storefront tanpa reload.
+   - **Tab 8 Konten CMS (`#admin-panel-content`)**: Hero Carousel Slide Manager (`HERO_SLIDES_JSON`) untuk tambah/hapus/ubah urutan/toggle slide beserta unggah foto Drive per-slide yang langsung merender ulang `#hero-carousel-section`.
+   - **`MockDB` Parity**: Seed dan handler pratinjau lokal disinkronkan 100% dengan `setup.gs` dan `code.gs`.
 
 ---
 
@@ -192,9 +216,9 @@ AryaStore/
 ├── index.html        # Single Page Application (Storefront Global + Dashboard Admin RBAC)
 ├── code.gs           # All-in-One Server-Side Backend API (32+ endpoint GAS, LockService, Google Drive)
 ├── setup.gs          # Skrip inisialisasi skema 10 sheet & injeksi 19 produk terkurasi (idempotent seed)
-├── PRD.md            # Product Requirements Document 2-Zona v2.0 (Blueprint & Living Context)
-├── design.md         # Sistem desain visual, token warna editorial, dan kepatuhan antislop v2.0
-├── AGENTS.md         # Panduan rekayasa sistem, kontrak pengembang, dan konvensi teknis v2.0
+├── PRD.md            # Product Requirements Document 2-Zona v3.0 (Blueprint & Living Context)
+├── design.md         # Sistem desain visual Monochrome Gallery, token warna & antislop v3.0
+├── AGENTS.md         # Panduan rekayasa sistem, kontrak pengembang, dan konvensi teknis v3.0
 ├── robots.txt        # Kebijakan perayapan mesin pencari & pointer ke sitemap
 ├── sitemap.xml       # Indeks peta situs XML produk, bundling & halaman statis
 └── README.md         # Dokumentasi arsitektur, panduan konfigurasi & panduan deploy (file ini)
@@ -220,10 +244,11 @@ Aplikasi ini dapat dipublikasikan menggunakan backend serverless Google Sheets &
 3. Klik tanda **`+`** di samping *Files* > pilih **HTML**, beri nama **`index`**, lalu tempelkan seluruh isi dari [`index.html`](./index.html).
 4. Tekan **`Ctrl + S`** untuk menyimpan proyek.
 
-### 4. Inisialisasi Database (1-Click)
+### 4. Inisialisasi & Upgrade Database (1-Click, Safe Rightmost-Append)
 - Pilih fungsi **`setupDatabase`** dari dropdown fungsi di bilah atas Apps Script, lalu klik **Run (Jalankan)**.
 - Izinkan otorisasi akses akun Google Anda.
 - Spreadsheet Anda otomatis terisi 10 sheet lengkap beserta 19 artikel fashion terkurasi awal, varian ukuran XS s.d. 5XL, paket bundling, kupon diskon, dan seluruh parameter pengaturan toko.
+- **Upgrade Database Eksisting (v2.x ke v3.0)**: Menjalankan `setupDatabase()` pada database yang sudah berisi data produksi bersifat aman dan idempoten: sistem tidak memanggil `clear()`, hanya menambahkan kolom ke-14 `compare_at_price` di sisi paling kanan sheet `Products` serta entri `HERO_SLIDES_JSON` di `Settings` tanpa menimpa data toko Anda.
 
 ### 5. Deploy sebagai Web App Publik
 1. Klik tombol **Deploy** di pojok kanan atas > pilih **New deployment**.
@@ -267,15 +292,17 @@ Setelah masuk ke Dashboard Admin menggunakan PIN Super Admin (`9999`), Anda dapa
 
 ---
 
-## 🎨 Palet Warna & Tipografi
+## Palet Warna & Tipografi (v3.0 Monochrome Gallery)
 
-- **Paper / Base**: `#FAFAF9` (Stone-50, Off-white bernuansa kertas hangat)
-- **Surface / Card**: `#FFFFFF` (Pure White dengan garis batas hairline)
-- **Ink / Primary Text**: `#1C1917` (Stone-900, Charcoal elegan kontras tinggi)
-- **Accent**: `#C2410C` (Terracotta / Orange-700 hangat bernada kerajinan kriya)
-- **Accent Hover**: `#9A3412` (Terracotta lebih pekat saat disentuh)
-- **Typography**: Display serif `Playfair Display` berpadu dengan UI sans-serif `Plus Jakarta Sans`.
-- **Dial Desain**: **ENERGY 2 / RHYTHM 2 / MOTION 1** (Estetika majalah mode tenang, teratur, dan responsif).
+- **Canvas / Card**: `#FFFFFF` (Pure White untuk etalase, kartu produk `.shadow-card`, header, dan modal)
+- **Subtle Surface**: `#F5F5F5` (Bingkai foto, sidebar filter, bar ringkasan cart, header tabel admin)
+- **Dark Surface**: `#1C1C1C` (Footer matte, strip pengumuman kondisional, badge diskon tajam `0px`)
+- **Primary Ink**: `#000000` (Judul artikel ALL-CAPS, tajuk aktif, harga final)
+- **Primary CTA**: `#5E5D5D` (Tombol utama `Buy It Now`, `Add to Cart`, FAB dengan teks `#FFFFFF`, hover `#404040`)
+- **Muted & Strikethrough**: `#525252` (Teks sekunder & aksen harga diskon, rasio 7.81:1), `#737373` (Harga coret & border input, rasio 4.74:1)
+- **Badge & Status**: `In Stock` `#E5E5E5` / `#1C1C1C` (13.53:1), `SOLD OUT` / Danger `#B91C1C` (6.47:1)
+- **Typography**: Display uppercase **Archivo** berpadu dengan UI & angka `tabular-nums` **Plus Jakarta Sans**.
+- **Dial Desain**: **ENERGY 2 / RHYTHM 2 / MOTION 2** (Estetika galeri monokrom tegas, seimbang, dengan transisi terukur).
 
 ---
 

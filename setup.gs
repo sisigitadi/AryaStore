@@ -41,7 +41,8 @@ var COL_PRODUCTS = {
   DESCRIPTION_EN: 9,
   WEIGHT_GRAM: 10,
   MARKETPLACE_LINKS_JSON: 11,
-  COLOR_IMAGES_JSON: 12
+  COLOR_IMAGES_JSON: 12,
+  COMPARE_AT_PRICE: 13
 };
 
 var COL_VARIANTS = {
@@ -157,7 +158,8 @@ var SCHEMA_DEFINITIONS = {
       'description_en',
       'weight_gram',
       'marketplace_links_json',
-      'color_images_json'
+      'color_images_json',
+      'compare_at_price'
     ],
     colMap: COL_PRODUCTS
   },
@@ -644,6 +646,48 @@ function seedDatabase() {
         description: 'URL foto utama Hero Lookbook (dapat diunggah langsung ke Google Drive via admin)'
       },
       {
+        key: 'HERO_SLIDES_JSON',
+        value: JSON.stringify([
+          {
+            id: 'SLIDE-001',
+            title: 'SILUET MONOKROM ATELIER 2026',
+            title_en: 'ATELIER MONOCHROME ARCHIVE 2026',
+            subtitle: 'Koleksi busana kontemporer berpotongan presisi dengan material serat alami pilihan.',
+            subtitle_en: 'Precision-tailored contemporary apparel crafted from curated natural fibres.',
+            cta_label: 'Jelajahi Katalog',
+            cta_label_en: 'Explore Catalog',
+            cta_action: 'tab:all',
+            image_url: 'https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=1400&q=80',
+            is_active: true
+          },
+          {
+            id: 'SLIDE-002',
+            title: 'KURASI PENAWARAN MUSIMAN',
+            title_en: 'SEASONAL ARCHIVE REDUCTIONS',
+            subtitle: 'Potongan harga khusus untuk artikel pilihan Outerwear, Tops, Bottoms, dan Footwear.',
+            subtitle_en: 'Selected price reductions across signature Outerwear, Tops, Bottoms, and Footwear.',
+            cta_label: 'Lihat Penawaran',
+            cta_label_en: 'Shop Discount',
+            cta_action: 'tab:discount',
+            image_url: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=80',
+            is_active: true
+          },
+          {
+            id: 'SLIDE-003',
+            title: 'SET PADANAN BUNDLE TERKURASI',
+            title_en: 'CURATED OUTFIT BUNDLES',
+            subtitle: 'Kombinasi setelan siap pakai dengan harga paket lebih hemat dan pengiriman ke seluruh dunia.',
+            subtitle_en: 'Ready-to-wear monochrome pairings with bundled savings and worldwide dispatch.',
+            cta_label: 'Lihat Set Bundle',
+            cta_label_en: 'View Bundles',
+            cta_action: 'tab:bundles',
+            image_url: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1400&q=80',
+            is_active: true
+          }
+        ]),
+        description: 'Daftar slide carousel editorial hero beranda dalam format JSON array'
+      },
+      {
         key: 'HERO_CAPTION_TITLE',
         value: 'Atelier Lookbook 2026',
         description: 'Judul kartu caption foto Hero Lookbook (Bahasa Indonesia)'
@@ -794,6 +838,7 @@ function seedDatabase() {
     "name": "Mantel Wol Terstruktur Atelier",
     "category": "Outerwear",
     "base_price": 1250000,
+    "compare_at_price": 1590000,
     "badge": "Best Seller",
     "description": "Mantel wol potongan terstruktur dengan kerah takik lebar, ikat pinggang senada, dan lapisan furing satin halus untuk kenyamanan maksimal.",
     "image_url": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80",
@@ -801,13 +846,18 @@ function seedDatabase() {
     "name_en": "Atelier Structured Wool Coat",
     "description_en": "Structured wool-blend coat tailored with wide notch lapels, a matching waist tie belt, and smooth satin lining for elevated layering.",
     "weight_gram": 920,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Mantel+Wol+Terstruktur+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Mantel+Wol+Terstruktur+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Mantel+Wol+Terstruktur+Atelier\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Mantel+Wol+Terstruktur+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Mantel+Wol+Terstruktur+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Mantel+Wol+Terstruktur+Atelier\"}",
+    "color_images": {
+      "Camel Hangat": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80",
+      "Hitam Arang": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80"
+    }
   },
   {
     "id": "PRD-002",
     "name": "Kemeja Linen Santai Minimalis",
     "category": "Tops",
     "base_price": 420000,
+    "compare_at_price": 0,
     "badge": "New Arrival",
     "description": "Kemeja lengan panjang dari serat linen alami yang sejuk dan bernapas. Dirancang berpotongan santai dengan kancing mutiara minimalis untuk iklim tropis.",
     "image_url": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80",
@@ -815,13 +865,18 @@ function seedDatabase() {
     "name_en": "Minimalist Relaxed Linen Shirt",
     "description_en": "Long-sleeve button-down crafted from breathable pure flax linen. Cut in a relaxed silhouette with understated pearl buttons suited for warm climates.",
     "weight_gram": 300,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Kemeja+Linen+Santai+Minimalis\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Kemeja+Linen+Santai+Minimalis\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Kemeja+Linen+Santai+Minimalis\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Kemeja+Linen+Santai+Minimalis\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Kemeja+Linen+Santai+Minimalis\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Kemeja+Linen+Santai+Minimalis\"}",
+    "color_images": {
+      "Putih Tulang": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80",
+      "Biru Pucat": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80"
+    }
   },
   {
     "id": "PRD-003",
     "name": "Celana Lipit Wide-Leg Atelier",
     "category": "Bottoms",
     "base_price": 580000,
+    "compare_at_price": 740000,
     "badge": "Best Seller",
     "description": "Celana panjang berlipit ganda dengan pinggang tinggi dan potongan wide-leg yang jatuh rapi. Menggunakan bahan katun-viscose bertekstur lembut.",
     "image_url": "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?auto=format&fit=crop&w=800&q=80",
@@ -836,6 +891,7 @@ function seedDatabase() {
     "name": "Sepatu Bot Kulit Heritage Minimalis",
     "category": "Footwear",
     "base_price": 1150000,
+    "compare_at_price": 0,
     "badge": "Limited Edition",
     "description": "Sepatu bot semata kaki dari kulit sapi asli full-grain dengan detail cap-toe klasik, lubang tali logam tahan karat, dan sol karet anti-selip.",
     "image_url": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=80",
@@ -850,6 +906,7 @@ function seedDatabase() {
     "name": "Kaos Katun Tebal Oversized",
     "category": "Tops",
     "base_price": 240000,
+    "compare_at_price": 320000,
     "badge": "Best Seller",
     "description": "Kaos potongan oversized berbahan 100% katun combed 240 GSM dengan kerah rib tebal anti-melar. Jatuh rapi di tubuh dan nyaman dikenakan sepanjang hari.",
     "image_url": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80",
@@ -857,13 +914,18 @@ function seedDatabase() {
     "name_en": "Heavyweight Cotton Oversized Tee",
     "description_en": "Oversized crewneck tee knit from 240 GSM combed cotton with a dense ribbed neckline. Holds a clean architectural drape wash after wash.",
     "weight_gram": 250,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Kaos+Katun+Tebal+Oversized\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Kaos+Katun+Tebal+Oversized\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Kaos+Katun+Tebal+Oversized\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Kaos+Katun+Tebal+Oversized\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Kaos+Katun+Tebal+Oversized\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Kaos+Katun+Tebal+Oversized\"}",
+    "color_images": {
+      "Putih Tulang": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80",
+      "Hitam Arang": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80"
+    }
   },
   {
     "id": "PRD-006",
     "name": "Blazer Single-Breasted Terstruktur",
     "category": "Outerwear",
     "base_price": 980000,
+    "compare_at_price": 1250000,
     "badge": "New Arrival",
     "description": "Blazer formal dan smart-casual berpotongan presisi dengan bahu berstruktur, kerah takik bersih, serta furing bernapas untuk kenyamanan kerja maupun acara malam.",
     "image_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
@@ -878,6 +940,7 @@ function seedDatabase() {
     "name": "Celana Jeans Selvedge Potongan Lurus",
     "category": "Bottoms",
     "base_price": 650000,
+    "compare_at_price": 0,
     "badge": "Limited Edition",
     "description": "Celana denim tenun selvedge 14 oz dengan jahitan kontras kokoh dan potongan lurus klasik yang membentuk karakter warna alami seiring pemakaian.",
     "image_url": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
@@ -892,6 +955,7 @@ function seedDatabase() {
     "name": "Tas Tote Kanvas Atelier",
     "category": "Accessories",
     "base_price": 350000,
+    "compare_at_price": 450000,
     "badge": "Best Seller",
     "description": "Tas tote berstruktur kokoh dari kanvas katun tebal 16 oz dengan tali bahu anyaman lebar dan ruang luas untuk laptop 14 inci serta perlengkapan harian.",
     "image_url": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
@@ -906,6 +970,7 @@ function seedDatabase() {
     "name": "Kupluk Rajut Wol Merino",
     "category": "Accessories",
     "base_price": 180000,
+    "compare_at_price": 0,
     "badge": "None",
     "description": "Topi kupluk rajut rib dari campuran wol merino halus yang hangat tanpa rasa gatal. Lipatan ganda elastis menyesuaikan bentuk kepala secara nyaman.",
     "image_url": "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=800&q=80",
@@ -920,6 +985,7 @@ function seedDatabase() {
     "name": "Jaket Bomber Terracotta Atelier",
     "category": "Outerwear",
     "base_price": 720000,
+    "compare_at_price": 920000,
     "badge": "New Arrival",
     "description": "Jaket bomber minimalis berwarna terracotta hangat berbahan twill nilon matte tahan angin, dilengkapi saku ritsleting lengan dan rib elastis rapi.",
     "image_url": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
@@ -927,13 +993,18 @@ function seedDatabase() {
     "name_en": "Atelier Terracotta Bomber Jacket",
     "description_en": "Minimalist zip-up bomber jacket in signature warm terracotta matte nylon twill, finished with a utility sleeve pocket and structured ribbed trims.",
     "weight_gram": 760,
-    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Jaket+Bomber+Terracotta+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Jaket+Bomber+Terracotta+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Jaket+Bomber+Terracotta+Atelier\"}"
+    "marketplace_links_json": "{\"shopee\":\"https://shopee.co.id/search?keyword=AryaStore+Jaket+Bomber+Terracotta+Atelier\",\"tokopedia\":\"https://www.tokopedia.com/search?st=product&q=AryaStore+Jaket+Bomber+Terracotta+Atelier\",\"tiktokshop\":\"https://www.tiktok.com/search?q=AryaStore+Jaket+Bomber+Terracotta+Atelier\"}",
+    "color_images": {
+      "Terracotta": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+      "Hitam Arang": "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=800&q=80"
+    }
   },
   {
     "id": "PRD-011",
     "name": "Jaket Denim Kerah Sherpa Studio",
     "category": "Outerwear",
     "base_price": 790000,
+    "compare_at_price": 0,
     "badge": "Limited Edition",
     "description": "Jaket trucker denim katun tebal dengan aksen kerah sherpa krem lembut, saku dada berkancing logam, dan pencucian indigo muda bergaya kasual terkurasi.",
     "image_url": "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=800&q=80",
@@ -948,6 +1019,7 @@ function seedDatabase() {
     "name": "Sweater Turtleneck Rajut Merino",
     "category": "Tops",
     "base_price": 640000,
+    "compare_at_price": 0,
     "badge": "Best Seller",
     "description": "Sweater kerah tinggi (turtleneck) rajut rib rapat berbahan wol merino lembut. Memberikan kehangatan seimbang dan profil ramping untuk layering di bawah blazer atau mantel.",
     "image_url": "https://images.unsplash.com/photo-1623183949963-0557c9532763?auto=format&fit=crop&w=800&q=80",
@@ -962,6 +1034,7 @@ function seedDatabase() {
     "name": "Pullover Crewneck Katun Atelier",
     "category": "Tops",
     "base_price": 480000,
+    "compare_at_price": 0,
     "badge": "None",
     "description": "Sweatshirt crewneck polos berbahan katun French terry 340 GSM dengan jahitan bahu santai serta rib elastis pada kerah, manset, dan pinggang.",
     "image_url": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80",
@@ -976,6 +1049,7 @@ function seedDatabase() {
     "name": "Celana Twill 5-Pocket Minimalis",
     "category": "Bottoms",
     "base_price": 490000,
+    "compare_at_price": 620000,
     "badge": "New Arrival",
     "description": "Celana panjang 5-pocket berbahan katun twill tenun padat dengan paku keling tembaga halus dan potongan lurus ramping untuk gaya smart-casual.",
     "image_url": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80",
@@ -990,6 +1064,7 @@ function seedDatabase() {
     "name": "Celana Utility Tapered Santai",
     "category": "Bottoms",
     "base_price": 440000,
+    "compare_at_price": 0,
     "badge": "None",
     "description": "Celana potongan tapered dengan pinggang dan pergelangan elastis, dilengkapi saku tempel depan bergaya utility dari kain katun-linen ringan yang nyaman.",
     "image_url": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80",
@@ -1004,6 +1079,7 @@ function seedDatabase() {
     "name": "Sepatu Derby Kulit Full-Grain",
     "category": "Footwear",
     "base_price": 950000,
+    "compare_at_price": 0,
     "badge": "Best Seller",
     "description": "Sepatu derby kulit sapi full-grain berwarna cokelat cognac dengan panel tekstur mikro yang halus, jahitan rapi, dan bantalan insole empuk untuk kenyamanan formal.",
     "image_url": "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80",
@@ -1018,6 +1094,7 @@ function seedDatabase() {
     "name": "Sneakers Kanvas Low-Top Minimalis",
     "category": "Footwear",
     "base_price": 590000,
+    "compare_at_price": 750000,
     "badge": "New Arrival",
     "description": "Sepatu sneakers low-top putih bersih tanpa logo berlebihan, terbuat dari kanvas katun tenun rapat dengan sol karet vulkanisir fleksibel untuk padanan kasual.",
     "image_url": "https://images.unsplash.com/photo-1499321889027-736489e2f5a5?auto=format&fit=crop&w=800&q=80",
@@ -1032,6 +1109,7 @@ function seedDatabase() {
     "name": "Kacamata Hitam Bingkai Tipis Atelier",
     "category": "Accessories",
     "base_price": 320000,
+    "compare_at_price": 0,
     "badge": "New Arrival",
     "description": "Kacamata hitam berbingkai logam bulat tipis warna emas lembut dengan lensa UV400 hijau arang anti-silau. Ringan dan dilengkapi sarung pelindung kanvas.",
     "image_url": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80",
@@ -1046,6 +1124,7 @@ function seedDatabase() {
     "name": "Topi Twill Katun Minimalis",
     "category": "Accessories",
     "base_price": 210000,
+    "compare_at_price": 0,
     "badge": "None",
     "description": "Topi 6-panel berbahan katun twill washed berwarna abu arang dengan visor melengkung klasik dan pengait gesper belakang yang mudah disesuaikan.",
     "image_url": "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=800&q=80",
@@ -1648,7 +1727,6 @@ function seedDatabase() {
       var pIndex = existingProductIds.indexOf(prod.id);
 
       if (pIndex === -1) {
-        // Product does not exist: append full 13-column row
         productsSheet.appendRow([
           prod.id,
           prod.name,
@@ -1662,23 +1740,27 @@ function seedDatabase() {
           prod.description_en,
           prod.weight_gram,
           prod.marketplace_links_json,
-          JSON.stringify(prod.color_images || {})
+          JSON.stringify(prod.color_images || {}),
+          prod.compare_at_price || 0
         ]);
         results.productsAdded++;
       } else {
-        // Product exists: check if row has fewer than 13 columns, safely backfill v2 fields!
-        var rowNum = pIndex + 2; // account for 1-based index and header row
-        var productRowData = productsSheet.getRange(rowNum, 1, 1, 13).getValues()[0];
+        // Safely backfill missing rightmost schema columns on existing product rows.
+        var rowNum = pIndex + 2;
+        var productRowData = productsSheet.getRange(rowNum, 1, 1, 14).getValues()[0];
 
-        // Check if v2 columns are blank
         if (!productRowData[COL_PRODUCTS.NAME_EN] || !productRowData[COL_PRODUCTS.WEIGHT_GRAM] || !productRowData[COL_PRODUCTS.COLOR_IMAGES_JSON]) {
-          productsSheet.getRange(rowNum, COL_PRODUCTS.NAME_EN + 1, 1, 5).setValues([[
+          productsSheet.getRange(rowNum, COL_PRODUCTS.NAME_EN + 1, 1, 6).setValues([[
             prod.name_en,
             prod.description_en,
             prod.weight_gram,
             prod.marketplace_links_json,
-            JSON.stringify(prod.color_images || {})
+            JSON.stringify(prod.color_images || {}),
+            prod.compare_at_price || 0
           ]]);
+          results.productsUpdated++;
+        } else if (productRowData[COL_PRODUCTS.COMPARE_AT_PRICE] === '' || productRowData[COL_PRODUCTS.COMPARE_AT_PRICE] === undefined || productRowData[COL_PRODUCTS.COMPARE_AT_PRICE] === null) {
+          productsSheet.getRange(rowNum, COL_PRODUCTS.COMPARE_AT_PRICE + 1).setValue(prod.compare_at_price || 0);
           results.productsUpdated++;
         }
       }
