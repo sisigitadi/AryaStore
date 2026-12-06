@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Dokumen Klien Terpadu : AryaStore Studio</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #FAF8F5;
+      --card: #FFFFFF;
+      --subtle: #F5F5F5;
+      --ink: #1C1C1C;
+      --black: #000000;
+      --muted: #525252;
+      --line: #E5E5E5;
+      --cta: #5E5D5D;
+      --cta-hover: #404040;
+      --ok-bg: #DCFCE7;
+      --ok-fg: #166534;
+      --warn-bg: #FEF9C3;
+      --warn-fg: #854D0E;
+      --err-bg: #FEE2E2;
+      --err-fg: #991B1B;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--black);
+      outline-offset: 2px;
+    }
+
+    .font-display {
+      font-family: 'Archivo', system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .portal-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      text-transform: uppercase;
+    }
+    .project-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+    .header-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .sync-local { background: var(--warn-bg); color: var(--warn-fg); }
+    .sync-live { background: var(--ok-bg); color: var(--ok-fg); }
+    .sync-err { background: var(--err-bg); color: var(--err-fg); }
+
+    /* Navigation Tabs */
+    .nav-strip {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-top: 1px solid #2E2E2E;
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #D4D4D4;
+      padding: 12px 14px;
+      min-height: 44px;
+      font-family: 'Archivo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .nav-tab:hover { color: #FFFFFF; background: rgba(255,255,255,0.06); }
+    .nav-tab.active {
+      color: #FFFFFF;
+      border-bottom-color: #FFFFFF;
+      background: rgba(255,255,255,0.1);
+    }
+    .tab-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #737373;
+    }
+    .tab-dot.draft { background: #FACC15; }
+    .tab-dot.submitted { background: #4ADE80; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--subtle); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--cta);
+      border-color: var(--cta);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
+    .btn-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .btn-dark:hover { background: #000000; }
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .btn-danger {
+      border-color: var(--err-fg);
+      color: var(--err-fg);
+      background: #FFFFFF;
+    }
+    .btn-danger:hover { background: var(--err-bg); }
+
+    /* Main Layout */
+    .container {
+      max-width: 1080px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .card-head h1, .card-head h2 {
+      margin: 0;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--black);
+    }
+    .card-head h1 { font-size: 22px; }
+    .card-head h2 { font-size: 15px; }
+    .card-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .hero-banner {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #D4D4D4;
+      margin-bottom: 8px;
+    }
+    .hero-banner h1 {
+      margin: 0 0 8px;
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .hero-meta-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .hero-meta-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .hero-meta-box span {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #A3A3A3;
+    }
+    .hero-meta-box strong {
+      display: block;
+      font-size: 13px;
+      margin-top: 2px;
+      color: #FFFFFF;
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .col-span-2 { grid-column: span 2; }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="number"],
+    .field input[type="password"],
+    .field input[type="url"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #D4D4D4;
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .hint { font-size: 12px; color: var(--muted); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--subtle);
+      font-family: 'Archivo', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .badge-err { background: var(--err-bg); color: var(--err-fg); }
+    .badge-neutral { background: var(--line); color: var(--ink); }
+
+    /* Alerts & Notes */
+    .alert {
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .alert-info { background: var(--subtle); border: 1px solid var(--line); color: var(--ink); }
+    .alert-warn { background: var(--warn-bg); border: 1px solid #FDE047; color: var(--warn-fg); }
+    .alert-ok { background: var(--ok-bg); border: 1px solid #86EFAC; color: var(--ok-fg); }
+    .alert-err { background: var(--err-bg); border: 1px solid #FCA5A5; color: var(--err-fg); }
+
+    /* Repeat Cards */
+    .repeat-card {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .repeat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    /* Signature Pad */
+    .sig-box {
+      border: 1px dashed #737373;
+      border-radius: 8px;
+      background: #FFFFFF;
+      padding: 10px;
+    }
+    canvas.sig-canvas {
+      width: 100%;
+      height: 150px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      background: #FFFFFF;
+    }
+
+    /* Action Bar */
+    .submit-bar {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Lock / Gate Screens */
+    .gate-box {
+      max-width: 520px;
+      margin: 48px auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px;
+      text-align: center;
+    }
+    .gate-box h2 {
+      font-family: 'Archivo', sans-serif;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    /* Modal Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: var(--card);
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      padding: 22px;
+      position: relative;
+    }
+    .modal-panel.narrow { max-width: 460px; }
+
+    .admin-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+    .admin-subtab {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      color: var(--ink);
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-subtab.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      margin-bottom: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 150;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: none;
+      max-width: 360px;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .col-span-2 { grid-column: span 1; }
+      .field input, .field select, .field textarea {
+        font-size: 16px !important;
+      }
+      .header-inner { padding: 10px 14px; }
+      .container { padding: 0 14px; }
+    }
+
+    @media print {
+      .portal-header, .nav-strip, .submit-bar, .no-print, .toast, .modal-backdrop {
+        display: none !important;
+      }
+      body { background: #FFFFFF; }
+      .card { break-inside: avoid; border-color: #D4D4D4; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER PORTAL -->
+  <header class="portal-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="brand-mark" id="hdr-agency-name">AryaStore Studio</span>
+        <span class="project-pill" id="hdr-project-pill">PROYEK: DEFAULT</span>
+      </div>
+      <div class="header-tools">
+        <span id="hdr-sync-badge" class="sync-badge sync-local">Mode Pratinjau Lokal</span>
+        <button type="button" class="btn btn-sm" id="btn-open-admin">Panel Pengembang</button>
+      </div>
+    </div>
+    <nav class="nav-strip" aria-label="Navigasi dokumen portal klien">
+      <div class="nav-inner" id="portal-nav-tabs"></div>
+    </nav>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="container" id="portal-main">
+
+    <!-- Gerbang PIN Klien (Opsional jika Access PIN dipasang per proyek) -->
+    <section id="gate-client-pin" class="gate-box hidden">
+      <span class="badge badge-neutral" style="margin-bottom:10px;">Akses Terproteksi</span>
+      <h2>Masukkan Kode Akses Proyek</h2>
+      <p class="card-sub" id="gate-pin-desc">Dokumen proyek ini dilindungi PIN khusus klien untuk menjaga kerahasiaan data bisnis.</p>
+      <div class="field" style="text-align:left; margin-top:16px;">
+        <label for="input-client-pin">PIN Akses Klien</label>
+        <input type="password" id="input-client-pin" placeholder="Masukkan PIN proyek Anda">
+      </div>
+      <div id="gate-pin-error" class="alert alert-err hidden" style="margin-top:12px;">PIN akses tidak sesuai.</div>
+      <button type="button" class="btn btn-dark" id="btn-verify-client-pin" style="width:100%; margin-top:14px;">Buka Dokumen Proyek</button>
+    </section>
+
+    <!-- Gerbang Halaman / Portal Dinonaktifkan -->
+    <section id="gate-locked" class="gate-box hidden">
+      <span class="badge badge-err" style="margin-bottom:10px;">Akses Dibatasi</span>
+      <h2 id="gate-locked-title">Halaman Sedang Dinonaktifkan</h2>
+      <p class="card-sub" id="gate-locked-desc">Halaman dokumen ini sedang dinonaktifkan oleh pengembang untuk menjaga privasi dan tahapan proyek. Silakan hubungi tim pengembang bila Anda membutuhkan akses kembali.</p>
+      <div class="actions-row" style="justify-content:center; margin-top:16px;">
+        <button type="button" class="btn btn-sm hidden" id="btn-go-first-active">Buka Halaman yang Aktif</button>
+      </div>
+    </section>
+
+    <!-- AREA HALAMAN AKTIF -->
+    <div id="portal-pages-wrap" class="hidden">
+
+      <!-- ================================================================ -->
+      <!-- HALAMAN 1: PROPOSAL, SOW & PERSETUJUAN DIGITAL                    -->
+      <!-- ================================================================ -->
+      <section id="page-proposal" class="portal-page hidden">
+        <div class="hero-banner">
+          <div class="hero-eyebrow" id="prop-sow-number">SOW/ARYA/2026/001</div>
+          <h1>Proposal Penawaran &amp; Statement of Work (SOW)</h1>
+          <p style="margin:0; color:#E5E5E5; max-width:760px;">
+            Ringkasan ruang lingkup, estimasi jadwal, skema investasi, dan lembar persetujuan resmi proyek Website E-Commerce Storefront &amp; Admin Console RBAC.
+          </p>
+          <div class="hero-meta-grid">
+            <div class="hero-meta-box"><span>Pengembang</span><strong id="prop-meta-dev">AryaStore Studio</strong></div>
+            <div class="hero-meta-box"><span>Nilai Investasi</span><strong id="prop-meta-price">Rp 7.500.000</strong></div>
+            <div class="hero-meta-box"><span>Skema Termin</span><strong id="prop-meta-dp">DP 50% / Pelunasan 50%</strong></div>
+            <div class="hero-meta-box"><span>Estimasi Durasi</span><strong id="prop-meta-timeline">7 - 10 Hari Kerja</strong></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>1. Ruang Lingkup Pekerjaan (In-Scope &amp; Out-of-Scope)</h2>
+              <div class="card-sub">Sesuai spesifikasi arsitektur AryaStore E-Commerce Engine v3.1.1</div>
+            </div>
+            <span id="status-badge-proposal" class="badge badge-neutral">Belum Dikirim</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <h3 class="font-display" style="font-size:13px; margin:0 0 8px;">Termasuk dalam Paket (In-Scope)</h3>
+              <ul style="margin:0; padding-left:18px; color:var(--ink);">
+                <li>Storefront Monochrome Gallery responsif (ID/EN + konversi 8 mata uang).</li>
+                <li>Hero Carousel dinamis, katalog bertab (`All`, `Discount`, `Bundles`), filter, search &amp; Wishlist.</li>
+                <li>PDP dengan Auto-Zoom 2.25x, Spesifikasi Material, Fit Finder, Delivery Estimator &amp; Order Notice.</li>
+                <li>Keranjang dengan kupon 1-klik, progres gratis ongkir, ongkir hibrida (`RajaOngkir`/`Biteship`/`Matrix`) &amp; checkout WhatsApp.</li>
+                <li>Pelacakan pesanan mandiri + upload bukti bayar ke Google Drive + pengajuan retur (`RTR-YYYYMM-XXX`).</li>
+                <li>Admin Console 11 tab berbasis PIN (`Super Admin`, `Store Manager`, `Customer Service`) + generator hangtag barcode QR &amp; Code128.</li>
+                <li>Inisialisasi 10 tab Google Sheets, Web App GAS, serta 1 sesi pelatihan operasional tim.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-display" style="font-size:13px; margin:0 0 8px;">Di Luar Paket Dasar (Out-of-Scope)</h3>
+              <ul style="margin:0; padding-left:18px; color:var(--muted);">
+                <li>Payment gateway otomatis (VA/QRIS otomatis Midtrans/Xendit) kecuali ditambahkan lewat Form Tambah/Kurang Fitur.</li>
+                <li>Jasa foto studio produk atau input katalog melebihi kuota awal yang disepakati.</li>
+                <li>Aplikasi mobile native Android/iOS (Play Store / App Store).</li>
+                <li>Biaya pihak ketiga opsional milik klien: domain kustom, saldo API kurir berbayar, Google Workspace, dan anggaran iklan.</li>
+              </ul>
+              <div class="alert alert-info" style="margin-top:12px; margin-bottom:0;">
+                <strong>Kepemilikan Penuh Klien:</strong> Setelah pelunasan selesai, seluruh database Google Sheets, folder Google Drive, dan deployment Web App menjadi milik penuh klien.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>2. Identitas &amp; Persetujuan Pihak Klien</h2>
+              <div class="card-sub">Isi data perwakilan resmi lalu bubuhkan tanda tangan persetujuan di bawah.</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="prop-company">Nama Brand / Perusahaan Klien *</label>
+              <input type="text" id="prop-company" placeholder="Contoh: PT Mode Nusantara / Brand Anda">
+            </div>
+            <div class="field">
+              <label for="prop-pic-name">Nama Lengkap Penanggung Jawab *</label>
+              <input type="text" id="prop-pic-name" placeholder="Contoh: Bapak Andi Pratama">
+            </div>
+            <div class="field">
+              <label for="prop-pic-role">Jabatan *</label>
+              <input type="text" id="prop-pic-role" placeholder="Contoh: Founder / Direktur">
+            </div>
+            <div class="field">
+              <label for="prop-email">Email Resmi Klien (untuk salinan konfirmasi) *</label>
+              <input type="email" id="prop-email" placeholder="Contoh: andi@brandanda.com">
+            </div>
+            <div class="field">
+              <label for="prop-wa">Nomor WhatsApp Aktif *</label>
+              <input type="text" id="prop-wa" placeholder="Contoh: 081234567890">
+            </div>
+            <div class="field">
+              <label for="prop-address">Alamat Usaha / Penagihan</label>
+              <input type="text" id="prop-address" placeholder="Contoh: Jl. Kemang Raya No. 10, Jakarta Selatan">
+            </div>
+            <div class="field col-span-2">
+              <label for="prop-notes">Catatan Tambahan / Kesepakatan Khusus Rapat (Opsional)</label>
+              <textarea id="prop-notes" placeholder="Tuliskan catatan khusus dari hasil presentasi jika ada..."></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer; font-weight:600;">
+              <input type="checkbox" id="prop-agree-check" style="width:18px; height:18px; margin-top:2px;">
+              <span>Saya menyatakan telah membaca dan menyetujui ruang lingkup pekerjaan, estimasi jadwal, serta ketentuan investasi di atas sebagai dasar dimulainya proyek.</span>
+            </label>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div class="repeat-head">
+              <label style="font-size:12px; font-weight:700;">Tanda Tangan Digital Pihak Klien *</label>
+              <button type="button" class="btn btn-sm" data-clear-sig="proposal">Bersihkan Tanda Tangan</button>
+            </div>
+            <div class="sig-box">
+              <canvas id="sig-canvas-proposal" class="sig-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="submit-bar">
+            <div class="hint" id="meta-proposal">Belum disimpan ke server.</div>
+            <div class="actions-row">
+              <button type="button" class="btn btn-sm" data-export-txt="proposal">Unduh .txt</button>
+              <button type="button" class="btn btn-sm" onclick="window.print()">Cetak / PDF</button>
+              <button type="button" class="btn" data-save-draft="proposal">Simpan Draf</button>
+              <button type="button" class="btn btn-dark" data-submit-final="proposal">Setujui &amp; Kirim Proposal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- HALAMAN 2: FORM TAMBAH, KURANG & REVISI FITUR                    -->
+      <!-- ================================================================ -->
+      <section id="page-revisi" class="portal-page hidden">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h1>Form Tambah, Kurang &amp; Revisi Fitur</h1>
+              <div class="card-sub">Pilih fitur baseline yang ingin dipertahankan, direvisi, atau dinonaktifkan, serta ajukan fitur baru.</div>
+            </div>
+            <span id="status-badge-revisi" class="badge badge-neutral">Belum Dikirim</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="rev-client-name">Nama Pengisi / Perwakilan Klien *</label>
+              <input type="text" id="rev-client-name" placeholder="Nama lengkap Anda">
+            </div>
+            <div class="field">
+              <label for="rev-client-email">Email Klien (untuk salinan Change Request)</label>
+              <input type="email" id="rev-client-email" placeholder="email@brandanda.com">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>1. Evaluasi Fitur Baseline Saat Ini</h2>
+              <div class="card-sub">Tentukan status setiap modul Storefront &amp; Admin Console.</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:76px;">Kode</th>
+                  <th>Fitur / Modul Saat Ini</th>
+                  <th style="width:170px;">Keputusan Klien</th>
+                  <th style="width:240px;">Catatan Penyesuaian</th>
+                </tr>
+              </thead>
+              <tbody id="rev-baseline-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>2. Permintaan Tambah Fitur Baru (+ ADD)</h2>
+              <div class="card-sub">Contoh: Integrasi Midtrans QRIS otomatis, notifikasi WA Gateway otomatis, cetak label resi paket.</div>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-add-cr-add">+ Tambah Baris Fitur</button>
+          </div>
+          <div id="rev-add-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>3. Permintaan Kurang / Nonaktifkan Fitur (- REMOVE)</h2>
+              <div class="card-sub">Jika ingin tampilan lebih sederhana (misalnya menonaktifkan 7 valas asing dan hanya memakai IDR).</div>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-add-cr-remove">+ Tambah Pengurangan</button>
+          </div>
+          <div id="rev-remove-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>4. Permintaan Revisi / Penyesuaian Fungsi (~ REVISE)</h2>
+              <div class="card-sub">Perubahan alur kerja, teks kebijakan, atau validasi form yang sudah ada.</div>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-add-cr-revise">+ Tambah Revisi</button>
+          </div>
+          <div id="rev-revise-list"></div>
+
+          <div style="margin-top:18px;">
+            <div class="repeat-head">
+              <label style="font-size:12px; font-weight:700;">Tanda Tangan Persetujuan Ruang Lingkup Fitur *</label>
+              <button type="button" class="btn btn-sm" data-clear-sig="revisi">Bersihkan Tanda Tangan</button>
+            </div>
+            <div class="sig-box">
+              <canvas id="sig-canvas-revisi" class="sig-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="submit-bar">
+            <div class="hint" id="meta-revisi">Belum disimpan ke server.</div>
+            <div class="actions-row">
+              <button type="button" class="btn btn-sm" data-export-txt="revisi">Unduh .txt</button>
+              <button type="button" class="btn btn-sm" onclick="window.print()">Cetak / PDF</button>
+              <button type="button" class="btn" data-save-draft="revisi">Simpan Draf</button>
+              <button type="button" class="btn btn-dark" data-submit-final="revisi">Kirim Daftar Revisi</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- HALAMAN 3: FORM ISIAN DATA WEBSITE KLIEN (ONBOARDING)            -->
+      <!-- ================================================================ -->
+      <section id="page-data" class="portal-page hidden">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h1>Form Isian Data Website Klien</h1>
+              <div class="card-sub">Lengkapi identitas brand, rekening, ongkir, katalog awal, dan kontak agar website siap dikonfigurasi.</div>
+            </div>
+            <span id="status-badge-data" class="badge badge-neutral">Belum Dikirim</span>
+          </div>
+
+          <form id="client-intake-form">
+            <h2 class="font-display" style="font-size:14px; margin:0 0 10px;">A. Identitas Brand, WhatsApp &amp; Alamat</h2>
+            <div class="grid-2" style="margin-bottom:20px;">
+              <div class="field"><label for="f-brand">Nama Brand / Toko Resmi *</label><input type="text" id="f-brand" name="BRAND_NAME" placeholder="Contoh: AryaStore Indonesia"></div>
+              <div class="field"><label for="f-wa">Nomor WhatsApp Order (awalan 62) *</label><input type="text" id="f-wa" name="WA_NUMBER" placeholder="Contoh: 6281234567890"></div>
+              <div class="field col-span-2"><label for="f-address">Alamat Lengkap Toko / Studio / Gudang *</label><input type="text" id="f-address" name="ATELIER_ADDRESS" placeholder="Contoh: Jl. Senopati No. 42, Jakarta Selatan 12190"></div>
+              <div class="field"><label for="f-email">Email Layanan Pelanggan *</label><input type="email" id="f-email" name="CUSTOMER_CARE_EMAIL" placeholder="Contoh: concierge@tokoanda.com"></div>
+              <div class="field"><label for="f-google-owner">Email Google Pemilik Database *</label><input type="email" id="f-google-owner" name="OWNER_GOOGLE_EMAIL" placeholder="Contoh: pemiliktoko@gmail.com"></div>
+              <div class="field"><label for="f-hours-id">Jam Operasional CS (Indonesia)</label><input type="text" id="f-hours-id" name="CUSTOMER_CARE_HOURS" placeholder="Contoh: Senin - Sabtu: 09.00 - 18.00 WIB"></div>
+              <div class="field"><label for="f-domain">Nama Domain Website (Opsional)</label><input type="text" id="f-domain" name="STORE_BASE_URL" placeholder="Contoh: https://tokoanda.com"></div>
+            </div>
+
+            <div class="repeat-head">
+              <h2 class="font-display" style="font-size:14px; margin:0;">B. Rekening Pembayaran &amp; QRIS</h2>
+              <button type="button" class="btn btn-sm" id="btn-add-bank">+ Tambah Rekening</button>
+            </div>
+            <div id="bank-list"></div>
+            <div class="grid-2" style="margin-bottom:20px;">
+              <div class="field">
+                <label for="f-qris">Apakah Menyediakan QRIS?</label>
+                <select id="f-qris" name="QRIS_AVAILABLE">
+                  <option value="Ya">Ya, ada gambar QRIS toko</option>
+                  <option value="Tidak">Tidak, transfer bank saja</option>
+                </select>
+              </div>
+              <div class="field"><label for="f-qris-name">Nama Merchant pada QRIS</label><input type="text" id="f-qris-name" name="QRIS_MERCHANT_NAME" placeholder="Contoh: ARYASTORE OFFICIAL"></div>
+            </div>
+
+            <h2 class="font-display" style="font-size:14px; margin:0 0 10px;">C. Bahasa, Mata Uang &amp; Pengiriman</h2>
+            <div class="grid-2" style="margin-bottom:20px;">
+              <div class="field">
+                <label for="f-lang">Bahasa Utama Website</label>
+                <select id="f-lang" name="DEFAULT_LANGUAGE">
+                  <option value="id">Bahasa Indonesia (utama) + English</option>
+                  <option value="en">Bahasa Inggris (utama) + Indonesia</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-currency-mode">Mode Mata Uang</label>
+                <select id="f-currency-mode" name="CURRENCY_MODE">
+                  <option value="IDR_ONLY">Rupiah (IDR) saja</option>
+                  <option value="MULTI_8">8 Mata Uang (IDR, USD, SGD, MYR, EUR, AUD, GBP, JPY)</option>
+                </select>
+              </div>
+              <div class="field"><label for="f-free-ship">Batas Belanja Gratis Ongkir (IDR)</label><input type="number" id="f-free-ship" name="FREE_SHIPPING_THRESHOLD_IDR" placeholder="Contoh: 1500000 (isi 0 jika tidak ada)"></div>
+              <div class="field"><label for="f-origin">Kota/Kecamatan &amp; Kode Pos Gudang Asal *</label><input type="text" id="f-origin" name="ORIGIN_POSTAL_CITY" placeholder="Contoh: Kebayoran Baru, Jakarta Selatan 12190"></div>
+              <div class="field">
+                <label for="f-ship-provider">Mode Hitung Ongkir</label>
+                <select id="f-ship-provider" name="SHIPPING_PROVIDER">
+                  <option value="AUTO">Otomatis Live Kurir + Cadangan Tarif Wilayah</option>
+                  <option value="RAJAONGKIR">API RajaOngkir Komerce v2</option>
+                  <option value="BITESHIP">API Biteship v1</option>
+                  <option value="MATRIX">Tarif Wilayah Manual (Tanpa API Berbayar)</option>
+                </select>
+              </div>
+              <div class="field"><label for="f-couriers">Kurir yang Dipakai</label><input type="text" id="f-couriers" name="ACTIVE_COURIERS" placeholder="Contoh: JNE, SiCepat, J&amp;T, Paxel, Pos Indonesia"></div>
+            </div>
+
+            <h2 class="font-display" style="font-size:14px; margin:0 0 10px;">D. Marketplace, Media Sosial &amp; Konten Toko</h2>
+            <div class="grid-2" style="margin-bottom:20px;">
+              <div class="field"><label for="f-shopee">Link Toko Shopee</label><input type="url" id="f-shopee" name="LINK_SHOPEE" placeholder="https://shopee.co.id/..."></div>
+              <div class="field"><label for="f-tokped">Link Toko Tokopedia</label><input type="url" id="f-tokped" name="LINK_TOKOPEDIA" placeholder="https://tokopedia.com/..."></div>
+              <div class="field"><label for="f-tiktok">Link TikTok / TikTok Shop</label><input type="url" id="f-tiktok" name="LINK_TIKTOK_SHOP" placeholder="https://tiktok.com/@..."></div>
+              <div class="field"><label for="f-ig">Link Instagram</label><input type="url" id="f-ig" name="LINK_INSTAGRAM" placeholder="https://instagram.com/..."></div>
+              <div class="field col-span-2"><label for="f-order-notice">Daftar "PERHATIKAN SEBELUM ORDER :" (1 baris per poin)</label><textarea id="f-order-notice" name="ORDER_NOTICE_TEXT" placeholder="Contoh:&#10;Pesanan sebelum 15.00 WIB dikirim hari yang sama.&#10;Toleransi ukuran 1-2 cm dari panduan ukuran.&#10;Penukaran ukuran maksimal 7 hari dengan hangtag terpasang."></textarea></div>
+            </div>
+
+            <div class="repeat-head">
+              <h2 class="font-display" style="font-size:14px; margin:0;">E. Contoh Katalog Produk Awal &amp; Kupon</h2>
+              <button type="button" class="btn btn-sm" id="btn-add-product">+ Tambah Produk</button>
+            </div>
+            <div id="product-list"></div>
+            <div class="grid-2">
+              <div class="field col-span-2"><label for="f-coupons">Daftar Kupon Promo Awal (jika ada)</label><textarea id="f-coupons" name="INITIAL_COUPONS" placeholder="Contoh: WELCOME10 (Diskon 10%, min. belanja Rp 300.000)"></textarea></div>
+              <div class="field"><label for="f-pic-super">Nama Staff Super Admin</label><input type="text" id="f-pic-super" name="PIC_SUPER_ADMIN" placeholder="Contoh: Bapak Andi"></div>
+              <div class="field"><label for="f-pic-cs">Nama Staff Manager &amp; CS</label><input type="text" id="f-pic-cs" name="PIC_CUSTOMER_SERVICE" placeholder="Contoh: Ibu Rina, Sinta"></div>
+              <div class="field col-span-2"><label for="f-pixels">ID Piksel Iklan &amp; SEO Title (Opsional)</label><input type="text" id="f-pixels" name="MARKETING_PIXELS" placeholder="Contoh: GA4: G-XXXX | Meta Pixel: 123456 | SEO Title: ..."></div>
+            </div>
+          </form>
+
+          <div class="submit-bar">
+            <div class="hint" id="meta-data">Belum disimpan ke server.</div>
+            <div class="actions-row">
+              <button type="button" class="btn btn-sm" data-export-txt="data">Unduh .txt</button>
+              <button type="button" class="btn btn-sm" id="btn-export-data-json">Unduh .json</button>
+              <button type="button" class="btn btn-sm" onclick="window.print()">Cetak / PDF</button>
+              <button type="button" class="btn" data-save-draft="data">Simpan Draf</button>
+              <button type="button" class="btn btn-dark" data-submit-final="data">Kirim Data Website</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- HALAMAN 4: QA, DESIGN SIGN-OFF & UAT KLIEN                       -->
+      <!-- ================================================================ -->
+      <section id="page-uat" class="portal-page hidden">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h1>Checklist QA, Design Sign-Off &amp; UAT Klien</h1>
+              <div class="card-sub">Uji terima pengguna (*User Acceptance Testing*) sebelum peluncuran produksi (Go-Live).</div>
+            </div>
+            <span id="status-badge-uat" class="badge badge-neutral">Belum Dikirim</span>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="uat-tester-name">Nama Penguji / Perwakilan Klien *</label><input type="text" id="uat-tester-name" placeholder="Nama lengkap penguji"></div>
+            <div class="field"><label for="uat-tester-email">Email Penguji</label><input type="email" id="uat-tester-email" placeholder="email@brandanda.com"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>1. Persetujuan Desain &amp; Copywriting</h2></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Aspek Verifikasi</th><th style="width:150px;">Status</th><th style="width:240px;">Catatan</th></tr>
+              </thead>
+              <tbody id="uat-design-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>2. Matriks Uji Fungsi (Storefront, Admin RBAC &amp; Keamanan)</h2></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th style="width:76px;">ID Uji</th><th>Skenario &amp; Hasil yang Diharapkan</th><th style="width:150px;">Hasil Uji</th><th style="width:220px;">Catatan</th></tr>
+              </thead>
+              <tbody id="uat-cases-tbody"></tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:18px;">
+            <div class="repeat-head">
+              <label style="font-size:12px; font-weight:700;">Tanda Tangan Persetujuan UAT Go-Live *</label>
+              <button type="button" class="btn btn-sm" data-clear-sig="uat">Bersihkan Tanda Tangan</button>
+            </div>
+            <div class="sig-box">
+              <canvas id="sig-canvas-uat" class="sig-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="submit-bar">
+            <div class="hint" id="meta-uat">Belum disimpan ke server.</div>
+            <div class="actions-row">
+              <button type="button" class="btn btn-sm" data-export-txt="uat">Unduh .txt</button>
+              <button type="button" class="btn btn-sm" onclick="window.print()">Cetak / PDF</button>
+              <button type="button" class="btn" data-save-draft="uat">Simpan Draf</button>
+              <button type="button" class="btn btn-dark" data-submit-final="uat">Sahkan Hasil UAT</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- HALAMAN 5: BAST SERAH TERIMA AKSES & SLA                         -->
+      <!-- ================================================================ -->
+      <section id="page-bast" class="portal-page hidden">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h1>Berita Acara Serah Terima (BAST) &amp; SLA</h1>
+              <div class="card-sub">Konfirmasi serah terima kode, database Google Sheets, Google Drive, serta masa garansi SLA.</div>
+            </div>
+            <span id="status-badge-bast" class="badge badge-neutral">Belum Dikirim</span>
+          </div>
+          <div class="alert alert-warn">
+            <strong>Wajib Sebelum Go-Live:</strong> Pastikan seluruh PIN default (`9999`, `8888`, `7777`) pada Admin Console toko telah diganti oleh pemilik toko.
+          </div>
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="field"><label for="bast-receiver-name">Nama Penerima Resmi (Klien) *</label><input type="text" id="bast-receiver-name" placeholder="Nama lengkap penerima"></div>
+            <div class="field"><label for="bast-receiver-role">Jabatan *</label><input type="text" id="bast-receiver-role" placeholder="Contoh: Owner / Operational Manager"></div>
+            <div class="field"><label for="bast-receiver-email">Email Penerima (Salinan BAST)</label><input type="email" id="bast-receiver-email" placeholder="email@brandanda.com"></div>
+            <div class="field"><label for="bast-store-url">URL Produksi Storefront yang Diterima</label><input type="text" id="bast-store-url" placeholder="https://..."></div>
+          </div>
+
+          <h2 class="font-display" style="font-size:14px; margin:0 0 10px;">Checklist Aset yang Diserahterimakan</h2>
+          <div id="bast-checklist-wrap" style="margin-bottom:16px;"></div>
+
+          <div class="alert alert-info">
+            <strong>Ringkasan Garansi &amp; SLA:</strong> Garansi perbaikan *bug* 30 hari kalender setelah BAST ditandatangani (Prioritas Kritis respon maks. 2 jam kerja, Sedang 6 jam kerja, Rendah 1 hari kerja; tidak mencakup perubahan manual kolom Google Sheets atau fitur baru di luar SOW).
+          </div>
+
+          <div style="margin-top:16px;">
+            <div class="repeat-head">
+              <label style="font-size:12px; font-weight:700;">Tanda Tangan Digital Serah Terima (BAST) *</label>
+              <button type="button" class="btn btn-sm" data-clear-sig="bast">Bersihkan Tanda Tangan</button>
+            </div>
+            <div class="sig-box">
+              <canvas id="sig-canvas-bast" class="sig-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="submit-bar">
+            <div class="hint" id="meta-bast">Belum disimpan ke server.</div>
+            <div class="actions-row">
+              <button type="button" class="btn btn-sm" data-export-txt="bast">Unduh .txt</button>
+              <button type="button" class="btn btn-sm" onclick="window.print()">Cetak / PDF</button>
+              <button type="button" class="btn" data-save-draft="bast">Simpan Draf</button>
+              <button type="button" class="btn btn-dark" data-submit-final="bast">Tandatangani &amp; Kirim BAST</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL PANEL PENGEMBANG (AGENCY ADMIN) -->
+  <div id="admin-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-panel" id="admin-modal-panel">
+      <div class="card-head" style="margin-bottom:14px;">
+        <div>
+          <h2 id="admin-modal-title">Panel Pengembang &amp; Pengaturan Privasi Portal</h2>
+          <div class="card-sub">Atur halaman aktif/nonaktif, bagikan link per halaman, kelola notifikasi Email &amp; Telegram, dan pantau kiriman real-time.</div>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-close-admin">Tutup (ESC)</button>
+      </div>
+
+      <!-- Login PIN Admin -->
+      <div id="admin-login-view" style="max-width:420px; margin:16px auto;">
+        <div class="alert alert-info">
+          Masukkan <strong>PIN Pengembang</strong> untuk mengelola proyek, mengaktifkan/menonaktifkan halaman, dan mengatur notifikasi. (Default awal: <code>202699</code>, segera ganti setelah deploy).
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="admin-api-url-login">URL Google Apps Script Web App (/exec) - Opsional jika sudah tertanam</label>
+          <input type="url" id="admin-api-url-login" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="admin-pin-input">PIN Pengembang</label>
+          <input type="password" id="admin-pin-input" placeholder="Masukkan PIN Pengembang">
+        </div>
+        <div id="admin-login-err" class="alert alert-err hidden"></div>
+        <button type="button" class="btn btn-dark" id="btn-admin-login" style="width:100%;">Masuk ke Panel Pengembang</button>
+      </div>
+
+      <!-- Dashboard Admin Terotentikasi -->
+      <div id="admin-dashboard-view" class="hidden">
+        <div class="admin-subtabs">
+          <button type="button" class="admin-subtab active" data-admin-tab="projects">1. Proyek, Halaman &amp; Share Link</button>
+          <button type="button" class="admin-subtab" data-admin-tab="notifications">2. Email &amp; Telegram</button>
+          <button type="button" class="admin-subtab" data-admin-tab="submissions">3. Kiriman Real-Time</button>
+          <button type="button" class="admin-subtab" data-admin-tab="deploy">4. Koneksi GAS &amp; Panduan</button>
+        </div>
+
+        <!-- TAB 1 ADMIN: PROYEK & HALAMAN -->
+        <div id="admin-tab-projects" class="admin-tab-body">
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field">
+              <label for="adm-project-select">Pilih Proyek Klien</label>
+              <select id="adm-project-select"></select>
+            </div>
+            <div class="field">
+              <label for="adm-new-project-id">Atau Buat Kode Proyek Baru</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="adm-new-project-id" placeholder="Contoh: BRANDX-2026">
+                <button type="button" class="btn btn-sm" id="btn-create-project">Buat</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="field"><label for="adm-client-name">Nama Klien / Brand</label><input type="text" id="adm-client-name"></div>
+            <div class="field"><label for="adm-client-email">Email Klien</label><input type="email" id="adm-client-email"></div>
+            <div class="field"><label for="adm-client-pin">PIN Akses Klien (kosong = tanpa PIN)</label><input type="text" id="adm-client-pin" placeholder="Opsional, misal: 4455"></div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="field"><label for="adm-sow-number">Nomor SOW / Proposal</label><input type="text" id="adm-sow-number"></div>
+            <div class="field"><label for="adm-package-price">Nilai Investasi (Proposal)</label><input type="text" id="adm-package-price"></div>
+            <div class="field"><label for="adm-dp-percent">Skema Termin / DP</label><input type="text" id="adm-dp-percent"></div>
+            <div class="field"><label for="adm-timeline">Estimasi Durasi</label><input type="text" id="adm-timeline"></div>
+            <div class="field"><label for="adm-dev-name">Nama Pengembang</label><input type="text" id="adm-dev-name"></div>
+            <div class="field"><label for="adm-dev-contact">WA Pengembang</label><input type="text" id="adm-dev-contact"></div>
+          </div>
+
+          <div class="switch-row" style="background:var(--subtle);">
+            <div>
+              <strong>Status Utama Portal Proyek Ini</strong>
+              <div class="hint">Jika dimatikan, seluruh halaman proyek ini otomatis terkunci untuk klien.</div>
+            </div>
+            <label style="display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer;">
+              <input type="checkbox" id="adm-portal-active" style="width:18px; height:18px;">
+              <span>PORTAL AKTIF</span>
+            </label>
+          </div>
+
+          <h3 class="font-display" style="font-size:13px; margin:14px 0 8px;">Kontrol Aktif/Nonaktif per Halaman &amp; Link Share Klien</h3>
+          <div id="adm-page-toggles"></div>
+
+          <div class="actions-row" style="margin-top:14px; justify-content:space-between;">
+            <button type="button" class="btn btn-sm" id="btn-copy-full-portal">Salin Link Portal Lengkap (Halaman Aktif Saja)</button>
+            <button type="button" class="btn btn-dark" id="btn-save-project">Simpan Pengaturan Proyek</button>
+          </div>
+        </div>
+
+        <!-- TAB 2 ADMIN: EMAIL & TELEGRAM -->
+        <div id="admin-tab-notifications" class="admin-tab-body hidden">
+          <div class="card" style="padding:16px; margin-bottom:14px;">
+            <h3 class="font-display" style="font-size:13px; margin:0 0 10px;">Notifikasi Email Real-Time (Aktif Sekarang)</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="adm-admin-email">Email Tujuan Notifikasi Pengembang</label>
+                <input type="email" id="adm-admin-email" placeholder="Kosong = otomatis pakai email pemilik Spreadsheet">
+                <span class="hint" id="adm-resolved-email-hint"></span>
+              </div>
+              <div class="field">
+                <label for="adm-agency-name">Nama Pengembang / Studio</label>
+                <input type="text" id="adm-agency-name">
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:16px;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="adm-email-enabled"> Aktifkan Notifikasi Email</label>
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="adm-email-client-copy"> Kirim Salinan Bukti ke Email Klien</label>
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="adm-email-on-draft"> Kirim Email Juga Saat Simpan Draf</label>
+            </div>
+            <div style="margin-top:12px;">
+              <button type="button" class="btn btn-sm" id="btn-test-email">Uji Kirim Email Sekarang</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding:16px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <h3 class="font-display" style="font-size:13px; margin:0;">Notifikasi Telegram Bot (Siap Diaktifkan Pasca-Presentasi)</h3>
+              <span id="adm-tg-badge" class="badge badge-warn">Nonaktif</span>
+            </div>
+            <div class="alert alert-info" style="font-size:12px;">
+              Cara aktifkan nanti: 1) Buat bot di Telegram lewat <code>@BotFather</code> (/newbot) untuk dapat <strong>Bot Token</strong>. 2) Kirim 1 pesan ke bot Anda atau cek <code>@userinfobot</code> untuk dapat <strong>Chat ID</strong>. 3) Tempel di bawah, centang Aktifkan Telegram, lalu klik Uji Kirim Telegram.
+            </div>
+            <div class="grid-2">
+              <div class="field"><label for="adm-tg-token">Telegram Bot Token</label><input type="text" id="adm-tg-token" placeholder="123456789:ABCdef..."></div>
+              <div class="field"><label for="adm-tg-chatid">Telegram Chat ID</label><input type="text" id="adm-tg-chatid" placeholder="Contoh: 987654321 atau -100..."></div>
+            </div>
+            <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="adm-tg-enabled"> Aktifkan Notifikasi Telegram</label>
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="adm-tg-on-draft"> Kirim Telegram Saat Simpan Draf</label>
+              <button type="button" class="btn btn-sm" id="btn-test-tg">Uji Kirim Telegram</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding:16px;">
+            <div class="grid-2" style="align-items:end;">
+              <div class="field">
+                <label for="adm-new-pin">Ganti PIN Pengembang (Opsional, min. 4 karakter)</label>
+                <input type="password" id="adm-new-pin" placeholder="Isi hanya jika ingin mengganti PIN">
+              </div>
+              <div style="text-align:right;">
+                <button type="button" class="btn btn-dark" id="btn-save-settings">Simpan Pengaturan Notifikasi &amp; PIN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3 ADMIN: SUBMISSIONS REAL-TIME -->
+        <div id="admin-tab-submissions" class="admin-tab-body hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <div class="hint">Daftar isian draf &amp; kiriman final dari klien secara real-time.</div>
+            <div class="actions-row">
+              <a id="adm-open-sheet-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm hidden">Buka Google Sheets</a>
+              <button type="button" class="btn btn-sm" id="btn-refresh-admin">Muat Ulang</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Proyek</th><th>Dokumen</th><th>Mode</th><th>Klien</th><th>Waktu</th><th>Notif</th></tr>
+              </thead>
+              <tbody id="adm-submissions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4 ADMIN: KONEKSI GAS & PANDUAN -->
+        <div id="admin-tab-deploy" class="admin-tab-body hidden">
+          <div class="field" style="margin-bottom:12px;">
+            <label for="adm-gas-url">URL Google Apps Script Web App (/exec)</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="url" id="adm-gas-url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;">
+              <button type="button" class="btn btn-sm" id="btn-save-gas-url">Simpan &amp; Uji Koneksi</button>
+            </div>
+          </div>
+          <div class="alert alert-info">
+            <strong>Langkah Aktivasi Real-Time (5 Menit):</strong>
+            <ol style="margin:8px 0 0; padding-left:18px;">
+              <li>Buat 1 Google Spreadsheet baru di akun Google Anda.</li>
+              <li>Buka <strong>Ekstensi -> Apps Script</strong>, tempel seluruh isi file <code>docs/portal-backend.gs</code>, lalu simpan.</li>
+              <li>Jalankan fungsi <code>setupPortalDatabase</code> satu kali untuk membuat 4 tab database secara otomatis.</li>
+              <li>Klik <strong>Deploy -> New deployment -> Web app</strong> (Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>).</li>
+              <li>Salin URL <code>/exec</code> ke kolom di atas untuk uji langsung, lalu tempel juga ke konstanta <code>DEFAULT_PORTAL_API_URL</code> di bagian atas skrip file <code>docs/portal-klien.html</code> sebelum di-push ke GitHub Pages agar setiap link yang dibagikan ke klien otomatis terhubung tanpa pengaturan tambahan.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ========================================================================
+     * KONFIGURASI UTAMA PORTAL KLIEN
+     * Tempel URL Web App (/exec) dari Google Apps Script portal-backend.gs
+     * ke DEFAULT_PORTAL_API_URL sebelum publish ke GitHub Pages.
+     * ======================================================================== */
+    const DEFAULT_PORTAL_API_URL = 'https://script.google.com/macros/s/AKfycbzP_IDEN3W6V9pFlfS_bjKy10aJxjYjI_0V1uNGd3u3kcyybJ6bBezBg1fRXM7Wpfvi/exec';
+    const LOCAL_API_URL_KEY = 'aryastore_portal_gas_url_v1';
+    const LOCAL_MOCK_KEY = 'aryastore_portal_mock_db_v1';
+
+    const PAGES = [
+      { key: 'proposal', label: '1. Proposal & SOW', desc: 'Penawaran, ruang lingkup, nilai investasi & persetujuan tanda tangan digital.' },
+      { key: 'revisi', label: '2. Tambah/Kurang/Revisi', desc: 'Evaluasi fitur baseline & pencatatan tambah/kurang/revisi fitur.' },
+      { key: 'data', label: '3. Form Isian Data', desc: 'Pengisian identitas toko, rekening, ongkir, katalog awal & kontak.' },
+      { key: 'uat', label: '4. QA & UAT Sign-Off', desc: 'Checklist uji terima pengguna (UAT) & persetujuan desain sebelum Go-Live.' },
+      { key: 'bast', label: '5. BAST & SLA', desc: 'Berita Acara Serah Terima aset, akses & ketentuan garansi SLA.' }
+    ];
+
+    const BASELINE_FEATURES = [
+      { code: 'SF-01', name: 'Header Sticky 2 Baris + Bilah Flash Sale Kondisional + Dropdown Collections' },
+      { code: 'SF-02', name: 'Multi-Bahasa (ID & EN) dan Konversi 8 Mata Uang (IDR, USD, SGD, dll.)' },
+      { code: 'SF-03', name: 'Hero Campaign Carousel Multi-Slide (dikelola dari Admin Tab 8)' },
+      { code: 'SF-04', name: 'Katalog 3 Tab (All Products, Discount, Bundles), 8 Mode Sortir & Filter' },
+      { code: 'SF-05', name: 'Kartu Produk 4:5 dengan Hover Detail, Swatch Warna & Pill Ukuran Cepat' },
+      { code: 'SF-06', name: 'Modal Detail Produk (PDP): Auto-Zoom 2.25x, Material Specs, Order Notice, Fit Finder' },
+      { code: 'SF-07', name: 'Tautan Marketplace Eksternal (Shopee, Tokopedia, TikTok Shop)' },
+      { code: 'SF-08', name: 'Laci Keranjang: Chip Kupon 1-Klik, Progres Gratis Ongkir, Ongkir Hibrida & Checkout WA' },
+      { code: 'SF-09', name: 'Pelacakan Pesanan Mandiri (Order Tracker) + Unggah Bukti Bayar ke Drive' },
+      { code: 'SF-10', name: 'Formulir Pengajuan Retur / Tukar Ukuran Mandiri' },
+      { code: 'SF-11', name: 'Panduan Ukuran (Apparel & Alas Kaki), Wishlist, Pencarian & Kebijakan Toko' },
+      { code: 'AD-01', name: 'Login PIN RBAC 3 Peran (Super Admin, Store Manager, CS) + Auto-Lock 30 Menit' },
+      { code: 'AD-02', name: 'Tab 1 & 9: Ringkasan KPI, Grafik SVG & Analitik UTM / Funnel (Sanitasi RBAC)' },
+      { code: 'AD-03', name: 'Tab 2: CRUD Produk, Harga Coret, Varian SKU, Upload Foto Drive & Hangtag Barcode' },
+      { code: 'AD-04', name: 'Tab 3: Manajemen Pesanan, Cek Bukti Bayar, Ongkir Manual, Batal & Input Resi' },
+      { code: 'AD-05', name: 'Tab 4-7: Antrean Retur, Kupon Promo, Direktori Pelanggan & Flash Sale / Bundle' },
+      { code: 'AD-06', name: 'Tab 8: CMS Konten Storefront, Hero Carousel & Editor Order Notice' },
+      { code: 'AD-07', name: 'Tab 10-11: Log Audit & Event, API Kurir, Piksel Iklan & Ekspor CSV Feed' }
+    ];
+
+    const UAT_DESIGN_ITEMS = [
+      { id: 'DES-01', label: 'Identitas Visual Monochrome Gallery (#FFFFFF, #F5F5F5, #1C1C1C, Archivo + Plus Jakarta Sans)' },
+      { id: 'DES-02', label: 'Slide Hero Campaign Carousel (foto, judul, subjudul & CTA dalam ID/EN)' },
+      { id: 'DES-03', label: 'Teks 4 Kebijakan Toko (#policy-modal: Terms, Privacy, Shipping, Refund)' },
+      { id: 'DES-04', label: 'Daftar poin "PERHATIKAN SEBELUM ORDER :" di Modal Detail Produk' },
+      { id: 'DES-05', label: 'Katalog Produk, Harga, Compare-At Price, Foto Hover & Varian SKU' }
+    ];
+
+    const UAT_CASE_ITEMS = [
+      { id: 'UAT-01', label: 'Ganti bahasa ID/EN & mata uang (IDR/USD/SGD): seluruh label & harga terkonversi instan' },
+      { id: 'UAT-02', label: 'Filter kategori, harga, ukuran (XS-5XL / 39-44) & status stok berfungsi akurat' },
+      { id: 'UAT-03', label: 'Hover kartu foto item sama, swatch warna, PDP Auto-Zoom 2.25x & Fit Finder berjalan' },
+      { id: 'UAT-04', label: 'Kupon 1-klik di keranjang, progres gratis ongkir & kalkulator ongkir (Live / Matrix)' },
+      { id: 'UAT-05', label: 'Checkout WhatsApp sukses membuat INV-YYYYMM-XXX, memotong stok & membuka WhatsApp' },
+      { id: 'UAT-06', label: 'Anti-Overselling: pesan melebihi stok ditolak dan stok tidak menjadi minus' },
+      { id: 'UAT-07', label: 'Order Tracker & unggah bukti transfer tersimpan ke Google Drive' },
+      { id: 'UAT-08', label: 'Pengajuan retur / tukar ukuran menghasilkan RTR-YYYYMM-XXX' },
+      { id: 'UAT-09', label: 'RBAC Customer Service (4 tab, finansial disamarkan, tidak bisa batal/ongkir manual)' },
+      { id: 'UAT-10', label: 'RBAC Store Manager (8 tab, PII pelanggan disanitasi di analitik)' },
+      { id: 'UAT-11', label: 'RBAC Super Admin (akses penuh + pencatatan nama operator di AuditLogs)' },
+      { id: 'UAT-12', label: 'Tab 2 Produk: upload foto ke Drive & cetak Hangtag Barcode 50x90mm (QR + Code128)' },
+      { id: 'UAT-13', label: 'Tab 3 Pesanan: input resi terstruktur dd:mm:yyyy & status Terkirim -> Selesai otomatis' },
+      { id: 'UAT-14', label: 'Tab 3 Pembatalan: status Dibatalkan otomatis mengembalikan stok SKU' },
+      { id: 'UAT-15', label: 'Tab 8 & 11: edit Hero Carousel / Order Notice & Test Carrier / Ekspor CSV' },
+      { id: 'UAT-16', label: 'Keamanan getPublicConfig(): tidak ada PIN, API key, atau nama folder Drive yang bocor' },
+      { id: 'UAT-17', label: 'Responsivitas HP (375px) & tablet: tanpa scroll horizontal, tombol >= 44x44px' },
+      { id: 'UAT-18', label: 'Tombol ESC menutup modal secara berurutan (LIFO) & sesi admin terkunci otomatis 30 menit' }
+    ];
+
+    const BAST_ITEMS = [
+      'Kode sumber aplikasi (code.gs, setup.gs, index.html, robots.txt, sitemap.xml)',
+      'Database Google Sheets berisi 10 tab operasional tanpa kerusakan struktur kolom',
+      'Folder Google Drive penyimpanan bukti bayar dan foto produk',
+      'URL Web App Google Apps Script & halaman storefront publik aktif',
+      'Sesi pelatihan penggunaan Admin Console untuk tim operasional klien',
+      'Penggantian seluruh PIN default (9999, 8888, 7777) sebelum Go-Live'
+    ];
+
+    const PortalState = {
+      projectId: 'DEFAULT',
+      clientPin: '',
+      currentPage: 'proposal',
+      requestedPage: '',
+      isLiveApi: false,
+      portalData: null,
+      adminPin: '',
+      adminOverview: null,
+      banks: [{ bank: '', accountNo: '', holderName: '' }],
+      products: [{ name: '', category: 'Outerwear', price: '', comparePrice: '', weight: '', specs: '', variants: '' }],
+      crAdd: [{ name: '', need: '', priority: 'Fase 2', notes: '' }],
+      crRemove: [{ code: '', reason: '' }],
+      crRevise: [{ module: '', asIs: '', toBe: '' }],
+      sigPads: {}
+    };
+
+    function getApiUrl() {
+      const qsApi = new URLSearchParams(window.location.search).get('api');
+      if (qsApi) return qsApi.trim();
+      const saved = localStorage.getItem(LOCAL_API_URL_KEY);
+      if (saved) return saved.trim();
+      return DEFAULT_PORTAL_API_URL.trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    /* ======================================================================
+     * MOCK DB LOKAL (Aktif saat GAS Web App URL belum diisi, agar presentasi
+     * & demo offline tetap 100% interaktif dengan sakelar aktif/nonaktif)
+     * ====================================================================== */
+    function loadMockDb() {
+      const fallback = {
+        settings: {
+          ADMIN_PIN: '202699',
+          AGENCY_NAME: 'AryaStore Studio',
+          EMAIL_ENABLED: true,
+          ADMIN_EMAIL: '',
+          EMAIL_CLIENT_COPY: true,
+          EMAIL_ON_DRAFT: false,
+          TELEGRAM_ENABLED: false,
+          TELEGRAM_BOT_TOKEN: '',
+          TELEGRAM_CHAT_ID: '',
+          TELEGRAM_ON_DRAFT: false
+        },
+        projects: {
+          DEFAULT: {
+            project_id: 'DEFAULT',
+            client_name: 'Calon Klien Presentasi',
+            client_email: '',
+            access_pin: '',
+            is_portal_active: true,
+            active_pages: { proposal: true, revisi: true, data: true, uat: false, bast: false },
+            commercial: {
+              sow_number: 'SOW/ARYA/2026/001',
+              developer_name: 'Sigit Adi / AryaStore Studio',
+              developer_contact: '6281234567890',
+              package_price: 'Rp 7.500.000',
+              dp_percent: 'DP 50% / Pelunasan 50%',
+              timeline_note: '7 - 10 Hari Kerja setelah aset onboarding lengkap'
+            }
+          }
+        },
+        latest: {},
+        submissions: []
+      };
+      try {
+        const raw = localStorage.getItem(LOCAL_MOCK_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return Object.assign({}, fallback, parsed);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveMockDb(db) {
+      localStorage.setItem(LOCAL_MOCK_KEY, JSON.stringify(db));
+    }
+
+    async function apiCall(action, payload, method) {
+      const url = getApiUrl();
+      if (!url) {
+        PortalState.isLiveApi = false;
+        return mockApiHandler(action, payload || {});
+      }
+      PortalState.isLiveApi = true;
+      if (method === 'GET') {
+        const qs = new URLSearchParams(Object.assign({ action }, payload || {}));
+        const res = await fetch(url + '?' + qs.toString(), { method: 'GET' });
+        return await res.json();
+      }
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action }, payload || {}))
+      });
+      return await res.json();
+    }
+
+    function mockApiHandler(action, payload) {
+      const db = loadMockDb();
+      const now = new Date().toLocaleString('id-ID');
+      if (action === 'ping') return { ok: true, mode: 'MOCK_LOCAL' };
+
+      if (action === 'getPortalState') {
+        const pid = String(payload.project || 'DEFAULT').toUpperCase();
+        const proj = db.projects[pid];
+        if (!proj) return { ok: false, notFound: true, error: 'Proyek "' + pid + '" tidak ditemukan.', agency_name: db.settings.AGENCY_NAME };
+        if (!proj.is_portal_active) return { ok: false, portalDisabled: true, project_id: pid, agency_name: db.settings.AGENCY_NAME, error: 'Portal proyek ini sedang dinonaktifkan.' };
+        if (proj.access_pin && proj.access_pin !== String(payload.clientPin || '')) {
+          return { ok: true, requiresClientPin: true, pinInvalid: Boolean(payload.clientPin), project_id: pid, client_name: proj.client_name, agency_name: db.settings.AGENCY_NAME };
+        }
+        const latest = {};
+        const reqPage = String(payload.page || '').toLowerCase();
+        Object.keys(proj.active_pages).forEach(k => {
+          const sk = pid + '::' + k;
+          if (proj.active_pages[k] && db.latest[sk]) latest[k] = db.latest[sk];
+        });
+        return {
+          ok: true,
+          requiresClientPin: false,
+          project_id: pid,
+          client_name: proj.client_name,
+          client_email: proj.client_email,
+          has_access_pin: Boolean(proj.access_pin),
+          is_portal_active: proj.is_portal_active,
+          active_pages: proj.active_pages,
+          page_locked: Boolean(reqPage && proj.active_pages[reqPage] !== true),
+          requested_page: reqPage,
+          commercial: proj.commercial,
+          latest_states: latest,
+          agency_name: db.settings.AGENCY_NAME
+        };
+      }
+
+      if (action === 'saveSubmission') {
+        const pid = String(payload.projectId || 'DEFAULT').toUpperCase();
+        const proj = db.projects[pid];
+        if (!proj || !proj.is_portal_active || !proj.active_pages[payload.pageKey]) {
+          return { ok: false, error: 'Halaman tidak aktif atau portal terkunci.' };
+        }
+        const subId = 'LOCAL-' + String(db.submissions.length + 1).padStart(3, '0');
+        db.latest[pid + '::' + payload.pageKey] = {
+          mode: payload.mode,
+          payload: payload.payload,
+          updated_at: now
+        };
+        db.submissions.unshift({
+          submission_id: subId,
+          project_id: pid,
+          page_key: payload.pageKey,
+          mode: payload.mode,
+          client_name: payload.clientName,
+          client_email: payload.clientEmail,
+          summary_text: payload.summaryText,
+          signature_name: payload.signatureName || '',
+          submitted_at: now,
+          email_status: 'MOCK_LOCAL (Hubungkan GAS untuk Email Real-Time)',
+          telegram_status: db.settings.TELEGRAM_ENABLED ? 'MOCK_READY' : 'DISABLED'
+        });
+        saveMockDb(db);
+        return { ok: true, submission_id: subId, mode: payload.mode, submitted_at: now, email_status: 'MOCK_LOCAL' };
+      }
+
+      if (action === 'adminGetOverview') {
+        if (String(payload.adminPin || '') !== String(db.settings.ADMIN_PIN)) return { ok: false, error: 'PIN Admin tidak valid.' };
+        return {
+          ok: true,
+          spreadsheet_url: '',
+          resolved_admin_email: db.settings.ADMIN_EMAIL || '(Otomatis pakai email pemilik Google Sheet saat GAS terhubung)',
+          settings: db.settings,
+          projects: Object.values(db.projects),
+          submissions: db.submissions
+        };
+      }
+
+      if (action === 'adminSaveProject') {
+        if (String(payload.adminPin || '') !== String(db.settings.ADMIN_PIN)) return { ok: false, error: 'PIN Admin tidak valid.' };
+        const p = payload.project;
+        const pid = String(p.project_id || 'DEFAULT').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        db.projects[pid] = Object.assign({}, p, { project_id: pid, updated_at: now });
+        saveMockDb(db);
+        return { ok: true, project_id: pid };
+      }
+
+      if (action === 'adminSaveSettings') {
+        if (String(payload.adminPin || '') !== String(db.settings.ADMIN_PIN)) return { ok: false, error: 'PIN Admin tidak valid.' };
+        const s = payload.settings || {};
+        if (s.NEW_ADMIN_PIN && s.NEW_ADMIN_PIN.length >= 4) db.settings.ADMIN_PIN = s.NEW_ADMIN_PIN;
+        Object.assign(db.settings, s);
+        delete db.settings.NEW_ADMIN_PIN;
+        saveMockDb(db);
+        return { ok: true };
+      }
+
+      if (action === 'adminTestNotification') {
+        return { ok: false, status: 'Mode lokal aktif. Tempel URL GAS Web App di tab Koneksi GAS untuk menguji pengiriman email/Telegram sungguhan.' };
+      }
+      return { ok: false, error: 'Action tidak dikenal.' };
+    }
+
+    /* ======================================================================
+     * SIGNATURE CANVAS HELPERS (Mouse + Touch)
+     * ====================================================================== */
+    function initSignaturePad(pageKey) {
+      const canvas = document.getElementById('sig-canvas-' + pageKey);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let hasStroke = false;
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 10) return;
+        const snapshot = hasStroke ? canvas.toDataURL('image/png') : null;
+        canvas.width = rect.width;
+        canvas.height = 150;
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#1C1C1C';
+        if (snapshot) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          img.src = snapshot;
+        }
+      }
+
+      function getPos(ev) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        return { x: clientX - r.left, y: clientY - r.top };
+      }
+
+      function start(ev) {
+        ev.preventDefault();
+        drawing = true;
+        hasStroke = true;
+        const pos = getPos(ev);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+      function move(ev) {
+        if (!drawing) return;
+        ev.preventDefault();
+        const pos = getPos(ev);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+      function end() { drawing = false; }
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+
+      PortalState.sigPads[pageKey] = {
+        clear() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          hasStroke = false;
+        },
+        isEmpty() { return !hasStroke; },
+        toDataUrl() { return hasStroke ? canvas.toDataURL('image/png') : ''; },
+        fromDataUrl(dataUrl) {
+          if (!dataUrl) return;
+          resizeCanvas();
+          const img = new Image();
+          img.onload = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            hasStroke = true;
+          };
+          img.src = dataUrl;
+        },
+        resize: resizeCanvas
+      };
+      resizeCanvas();
+    }
+
+    /* ======================================================================
+     * RENDER TABEL STATIS & DAFTAR DINAMIS
+     * ====================================================================== */
+    function renderStaticTables() {
+      const revBody = document.getElementById('rev-baseline-tbody');
+      revBody.innerHTML = BASELINE_FEATURES.map(f =>
+        '<tr>' +
+          '<td><code>' + f.code + '</code></td>' +
+          '<td>' + escapeHtml(f.name) + '</td>' +
+          '<td><select data-rev-status="' + f.code + '" style="width:100%;padding:6px 8px;border:1px solid #d4d4d4;border-radius:6px;">' +
+            '<option value="Pertahankan">Pertahankan</option>' +
+            '<option value="Revisi">Revisi (~)</option>' +
+            '<option value="Nonaktifkan">Nonaktifkan (-)</option>' +
+          '</select></td>' +
+          '<td><input type="text" data-rev-note="' + f.code + '" placeholder="Catatan..." style="width:100%;padding:6px 8px;border:1px solid #d4d4d4;border-radius:6px;"></td>' +
+        '</tr>'
+      ).join('');
+
+      document.getElementById('uat-design-tbody').innerHTML = UAT_DESIGN_ITEMS.map(d =>
+        '<tr>' +
+          '<td>' + escapeHtml(d.label) + '</td>' +
+          '<td><select data-uat-des-status="' + d.id + '" style="width:100%;padding:6px 8px;border:1px solid #d4d4d4;border-radius:6px;">' +
+            '<option value="Belum Diperiksa">Belum Diperiksa</option>' +
+            '<option value="Setuju">Setuju</option>' +
+            '<option value="Revisi">Perlu Revisi</option>' +
+          '</select></td>' +
+          '<td><input type="text" data-uat-des-note="' + d.id + '" placeholder="Catatan..." style="width:100%;padding:6px 8px;border:1px solid #d4d4d4;border-radius:6px;"></td>' +
+        '</tr>'
+      ).join('');
+
+      document.getElementById('uat-cases-tbody').innerHTML = UAT_CASE_ITEMS.map(c =>
+        '<tr>' +
+          '<td><code>' + c.id + '</code></td>' +
+          '<td>' + escapeHtml(c.label) + '</td>' +
+          '<td><select data-uat-case-status="' + c.id + '" style="width:100%;padding:6px 8px;border:1px solid #d4d4d4;border-radius:6px;">' +
+            '<option value="PENDING">Belum Diuji</option>' +
+            '<option value="PASS">PASS</option>' +
+            '<option value="FAIL">FAIL</option>' +
+          '</select></td>' +
+          '<td><input type="text" data-uat-case-note="' + c.id + '" placeholder="Catatan..." style="width:100%;padding:6px 8px;border:1px solid #d4d4d4;border-radius:6px;"></td>' +
+        '</tr>'
+      ).join('');
+
+      document.getElementById('bast-checklist-wrap').innerHTML = BAST_ITEMS.map((item, idx) =>
+        '<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px;cursor:pointer;">' +
+          '<input type="checkbox" data-bast-check="' + idx + '" style="width:18px;height:18px;margin-top:2px;">' +
+          '<span>' + escapeHtml(item) + '</span>' +
+        '</label>'
+      ).join('');
+    }
+
+    function renderCrLists() {
+      document.getElementById('rev-add-list').innerHTML = PortalState.crAdd.map((r, i) =>
+        '<div class="repeat-card"><div class="repeat-head"><strong>+ Tambah Fitur #' + (i + 1) + '</strong>' +
+        (PortalState.crAdd.length > 1 ? '<button type="button" class="btn btn-sm btn-danger" onclick="removeDynamicRow(\'crAdd\',' + i + ')">Hapus</button>' : '') +
+        '</div><div class="grid-2">' +
+        '<div class="field"><label>Nama Fitur Baru</label><input type="text" value="' + escapeHtml(r.name) + '" oninput="PortalState.crAdd[' + i + '].name=this.value"></div>' +
+        '<div class="field"><label>Prioritas</label><select onchange="PortalState.crAdd[' + i + '].priority=this.value">' +
+          ['Wajib Go-Live', 'Fase 2'].map(o => '<option' + (r.priority === o ? ' selected' : '') + '>' + o + '</option>').join('') +
+        '</select></div>' +
+        '<div class="field col-span-2"><label>Kebutuhan Bisnis &amp; Alur yang Diinginkan</label><input type="text" value="' + escapeHtml(r.need) + '" oninput="PortalState.crAdd[' + i + '].need=this.value"></div>' +
+        '</div></div>'
+      ).join('');
+
+      document.getElementById('rev-remove-list').innerHTML = PortalState.crRemove.map((r, i) =>
+        '<div class="repeat-card"><div class="repeat-head"><strong>- Kurangi Fitur #' + (i + 1) + '</strong>' +
+        (PortalState.crRemove.length > 1 ? '<button type="button" class="btn btn-sm btn-danger" onclick="removeDynamicRow(\'crRemove\',' + i + ')">Hapus</button>' : '') +
+        '</div><div class="grid-2">' +
+        '<div class="field"><label>Fitur yang Dinonaktifkan</label><input type="text" value="' + escapeHtml(r.code) + '" oninput="PortalState.crRemove[' + i + '].code=this.value" placeholder="Contoh: SF-02 (Multi Valas)"></div>' +
+        '<div class="field"><label>Alasan Bisnis</label><input type="text" value="' + escapeHtml(r.reason) + '" oninput="PortalState.crRemove[' + i + '].reason=this.value"></div>' +
+        '</div></div>'
+      ).join('');
+
+      document.getElementById('rev-revise-list').innerHTML = PortalState.crRevise.map((r, i) =>
+        '<div class="repeat-card"><div class="repeat-head"><strong>~ Revisi Fungsi #' + (i + 1) + '</strong>' +
+        (PortalState.crRevise.length > 1 ? '<button type="button" class="btn btn-sm btn-danger" onclick="removeDynamicRow(\'crRevise\',' + i + ')">Hapus</button>' : '') +
+        '</div><div class="grid-3">' +
+        '<div class="field"><label>Modul / Tab</label><input type="text" value="' + escapeHtml(r.module) + '" oninput="PortalState.crRevise[' + i + '].module=this.value"></div>' +
+        '<div class="field"><label>Kondisi Saat Ini</label><input type="text" value="' + escapeHtml(r.asIs) + '" oninput="PortalState.crRevise[' + i + '].asIs=this.value"></div>' +
+        '<div class="field"><label>Perubahan yang Diinginkan</label><input type="text" value="' + escapeHtml(r.toBe) + '" oninput="PortalState.crRevise[' + i + '].toBe=this.value"></div>' +
+        '</div></div>'
+      ).join('');
+    }
+
+    function renderDataDynamicLists() {
+      document.getElementById('bank-list').innerHTML = PortalState.banks.map((b, i) =>
+        '<div class="repeat-card"><div class="repeat-head"><strong>Rekening Bank #' + (i + 1) + '</strong>' +
+        (PortalState.banks.length > 1 ? '<button type="button" class="btn btn-sm btn-danger" onclick="removeDynamicRow(\'banks\',' + i + ')">Hapus</button>' : '') +
+        '</div><div class="grid-3">' +
+        '<div class="field"><label>Nama Bank</label><input type="text" value="' + escapeHtml(b.bank) + '" oninput="PortalState.banks[' + i + '].bank=this.value" placeholder="BCA / Mandiri"></div>' +
+        '<div class="field"><label>Nomor Rekening</label><input type="text" value="' + escapeHtml(b.accountNo) + '" oninput="PortalState.banks[' + i + '].accountNo=this.value"></div>' +
+        '<div class="field"><label>Atas Nama</label><input type="text" value="' + escapeHtml(b.holderName) + '" oninput="PortalState.banks[' + i + '].holderName=this.value"></div>' +
+        '</div></div>'
+      ).join('');
+
+      document.getElementById('product-list').innerHTML = PortalState.products.map((p, i) =>
+        '<div class="repeat-card"><div class="repeat-head"><strong>Produk Awal #' + (i + 1) + '</strong>' +
+        (PortalState.products.length > 1 ? '<button type="button" class="btn btn-sm btn-danger" onclick="removeDynamicRow(\'products\',' + i + ')">Hapus</button>' : '') +
+        '</div><div class="grid-3">' +
+        '<div class="field"><label>Nama Produk (ID / EN)</label><input type="text" value="' + escapeHtml(p.name) + '" oninput="PortalState.products[' + i + '].name=this.value"></div>' +
+        '<div class="field"><label>Kategori</label><select onchange="PortalState.products[' + i + '].category=this.value">' +
+          ['Outerwear', 'Tops', 'Bottoms', 'Footwear', 'Accessories'].map(c => '<option' + (p.category === c ? ' selected' : '') + '>' + c + '</option>').join('') +
+        '</select></div>' +
+        '<div class="field"><label>Harga Jual (IDR)</label><input type="number" value="' + escapeHtml(p.price) + '" oninput="PortalState.products[' + i + '].price=this.value"></div>' +
+        '<div class="field"><label>Harga Coret (0 jika normal)</label><input type="number" value="' + escapeHtml(p.comparePrice) + '" oninput="PortalState.products[' + i + '].comparePrice=this.value"></div>' +
+        '<div class="field"><label>Berat (gram)</label><input type="number" value="' + escapeHtml(p.weight) + '" oninput="PortalState.products[' + i + '].weight=this.value"></div>' +
+        '<div class="field"><label>Bahan &amp; Varian Stok</label><input type="text" value="' + escapeHtml(p.variants) + '" oninput="PortalState.products[' + i + '].variants=this.value" placeholder="Hitam (M:10, L:8)"></div>' +
+        '</div></div>'
+      ).join('');
+    }
+
+    window.removeDynamicRow = function (listName, idx) {
+      PortalState[listName].splice(idx, 1);
+      if (listName === 'banks' || listName === 'products') renderDataDynamicLists();
+      else renderCrLists();
+    };
+
+    /* ======================================================================
+     * PENGUMPULAN & PEMULIHAN DATA PER HALAMAN
+     * ====================================================================== */
+    function collectPagePayload(pageKey) {
+      if (pageKey === 'proposal') {
+        const company = document.getElementById('prop-company').value.trim();
+        const picName = document.getElementById('prop-pic-name').value.trim();
+        const picRole = document.getElementById('prop-pic-role').value.trim();
+        const email = document.getElementById('prop-email').value.trim();
+        const wa = document.getElementById('prop-wa').value.trim();
+        const address = document.getElementById('prop-address').value.trim();
+        const notes = document.getElementById('prop-notes').value.trim();
+        const agreed = document.getElementById('prop-agree-check').checked;
+        const sig = PortalState.sigPads.proposal ? PortalState.sigPads.proposal.toDataUrl() : '';
+        const summary = [
+          'Brand/Perusahaan: ' + (company || '-'),
+          'PIC: ' + (picName || '-') + ' (' + (picRole || '-') + ')',
+          'WhatsApp: ' + (wa || '-') + ' | Email: ' + (email || '-'),
+          'Alamat: ' + (address || '-'),
+          'Persetujuan SOW: ' + (agreed ? 'DISETUJUI' : 'BELUM DICENTANG'),
+          'Tanda Tangan Digital: ' + (sig ? 'TERLAMPIR' : 'BELUM ADA'),
+          'Catatan: ' + (notes || '-')
+        ].join('\n');
+        return {
+          clientName: picName || company,
+          clientEmail: email,
+          signatureName: picName ? (picName + (picRole ? ' (' + picRole + ')' : '')) : '',
+          summaryText: summary,
+          validForSubmit: Boolean(company && picName && picRole && email && wa && agreed && sig),
+          validationMsg: 'Mohon lengkapi nama brand, PIC, jabatan, email, WA, centang persetujuan, dan tanda tangan digital.',
+          payload: { company, picName, picRole, email, wa, address, notes, agreed, signatureDataUrl: sig }
+        };
+      }
+
+      if (pageKey === 'revisi') {
+        const clientName = document.getElementById('rev-client-name').value.trim();
+        const clientEmail = document.getElementById('rev-client-email').value.trim();
+        const baseline = BASELINE_FEATURES.map(f => ({
+          code: f.code,
+          status: document.querySelector('[data-rev-status="' + f.code + '"]').value,
+          note: document.querySelector('[data-rev-note="' + f.code + '"]').value.trim()
+        }));
+        const changedBase = baseline.filter(b => b.status !== 'Pertahankan' || b.note);
+        const validAdd = PortalState.crAdd.filter(x => x.name.trim());
+        const validRem = PortalState.crRemove.filter(x => x.code.trim());
+        const validRev = PortalState.crRevise.filter(x => x.module.trim() || x.toBe.trim());
+        const sig = PortalState.sigPads.revisi ? PortalState.sigPads.revisi.toDataUrl() : '';
+        const summary = [
+          'Pengisi: ' + (clientName || '-'),
+          'Perubahan Baseline: ' + changedBase.length + ' item (' + changedBase.map(x => x.code + ':' + x.status).join(', ') + ')',
+          'Tambah Fitur (+ ADD): ' + validAdd.length + ' item (' + validAdd.map(x => x.name).join(', ') + ')',
+          'Kurang Fitur (- REMOVE): ' + validRem.length + ' item (' + validRem.map(x => x.code).join(', ') + ')',
+          'Revisi Fungsi (~ REVISE): ' + validRev.length + ' item'
+        ].join('\n');
+        return {
+          clientName,
+          clientEmail,
+          signatureName: clientName,
+          summaryText: summary,
+          validForSubmit: Boolean(clientName && sig),
+          validationMsg: 'Mohon isi nama perwakilan klien dan tanda tangan digital terlebih dahulu.',
+          payload: { clientName, clientEmail, baseline, crAdd: PortalState.crAdd, crRemove: PortalState.crRemove, crRevise: PortalState.crRevise, signatureDataUrl: sig }
+        };
+      }
+
+      if (pageKey === 'data') {
+        const formEl = document.getElementById('client-intake-form');
+        const fields = {};
+        Array.from(formEl.elements).forEach(el => { if (el.name) fields[el.name] = el.value; });
+        const summary = [
+          'Brand: ' + (fields.BRAND_NAME || '-') + ' | WA: ' + (fields.WA_NUMBER || '-'),
+          'Email CS: ' + (fields.CUSTOMER_CARE_EMAIL || '-') + ' | Google DB: ' + (fields.OWNER_GOOGLE_EMAIL || '-'),
+          'Gudang: ' + (fields.ORIGIN_POSTAL_CITY || '-') + ' | Ongkir: ' + (fields.SHIPPING_PROVIDER || '-'),
+          'Jumlah Rekening: ' + PortalState.banks.filter(b => b.bank || b.accountNo).length,
+          'Jumlah Produk Awal: ' + PortalState.products.filter(p => p.name).length
+        ].join('\n');
+        return {
+          clientName: fields.BRAND_NAME || fields.PIC_SUPER_ADMIN || '',
+          clientEmail: fields.CUSTOMER_CARE_EMAIL || fields.OWNER_GOOGLE_EMAIL || '',
+          signatureName: '',
+          summaryText: summary,
+          validForSubmit: Boolean((fields.BRAND_NAME || '').trim() && (fields.WA_NUMBER || '').trim()),
+          validationMsg: 'Mohon isi minimal Nama Brand dan Nomor WhatsApp Order.',
+          payload: { fields, banks: PortalState.banks, sample_products: PortalState.products }
+        };
+      }
+
+      if (pageKey === 'uat') {
+        const testerName = document.getElementById('uat-tester-name').value.trim();
+        const testerEmail = document.getElementById('uat-tester-email').value.trim();
+        const design = UAT_DESIGN_ITEMS.map(d => ({
+          id: d.id,
+          status: document.querySelector('[data-uat-des-status="' + d.id + '"]').value,
+          note: document.querySelector('[data-uat-des-note="' + d.id + '"]').value.trim()
+        }));
+        const cases = UAT_CASE_ITEMS.map(c => ({
+          id: c.id,
+          status: document.querySelector('[data-uat-case-status="' + c.id + '"]').value,
+          note: document.querySelector('[data-uat-case-note="' + c.id + '"]').value.trim()
+        }));
+        const passCount = cases.filter(x => x.status === 'PASS').length;
+        const failCount = cases.filter(x => x.status === 'FAIL').length;
+        const sig = PortalState.sigPads.uat ? PortalState.sigPads.uat.toDataUrl() : '';
+        const summary = [
+          'Penguji: ' + (testerName || '-'),
+          'Hasil UAT: PASS ' + passCount + ' / FAIL ' + failCount + ' dari ' + cases.length + ' kasus uji',
+          'Catatan Gagal: ' + (cases.filter(x => x.status === 'FAIL').map(x => x.id + ' (' + (x.note || '-') + ')').join('; ') || 'Tidak ada')
+        ].join('\n');
+        return {
+          clientName: testerName,
+          clientEmail: testerEmail,
+          signatureName: testerName,
+          summaryText: summary,
+          validForSubmit: Boolean(testerName && sig),
+          validationMsg: 'Mohon isi nama penguji dan bubuhkan tanda tangan digital.',
+          payload: { testerName, testerEmail, design, cases, signatureDataUrl: sig }
+        };
+      }
+
+      if (pageKey === 'bast') {
+        const receiverName = document.getElementById('bast-receiver-name').value.trim();
+        const receiverRole = document.getElementById('bast-receiver-role').value.trim();
+        const receiverEmail = document.getElementById('bast-receiver-email').value.trim();
+        const storeUrl = document.getElementById('bast-store-url').value.trim();
+        const checks = BAST_ITEMS.map((_, idx) => Boolean(document.querySelector('[data-bast-check="' + idx + '"]').checked));
+        const sig = PortalState.sigPads.bast ? PortalState.sigPads.bast.toDataUrl() : '';
+        const checkedCount = checks.filter(Boolean).length;
+        const summary = [
+          'Penerima: ' + (receiverName || '-') + ' (' + (receiverRole || '-') + ')',
+          'URL Produksi: ' + (storeUrl || '-'),
+          'Checklist Aset Diterima: ' + checkedCount + ' / ' + BAST_ITEMS.length
+        ].join('\n');
+        return {
+          clientName: receiverName,
+          clientEmail: receiverEmail,
+          signatureName: receiverName + (receiverRole ? ' (' + receiverRole + ')' : ''),
+          summaryText: summary,
+          validForSubmit: Boolean(receiverName && receiverRole && sig),
+          validationMsg: 'Mohon lengkapi nama penerima, jabatan, dan tanda tangan digital BAST.',
+          payload: { receiverName, receiverRole, receiverEmail, storeUrl, checks, signatureDataUrl: sig }
+        };
+      }
+      return null;
+    }
+
+    function applySavedState(latestStates) {
+      if (!latestStates) return;
+      PAGES.forEach(p => {
+        const st = latestStates[p.key];
+        const badge = document.getElementById('status-badge-' + p.key);
+        const meta = document.getElementById('meta-' + p.key);
+        if (!st) {
+          if (badge) { badge.textContent = 'Belum Dikirim'; badge.className = 'badge badge-neutral'; }
+          return;
+        }
+        if (badge) {
+          badge.textContent = st.mode === 'SUBMIT' ? 'Terkirim Final' : 'Draf Tersimpan';
+          badge.className = 'badge ' + (st.mode === 'SUBMIT' ? 'badge-ok' : 'badge-warn');
+        }
+        if (meta) {
+          meta.textContent = (st.mode === 'SUBMIT' ? 'Terkirim final' : 'Draf tersimpan') + ' pada ' + (st.updated_at || '-');
+        }
+
+        const d = st.payload || {};
+        if (p.key === 'proposal') {
+          if (d.company) document.getElementById('prop-company').value = d.company;
+          if (d.picName) document.getElementById('prop-pic-name').value = d.picName;
+          if (d.picRole) document.getElementById('prop-pic-role').value = d.picRole;
+          if (d.email) document.getElementById('prop-email').value = d.email;
+          if (d.wa) document.getElementById('prop-wa').value = d.wa;
+          if (d.address) document.getElementById('prop-address').value = d.address;
+          if (d.notes) document.getElementById('prop-notes').value = d.notes;
+          document.getElementById('prop-agree-check').checked = Boolean(d.agreed);
+          if (d.signatureDataUrl && PortalState.sigPads.proposal) PortalState.sigPads.proposal.fromDataUrl(d.signatureDataUrl);
+        } else if (p.key === 'revisi') {
+          if (d.clientName) document.getElementById('rev-client-name').value = d.clientName;
+          if (d.clientEmail) document.getElementById('rev-client-email').value = d.clientEmail;
+          if (Array.isArray(d.baseline)) {
+            d.baseline.forEach(b => {
+              const sEl = document.querySelector('[data-rev-status="' + b.code + '"]');
+              const nEl = document.querySelector('[data-rev-note="' + b.code + '"]');
+              if (sEl) sEl.value = b.status;
+              if (nEl) nEl.value = b.note || '';
+            });
+          }
+          if (Array.isArray(d.crAdd) && d.crAdd.length) PortalState.crAdd = d.crAdd;
+          if (Array.isArray(d.crRemove) && d.crRemove.length) PortalState.crRemove = d.crRemove;
+          if (Array.isArray(d.crRevise) && d.crRevise.length) PortalState.crRevise = d.crRevise;
+          renderCrLists();
+          if (d.signatureDataUrl && PortalState.sigPads.revisi) PortalState.sigPads.revisi.fromDataUrl(d.signatureDataUrl);
+        } else if (p.key === 'data') {
+          const formEl = document.getElementById('client-intake-form');
+          if (d.fields) {
+            Object.keys(d.fields).forEach(k => {
+              const el = formEl.elements.namedItem(k);
+              if (el) el.value = d.fields[k];
+            });
+          }
+          if (Array.isArray(d.banks) && d.banks.length) PortalState.banks = d.banks;
+          if (Array.isArray(d.sample_products) && d.sample_products.length) PortalState.products = d.sample_products;
+          renderDataDynamicLists();
+        } else if (p.key === 'uat') {
+          if (d.testerName) document.getElementById('uat-tester-name').value = d.testerName;
+          if (d.testerEmail) document.getElementById('uat-tester-email').value = d.testerEmail;
+          if (Array.isArray(d.design)) {
+            d.design.forEach(x => {
+              const sEl = document.querySelector('[data-uat-des-status="' + x.id + '"]');
+              const nEl = document.querySelector('[data-uat-des-note="' + x.id + '"]');
+              if (sEl) sEl.value = x.status;
+              if (nEl) nEl.value = x.note || '';
+            });
+          }
+          if (Array.isArray(d.cases)) {
+            d.cases.forEach(x => {
+              const sEl = document.querySelector('[data-uat-case-status="' + x.id + '"]');
+              const nEl = document.querySelector('[data-uat-case-note="' + x.id + '"]');
+              if (sEl) sEl.value = x.status;
+              if (nEl) nEl.value = x.note || '';
+            });
+          }
+          if (d.signatureDataUrl && PortalState.sigPads.uat) PortalState.sigPads.uat.fromDataUrl(d.signatureDataUrl);
+        } else if (p.key === 'bast') {
+          if (d.receiverName) document.getElementById('bast-receiver-name').value = d.receiverName;
+          if (d.receiverRole) document.getElementById('bast-receiver-role').value = d.receiverRole;
+          if (d.receiverEmail) document.getElementById('bast-receiver-email').value = d.receiverEmail;
+          if (d.storeUrl) document.getElementById('bast-store-url').value = d.storeUrl;
+          if (Array.isArray(d.checks)) {
+            d.checks.forEach((v, idx) => {
+              const cEl = document.querySelector('[data-bast-check="' + idx + '"]');
+              if (cEl) cEl.checked = Boolean(v);
+            });
+          }
+          if (d.signatureDataUrl && PortalState.sigPads.bast) PortalState.sigPads.bast.fromDataUrl(d.signatureDataUrl);
+        }
+      });
+    }
+
+    async function submitPageAction(pageKey, mode) {
+      const collected = collectPagePayload(pageKey);
+      if (!collected) return;
+      if (mode === 'SUBMIT' && !collected.validForSubmit) {
+        showToast(collected.validationMsg);
+        return;
+      }
+      showToast(mode === 'SUBMIT' ? 'Mengirim data & notifikasi...' : 'Menyimpan draf...');
+      try {
+        const res = await apiCall('saveSubmission', {
+          projectId: PortalState.projectId,
+          clientPin: PortalState.clientPin,
+          pageKey,
+          mode,
+          clientName: collected.clientName,
+          clientEmail: collected.clientEmail,
+          signatureName: collected.signatureName,
+          summaryText: collected.summaryText,
+          payload: collected.payload
+        }, 'POST');
+
+        if (!res || !res.ok) {
+          showToast((res && res.error) ? res.error : 'Gagal menyimpan data.');
+          return;
+        }
+        const badge = document.getElementById('status-badge-' + pageKey);
+        const meta = document.getElementById('meta-' + pageKey);
+        if (badge) {
+          badge.textContent = mode === 'SUBMIT' ? 'Terkirim Final' : 'Draf Tersimpan';
+          badge.className = 'badge ' + (mode === 'SUBMIT' ? 'badge-ok' : 'badge-warn');
+        }
+        if (meta) {
+          meta.textContent = (mode === 'SUBMIT' ? 'Terkirim final' : 'Draf tersimpan') + ' (' + res.submission_id + ') pada ' + res.submitted_at;
+        }
+        if (!PortalState.portalData.latest_states) PortalState.portalData.latest_states = {};
+        PortalState.portalData.latest_states[pageKey] = { mode, payload: collected.payload, updated_at: res.submitted_at };
+        renderPortalNav();
+        showToast(mode === 'SUBMIT' ? 'Berhasil dikirim! Notifikasi real-time diproses.' : 'Draf tersimpan.');
+      } catch (err) {
+        showToast('Terjadi kendala koneksi: ' + err.message);
+      }
+    }
+
+    /* ======================================================================
+     * RENDER NAVIGASI & GERBANG PRIVASI HALAMAN
+     * ====================================================================== */
+    function switchPortalPage(pageKey) {
+      const data = PortalState.portalData;
+      if (!data || !data.active_pages || !data.active_pages[pageKey]) {
+        document.getElementById('portal-pages-wrap').classList.add('hidden');
+        document.getElementById('gate-locked').classList.remove('hidden');
+        document.getElementById('gate-locked-title').textContent = 'Halaman Sedang Dinonaktifkan';
+        document.getElementById('gate-locked-desc').textContent = 'Dokumen ini sedang dinonaktifkan oleh pengembang untuk menjaga privasi proyek.';
+        const firstActive = PAGES.find(p => data && data.active_pages && data.active_pages[p.key]);
+        const btnFirst = document.getElementById('btn-go-first-active');
+        if (firstActive) {
+          btnFirst.classList.remove('hidden');
+          btnFirst.onclick = () => switchPortalPage(firstActive.key);
+        } else {
+          btnFirst.classList.add('hidden');
+        }
+        return;
+      }
+
+      document.getElementById('gate-locked').classList.add('hidden');
+      document.getElementById('portal-pages-wrap').classList.remove('hidden');
+      PortalState.currentPage = pageKey;
+
+      PAGES.forEach(p => {
+        const sec = document.getElementById('page-' + p.key);
+        if (sec) sec.classList.toggle('hidden', p.key !== pageKey);
+      });
+      renderPortalNav();
+      if (PortalState.sigPads[pageKey]) {
+        setTimeout(() => PortalState.sigPads[pageKey].resize(), 30);
+      }
+    }
+
+    function renderPortalNav() {
+      const navEl = document.getElementById('portal-nav-tabs');
+      const data = PortalState.portalData;
+      if (!data || !data.active_pages) { navEl.innerHTML = ''; return; }
+      const activeList = PAGES.filter(p => data.active_pages[p.key] === true);
+      navEl.innerHTML = activeList.map(p => {
+        const st = data.latest_states && data.latest_states[p.key];
+        const dotCls = st ? (st.mode === 'SUBMIT' ? 'submitted' : 'draft') : '';
+        return '<button type="button" class="nav-tab' + (PortalState.currentPage === p.key ? ' active' : '') + '" data-nav-page="' + p.key + '">' +
+          '<span class="tab-dot ' + dotCls + '"></span>' +
+          '<span>' + escapeHtml(p.label) + '</span>' +
+        '</button>';
+      }).join('');
+    }
+
+    async function loadPortal() {
+      const qs = new URLSearchParams(window.location.search);
+      PortalState.projectId = (qs.get('project') || 'DEFAULT').toUpperCase();
+      PortalState.requestedPage = (qs.get('page') || '').toLowerCase();
+      if (qs.get('clientPin')) PortalState.clientPin = qs.get('clientPin');
+
+      document.getElementById('hdr-project-pill').textContent = 'PROYEK: ' + PortalState.projectId;
+
+      const syncBadge = document.getElementById('hdr-sync-badge');
+      const apiUrl = getApiUrl();
+      if (apiUrl) {
+        syncBadge.textContent = 'Terhubung Real-Time (GAS)';
+        syncBadge.className = 'sync-badge sync-live';
+      } else {
+        syncBadge.textContent = 'Mode Pratinjau Lokal';
+        syncBadge.className = 'sync-badge sync-local';
+      }
+
+      try {
+        const res = await apiCall('getPortalState', {
+          project: PortalState.projectId,
+          page: PortalState.requestedPage,
+          clientPin: PortalState.clientPin
+        }, 'GET');
+
+        document.getElementById('hdr-agency-name').textContent = (res && res.agency_name) ? res.agency_name : 'AryaStore Studio';
+
+        if (!res || !res.ok) {
+          document.getElementById('gate-client-pin').classList.add('hidden');
+          document.getElementById('portal-pages-wrap').classList.add('hidden');
+          document.getElementById('portal-nav-tabs').innerHTML = '';
+          document.getElementById('gate-locked').classList.remove('hidden');
+          document.getElementById('gate-locked-title').textContent = res && res.notFound ? 'Proyek Tidak Ditemukan' : 'Portal Proyek Dinonaktifkan';
+          document.getElementById('gate-locked-desc').textContent = (res && res.error) ? res.error : 'Akses portal sedang ditutup.';
+          document.getElementById('btn-go-first-active').classList.add('hidden');
+          return;
+        }
+
+        if (res.requiresClientPin) {
+          document.getElementById('portal-pages-wrap').classList.add('hidden');
+          document.getElementById('gate-locked').classList.add('hidden');
+          document.getElementById('portal-nav-tabs').innerHTML = '';
+          document.getElementById('gate-client-pin').classList.remove('hidden');
+          document.getElementById('gate-pin-error').classList.toggle('hidden', !res.pinInvalid);
+          return;
+        }
+
+        document.getElementById('gate-client-pin').classList.add('hidden');
+        PortalState.portalData = res;
+
+        // Populate Commercial Proposal Banner
+        const com = res.commercial || {};
+        document.getElementById('prop-sow-number').textContent = com.sow_number || 'SOW/ARYA/2026/001';
+        document.getElementById('prop-meta-dev').textContent = com.developer_name || 'AryaStore Studio';
+        document.getElementById('prop-meta-price').textContent = com.package_price || 'Rp 7.500.000';
+        document.getElementById('prop-meta-dp').textContent = com.dp_percent || 'DP 50% / Pelunasan 50%';
+        document.getElementById('prop-meta-timeline').textContent = com.timeline_note || '7 - 10 Hari Kerja';
+        if (res.client_name && !document.getElementById('prop-company').value) {
+          document.getElementById('prop-company').value = res.client_name;
+        }
+        if (res.client_email && !document.getElementById('prop-email').value) {
+          document.getElementById('prop-email').value = res.client_email;
+        }
+
+        applySavedState(res.latest_states);
+
+        if (PortalState.requestedPage && PAGES.some(p => p.key === PortalState.requestedPage)) {
+          switchPortalPage(PortalState.requestedPage);
+        } else {
+          const firstActive = PAGES.find(p => res.active_pages && res.active_pages[p.key] === true);
+          if (firstActive) switchPortalPage(firstActive.key);
+          else switchPortalPage('proposal');
+        }
+      } catch (err) {
+        syncBadge.textContent = 'Koneksi GAS Gagal';
+        syncBadge.className = 'sync-badge sync-err';
+        showToast('Gagal memuat portal: ' + err.message);
+      }
+    }
+
+    /* ======================================================================
+     * PANEL PENGEMBANG (AGENCY ADMIN)
+     * ====================================================================== */
+    function buildShareUrl(projectId, pageKey) {
+      const base = window.location.origin + window.location.pathname;
+      const params = new URLSearchParams();
+      params.set('project', projectId);
+      if (pageKey) params.set('page', pageKey);
+      return base + '?' + params.toString();
+    }
+
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast((label || 'Tautan') + ' disalin ke clipboard!');
+      }).catch(() => {
+        prompt('Salin tautan berikut:', text);
+      });
+    }
+
+    async function loadAdminOverview() {
+      const res = await apiCall('adminGetOverview', { adminPin: PortalState.adminPin }, 'POST');
+      if (!res || !res.ok) {
+        document.getElementById('admin-login-err').textContent = (res && res.error) ? res.error : 'Gagal masuk.';
+        document.getElementById('admin-login-err').classList.remove('hidden');
+        return false;
+      }
+      PortalState.adminOverview = res;
+      document.getElementById('admin-login-err').classList.add('hidden');
+      document.getElementById('admin-login-view').classList.add('hidden');
+      document.getElementById('admin-dashboard-view').classList.remove('hidden');
+      renderAdminDashboard();
+      return true;
+    }
+
+    function renderAdminDashboard() {
+      const ov = PortalState.adminOverview;
+      if (!ov) return;
+
+      const sel = document.getElementById('adm-project-select');
+      const prevSel = sel.value || PortalState.projectId;
+      sel.innerHTML = (ov.projects || []).map(p =>
+        '<option value="' + escapeHtml(p.project_id) + '">' + escapeHtml(p.project_id + ' - ' + (p.client_name || 'Tanpa Nama')) + '</option>'
+      ).join('');
+      if ((ov.projects || []).some(p => p.project_id === prevSel)) sel.value = prevSel;
+      populateAdminProjectForm(sel.value);
+
+      const s = ov.settings || {};
+      document.getElementById('adm-admin-email').value = s.ADMIN_EMAIL || '';
+      document.getElementById('adm-resolved-email-hint').textContent = 'Target aktif saat ini: ' + (ov.resolved_admin_email || '-');
+      document.getElementById('adm-agency-name').value = s.AGENCY_NAME || 'AryaStore Studio';
+      document.getElementById('adm-email-enabled').checked = Boolean(s.EMAIL_ENABLED);
+      document.getElementById('adm-email-client-copy').checked = Boolean(s.EMAIL_CLIENT_COPY);
+      document.getElementById('adm-email-on-draft').checked = Boolean(s.EMAIL_ON_DRAFT);
+      document.getElementById('adm-tg-token').value = s.TELEGRAM_BOT_TOKEN || '';
+      document.getElementById('adm-tg-chatid').value = s.TELEGRAM_CHAT_ID || '';
+      document.getElementById('adm-tg-enabled').checked = Boolean(s.TELEGRAM_ENABLED);
+      document.getElementById('adm-tg-on-draft').checked = Boolean(s.TELEGRAM_ON_DRAFT);
+
+      const tgBadge = document.getElementById('adm-tg-badge');
+      tgBadge.textContent = s.TELEGRAM_ENABLED ? 'Aktif' : 'Nonaktif (Siap Diaktifkan)';
+      tgBadge.className = 'badge ' + (s.TELEGRAM_ENABLED ? 'badge-ok' : 'badge-warn');
+
+      const sheetLink = document.getElementById('adm-open-sheet-link');
+      if (ov.spreadsheet_url) {
+        sheetLink.href = ov.spreadsheet_url;
+        sheetLink.classList.remove('hidden');
+      } else {
+        sheetLink.classList.add('hidden');
+      }
+
+      document.getElementById('adm-submissions-tbody').innerHTML = (ov.submissions || []).length
+        ? ov.submissions.map(sub =>
+            '<tr>' +
+              '<td><code>' + escapeHtml(sub.submission_id) + '</code></td>' +
+              '<td>' + escapeHtml(sub.project_id) + '</td>' +
+              '<td>' + escapeHtml(sub.page_key) + '</td>' +
+              '<td><span class="badge ' + (sub.mode === 'SUBMIT' ? 'badge-ok' : 'badge-warn') + '">' + escapeHtml(sub.mode) + '</span></td>' +
+              '<td>' + escapeHtml(sub.client_name || '-') + '<br><span class="hint">' + escapeHtml(sub.summary_text || '') + '</span></td>' +
+              '<td>' + escapeHtml(sub.submitted_at) + '</td>' +
+              '<td><span class="hint">Email: ' + escapeHtml(sub.email_status) + '<br>TG: ' + escapeHtml(sub.telegram_status) + '</span></td>' +
+            '</tr>'
+          ).join('')
+        : '<tr><td colspan="7" style="text-align:center;color:var(--muted);">Belum ada kiriman masuk.</td></tr>';
+
+      document.getElementById('adm-gas-url').value = getApiUrl();
+    }
+
+    function populateAdminProjectForm(projectId) {
+      const ov = PortalState.adminOverview;
+      if (!ov) return;
+      const proj = (ov.projects || []).find(p => p.project_id === projectId);
+      if (!proj) return;
+      document.getElementById('adm-client-name').value = proj.client_name || '';
+      document.getElementById('adm-client-email').value = proj.client_email || '';
+      document.getElementById('adm-client-pin').value = proj.access_pin || '';
+      document.getElementById('adm-portal-active').checked = proj.is_portal_active !== false;
+
+      const com = proj.commercial || {};
+      document.getElementById('adm-sow-number').value = com.sow_number || 'SOW/ARYA/2026/001';
+      document.getElementById('adm-package-price').value = com.package_price || 'Rp 7.500.000';
+      document.getElementById('adm-dp-percent').value = com.dp_percent || 'DP 50% / Pelunasan 50%';
+      document.getElementById('adm-timeline').value = com.timeline_note || '7 - 10 Hari Kerja';
+      document.getElementById('adm-dev-name').value = com.developer_name || 'AryaStore Studio';
+      document.getElementById('adm-dev-contact').value = com.developer_contact || '6281234567890';
+
+      const togglesWrap = document.getElementById('adm-page-toggles');
+      togglesWrap.innerHTML = PAGES.map(p => {
+        const isActive = Boolean(proj.active_pages && proj.active_pages[p.key]);
+        const shareUrl = buildShareUrl(proj.project_id, p.key);
+        return '<div class="switch-row">' +
+          '<div style="flex:1;">' +
+            '<strong>' + escapeHtml(p.label) + '</strong>' +
+            '<div class="hint">' + escapeHtml(p.desc) + '</div>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-sm" onclick="copyText(\'' + shareUrl.replace(/'/g, "\\'") + '\', \'Link ' + escapeHtml(p.label) + '\')">Salin Link</button>' +
+            '<label style="display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;">' +
+              '<input type="checkbox" data-adm-page-toggle="' + p.key + '"' + (isActive ? ' checked' : '') + ' style="width:18px;height:18px;">' +
+              '<span>' + (isActive ? 'Aktif' : 'Nonaktif') + '</span>' +
+            '</label>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function openAdminModal() {
+      document.getElementById('admin-api-url-login').value = getApiUrl();
+      document.getElementById('admin-modal').classList.add('open');
+    }
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.remove('open');
+    }
+
+    /* ======================================================================
+     * EVENT LISTENERS
+     * ====================================================================== */
+    document.getElementById('portal-nav-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-nav-page]');
+      if (btn) switchPortalPage(btn.getAttribute('data-nav-page'));
+    });
+
+    document.getElementById('btn-verify-client-pin').addEventListener('click', () => {
+      PortalState.clientPin = document.getElementById('input-client-pin').value.trim();
+      loadPortal();
+    });
+
+    document.addEventListener('click', (e) => {
+      const clearKey = e.target.getAttribute('data-clear-sig');
+      if (clearKey && PortalState.sigPads[clearKey]) {
+        PortalState.sigPads[clearKey].clear();
+        return;
+      }
+      const draftKey = e.target.getAttribute('data-save-draft');
+      if (draftKey) { submitPageAction(draftKey, 'DRAFT'); return; }
+      const submitKey = e.target.getAttribute('data-submit-final');
+      if (submitKey) { submitPageAction(submitKey, 'SUBMIT'); return; }
+      const exportKey = e.target.getAttribute('data-export-txt');
+      if (exportKey) {
+        const c = collectPagePayload(exportKey);
+        const blob = new Blob(['\uFEFF' + c.summaryText], { type: 'text/plain;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = PortalState.projectId + '-' + exportKey + '.txt';
+        a.click();
+      }
+    });
+
+    document.getElementById('btn-export-data-json').addEventListener('click', () => {
+      const c = collectPagePayload('data');
+      const blob = new Blob([JSON.stringify(c.payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = PortalState.projectId + '-data-website.json';
+      a.click();
+    });
+
+    document.getElementById('btn-add-cr-add').addEventListener('click', () => {
+      PortalState.crAdd.push({ name: '', need: '', priority: 'Fase 2', notes: '' });
+      renderCrLists();
+    });
+    document.getElementById('btn-add-cr-remove').addEventListener('click', () => {
+      PortalState.crRemove.push({ code: '', reason: '' });
+      renderCrLists();
+    });
+    document.getElementById('btn-add-cr-revise').addEventListener('click', () => {
+      PortalState.crRevise.push({ module: '', asIs: '', toBe: '' });
+      renderCrLists();
+    });
+    document.getElementById('btn-add-bank').addEventListener('click', () => {
+      PortalState.banks.push({ bank: '', accountNo: '', holderName: '' });
+      renderDataDynamicLists();
+    });
+    document.getElementById('btn-add-product').addEventListener('click', () => {
+      PortalState.products.push({ name: '', category: 'Outerwear', price: '', comparePrice: '', weight: '', specs: '', variants: '' });
+      renderDataDynamicLists();
+    });
+
+    // Admin Modal Controls
+    document.getElementById('btn-open-admin').addEventListener('click', openAdminModal);
+    document.getElementById('btn-close-admin').addEventListener('click', closeAdminModal);
+
+    document.getElementById('btn-admin-login').addEventListener('click', async () => {
+      const urlVal = document.getElementById('admin-api-url-login').value.trim();
+      if (urlVal) localStorage.setItem(LOCAL_API_URL_KEY, urlVal);
+      PortalState.adminPin = document.getElementById('admin-pin-input').value.trim();
+      await loadAdminOverview();
+    });
+
+    document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-admin-tab');
+        document.querySelectorAll('[data-admin-tab]').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.admin-tab-body').forEach(el => el.classList.toggle('hidden', el.id !== 'admin-tab-' + target));
+      });
+    });
+
+    document.getElementById('adm-project-select').addEventListener('change', (e) => {
+      populateAdminProjectForm(e.target.value);
+    });
+
+    document.getElementById('btn-create-project').addEventListener('click', async () => {
+      const newId = document.getElementById('adm-new-project-id').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      if (!newId) { showToast('Isi kode proyek terlebih dahulu.'); return; }
+      const res = await apiCall('adminSaveProject', {
+        adminPin: PortalState.adminPin,
+        project: {
+          project_id: newId,
+          client_name: newId,
+          client_email: '',
+          access_pin: '',
+          is_portal_active: true,
+          active_pages: { proposal: true, revisi: true, data: true, uat: false, bast: false },
+          commercial: {
+            sow_number: 'SOW/' + newId + '/2026',
+            developer_name: 'AryaStore Studio',
+            developer_contact: '6281234567890',
+            package_price: 'Rp 7.500.000',
+            dp_percent: 'DP 50% / Pelunasan 50%',
+            timeline_note: '7 - 10 Hari Kerja'
+          }
+        }
+      }, 'POST');
+      if (res && res.ok) {
+        document.getElementById('adm-new-project-id').value = '';
+        await loadAdminOverview();
+        document.getElementById('adm-project-select').value = newId;
+        populateAdminProjectForm(newId);
+        showToast('Proyek baru ' + newId + ' dibuat!');
+      }
+    });
+
+    document.getElementById('btn-save-project').addEventListener('click', async () => {
+      const pid = document.getElementById('adm-project-select').value;
+      const activePages = {};
+      PAGES.forEach(p => {
+        const chk = document.querySelector('[data-adm-page-toggle="' + p.key + '"]');
+        activePages[p.key] = Boolean(chk && chk.checked);
+      });
+      const res = await apiCall('adminSaveProject', {
+        adminPin: PortalState.adminPin,
+        project: {
+          project_id: pid,
+          client_name: document.getElementById('adm-client-name').value.trim(),
+          client_email: document.getElementById('adm-client-email').value.trim(),
+          access_pin: document.getElementById('adm-client-pin').value.trim(),
+          is_portal_active: document.getElementById('adm-portal-active').checked,
+          active_pages: activePages,
+          commercial: {
+            sow_number: document.getElementById('adm-sow-number').value.trim(),
+            package_price: document.getElementById('adm-package-price').value.trim(),
+            dp_percent: document.getElementById('adm-dp-percent').value.trim(),
+            timeline_note: document.getElementById('adm-timeline').value.trim(),
+            developer_name: document.getElementById('adm-dev-name').value.trim(),
+            developer_contact: document.getElementById('adm-dev-contact').value.trim()
+          }
+        }
+      }, 'POST');
+      if (res && res.ok) {
+        await loadAdminOverview();
+        if (pid === PortalState.projectId) await loadPortal();
+        showToast('Pengaturan proyek ' + pid + ' disimpan!');
+      } else {
+        showToast((res && res.error) ? res.error : 'Gagal menyimpan proyek.');
+      }
+    });
+
+    document.getElementById('btn-copy-full-portal').addEventListener('click', () => {
+      const pid = document.getElementById('adm-project-select').value || 'DEFAULT';
+      copyText(buildShareUrl(pid, ''), 'Link Portal Lengkap (' + pid + ')');
+    });
+
+    document.getElementById('btn-save-settings').addEventListener('click', async () => {
+      const res = await apiCall('adminSaveSettings', {
+        adminPin: PortalState.adminPin,
+        settings: {
+          AGENCY_NAME: document.getElementById('adm-agency-name').value.trim(),
+          ADMIN_EMAIL: document.getElementById('adm-admin-email').value.trim(),
+          EMAIL_ENABLED: document.getElementById('adm-email-enabled').checked,
+          EMAIL_CLIENT_COPY: document.getElementById('adm-email-client-copy').checked,
+          EMAIL_ON_DRAFT: document.getElementById('adm-email-on-draft').checked,
+          TELEGRAM_ENABLED: document.getElementById('adm-tg-enabled').checked,
+          TELEGRAM_BOT_TOKEN: document.getElementById('adm-tg-token').value.trim(),
+          TELEGRAM_CHAT_ID: document.getElementById('adm-tg-chatid').value.trim(),
+          TELEGRAM_ON_DRAFT: document.getElementById('adm-tg-on-draft').checked,
+          NEW_ADMIN_PIN: document.getElementById('adm-new-pin').value.trim()
+        }
+      }, 'POST');
+      if (res && res.ok) {
+        const newPin = document.getElementById('adm-new-pin').value.trim();
+        if (newPin.length >= 4) PortalState.adminPin = newPin;
+        document.getElementById('adm-new-pin').value = '';
+        await loadAdminOverview();
+        showToast('Pengaturan Email, Telegram & PIN disimpan!');
+      } else {
+        showToast((res && res.error) ? res.error : 'Gagal menyimpan pengaturan.');
+      }
+    });
+
+    document.getElementById('btn-test-email').addEventListener('click', async () => {
+      const res = await apiCall('adminTestNotification', { adminPin: PortalState.adminPin, channel: 'email' }, 'POST');
+      showToast(res && res.ok ? 'Email uji terkirim ke ' + (res.target || 'admin') : 'Status uji email: ' + (res && res.status ? res.status : 'gagal'));
+    });
+
+    document.getElementById('btn-test-tg').addEventListener('click', async () => {
+      const res = await apiCall('adminTestNotification', { adminPin: PortalState.adminPin, channel: 'telegram' }, 'POST');
+      showToast(res && res.ok ? 'Pesan uji Telegram berhasil dikirim!' : 'Status uji Telegram: ' + (res && res.status ? res.status : 'gagal'));
+    });
+
+    document.getElementById('btn-refresh-admin').addEventListener('click', loadAdminOverview);
+
+    document.getElementById('btn-save-gas-url').addEventListener('click', async () => {
+      const val = document.getElementById('adm-gas-url').value.trim();
+      if (val) localStorage.setItem(LOCAL_API_URL_KEY, val);
+      else localStorage.removeItem(LOCAL_API_URL_KEY);
+      try {
+        const ping = await apiCall('ping', {}, 'GET');
+        showToast(ping && ping.ok ? 'Koneksi GAS aktif! Memuat ulang data...' : 'URL tersimpan (mode lokal).');
+        await loadAdminOverview();
+        await loadPortal();
+      } catch (e) {
+        showToast('Koneksi GAS gagal: ' + e.message);
+      }
+    });
+
+    // Global ESC untuk menutup Admin Modal
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('admin-modal').classList.contains('open')) {
+        closeAdminModal();
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+      }
+    }, true);
+
+    // Boot
+    renderStaticTables();
+    renderCrLists();
+    renderDataDynamicLists();
+    ['proposal', 'revisi', 'uat', 'bast'].forEach(initSignaturePad);
+    loadPortal();
+
+    const qsBoot = new URLSearchParams(window.location.search);
+    if (qsBoot.get('admin') === '1') openAdminModal();
+  </script>
+</body>
+</html>

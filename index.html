@@ -74,7 +74,7 @@
       theme: {
         extend: {
           colors: {
-            base: '#FFFFFF',
+            canvas: '#FFFFFF',
             surface: '#F5F5F5',
             ink: '#000000',
             charcoal: '#1C1C1C',
@@ -902,9 +902,7 @@
     </div>
 
     <!-- Hero Campaign Carousel (#hero-carousel-section) -->
-    <section id="hero-carousel-section" class="relative w-full bg-[#1C1C1C] overflow-hidden border-b border-[#E5E5E5]"
-      onmouseenter="pauseHeroCarousel()" onmouseleave="resumeHeroCarousel()" onfocusin="pauseHeroCarousel()"
-      onfocusout="resumeHeroCarousel()">
+    <section id="hero-carousel-section" class="relative w-full bg-[#1C1C1C] overflow-hidden border-b border-[#E5E5E5]">
       <div id="hero-carousel-track" class="relative w-full min-h-[340px] sm:min-h-[500px] lg:min-h-[600px]">
         <!-- Rendered dynamically by renderHeroCarousel() from HERO_SLIDES_JSON -->
       </div>
@@ -9882,8 +9880,15 @@
         }
       }, { passive: true });
 
-      // 9. Initialize Scroll Reveal
+      // 9. Initialize Scroll Reveal & Hero Carousel Hover/Focus Controls
       initScrollReveal();
+      const heroSec = document.getElementById('hero-carousel-section');
+      if (heroSec) {
+        heroSec.addEventListener('mouseenter', pauseHeroCarousel);
+        heroSec.addEventListener('mouseleave', resumeHeroCarousel);
+        heroSec.addEventListener('focusin', pauseHeroCarousel);
+        heroSec.addEventListener('focusout', resumeHeroCarousel);
+      }
 
       // 10. Handle Deep-Link to exact product immediately
       if (urlParams.has('product')) {

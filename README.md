@@ -5,7 +5,20 @@
 > Kepatuhan Standar: **RetroBOT Core v3.1** & **antislop Filter**
 
 **Demo Live:** [https://sisigitadi.github.io/AryaStore/](https://sisigitadi.github.io/AryaStore/)  
+**Portal Klien Real-Time:** [https://sisigitadi.github.io/AryaStore/docs/portal-klien.html](https://sisigitadi.github.io/AryaStore/docs/portal-klien.html)  
 **Repositori:** [https://github.com/sisigitadi/AryaStore](https://github.com/sisigitadi/AryaStore)
+
+---
+
+## Pembaruan Rilis v3.1.2 (Portal Dokumen Klien Real-Time & Perbaikan Stabilitas Storefront)
+
+1. **Portal Dokumen Klien Terpadu Real-Time ([`docs/portal-klien.html`](./docs/portal-klien.html) & [`docs/portal-backend.gs`](./docs/portal-backend.gs))**:
+   - Menggabungkan 5 dokumen klien dalam satu portal interaktif: **Proposal & SOW**, **Form Tambah/Kurang/Revisi Fitur**, **Form Isian Data Website**, **Checklist QA & UAT Sign-Off**, serta **BAST & SLA**, lengkap dengan tanda tangan digital (mouse & sentuh).
+   - **Kontrol Privasi & Share Link per Halaman**: Pengembang dapat mengaktifkan/menonaktifkan portal maupun masing-masing dari 5 halaman per proyek, memasang PIN akses klien opsional, serta menyalin link langsung per halaman (`?project=KODE&page=proposal|revisi|data|uat|bast`). Halaman yang dinonaktifkan otomatis disembunyikan dan diblokir di sisi server (`doGet`/`doPost`).
+   - **Notifikasi Real-Time**: Notifikasi Email otomatis aktif (`MailApp.sendEmail`) saat klien mengirim dokumen (beserta salinan bukti ke email klien), sedangkan modul Telegram Bot (`UrlFetchApp.fetch`) sudah disiapkan dan siap diaktifkan lewat Panel Pengembang setelah token dan Chat ID diisi.
+2. **Perbaikan Stabilitas Storefront ([`index.html`](./index.html))**:
+   - Mengganti token warna Tailwind `base` menjadi `canvas` agar utilitas ukuran `text-base` tidak bentrok dan menimpa warna gelap pada judul Cart Drawer (`#cart-drawer-title`) maupun elemen input/modal lainnya.
+   - Memindahkan listener `pauseHeroCarousel` / `resumeHeroCarousel` dari atribut inline HTML ke `initStorefrontApp()` untuk menghilangkan `ReferenceError` jika kursor menyentuh Hero Carousel saat halaman baru dimuat.
 
 ---
 
@@ -247,7 +260,8 @@ AryaStore/
 - **Peta Dokumen Lengkap**: [PROJECT_DOCS_CHECKLIST.md](./PROJECT_DOCS_CHECKLIST.md)
 - **Infografis Teknis Interaktif (Standalone & Tersemat di Admin Tab 12)**: [infografis-alur-transaksi.html](./infografis-alur-transaksi.html) & [infografis-alur-admin.html](./infografis-alur-admin.html)
 - **Visual Editorial Presentasi Klien (HTML + PNG)**: [infografis-klien-editorial-website.html](./docs/infografis-klien-editorial-website.html) ([PNG](./docs/infografis-klien-editorial-website.png)) & [infografis-klien-editorial-admin.html](./docs/infografis-klien-editorial-admin.html) ([PNG](./docs/infografis-klien-editorial-admin.png))
-- **Formulir Isian Data Toko Klien**: [FORM_ISIAN_DATA_KLIEN.md](./docs/FORM_ISIAN_DATA_KLIEN.md) & versi web interaktif [form-isian-data-klien.html](./docs/form-isian-data-klien.html)
+- **Portal Dokumen Klien Terpadu (Real-Time Google Sheets + Email/Telegram)**: [portal-klien.html](./docs/portal-klien.html) ([Live](https://sisigitadi.github.io/AryaStore/docs/portal-klien.html)) & backend GAS mandiri [portal-backend.gs](./docs/portal-backend.gs)
+- **Formulir Isian Data Toko Klien (Standalone)**: [FORM_ISIAN_DATA_KLIEN.md](./docs/FORM_ISIAN_DATA_KLIEN.md) & versi web interaktif [form-isian-data-klien.html](./docs/form-isian-data-klien.html)
 - **Paket Dokumen Komersial, Revisi & Serah Terima**: [01_PROPOSAL_DAN_SOW_KLIEN.md](./docs/01_PROPOSAL_DAN_SOW_KLIEN.md), [02_CLIENT_ONBOARDING_ASET_DAN_KREDENSIAL.md](./docs/02_CLIENT_ONBOARDING_ASET_DAN_KREDENSIAL.md), [03_FORM_TAMBAH_KURANG_DAN_REVISI_FITUR.md](./docs/03_FORM_TAMBAH_KURANG_DAN_REVISI_FITUR.md), [04_QA_UAT_DAN_SIGN_OFF.md](./docs/04_QA_UAT_DAN_SIGN_OFF.md), [05_BAST_SERAH_TERIMA_AKSES_DAN_SLA.md](./docs/05_BAST_SERAH_TERIMA_AKSES_DAN_SLA.md), dan [06_SOP_OPERASIONAL_STAFF_DAN_INSIDEN.md](./docs/06_SOP_OPERASIONAL_STAFF_DAN_INSIDEN.md)
 
 ---

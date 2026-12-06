@@ -25,6 +25,7 @@ Dokumen ini merangkum seluruh dokumen yang diperlukan dari tahap awal penawaran 
 | [infografis-klien-alur-admin.jpg](file:///d:/Projects/Website%20E-commerce/docs/infografis-klien-alur-admin.jpg) | Baru Dibuat | Gambar infografis ringkas Monochrome Gallery alur kerja staff Admin Console untuk klien |
 | [infografis-klien-editorial-website.html](file:///d:/Projects/Website%20E-commerce/docs/infografis-klien-editorial-website.html) & [PNG](file:///d:/Projects/Website%20E-commerce/docs/infografis-klien-editorial-website.png) | Baru Dibuat | Infografis visual editorial lookbook selaras konsep AryaStore (6 tahap detail + foto produk & mini pratinjau UI) |
 | [infografis-klien-editorial-admin.html](file:///d:/Projects/Website%20E-commerce/docs/infografis-klien-editorial-admin.html) & [PNG](file:///d:/Projects/Website%20E-commerce/docs/infografis-klien-editorial-admin.png) | Baru Dibuat | Infografis visual editorial lookbook alur kerja & hak akses 3 peran staff Admin Console untuk klien |
+| [portal-klien.html](file:///d:/Projects/Website%20E-commerce/docs/portal-klien.html) & [portal-backend.gs](file:///d:/Projects/Website%20E-commerce/docs/portal-backend.gs) | Baru Dibuat | **Portal Dokumen Klien Terpadu Real-Time** (Proposal, Tambah/Kurang/Revisi, Form Data, UAT, BAST) dengan kontrol aktif/nonaktif per halaman, share link per halaman, tanda tangan digital, notifikasi Email aktif & Telegram siap diaktifkan |
 
 ---
 
