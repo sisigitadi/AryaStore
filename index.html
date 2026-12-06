@@ -610,7 +610,7 @@
               class="py-2 hover:text-[#525252] transition-colors uppercase">BUNDLES &amp; SET</button>
 
             <!-- COLLECTIONS Interactive Dropdown -->
-            <div id="nav-collections-wrapper" class="relative" onmouseenter="openCollectionsPopover()"
+            <div id="nav-collections-wrapper" class="relative" onmouseenter="openCollectionsPopover(true)"
               onmouseleave="closeCollectionsPopover()">
               <button type="button" id="nav-collections-trigger" onclick="toggleCollectionsPopover()"
                 onkeydown="handleCollectionsKeydown(event)" aria-expanded="false"
@@ -1530,7 +1530,7 @@
               class="md:col-span-6 bg-[#F5F5F5] p-4 sm:p-6 border-b md:border-b-0 md:border-r border-[#E5E5E5] flex flex-col items-center">
               <div
                 class="w-full max-w-md aspect-[4/5] overflow-hidden border border-[#E5E5E5] rounded-lg relative bg-[#FFFFFF] flex items-center justify-center">
-                <img id="detail-product-image" src="" alt="Product Detail"
+                <img id="detail-product-image" alt="Product Detail"
                   class="w-full h-full object-cover object-center block transition-opacity duration-150" loading="eager"
                   onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80';">
                 <span id="detail-product-badge"
@@ -1741,7 +1741,7 @@
         <div class="flex items-start justify-between border-b border-[#E5E5E5] pb-3">
           <button type="button" onclick="openFullPdpFromQuickBuy()"
             class="flex items-center space-x-3 text-left group pr-2">
-            <img id="quick-buy-img" src="" alt="Product Preview"
+            <img id="quick-buy-img" alt="Product Preview"
               class="w-16 h-20 object-cover border border-[#E5E5E5] rounded bg-[#F5F5F5] shrink-0">
             <div class="space-y-1">
               <p id="quick-buy-category" class="text-[10px] font-mono uppercase tracking-widest text-[#525252]"></p>
@@ -1831,7 +1831,7 @@
         </div>
 
         <div class="flex items-center space-x-3 p-3 bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg">
-          <img id="added-item-img" src="" alt="Added Item"
+          <img id="added-item-img" alt="Added Item"
             class="w-16 h-20 object-cover border border-[#E5E5E5] rounded shrink-0">
           <div class="flex-1 min-w-0 space-y-1">
             <p id="added-item-title" class="font-display text-xs font-bold uppercase text-[#000000] truncate"></p>
@@ -2343,7 +2343,7 @@
             <input type="file" id="tracker-file-input" accept="image/*"
               class="text-xs text-[#525252] file:mr-3 file:py-1.5 file:px-3 file:border file:border-[#1C1C1C] file:rounded-lg file:text-xs file:font-semibold file:bg-[#FFFFFF] hover:file:bg-[#F5F5F5] file:cursor-pointer">
             <div id="tracker-preview-box" class="hidden mt-2 p-2 bg-[#FFFFFF] border border-[#E5E5E5] rounded">
-              <img id="tracker-preview-img" src="" alt="Bukti Transfer Preview" class="max-h-48 mx-auto object-contain">
+              <img id="tracker-preview-img" alt="Bukti Transfer Preview" class="max-h-48 mx-auto object-contain">
             </div>
             <button type="button" onclick="uploadProofAction()" id="tracker-upload-btn"
               class="w-full py-2.5 min-h-[44px] bg-[#1C1C1C] hover:bg-[#404040] text-[#FFFFFF] font-display text-xs font-bold uppercase tracking-wider rounded-xl">
@@ -2454,7 +2454,7 @@
 
   <!-- 7. COOKIE CONSENT BANNER (#cookie-consent-banner) -->
   <div id="cookie-consent-banner"
-    class="fixed bottom-0 left-0 right-0 z-50 bg-[#1C1C1C] text-[#FFFFFF] p-4 sm:p-5 border-t border-[#404040] shadow-2xl transition-transform duration-300">
+    class="fixed bottom-0 left-0 right-0 z-30 bg-[#1C1C1C] text-[#FFFFFF] p-4 sm:p-5 border-t border-[#404040] shadow-2xl transition-transform duration-300">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <div class="space-y-1 max-w-3xl">
         <p data-i18n="cookie_title" class="font-display text-xs uppercase tracking-wider font-bold text-[#FFFFFF]">
@@ -2552,7 +2552,7 @@
         </div>
         <div
           class="p-2 bg-[#F5F5F5] border border-[#E5E5E5] rounded flex justify-center items-center max-h-[70vh] overflow-auto">
-          <img id="proof-modal-img" src="" alt="Bukti Pembayaran" class="max-w-full h-auto object-contain">
+          <img id="proof-modal-img" alt="Bukti Pembayaran" class="max-w-full h-auto object-contain">
         </div>
         <div class="flex justify-end space-x-2 pt-2">
           <a id="proof-download-link" href="#" target="_blank"
@@ -2652,12 +2652,12 @@
           </button>
 
           <button onclick="switchView('storefront')"
-            class="px-3 py-1.5 border border-[#737373] hover:bg-stone-800 text-stone-200">
+            class="px-3 py-1.5 border border-[#737373] hover:bg-[#404040] text-[#E5E5E5]">
             Lihat Etalase Toko
           </button>
 
           <button onclick="logoutAdmin()"
-            class="px-3 py-1.5 bg-stone-800 hover:bg-red-950 hover:text-red-300 text-stone-300">
+            class="px-3 py-1.5 bg-[#404040] hover:bg-red-950 hover:text-red-300 text-[#E5E5E5]">
             Keluar
           </button>
         </div>
@@ -3685,16 +3685,16 @@
                 <p class="font-bold uppercase tracking-wider text-[11px] text-[#1C1C1C]">Panel Diagnostik Pixel &
                   Telemetri Aktif</p>
                 <div class="flex flex-wrap gap-2 text-[11px] font-mono">
-                  <span id="badge-diag-ga4" class="px-2 py-1 bg-[#E5E5E5] text-[#525252] border border-stone-300">GA4:
+                  <span id="badge-diag-ga4" class="px-2 py-1 bg-[#E5E5E5] text-[#525252] border border-[#737373]/40">GA4:
                     Unset</span>
                   <span id="badge-diag-gads"
-                    class="px-2 py-1 bg-[#E5E5E5] text-[#525252] border border-stone-300">Google Ads: Unset</span>
-                  <span id="badge-diag-gtm" class="px-2 py-1 bg-[#E5E5E5] text-[#525252] border border-stone-300">GTM:
+                    class="px-2 py-1 bg-[#E5E5E5] text-[#525252] border border-[#737373]/40">Google Ads: Unset</span>
+                  <span id="badge-diag-gtm" class="px-2 py-1 bg-[#E5E5E5] text-[#525252] border border-[#737373]/40">GTM:
                     Unset</span>
-                  <span id="badge-diag-meta" class="px-2 py-1 bg-[#E5E5E5] text-[#525252] border border-stone-300">Meta
+                  <span id="badge-diag-meta" class="px-2 py-1 bg-[#E5E5E5] text-[#525252] border border-[#737373]/40">Meta
                     Pixel: Unset</span>
                   <span id="badge-diag-tiktok"
-                    class="px-2 py-1 bg-[#E5E5E5] text-[#525252] border border-stone-300">TikTok Pixel: Unset</span>
+                    class="px-2 py-1 bg-[#E5E5E5] text-[#525252] border border-[#737373]/40">TikTok Pixel: Unset</span>
                 </div>
                 <div class="mt-2 bg-white p-2 border border-[#E5E5E5]">
                   <p class="text-[10px] font-bold text-[#525252] uppercase mb-1">Aliran Telemetri Terbaru (10 Event
@@ -3797,12 +3797,12 @@
               <label class="block font-semibold text-[#1C1C1C] text-xs">Foto Utama Produk (Upload ke Google
                 Drive)</label>
               <span id="prod-form-image-status"
-                class="text-[10px] font-mono px-1.5 py-0.2 bg-[#E5E5E5] text-stone-700 rounded-sm">Belum diupload</span>
+                class="text-[10px] font-mono px-1.5 py-0.2 bg-[#E5E5E5] text-[#1C1C1C] rounded-sm">Belum diupload</span>
             </div>
             <div class="flex flex-col sm:flex-row items-center gap-3">
               <div
                 class="w-16 h-20 bg-white border border-[#E5E5E5] overflow-hidden flex-shrink-0 flex items-center justify-center relative">
-                <img id="prod-form-image-preview" src="" alt="Preview" class="w-full h-full object-cover hidden"
+                <img id="prod-form-image-preview" alt="Preview" class="w-full h-full object-cover hidden"
                   onerror="handleImagePreviewError(this, 'prod-form-image-placeholder')">
                 <span id="prod-form-image-placeholder" class="text-[9px] text-[#737373] text-center p-1 font-mono">No
                   Image</span>
@@ -3938,12 +3938,12 @@
             <div class="flex items-center justify-between">
               <label class="block font-semibold text-[#1C1C1C] text-xs">Foto Khusus Varian Warna (Google Drive)</label>
               <span id="var-form-image-status"
-                class="text-[10px] font-mono px-1.5 py-0.2 bg-[#E5E5E5] text-stone-700 rounded-sm">Opsional</span>
+                class="text-[10px] font-mono px-1.5 py-0.2 bg-[#E5E5E5] text-[#1C1C1C] rounded-sm">Opsional</span>
             </div>
             <div class="flex items-center space-x-3">
               <div
                 class="w-12 h-16 bg-white border border-[#E5E5E5] overflow-hidden flex-shrink-0 flex items-center justify-center relative">
-                <img id="var-form-image-preview" src="" alt="Preview" class="w-full h-full object-cover hidden"
+                <img id="var-form-image-preview" alt="Preview" class="w-full h-full object-cover hidden"
                   onerror="handleImagePreviewError(this, 'var-form-image-placeholder')">
                 <span id="var-form-image-placeholder"
                   class="text-[9px] text-[#737373] text-center p-0.5 font-mono">Default</span>
@@ -6805,7 +6805,10 @@
         "policy_link_terms": "Syarat & Ketentuan (Terms of Service)",
         "policy_link_privacy": "Kebijakan Privasi (Privacy Policy)",
         "policy_link_shipping": "Kebijakan Pengiriman (Shipping Policy)",
-        "policy_link_refund": "Kebijakan Retur & Pengembalian (Refund Policy)"
+        "policy_link_refund": "Kebijakan Retur & Pengembalian (Refund Policy)",
+        "product_buy_btn": "Beli",
+        "cart_move_wishlist": "Pindah ke Wishlist",
+        "cart_remove_btn": "Hapus"
       },
       "en": {
         "announcement_tag": "Limited Season Collection",
@@ -7041,7 +7044,10 @@
         "policy_link_terms": "Terms of Service",
         "policy_link_privacy": "Privacy Policy",
         "policy_link_shipping": "Shipping Policy",
-        "policy_link_refund": "Refund & Return Policy"
+        "policy_link_refund": "Refund & Return Policy",
+        "product_buy_btn": "Buy",
+        "cart_move_wishlist": "Move to Wishlist",
+        "cart_remove_btn": "Remove"
       }
     };
 
@@ -7171,6 +7177,16 @@
       if (!btn) return;
       const col = btn.getAttribute('data-color');
       if (col) selectDetailColor(col);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function resolveDriveImageUrl(url) {
@@ -7335,7 +7351,12 @@
             const cmp = parseFloat(p.compare_at_price) || 0;
             const bp = parseFloat(p.base_price) || 0;
             const disc = (cmp > bp) ? Math.round(((cmp - bp) / cmp) * 100) : 0;
-            return Object.assign({}, p, { compare_at_price: cmp, discount_percent: disc });
+            return Object.assign({}, p, {
+              compare_at_price: cmp,
+              discount_percent: disc,
+              variants: (p.variants || []).map(v => Object.assign({}, v)),
+              color_images: p.color_images && typeof p.color_images === 'object' ? Object.assign({}, p.color_images) : p.color_images
+            });
           });
           if (flt.category) list = list.filter(p => p.category === flt.category);
           if (flt.onlyDiscount) list = list.filter(p => (p.compare_at_price || 0) > (p.base_price || 0));
@@ -7351,7 +7372,15 @@
           const cmp = parseFloat(prod.compare_at_price) || 0;
           const bp = parseFloat(prod.base_price) || 0;
           const disc = (cmp > bp) ? Math.round(((cmp - bp) / cmp) * 100) : 0;
-          return { success: true, product: Object.assign({}, prod, { compare_at_price: cmp, discount_percent: disc }) };
+          return {
+            success: true,
+            product: Object.assign({}, prod, {
+              compare_at_price: cmp,
+              discount_percent: disc,
+              variants: (prod.variants || []).map(v => Object.assign({}, v)),
+              color_images: prod.color_images && typeof prod.color_images === 'object' ? Object.assign({}, prod.color_images) : prod.color_images
+            })
+          };
         }
 
         case 'getActiveCampaigns':
@@ -8054,6 +8083,19 @@
           };
         }
 
+        case 'logEvent': {
+          return { success: true };
+        }
+
+        case 'exportOrdersCSV': {
+          const rows = [['Invoice', 'Tanggal', 'Pelanggan', 'WhatsApp', 'Subtotal', 'Ongkir', 'Total', 'Status']];
+          (MockDB.orders || []).forEach(o => {
+            rows.push([o.invoice_no, o.created_at, o.customer_name, o.whatsapp_no, o.subtotal, o.shipping_cost, o.grand_total, o.status]);
+          });
+          const csv = rows.map(r => r.map(v => '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n');
+          return { success: true, csv: csv, filename: 'aryastore-orders-preview.csv' };
+        }
+
         default:
           return { success: true };
       }
@@ -8389,9 +8431,10 @@
     }
 
     // 10.C Navigation Popover, Mobile Accordion, Locale Modal & Search Overlay
-    function openCollectionsPopover() {
+    function openCollectionsPopover(byHover) {
       const pop = document.getElementById('nav-collections-popover');
       const trig = document.getElementById('nav-collections-trigger');
+      AppState._collectionsByHover = Boolean(byHover);
       if (pop) pop.classList.remove('hidden');
       if (trig) trig.setAttribute('aria-expanded', 'true');
     }
@@ -8399,6 +8442,7 @@
     function closeCollectionsPopover() {
       const pop = document.getElementById('nav-collections-popover');
       const trig = document.getElementById('nav-collections-trigger');
+      AppState._collectionsByHover = false;
       if (pop) pop.classList.add('hidden');
       if (trig) trig.setAttribute('aria-expanded', 'false');
     }
@@ -8406,8 +8450,14 @@
     function toggleCollectionsPopover() {
       const pop = document.getElementById('nav-collections-popover');
       if (!pop) return;
-      if (pop.classList.contains('hidden')) openCollectionsPopover();
-      else closeCollectionsPopover();
+      if (pop.classList.contains('hidden')) {
+        openCollectionsPopover(false);
+      } else if (AppState._collectionsByHover) {
+        // First click on a hover-opened menu pins it open instead of immediately dismissing it
+        AppState._collectionsByHover = false;
+      } else {
+        closeCollectionsPopover();
+      }
     }
 
     function handleCollectionsKeydown(evt) {
@@ -8994,7 +9044,7 @@
               el.className = 'px-2 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold';
               el.textContent = name + ': Aktif (' + val + ')';
             } else {
-              el.className = 'px-2 py-1 bg-stone-200 text-stone-600 border border-stone-300';
+              el.className = 'px-2 py-1 bg-[#E5E5E5] text-[#525252] border border-[#737373]/40';
               el.textContent = name + ': Belum Diatur';
             }
           }
@@ -9011,11 +9061,11 @@
         if (!container) return;
         container.innerHTML = AppState.diagnosticsEvents.map(e => `
           <div class="flex items-center justify-between border-b border-[#E5E5E5] py-0.5">
-            <span class="text-stone-400 font-mono">${e.timestamp}</span>
+            <span class="text-[#525252] font-mono">${e.timestamp}</span>
             <span class="font-bold text-[#1C1C1C]">${e.name}</span>
-            <span class="text-stone-500 truncate max-w-xs">${JSON.stringify(e.payload)}</span>
+            <span class="text-[#525252] truncate max-w-xs">${JSON.stringify(e.payload)}</span>
           </div>
-        `).join('') || '<p class="text-stone-400">Belum ada event telemetri tercatat.</p>';
+        `).join('') || '<p class="text-[#525252]">Belum ada event telemetri tercatat.</p>';
       }
     };
 
@@ -9098,7 +9148,7 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
 
       document.querySelectorAll('.reveal-on-scroll:not(.revealed)').forEach(el => observer.observe(el));
     }
@@ -9636,12 +9686,13 @@
         ` : '';
 
         let topBadgeHtml = '';
+        const cleanBadge = (p.badge && String(p.badge).trim().toLowerCase() !== 'none') ? String(p.badge).trim() : '';
         if (isOutOfStock) {
           topBadgeHtml = `<span class="absolute top-0 right-0 z-10 bg-[#B91C1C] text-[#FFFFFF] text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-none">${isEn ? 'SOLD OUT' : 'STOK HABIS'}</span>`;
         } else if (discountPct > 0) {
           topBadgeHtml = `<span class="absolute top-0 right-0 z-10 bg-[#1C1C1C] text-[#FFFFFF] text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-none">-${discountPct}%</span>`;
-        } else if (p.badge) {
-          topBadgeHtml = `<span class="absolute top-0 right-0 z-10 bg-[#1C1C1C] text-[#FFFFFF] text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-none">${escapeHtml(p.badge)}</span>`;
+        } else if (cleanBadge) {
+          topBadgeHtml = `<span class="absolute top-0 right-0 z-10 bg-[#1C1C1C] text-[#FFFFFF] text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-none">${escapeHtml(cleanBadge)}</span>`;
         }
 
         return `
@@ -9972,8 +10023,9 @@
       }
 
       const badgeEl = document.getElementById('detail-product-badge');
-      if (prod.badge) {
-        badgeEl.textContent = prod.badge;
+      const cleanDetailBadge = (prod.badge && String(prod.badge).trim().toLowerCase() !== 'none') ? String(prod.badge).trim() : '';
+      if (cleanDetailBadge) {
+        badgeEl.textContent = cleanDetailBadge;
         badgeEl.classList.remove('hidden');
       } else {
         badgeEl.classList.add('hidden');
@@ -11356,7 +11408,7 @@
           order.status === 'Dikirim' ? 'bg-blue-100 text-blue-800' :
             order.status === 'Diproses' ? 'bg-amber-100 text-amber-800' :
               order.status === 'Verifikasi Pembayaran' ? 'bg-purple-100 text-purple-800' :
-                'bg-stone-200 text-stone-800');
+                'bg-[#E5E5E5] text-[#1C1C1C]');
 
       // Update 5-Step Timeline
       const steps = ['Menunggu Pembayaran', 'Verifikasi Pembayaran', 'Diproses', 'Dikirim', 'Selesai'];
@@ -11366,7 +11418,7 @@
         if (i - 1 <= currentIdx) {
           stepEl.className = 'py-1 border-b-2 border-[#1C1C1C] text-[#1C1C1C] font-bold';
         } else {
-          stepEl.className = 'py-1 border-b-2 border-stone-300 text-stone-400';
+          stepEl.className = 'py-1 border-b-2 border-[#E5E5E5] text-[#525252]';
         }
       }
 
@@ -11610,7 +11662,7 @@
       return `
         <div class="hangtag-card" style="width: 240px; height: 380px; border: 1px dashed #1C1C1C; padding: 18px; box-sizing: border-box; background: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; display: flex; flex-direction: column; justify-content: space-between; page-break-inside: avoid; margin: 8px;">
           <div style="text-align: center; border-bottom: 1px solid #1C1C1C; padding-bottom: 8px;">
-            <div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: bold; letter-spacing: -0.5px;">AryaStore</div>
+            <div style="font-family: 'Archivo', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; text-transform: uppercase;">AryaStore</div>
             <div style="font-size: 8px; text-transform: uppercase; letter-spacing: 2px; color: #525252;">Studio Atelier</div>
           </div>
           
@@ -12707,7 +12759,7 @@
           });
 
           if (lowStockVariants.length === 0) {
-            lowStockContainer.innerHTML = '<p class="text-stone-500">Seluruh stok varian berada pada batas aman.</p>';
+            lowStockContainer.innerHTML = '<p class="text-[#525252]">Seluruh stok varian berada pada batas aman.</p>';
           } else {
             lowStockContainer.innerHTML = lowStockVariants.map(item =>
               '<div class="flex items-center justify-between p-2 bg-red-50 border border-red-200">' +
@@ -12834,18 +12886,18 @@
         }
 
         const variantSubRows = isExpanded ? `
-                <tr class="bg-stone-50 border-b border-[#E5E5E5]">
+                <tr class="bg-[#F5F5F5] border-b border-[#E5E5E5]">
                   <td colspan="9" class="p-3">
                     <div class="bg-white border border-[#E5E5E5] p-3 rounded-xs space-y-2">
-                      <div class="flex items-center justify-between pb-2 border-b border-stone-200">
-                        <span class="text-[11px] font-mono font-bold text-[#1C1C1C] uppercase tracking-wider">Matriks Varian SKU: ${p.name} (${p.id})</span>
-                        <button onclick="openAddVariantModal('${p.id}')" class="px-2 py-1 bg-[#1C1C1C] text-white text-[10px] font-semibold uppercase hover:bg-stone-800">+ Tambah SKU</button>
+                      <div class="flex items-center justify-between pb-2 border-b border-[#E5E5E5]">
+                        <span class="text-[11px] font-mono font-bold text-[#1C1C1C] uppercase tracking-wider">Matriks Varian SKU: ${escapeHtml(p.name)} (${p.id})</span>
+                        <button onclick="openAddVariantModal('${p.id}')" class="px-2 py-1 bg-[#1C1C1C] text-white text-[10px] font-semibold uppercase hover:bg-[#404040]">+ Tambah SKU</button>
                       </div>
                       ${variants.length === 0 ? `
-                        <p class="text-stone-400 text-xs py-2">Belum ada varian SKU untuk produk ini.</p>
+                        <p class="text-[#525252] text-xs py-2">Belum ada varian SKU untuk produk ini.</p>
                       ` : `
                         <table class="w-full text-left text-xs">
-                          <thead class="bg-stone-100 font-mono text-[10px] text-[#525252]">
+                          <thead class="bg-[#F5F5F5] font-mono text-[10px] text-[#525252]">
                             <tr>
                               <th class="p-1.5">SKU</th>
                               <th class="p-1.5">Warna</th>
@@ -12855,15 +12907,15 @@
                               <th class="p-1.5 text-right">Aksi Varian</th>
                             </tr>
                           </thead>
-                          <tbody class="divide-y divide-stone-200 text-xs">
+                          <tbody class="divide-y divide-[#E5E5E5] text-xs">
                             ${variants.map(v => `
-                              <tr class="hover:bg-stone-50">
+                              <tr class="hover:bg-[#F5F5F5]">
                                 <td class="p-1.5 font-mono font-bold text-[#1C1C1C]">${v.sku}</td>
                                 <td class="p-1.5 font-medium">${v.color}</td>
                                 <td class="p-1.5 font-mono">${v.size}</td>
                                 <td class="p-1.5">
                                   <div class="flex items-center space-x-1.5">
-                                    <input type="number" min="0" value="${v.stock}" id="stock-input-${v.variant_id}" class="w-16 px-1.5 py-0.5 border border-stone-300 font-mono text-center text-xs rounded-xs" onchange="updateVariantStockAction('${p.id}', '${v.variant_id}', this.value)">
+                                    <input type="number" min="0" value="${v.stock}" id="stock-input-${v.variant_id}" class="w-16 px-1.5 py-0.5 border border-[#737373] font-mono text-center text-xs rounded-xs" onchange="updateVariantStockAction('${p.id}', '${v.variant_id}', this.value)">
                                     <span id="stock-saved-${v.variant_id}" class="hidden text-emerald-600 font-bold text-[10px]">✓</span>
                                   </div>
                                 </td>
@@ -12875,7 +12927,7 @@
               : '<span class="text-emerald-700 font-semibold font-mono text-[10px]">Ready (' + v.stock + ')</span>')}
                                 </td>
                                 <td class="p-1.5 text-right space-x-1">
-                                  <button onclick="editVariantModal('${p.id}', '${v.variant_id}')" class="px-2 py-0.5 bg-stone-100 hover:bg-stone-200 border text-[10px]">Edit</button>
+                                  <button onclick="editVariantModal('${p.id}', '${v.variant_id}')" class="px-2 py-0.5 bg-[#F5F5F5] hover:bg-[#E5E5E5] border border-[#E5E5E5] text-[10px]">Edit</button>
                                   <button onclick="deleteVariantAction('${p.id}', '${v.variant_id}', '${v.sku}')" class="px-2 py-0.5 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[10px]">Hapus</button>
                                 </td>
                               </tr>
@@ -12944,7 +12996,7 @@
             statusBadge.className = 'text-[10px] font-mono px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded-sm';
           } else {
             statusBadge.textContent = 'Direct URL';
-            statusBadge.className = 'text-[10px] font-mono px-1.5 py-0.2 bg-stone-200 text-stone-700 rounded-sm';
+            statusBadge.className = 'text-[10px] font-mono px-1.5 py-0.2 bg-[#E5E5E5] text-[#1C1C1C] rounded-sm';
           }
         }
       } else if (preview && placeholder) {
@@ -12953,7 +13005,7 @@
         placeholder.classList.remove('hidden');
         if (statusBadge) {
           statusBadge.textContent = 'Belum Ada Foto';
-          statusBadge.className = 'text-[10px] font-mono px-1.5 py-0.2 bg-stone-200 text-stone-700 rounded-sm';
+          statusBadge.className = 'text-[10px] font-mono px-1.5 py-0.2 bg-[#E5E5E5] text-[#1C1C1C] rounded-sm';
         }
       }
     }
@@ -13012,7 +13064,7 @@
       row.innerHTML = `
         <div class="w-12 h-16 bg-[#F5F5F5] border border-[#E5E5E5] overflow-hidden flex-shrink-0 flex items-center justify-center relative">
           <img id="${rowId}-preview" src="${resolvedUrl || ''}" alt="Preview" class="w-full h-full object-cover ${resolvedUrl ? '' : 'hidden'}" onerror="handleImagePreviewError(this, '${rowId}-placeholder')">
-          <span id="${rowId}-placeholder" class="text-[8px] text-[#A8A29E] text-center p-0.5 font-mono ${resolvedUrl ? 'hidden' : ''}">No Photo</span>
+          <span id="${rowId}-placeholder" class="text-[8px] text-[#737373] text-center p-0.5 font-mono ${resolvedUrl ? 'hidden' : ''}">No Photo</span>
         </div>
         <div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
@@ -13022,13 +13074,13 @@
           <div>
             <div class="flex items-center justify-between mb-0.5">
               <label class="block text-[10px] font-semibold text-[#525252]">Foto Warna (Google Drive)</label>
-              <span id="${rowId}-status" class="text-[9px] font-mono px-1.5 py-0.2 ${resolvedUrl ? (resolvedUrl.startsWith('data:') ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800') : 'bg-stone-200 text-stone-700'} rounded-sm">
+              <span id="${rowId}-status" class="text-[9px] font-mono px-1.5 py-0.2 ${resolvedUrl ? (resolvedUrl.startsWith('data:') ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800') : 'bg-[#E5E5E5] text-[#1C1C1C]'} rounded-sm">
                 ${resolvedUrl ? (resolvedUrl.startsWith('data:') ? 'Preview Lokal' : 'Tersimpan di Drive') : 'Belum diupload'}
               </span>
             </div>
             <div class="flex items-center space-x-2">
               <input type="hidden" value="${imageUrl ? imageUrl.replace(/"/g, '&quot;') : ''}" class="color-image-url-input">
-              <label class="px-3 py-1.5 bg-[#1C1C1C] hover:bg-[#292524] text-white text-[10px] font-semibold cursor-pointer transition-colors shadow-sm min-h-[30px] flex items-center justify-center flex-shrink-0">
+              <label class="px-3 py-1.5 bg-[#1C1C1C] hover:bg-[#404040] text-white text-[10px] font-semibold cursor-pointer transition-colors shadow-sm min-h-[30px] flex items-center justify-center flex-shrink-0">
                 <span id="${rowId}-btn-text">${resolvedUrl ? 'Ganti Foto Drive' : 'Upload ke Drive'}</span>
                 <input type="file" accept="image/jpeg,image/png,image/webp" onchange="handleColorImageUpload(this, '${rowId}')" class="hidden">
               </label>
@@ -13529,7 +13581,7 @@
         case 'Transit Hub': return 'bg-indigo-100 text-indigo-800 border-indigo-200';
         case 'Menunggu Pick-up': return 'bg-amber-100 text-amber-800 border-amber-200';
         case 'Kendala Pengiriman': return 'bg-red-100 text-red-800 border-red-200';
-        default: return 'bg-stone-100 text-stone-600 border-stone-200';
+        default: return 'bg-[#F5F5F5] text-[#525252] border-[#E5E5E5]';
       }
     }
 
@@ -13594,7 +13646,7 @@
         const r = AppState.adminUser ? AppState.adminUser.role : '';
         const baseR = String(r).split('(')[0].trim();
         const ongkirCell = baseR === 'Customer Service'
-          ? '<span class="text-stone-600 font-mono">Ongkir: ' + formatMoney(o.shipping_cost || 0, 'IDR') + '</span>'
+          ? '<span class="text-[#525252] font-mono">Ongkir: ' + formatMoney(o.shipping_cost || 0, 'IDR') + '</span>'
           : '<div class="flex items-center gap-1 mt-0.5"><span class="text-[10px] text-[#525252]">Ongkir:</span><input type="number" value="' + (o.shipping_cost || 0) + '" onchange="updateInlineOngkir(\'' + o.invoice_no + '\', this.value)" class="w-20 px-1 py-0.5 border border-[#E5E5E5] font-mono text-[11px] bg-white"></div>';
 
         return `
@@ -13615,7 +13667,7 @@
                 <td class="p-2.5">
                   ${o.payment_proof_url ? `
                     <button onclick="openPaymentProofModal('${o.invoice_no}', '${o.payment_proof_url}')" class="px-2 py-1 bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-semibold hover:bg-purple-100">Lihat Foto</button>
-                  ` : '<span class="text-stone-400 italic">Belum Ada</span>'}
+                  ` : '<span class="text-[#525252] italic">Belum Ada</span>'}
                 </td>
                 <td class="p-2.5 min-w-[190px]">
                   <div class="space-y-1">
@@ -13628,7 +13680,7 @@
                         <span class="font-mono font-bold text-[11px] text-[#1C1C1C] tracking-wider">${o.tracking_number}</span>
                         <button type="button" onclick="copyTrackingNumber('${o.tracking_number}')" title="Salin Resi" class="text-[10px] font-semibold text-[#1C1C1C] hover:underline ml-auto">Salin</button>
                       </div>
-                    ` : '<div class="text-[11px] text-stone-400 italic">Resi belum diinput</div>'}
+                    ` : '<div class="text-[11px] text-[#525252] italic">Resi belum diinput</div>'}
                     <div class="flex items-center justify-between text-[10px] font-mono text-[#525252]">
                       <span>${o.shipped_at ? 'Kirim: ' + formatDateDDMMYYYY(o.shipped_at) : ''}</span>
                       <button type="button" onclick="openAdminShippingModal('${o.invoice_no}')" class="text-blue-700 font-semibold hover:underline">${o.tracking_number ? 'Edit Resi' : '+ Input Resi'}</button>
@@ -13641,7 +13693,7 @@
               o.status === 'Diproses' ? 'bg-amber-100 text-amber-800' :
                 o.status === 'Verifikasi Pembayaran' ? 'bg-purple-100 text-purple-800' :
                   o.status === 'Dibatalkan' ? 'bg-red-100 text-red-800' :
-                    'bg-stone-200 text-stone-800'
+                    'bg-[#E5E5E5] text-[#1C1C1C]'
           }">${o.status}</span>
                 </td>
                 <td class="p-2.5 text-right space-y-1">
@@ -13842,12 +13894,12 @@
                 <td class="p-2.5 font-semibold text-[#1C1C1C]">${r.customer_name}</td>
                 <td class="p-2.5">${r.reason}</td>
                 <td class="p-2.5 font-mono font-bold text-[#1C1C1C]">${r.requested_size}</td>
-                <td class="p-2.5"><span class="px-2 py-0.5 bg-stone-100 border text-[10px] font-mono font-bold">${r.status}</span></td>
+                <td class="p-2.5"><span class="px-2 py-0.5 bg-[#F5F5F5] border border-[#E5E5E5] text-[10px] font-mono font-bold">${r.status}</span></td>
                 <td class="p-2.5 text-right space-x-1">
                   ${r.status === 'Diajukan' ? `
                     <button onclick="decideReturn('${r.return_id}', 'Disetujui')" class="px-2.5 py-1 bg-emerald-700 text-white text-[11px]">Setujui</button>
                     <button onclick="decideReturn('${r.return_id}', 'Ditolak')" class="px-2.5 py-1 bg-red-700 text-white text-[11px]">Tolak</button>
-                  ` : '<span class="text-stone-400 italic">Selesai</span>'}
+                  ` : '<span class="text-[#525252] italic">Selesai</span>'}
                 </td>
               </tr>
             `).join('')}
@@ -13929,7 +13981,7 @@
                     <td class="p-2.5 font-mono font-bold text-[#1C1C1C]">${c.discount_type === 'PERCENTAGE' ? c.discount_value + '%' : formatMoney(c.discount_value, 'IDR')}</td>
                     <td class="p-2.5 font-mono">${formatMoney(c.min_spend, 'IDR')}</td>
                     <td class="p-2.5 text-[#525252]">${c.description}</td>
-                    <td class="p-2.5"><span class="px-2 py-0.5 text-[10px] font-mono ${c.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-600'}">${c.is_active ? 'AKTIF' : 'NONAKTIF'}</span></td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 text-[10px] font-mono ${c.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-[#E5E5E5] text-[#525252]'}">${c.is_active ? 'AKTIF' : 'NONAKTIF'}</span></td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -13999,7 +14051,7 @@
               <div class="space-y-1">
                 <div class="flex items-center space-x-2">
                   <span class="font-mono text-[10px] text-[#1C1C1C] font-bold">${b.campaign_id}</span>
-                  <span class="px-2 py-0.5 ${isActive ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-stone-200 text-stone-600 border-stone-300'} border text-[10px] font-mono font-bold rounded-xs">
+                  <span class="px-2 py-0.5 ${isActive ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-[#E5E5E5] text-[#525252] border-[#737373]/40'} border text-[10px] font-mono font-bold rounded-xs">
                     ${isActive ? 'AKTIF' : 'NONAKTIF'}
                   </span>
                 </div>
@@ -14007,17 +14059,17 @@
                 <p class="text-xs text-[#525252] max-w-xl">${b.banner_desc}</p>
                 <div class="flex flex-wrap items-center gap-3 text-xs pt-1 font-mono">
                   <span class="font-bold text-[#1C1C1C]">Harga Promo: ${formatMoney(b.bundle_price, 'IDR')}</span>
-                  <span class="text-stone-400 line-through">Normal: ${formatMoney(b.normal_price, 'IDR')}</span>
+                  <span class="text-[#737373] line-through">Normal: ${formatMoney(b.normal_price, 'IDR')}</span>
                   ${saveAmount > 0 ? `<span class="text-emerald-700 font-bold">Hemat: ${formatMoney(saveAmount, 'IDR')}</span>` : ''}
-                  <span class="text-stone-500">Berakhir: ${formatDateTimeDDMMYYYY(b.ends_at)} WIB</span>
+                  <span class="text-[#525252]">Berakhir: ${formatDateTimeDDMMYYYY(b.ends_at)} WIB</span>
                 </div>
               </div>
 
               <div class="flex items-center space-x-1.5 shrink-0 self-end md:self-auto">
-                <button onclick="toggleBundleStatusAction('${b.campaign_id}', ${isActive})" class="px-2.5 py-1.5 border border-[#E5E5E5] hover:bg-stone-200 text-xs font-semibold">
+                <button onclick="toggleBundleStatusAction('${b.campaign_id}', ${isActive})" class="px-2.5 py-1.5 border border-[#E5E5E5] hover:bg-[#E5E5E5] text-xs font-semibold">
                   ${isActive ? 'Nonaktifkan' : 'Aktifkan'}
                 </button>
-                <button onclick="editBundleModal('${b.campaign_id}')" class="px-2.5 py-1.5 bg-stone-100 hover:bg-stone-200 border border-stone-300 text-xs font-semibold">
+                <button onclick="editBundleModal('${b.campaign_id}')" class="px-2.5 py-1.5 bg-[#F5F5F5] hover:bg-[#E5E5E5] border border-[#E5E5E5] text-xs font-semibold">
                   Edit
                 </button>
                 <button onclick="deleteBundleAction('${b.campaign_id}', '${b.banner_title}')" class="px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold">
@@ -14298,7 +14350,7 @@
               <tbody class="divide-y divide-[#E5E5E5] font-mono text-[11px]">
                 ${(res.logs || []).map(l => `
                   <tr>
-                    <td class="p-2 text-stone-500">${formatDateTimeDDMMYYYY(l.timestamp)}</td>
+                    <td class="p-2 text-[#525252]">${formatDateTimeDDMMYYYY(l.timestamp)}</td>
                     <td class="p-2 font-bold">${l.actor_role}</td>
                     <td class="p-2">${l.module}</td>
                     <td class="p-2 font-sans">${l.action_detail}</td>
@@ -14368,7 +14420,7 @@
               <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
                   <label class="block text-[10px] font-semibold text-[#525252] mb-0.5">Judul Campaign (ID)</label>
-                  <input type="text" value="${escapeHtml(s.title_id || '')}" oninput="updateHeroSlideField(${idx}, 'title_id', this.value)" class="w-full p-2 bg-[#F5F5F5] border border-[#E5E5E5] rounded font-semibold">
+                  <input type="text" value="${escapeHtml(s.title !== undefined ? s.title : (s.title_id || ''))}" oninput="updateHeroSlideField(${idx}, 'title', this.value)" class="w-full p-2 bg-[#F5F5F5] border border-[#E5E5E5] rounded font-semibold">
                 </div>
                 <div>
                   <label class="block text-[10px] font-semibold text-[#525252] mb-0.5">Campaign Title (EN)</label>
@@ -14376,7 +14428,7 @@
                 </div>
                 <div>
                   <label class="block text-[10px] font-semibold text-[#525252] mb-0.5">Subjudul (ID)</label>
-                  <input type="text" value="${escapeHtml(s.subtitle_id || '')}" oninput="updateHeroSlideField(${idx}, 'subtitle_id', this.value)" class="w-full p-2 bg-[#F5F5F5] border border-[#E5E5E5] rounded">
+                  <input type="text" value="${escapeHtml(s.subtitle !== undefined ? s.subtitle : (s.subtitle_id || ''))}" oninput="updateHeroSlideField(${idx}, 'subtitle', this.value)" class="w-full p-2 bg-[#F5F5F5] border border-[#E5E5E5] rounded">
                 </div>
                 <div>
                   <label class="block text-[10px] font-semibold text-[#525252] mb-0.5">Subtitle (EN)</label>
@@ -14384,16 +14436,16 @@
                 </div>
                 <div>
                   <label class="block text-[10px] font-semibold text-[#525252] mb-0.5">Label CTA (ID)</label>
-                  <input type="text" value="${escapeHtml(s.cta_id || '')}" oninput="updateHeroSlideField(${idx}, 'cta_id', this.value)" class="w-full p-2 bg-[#F5F5F5] border border-[#E5E5E5] rounded">
+                  <input type="text" value="${escapeHtml(s.cta_label !== undefined ? s.cta_label : (s.cta_id || ''))}" oninput="updateHeroSlideField(${idx}, 'cta_label', this.value)" class="w-full p-2 bg-[#F5F5F5] border border-[#E5E5E5] rounded">
                 </div>
                 <div>
                   <label class="block text-[10px] font-semibold text-[#525252] mb-0.5">CTA Label (EN)</label>
-                  <input type="text" value="${escapeHtml(s.cta_en || '')}" oninput="updateHeroSlideField(${idx}, 'cta_en', this.value)" class="w-full p-2 bg-[#F5F5F5] border border-[#E5E5E5] rounded">
+                  <input type="text" value="${escapeHtml(s.cta_en || s.cta_label_en || '')}" oninput="updateHeroSlideField(${idx}, 'cta_label_en', this.value)" class="w-full p-2 bg-[#F5F5F5] border border-[#E5E5E5] rounded">
                 </div>
                 <div class="sm:col-span-2">
                   <label class="block text-[10px] font-semibold text-[#525252] mb-0.5">Aksi Routing Tombol CTA</label>
-                  <select onchange="updateHeroSlideField(${idx}, 'action', this.value)" class="w-full p-2 bg-[#F5F5F5] border border-[#E5E5E5] rounded font-mono text-[11px]">
-                    ${actionOptions.map(opt => `<option value="${opt.val}" ${(s.action || 'tab:all') === opt.val ? 'selected' : ''}>${opt.label} (${opt.val})</option>`).join('')}
+                  <select onchange="updateHeroSlideField(${idx}, 'cta_action', this.value)" class="w-full p-2 bg-[#F5F5F5] border border-[#E5E5E5] rounded font-mono text-[11px]">
+                    ${actionOptions.map(opt => `<option value="${opt.val}" ${(s.cta_action || s.action || 'tab:all') === opt.val ? 'selected' : ''}>${opt.label} (${opt.val})</option>`).join('')}
                   </select>
                 </div>
               </div>
@@ -14408,13 +14460,13 @@
       AppState.adminHeroSlidesDraft.push({
         id: 'SLD-' + (AppState.adminHeroSlidesDraft.length + 1),
         image_url: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1600&q=80',
-        title_id: 'KOLEKSI BARU ARYASTORE',
+        title: 'KOLEKSI BARU ARYASTORE',
         title_en: 'NEW ARYASTORE COLLECTION',
-        subtitle_id: 'Siluet kontemporer berkarakter monokrom.',
+        subtitle: 'Siluet kontemporer berkarakter monokrom.',
         subtitle_en: 'Contemporary silhouettes in monochrome tailoring.',
-        cta_id: 'Lihat Koleksi',
-        cta_en: 'Explore Collection',
-        action: 'tab:all',
+        cta_label: 'Lihat Koleksi',
+        cta_label_en: 'Explore Collection',
+        cta_action: 'tab:all',
         is_active: true
       });
       renderAdminHeroSlidesEditor();
@@ -14487,13 +14539,13 @@
           parsedSlides = [{
             id: 'SLD-1',
             image_url: cfg.HERO_IMAGE_URL || 'https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=1600&q=80',
-            title_id: cfg.HERO_TITLE || 'SILUET MINIMALIS',
+            title: cfg.HERO_TITLE || 'SILUET MINIMALIS',
             title_en: cfg.HERO_TITLE_EN || 'MINIMALIST SILHOUETTES',
-            subtitle_id: cfg.HERO_DESC || '',
+            subtitle: cfg.HERO_DESC || '',
             subtitle_en: cfg.HERO_DESC_EN || '',
-            cta_id: cfg.HERO_CTA_EXPLORE || 'Jelajahi Katalog',
-            cta_en: cfg.HERO_CTA_EXPLORE_EN || 'Explore Catalog',
-            action: 'tab:all',
+            cta_label: cfg.HERO_CTA_EXPLORE || 'Jelajahi Katalog',
+            cta_label_en: cfg.HERO_CTA_EXPLORE_EN || 'Explore Catalog',
+            cta_action: 'tab:all',
             is_active: true
           }];
         }
@@ -14908,6 +14960,14 @@
       }
 
       if (!closedAny) {
+        const navPop = document.getElementById('nav-collections-popover');
+        if (navPop && !navPop.classList.contains('hidden')) {
+          closeCollectionsPopover();
+          closedAny = true;
+        }
+      }
+
+      if (!closedAny) {
         const openDialogs = document.querySelectorAll('[role="dialog"]:not(.hidden)');
         if (openDialogs && openDialogs.length > 0) {
           const topDialog = openDialogs[openDialogs.length - 1];
@@ -14927,27 +14987,48 @@
 
     // 37. Global Exposure of Declared Functions (Guarantees zero reference errors on load)
     window.renderStorefront = function () { switchView('storefront'); };
+    window.switchView = switchView;
+    window.escapeHtml = escapeHtml;
     window.renderHeroCarousel = renderHeroCarousel;
     window.goToHeroSlide = goToHeroSlide;
     window.prevHeroSlide = prevHeroSlide;
     window.nextHeroSlide = nextHeroSlide;
-    window.pauseHeroAutoplay = pauseHeroAutoplay;
-    window.resumeHeroAutoplay = resumeHeroAutoplay;
+    window.pauseHeroCarousel = pauseHeroCarousel;
+    window.resumeHeroCarousel = resumeHeroCarousel;
     window.handleHeroCtaAction = handleHeroCtaAction;
     window.toggleCollectionsPopover = toggleCollectionsPopover;
     window.openCollectionsPopover = openCollectionsPopover;
     window.closeCollectionsPopover = closeCollectionsPopover;
+    window.handleCollectionsKeydown = handleCollectionsKeydown;
+    window.selectCollectionFromNav = selectCollectionFromNav;
+    window.filterByNavAction = filterByNavAction;
     window.toggleMobileCollectionsAccordion = toggleMobileCollectionsAccordion;
     window.openLocaleModal = openLocaleModal;
     window.closeLocaleModal = closeLocaleModal;
-    window.setLocaleLangOption = setLocaleLangOption;
+    window.selectModalLanguage = selectModalLanguage;
     window.saveLocaleModalSettings = saveLocaleModalSettings;
     window.openSearchOverlay = openSearchOverlay;
     window.closeSearchOverlay = closeSearchOverlay;
-    window.handleLiveSearchInput = handleLiveSearchInput;
+    window.handleSearchOverlayInput = handleSearchOverlayInput;
+    window.clearSearchOverlayInput = clearSearchOverlayInput;
+    window.submitSearchOverlayToCatalog = submitSearchOverlayToCatalog;
     window.applyPopularSearchTerm = applyPopularSearchTerm;
     window.recordRecentlyViewed = recordRecentlyViewed;
     window.renderRecentlyViewedStrips = renderRecentlyViewedStrips;
+    window.filterAdminProductsSearch = filterAdminProductsSearch;
+    window.filterAdminProductsStock = filterAdminProductsStock;
+    window.toggleProductVariants = toggleProductVariants;
+    window.editVariantModal = editVariantModal;
+    window.deleteVariantAction = deleteVariantAction;
+    window.deleteProductAction = deleteProductAction;
+    window.updateVariantStockAction = updateVariantStockAction;
+    window.openAddBundleModal = openAddBundleModal;
+    window.editBundleModal = editBundleModal;
+    window.saveBundleAction = saveBundleAction;
+    window.closeAdminBundleModal = closeAdminBundleModal;
+    window.toggleBundleStatusAction = toggleBundleStatusAction;
+    window.deleteBundleAction = deleteBundleAction;
+    window.uploadBundleCoverAction = uploadBundleCoverAction;
     window.openPolicyModal = openPolicyModal;
     window.closePolicyModal = closePolicyModal;
     window.switchCatalogTab = switchCatalogTab;
