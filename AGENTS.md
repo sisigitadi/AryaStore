@@ -2,8 +2,8 @@
 
 > **Standar Mutlak Rekayasa Sistem, Tata Kelola Repositori & Kontrak Agen AI Coding**  
 > Mengikat seluruh agen pengembang (*docs-worker*, *setup-worker*, *backend-worker*, *ui-worker*, *verifier*, *catalog-auditor*)  
-> Versi Kontrak: **v3.1.0 (Bilingual I18N Purification, Material Specs & Order Notice CMS, Same-Item Hover Detail, Expanded Sizes XS-5XL/EU 39-44, PDP Cursor-Follow Zoom & Fit Finder)**  
-> Kepatuhan Standar: **RetroBOT Core v3.1 & antislop Filter**
+> Versi Kontrak: **v3.2.0 (Linktree Dual-View Routing, Floating & Product WA CS, Jastip 3-Payment & 38-Province Checkout, Collab Events, Future Promos, Multi-Account RBAC, Province KPI & 6-Format Export, Admin PWA, SEO/GEO/llms.txt & Dynamic OG)**  
+> Kepatuhan Standar: **RetroBOT Core v3.2 & antislop Filter**
 
 ---
 
@@ -13,18 +13,24 @@ Aplikasi dibangun menggunakan arsitektur serverless **Google Apps Script (GAS) +
 
 ```
 d:\Projects\Website E-commerce\
- ├── PRD.md               # Sumber kebenaran tunggal spesifikasi produk & living context v3.0
- ├── design.md            # Token visual Monochrome Gallery, tipografi Archivo + Jakarta Sans & antislop v3.0
- ├── AGENTS.md            # Kontrak rekayasa agen, konvensi teknis, & panduan operasional (file ini)
- ├── README.md            # Dokumentasi arsitektur, panduan konfigurasi deploy & operasional toko
- ├── robots.txt           # Kebijakan perayapan bot mesin pencari & deklarasi peta situs
- ├── sitemap.xml          # Indeks XML sitemap seluruh URL produk, kategori & halaman statis
- ├── setup.gs                       # Migrasi skema database 10 sheet & injeksi data awal (idempotent seed)
- ├── code.gs                        # Server-side API endpoints, pemetaan indeks kolom, & LockService mutex
- ├── index.html                     # Single Page Application (Monochrome Gallery Storefront + RBAC Admin Dashboard)
+ ├── PRD.md                         # Sumber kebenaran tunggal spesifikasi produk & living context v3.2
+ ├── design.md                      # Token visual Monochrome Gallery, Linktree #333333, Archivo + Jakarta Sans & antislop v3.2
+ ├── AGENTS.md                      # Kontrak rekayasa agen, konvensi teknis, & panduan operasional (file ini)
+ ├── README.md                      # Dokumentasi arsitektur, panduan konfigurasi deploy & operasional toko
+ ├── logo.svg / favicon.svg         # Identitas logo & favicon Monochrome Gallery (Archivo bold italic)
+ ├── icon-192.png / icon-512.png    # Ikon raster Admin PWA (192x192 & 512x512)
+ ├── og-image.jpg                   # Banner pratinjau media sosial default (1200x630 Monochrome Gallery)
+ ├── admin-manifest.webmanifest     # Manifest Admin PWA (start_url ./?admin=1, standalone)
+ ├── sw.js                          # Service Worker Admin PWA (network-first HTML, cache-first aset statis)
+ ├── robots.txt                     # Kebijakan perayapan bot mesin pencari & AI search crawlers + deklarasi sitemap
+ ├── llms.txt                       # Ringkasan terstruktur Markdown standar llmstxt.org untuk AI Search / GEO
+ ├── sitemap.xml                    # Indeks XML sitemap seluruh URL (/, ?view=home, llms.txt, BND-001..003, PRD-001..019)
+ ├── setup.gs                       # Migrasi skema database 10 sheet & injeksi data awal (idempotent seed v3.2)
+ ├── code.gs                        # Server-side API endpoints, pemetaan indeks kolom, server OG injection & LockService mutex
+ ├── index.html                     # Single Page Application (Linktree /, Monochrome Storefront ?view=home + Admin Console 12 Tab)
  ├── PROJECT_DOCS_CHECKLIST.md      # Peta dokumen pengembangan proyek end-to-end (Fase 0 sampai Fase 7)
- ├── infografis-alur-transaksi.html # Infografis interaktif alur pembelian & penjualan
- ├── infografis-alur-admin.html     # Infografis interaktif alur kerja staff Admin Console
+ ├── infografis-alur-transaksi.html # Infografis interaktif alur pembelian & penjualan (bahasa awam)
+ ├── infografis-alur-admin.html     # Infografis interaktif alur kerja staff (?scope=cs|manager|all, bahasa awam)
  └── docs/                          # Paket dokumen klien, form isian data, form revisi, UAT, BAST/SLA, SOP & visual editorial
 ```
 
@@ -101,7 +107,9 @@ const COL_ORDERS = {
   TRACKING_NUMBER: 18,
   SHIPPING_STATUS: 19,
   SHIPPED_AT: 20,
-  SHIPPING_NOTES: 21
+  SHIPPING_NOTES: 21,
+  PROVINCE: 22,
+  ADDRESS_JSON: 23
 };
 
 const COL_CUSTOMERS = {
@@ -120,7 +128,8 @@ const COL_COUPONS = {
   DISCOUNT_VALUE: 2,
   MIN_SPEND: 3,
   DESCRIPTION: 4,
-  IS_ACTIVE: 5
+  IS_ACTIVE: 5,
+  RULES_JSON: 6
 };
 
 const COL_RETURNS = {
@@ -175,7 +184,7 @@ const COL_SETTINGS = {
   Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss');
   ```
 
-### 2.4 Aturan Migrasi Aman di `setup.gs` & `code.gs` (Safe Migration Standards v3.1)
+### 2.4 Aturan Migrasi Aman di `setup.gs` & `code.gs` (Safe Migration Standards v3.2)
 1. **Nama Tab Lembar Kerja**: DILARANG menggunakan karakter garis bawah (*underscore*). Nama tab resmi (10 tab):
    `Products`, `ProductVariants`, `CampaignsAndBundles`, `Orders`, `Customers`, `Coupons`, `Returns`, `AuditLogs`, `EventLogs`, `Settings`.
 2. **Idempotensi**: Fungsi setup dapat dijalankan berulang kali tanpa merusak data yang telah ada.
@@ -184,18 +193,21 @@ const COL_SETTINGS = {
    - Tambahkan baris header hanya jika lembar kerja baru dibuat atau dalam kondisi kosong.
 3. **Sinkronisasi Kolom Baru (Rightmost-Append)**:
    - Seluruh kolom tambahan skema baru diletakkan di posisi paling kanan (*rightmost append*).
-   - Pada v3.0, `Products` diperluas ke kolom ke-14 (`compare_at_price`, indeks `13`), dan pada v3.1 diperluas menjadi **16 kolom (`0..15`)** dengan `material_specs_json` (`COL_PRODUCTS.MATERIAL_SPECS_JSON: 14`) dan `hover_image_url` (`COL_PRODUCTS.HOVER_IMAGE_URL: 15`).
+   - `Products` diperluas menjadi **16 kolom (`0..15`)** dengan `compare_at_price` (`13`), `material_specs_json` (`14`), dan `hover_image_url` (`15`).
+   - Pada v3.2, `Orders` diperluas menjadi **24 kolom (`0..23`)** dengan `customer_province` (`COL_ORDERS.PROVINCE: 22`) dan `customer_address_json` (`COL_ORDERS.ADDRESS_JSON: 23`).
+   - Pada v3.2, `Coupons` diperluas menjadi **7 kolom (`0..6`)** dengan `rules_json` (`COL_COUPONS.RULES_JSON: 6`) untuk mendukung aturan promo masa depan (`PERCENT`, `FIXED`, `BOGO`, `CHANNEL_EXCLUSIVE`, `SOCIAL_FOLLOW`, `FREE_SHIPPING`).
    - Pastikan fungsi `setupDatabase()`/`seedDatabase()` di `setup.gs` dan blok tertanam di `code.gs` tetap **100% identik** baik pada definisi skema maupun data awal.
-4. **Data Awal (Seed Data Baseline 19 Produk + Compare-At Price + Material Specs + Expanded Sizes + Hero Carousel)**:
+4. **Data Awal (Seed Data Baseline 19 Produk, 3 Bundle, 38-Province Orders, Future Promos & Settings v3.2)**:
    - Injeksi 19 artikel busana (5 Kategori: `Outerwear`, `Tops`, `Bottoms`, `Footwear`, `Accessories`), dengan 8 produk memiliki nilai `compare_at_price` diskon awal: `PRD-001` (`1590000`), `PRD-003` (`740000`), `PRD-005` (`320000`), `PRD-006` (`1250000`), `PRD-008` (`450000`), `PRD-010` (`920000`), `PRD-014` (`620000`), `PRD-017` (`750000`), dan 11 produk lainnya `0`.
-   - Setiap produk dilengkapi `material_specs` terstruktur dwibahasa (`fabric`, `fabric_en`, `weight_gsm`, `fit`, `fit_en`, `care`, `care_en`, `sizing_range`), `hover_image_url` opsional, dan `color_images` yang konsisten dengan foto item yang sama.
+   - Setiap produk dilengkapi `material_specs` terstruktur dwibahasa, `hover_image_url` opsional, dan `color_images` yang konsisten dengan foto item yang sama.
    - Matriks varian lengkap (116 SKU awal): apparel `XS` s.d. `5XL` (mengganti `XXL` menjadi `2XL`), footwear `39` s.d. `44`, serta aksesoris `S-M` / `L-XL` / `One Size`.
-   - 2 paket bundling busana (`BND-001`, `BND-002`) dan kupon promo (`WELCOME10`, `HEMAT50K`, `GLOBALSHIP`).
-   - Entri `HERO_SLIDES_JSON` pada `Settings` dengan 3 slide kampanye editorial terkurasi (`id`, `title`, `title_en`, `subtitle`, `subtitle_en`, `cta_label`, `cta_label_en`, `cta_action`, `image_url`, `is_active: true`) tanpa em dash.
+   - **3 paket bundling busana** (`BND-001`, `BND-002`, `BND-003` `'Monochrome Streetwear Capsule'`) dan kupon promo termasuk aturan `rules_json` (`PERCENT`, `FIXED`, `BOGO`, `CHANNEL_EXCLUSIVE`, `SOCIAL_FOLLOW`, `FREE_SHIPPING`).
+   - Data awal `Orders` (24 kolom) wajib menyertakan sebaran provinsi Indonesia (`DKI Jakarta`, `Jawa Barat`, `Jawa Timur`, `Bali`, `Sumatera Utara`, `Sulawesi Selatan`, dll.) serta `customer_address_json` terstruktur.
+   - Entri `HERO_SLIDES_JSON`, `LINKS_PAGE_CONFIG_JSON`, `WA_CS_HOME_TEMPLATE`/`_EN`, `WA_CS_PRODUCT_TEMPLATE`/`_EN`, `COLLAB_EVENTS_JSON` (3 event kolaborasi), `STAFF_ACCOUNTS_JSON` (2 Store Manager + 2 Customer Service), `JASTIP_CONFIG_JSON`, serta `OG_TITLE`, `OG_DESCRIPTION`, `OG_IMAGE_URL`, `PRODUCT_OG_OVERRIDES_JSON` pada `Settings` tanpa em dash.
 5. **Menu Akses Cepat**: Sediakan fungsi `onOpen()` yang menambahkan menu kustom di Google Sheets: `🛍️ AryaStore > Inisialisasi Database`.
 
-### 2.5 Standar Konfigurasi Sistem & Keamanan `getPublicConfig()` (v3.0)
-Lembar kerja `Settings` pada v3.0 memuat kunci konfigurasi komprehensif:
+### 2.5 Standar Konfigurasi Sistem & Keamanan `getPublicConfig()` (v3.2)
+Lembar kerja `Settings` pada v3.2 memuat kunci konfigurasi komprehensif (termasuk ekstensi v3.2 di bawah tabel v3.0):
 
 | Kunci Konfigurasi | Nilai Default | Penjelasan |
 |---|---|---|
@@ -250,12 +262,21 @@ Lembar kerja `Settings` pada v3.0 memuat kunci konfigurasi komprehensif:
 | `FOOTER_ABOUT_TEXT` / `_EN` | `Studio busana kontemporer independen yang berdedikasi...` | Teks profil atelier di footer |
 | `VALUE_PROPOSITIONS_JSON` | `[{"title":"Pengiriman Seluruh Dunia",...}]` | Konfigurasi 4 kartu nilai kepercayaan (Trust Bar) |
 | `ORDER_NOTICE_TEXT` / `_EN` | `Pesanan terkonfirmasi sebelum 15.00 WIB...` | Daftar poin "PERHATIKAN SEBELUM ORDER :" dwibahasa pada PDP (PUBLIK) |
+| `LINKS_PAGE_CONFIG_JSON` | `{"title":"ARYASTORE",...,"buttons":[...]}` | Konfigurasi halaman Linktree (`/`) & bottom dock (PUBLIK, hanya diedit Super Admin) |
+| `WA_CS_HOME_TEMPLATE` / `_EN` | `Halo CS AryaStore, saya ingin berkonsultasi...` | Template pesan tombol mengambang WhatsApp CS (PUBLIK) |
+| `WA_CS_PRODUCT_TEMPLATE` / `_EN` | `Halo CS AryaStore, saya ingin menanyakan {product_name}...` | Template pesan WhatsApp per produk dengan interpolasi SKU/warna/ukuran/harga/URL (PUBLIK) |
+| `COLLAB_EVENTS_JSON` | `[{"id":"EVT-001",...}]` | 3+ acara kolaborasi editorial (`ongoing`/`upcoming`/`archive`, galeri & produk terkait) (PUBLIK) |
+| `STAFF_ACCOUNTS_JSON` | `[{"id":"SM-01","role":"Store Manager",...}]` | Multi-akun Store Manager & Customer Service beserta PIN unik & `whatsapp_no` CS (RAHASIA) |
+| `JASTIP_CONFIG_JSON` | `{"domestic_enabled":true,"intl_enabled":true,...}` | Konfigurasi pengiriman Jastip (`base_fee`, `fee_pct`, `min_fee`, `max_fee`, `per_kg`, `payment_modes`, `batch_note`) (PUBLIK) |
+| `OG_TITLE` / `OG_DESCRIPTION` / `OG_IMAGE_URL` | `AryaStore...` / `.../og-image.jpg` | Parameter OpenGraph default global untuk injeksi server-side `doGet(e)` & Live OG Simulator (PUBLIK) |
+| `PRODUCT_OG_OVERRIDES_JSON` | `{}` | Override OpenGraph per produk/bundle untuk share preview media sosial (PUBLIK) |
 
 #### Aturan Keamanan Mutlak `getPublicConfig()`
-Fungsi endpoint publik `getPublicConfig()` yang dipanggil oleh antarmuka browser (`index.html`) **WAJIB MENYARING DAN MENIADAKAN** kunci PIN otorisasi, kunci rahasia API eksternal, dan nama folder Google Drive internal:
-- **DILARANG KERAS**: Membocorkan `PIN_SUPER_ADMIN`, `PIN_STORE_MANAGER`, `PIN_CUSTOMER_SERVICE`, `RAJAONGKIR_API_KEY`, `BITESHIP_API_KEY`, `DRIVE_FOLDER_NAME`, atau `DRIVE_PRODUCTS_FOLDER_NAME` ke respon publik.
-- **WHITELIST `HERO_SLIDES_JSON` & `ORDER_NOTICE_TEXT`**: Wajib menyertakan `'HERO_SLIDES_JSON'`, `'ORDER_NOTICE_TEXT'`, dan `'ORDER_NOTICE_TEXT_EN'` dalam array `publicKeys` agar carousel hero dan catatan order PDP terisi dinamis di storefront.
-- **ENDPOINT KUPON PUBLIK (`getPublicCoupons`)**: Hanya mengembalikan kupon dengan `is_active === true` untuk fitur chip promo 1-klik di laci keranjang.
+Fungsi endpoint publik `getPublicConfig()` yang dipanggil oleh antarmuka browser (`index.html`) **WAJIB MENYARING DAN MENIADAKAN** kunci PIN otorisasi, akun staff rahasia, kunci rahasia API eksternal, dan nama folder Google Drive internal:
+- **DILARANG KERAS**: Membocorkan `PIN_SUPER_ADMIN`, `PIN_STORE_MANAGER`, `PIN_CUSTOMER_SERVICE`, `STAFF_ACCOUNTS_JSON`, `RAJAONGKIR_API_KEY`, `BITESHIP_API_KEY`, `DRIVE_FOLDER_NAME`, atau `DRIVE_PRODUCTS_FOLDER_NAME` ke respon publik.
+- **WHITELIST PUBLIK v3.2**: Wajib menyertakan `'HERO_SLIDES_JSON'`, `'ORDER_NOTICE_TEXT'`, `'ORDER_NOTICE_TEXT_EN'`, `'LINKS_PAGE_CONFIG_JSON'`, `'WA_CS_HOME_TEMPLATE'`, `'WA_CS_HOME_TEMPLATE_EN'`, `'WA_CS_PRODUCT_TEMPLATE'`, `'WA_CS_PRODUCT_TEMPLATE_EN'`, `'COLLAB_EVENTS_JSON'`, `'JASTIP_CONFIG_JSON'`, `'OG_TITLE'`, `'OG_DESCRIPTION'`, `'OG_IMAGE_URL'`, dan `'PRODUCT_OG_OVERRIDES_JSON'` dalam array `publicKeys`.
+- **KONTAK CS TERSANITASI (`CS_WHATSAPP_CONTACTS`)**: Bangun array terpisah `CS_WHATSAPP_CONTACTS: [{id, name, whatsapp_no}]` hanya dari akun Customer Service aktif yang memiliki `whatsapp_no` di `STAFF_ACCOUNTS_JSON` (tanpa pernah membocorkan PIN).
+- **ENDPOINT KUPON PUBLIK (`getPublicCoupons`)**: Hanya mengembalikan kupon dengan `is_active === true` beserta `rules_json` untuk fitur chip promo 1-klik di laci keranjang.
 - **FLAG BOOLEAN STATUS**: Sertakan boolean `RAJAONGKIR_CONFIGURED: !!settings.RAJAONGKIR_API_KEY` dan `BITESHIP_CONFIGURED: !!settings.BITESHIP_API_KEY` tanpa mengekspos API key.
 
 ### 2.6 Penyimpanan Bukti Pembayaran Menggunakan Google Drive
@@ -269,30 +290,37 @@ Fungsi endpoint publik `getPublicConfig()` yang dipanggil oleh antarmuka browser
 
 ---
 
-### 2.8 Matriks Otorisasi RBAC v2.1+ & Akuntabilitas Operator
+### 2.8 Matriks Otorisasi RBAC v3.2 (Multi-Account) & Akuntabilitas Operator
 
-| Fitur & Modul Konsol Admin | Super Admin (`9999`) | Store Manager (`8888`) | Customer Service (`7777`) |
+| Fitur & Modul Konsol Admin | Super Admin (`1 Akun Terkunci`) | Store Manager (`Multi-Akun`) | Customer Service (`Multi-Akun + WA`) |
 |---|:---:|:---:|:---:|
-| 1. Ringkasan & KPI (`overview`) | Ya | Ya | Ya (Finansial disanitasi) |
-| 2. Produk & Varian (`products`) | Ya (Kelola, `compare_at_price`, Upload Foto) | Ya (Kelola, `compare_at_price`, Upload Foto) | Tidak (Tersembunyi) |
-| 3. Pesanan (`orders`) | Ya (Penuh + Ongkir Manual + Resi + Batalkan) | Ya (Penuh + Ongkir Manual + Resi + Batalkan) | Ya (Verifikasi Resi, Dilarang Ongkir Manual & Batalkan) |
+| 1. Ringkasan & KPI (`overview`) | Ya + Ekspor KPI 6 Format | Ya (Tanpa Ekspor KPI) | Ya (Finansial & Omzet Disanitasi) |
+| 2. Produk & Varian (`products`) | Ya (Kelola, `compare_at_price`, OG, Upload) | Ya (Kelola, `compare_at_price`, OG, Upload) | Tidak (Tersembunyi) |
+| 3. Pesanan (`orders`) | Ya (Penuh + Jastip + Ongkir + Resi + Batal) | Ya (Penuh + Jastip + Ongkir + Resi + Batal) | Ya (Verifikasi Resi, Dilarang Ongkir Manual & Batal) |
 | 4. Retur & Pengembalian (`returns`) | Ya (Setujui / Tolak) | Ya (Setujui / Tolak) | Ya (Setujui / Tolak) |
-| 5. Kupon & Promo (`coupons`) | Ya (Buat & Nonaktifkan) | Ya (Buat & Nonaktifkan) | Tidak (Tersembunyi) |
+| 5. Kupon & Promo (`coupons`) | Ya (PERCENT/FIXED/BOGO/CHANNEL/SOCIAL/FREE_SHIPPING) | Ya (Semua Jenis Promo) | Tidak (Tersembunyi) |
 | 6. Direktori Pelanggan (`customers`) | Ya (Penuh + Catatan VIP) | Tidak (Tersembunyi) | Ya (Penuh + Catatan CS) |
-| 7. Flash Sale & Bundle (`bundles`) | Ya (Penuh + Upload Foto) | Ya (Penuh + Upload Foto) | Tidak (Tersembunyi) |
-| 8. Konten & Tampilan CMS (`content`) | Ya (Penuh + Hero Carousel & Upload) | Ya (Penuh + Hero Carousel & Upload) | Tidak (Tersembunyi) |
-| 9. Analitik & Atribusi UTM (`analytics`) | Ya | Ya | Tidak (Tersembunyi) |
+| 7. Flash Sale, Bundle & Kolaborasi (`bundles`) | Ya (Penuh + Collab Events + Upload) | Ya (Penuh + Collab Events + Upload) | Tidak (Tersembunyi) |
+| 8. Konten & Tampilan CMS (`content`) | Ya (Hero Carousel, WA CS Templates, Order Notice) | Ya (Hero Carousel, WA CS Templates, Order Notice) | Tidak (Tersembunyi) |
+| 9. Analitik Provinsi, Funnel & UTM (`analytics`) | Ya | Ya (PII Disanitasi) | Tidak (Tersembunyi) |
 | 10. Log Audit & Event (`audit`) | Ya | Tidak (Tersembunyi) | Tidak (Tersembunyi) |
-| 11. Pengaturan Toko (`settings`) | Ya (PIN, API Carrier, CSV, Piksel, DB Reset) | Tidak (Tersembunyi) | Tidak (Tersembunyi) |
-| 12. Panduan & Infografis (`infographics`) | Ya (Pedoman Development & Presentasi Interaktif) | Tidak (Tersembunyi) | Tidak (Tersembunyi) |
+| 11. Pengaturan Toko (`settings`) | Ya (Multi-Akun Staff, Linktree, Jastip, OG, API, CSV, DB) | Tidak (Tersembunyi) | Tidak (Tersembunyi) |
+| 12. Panduan & Infografis (`infographics`) | Ya (`?scope=all`) | Ya (`?scope=manager` : CS+SM) | Ya (`?scope=cs` : Khusus CS) |
 
-- **Pencatatan Operator & Auto-Lock**: Login admin mewajibkan `operatorName` (dicatat sebagai `Role (Nama Operator)` di `AuditLogs`), dan sesi terkunci otomatis setelah 30 menit tanpa aktivitas.
+- **Aturan Multi-Akun & Login (`verifyAdminPin` / `adminLogin`)**:
+  - Periksa `PIN_SUPER_ADMIN` terlebih dahulu (Super Admin wajib terkunci tepat 1 akun; tolak entri bertipe `Super Admin` di dalam `STAFF_ACCOUNTS_JSON`).
+  - Periksa akun aktif di `STAFF_ACCOUNTS_JSON` (2 Store Manager + 2 Customer Service default), dengan fallback ke `PIN_STORE_MANAGER` / `PIN_CUSTOMER_SERVICE`.
+  - Validasi keunikan PIN di `updateSettings()` agar tidak ada PIN ganda antara Super Admin dan seluruh akun staff.
+  - Gunakan nama staff terdaftar secara bersih di `actorDisplay` dan `AuditLogs`, serta aktifkan auto-lock inaktivitas 30 menit.
+  - Penegakan `verifyRoleAuthorization` wajib diterapkan pada `getOrders`, `getCustomers` (Super Admin & CS saja), `getReturns`, `getAuditLogs` (Super Admin saja), `exportOrdersCSV` (Super Admin saja, menyertakan kolom Provinsi & Alamat), `updateSettings` (Super Admin saja), `exportDashboardToGoogleSheet` (Super Admin saja), dan `updateStorefrontContent` (strip/tolak `LINKS_PAGE_CONFIG_JSON` & `STAFF_ACCOUNTS_JSON` bila `baseRole !== 'Super Admin'`).
+  - `uploadPaymentProof(invoiceNo, base64Data, mimeType, fileName, whatsappNo)` wajib memverifikasi `whatsappNo` cocok dengan baris `Orders` sebelum menimpa bukti bayar.
 
-### 2.9 Arsitektur Konten Etalase Dinamis & Hero Campaign Carousel (`HERO_SLIDES_JSON`)
+### 2.9 Arsitektur Konten Etalase Dinamis, Hero Carousel, Linktree & Collab Events
 - Seluruh elemen tekstual etalase terikat ke `Settings` via `getPublicConfig()` secara dwibahasa (ID/EN).
-- **`updateStorefrontContent(contentSettings, role)`**: Wajib menyertakan `'HERO_SLIDES_JSON'`, `'ORDER_NOTICE_TEXT'`, dan `'ORDER_NOTICE_TEXT_EN'` dalam `allowedCmsKeys`.
+- **`updateStorefrontContent(contentSettings, role)`**: Wajib menyertakan `'HERO_SLIDES_JSON'`, `'ORDER_NOTICE_TEXT'`, `'ORDER_NOTICE_TEXT_EN'`, `'WA_CS_HOME_TEMPLATE'`, `'WA_CS_HOME_TEMPLATE_EN'`, `'WA_CS_PRODUCT_TEMPLATE'`, `'WA_CS_PRODUCT_TEMPLATE_EN'`, dan `'COLLAB_EVENTS_JSON'` dalam `allowedCmsKeys` (dengan menolak/menyaring `LINKS_PAGE_CONFIG_JSON` dan `STAFF_ACCOUNTS_JSON` bila bukan Super Admin).
 - **`uploadHeroImage(base64Data, mimeType, fileName, role, skipOverwriteMain)`**:
-  - Ketika `skipOverwriteMain === true` (digunakan oleh Hero Carousel Slide Manager di Tab 8), unggah gambar ke Google Drive folder `DRIVE_PRODUCTS_FOLDER_NAME` dan kembalikan `imageUrl` / `thumbnailUrl` **TANPA** menimpa kunci `HERO_IMAGE_URL` di `Settings`, serta catat ke `AuditLogs`.
+  - Ketika `skipOverwriteMain === true` (digunakan oleh Hero Carousel Slide Manager di Tab 8 dan Collab Events di Tab 7), unggah gambar ke Google Drive folder `DRIVE_PRODUCTS_FOLDER_NAME` dan kembalikan `imageUrl` / `thumbnailUrl` **TANPA** menimpa kunci `HERO_IMAGE_URL` di `Settings`, serta catat ke `AuditLogs`.
+- **`doGet(e)` Server-Side OpenGraph Injection**: Membaca parameter `e.parameter` (`product`, `bundle`, `view`), me-resolve judul/deskripsi/gambar/URL (memeriksa `PRODUCT_OG_OVERRIDES_JSON` atau kunci `OG_*` di `Settings`), dan menyuntikkan tag meta `og:*` serta `twitter:*` secara dinamis sebelum mengirimkan output template HTML.
 
 ### 2.10 Mesin Katalog, Harga Diskon Compare-At, Material Specs, Filter & Sortir (`code.gs`)
 1. **`getProducts(filters)` & `getProductDetail(productId)`**:
@@ -304,46 +332,46 @@ Fungsi endpoint publik `getPublicConfig()` yang dipanggil oleh antarmuka browser
    - Wajib menyimpan `compare_at_price` ke kolom `COL_PRODUCTS.COMPARE_AT_PRICE + 1` (14), `material_specs_json` ke kolom `COL_PRODUCTS.MATERIAL_SPECS_JSON + 1` (15), dan `hover_image_url` ke kolom `COL_PRODUCTS.HOVER_IMAGE_URL + 1` (16).
 3. **Siklus Hidup Hapus & Stok Cepat**: `deleteProduct` (bottom-up deletion di `ProductVariants`), `deleteVariant`, dan `updateVariantStock` tetap berjalan deterministik dengan `SpreadsheetApp.flush()` dan pencatatan `AuditLogs`.
 
-### 2.11 Standar Navigasi Konsol Web & Integritas Inventaris Transaksional
+### 2.11 Standar Navigasi Konsol Web, Promo Rules & Integritas Inventaris Transaksional
 1. **Selektor Dropdown Mobile**: Gunakan `#mobile-admin-tab-select` (dilarang menggunakan tab strip `overflow-x-auto` di mobile) dan bilah navigasi vertikal di desktop (`md:`).
-2. **Anti-Overselling Guard**: `createOrder` wajib memverifikasi stok SKU dengan `LockService`, menolak transaksi jika stok kurang, memotong stok fisik secara atomik, dan menyinkronkan state memori klien.
+2. **Anti-Overselling Guard & Validasi Server-Side (`createOrder`)**: `createOrder(payload)` wajib memverifikasi stok SKU dengan `LockService`, menghitung ulang `subtotal` dari harga resmi `Products`/`CampaignsAndBundles`, memvalidasi ulang `coupon_code` melalui `validateCoupon(code, subtotal, context)` (termasuk `BOGO`, `CHANNEL_EXCLUSIVE`, `SOCIAL_FOLLOW`, `FREE_SHIPPING`), menghitung/memvalidasi `shipping_cost` (termasuk rumus Jastip), memotong stok fisik secara atomik, dan menyimpan `customer_province` (indeks 22) + `customer_address_json` (indeks 23).
 
-### 2.12 Manajemen Siklus Hidup Flash Sale & Bundling CRUD (Tab 7 & `code.gs`)
-- Endpoint `addCampaign`, `updateCampaign`, `deleteCampaign`, dan `uploadBundleImage` terhubung penuh dengan Tab 7 (`#admin-panel-bundles`) dan `#admin-bundle-modal` dengan validasi peran `Super Admin` atau `Store Manager`.
+### 2.12 Manajemen Siklus Hidup Flash Sale, Bundling & Collab Events CRUD (Tab 7 & `code.gs`)
+- Endpoint `addCampaign`, `updateCampaign`, `deleteCampaign`, dan `uploadBundleImage` terhubung penuh dengan Tab 7 (`#admin-panel-bundles`) dan `#admin-bundle-modal`, beserta pengelolaan `COLLAB_EVENTS_JSON` (`#admin-collab-modal`) dengan validasi peran `Super Admin` atau `Store Manager`.
 
-### 2.13 Standar Format Waktu Terstruktur, Resi Pengiriman & Grafik RBAC
+### 2.13 Standar Format Waktu Terstruktur, Resi Pengiriman, Analitik Provinsi & Ekspor KPI
 1. **Format Waktu `dd:mm:yyyy`**: Gunakan 5 selektor dropdown terstruktur (`DD`, `MM`, `YYYY`, `HH`, `mm`) dengan *Dynamic Day Clamping* (`syncDatePickerDays`) dan tombol kalender (`openNativeCalendarPicker`). Dilarang memakai `<input type="text">` manual.
 2. **Manajemen Resi Pengiriman (`updateOrderShipping`)**: Dilindungi `LockService.getScriptLock()`, memperbarui kolom 18..21 (`TRACKING_NUMBER`, `SHIPPING_STATUS`, `SHIPPED_AT`, `SHIPPING_NOTES`), otomatis mengubah status pesanan menjadi `Selesai` saat `SHIPPING_STATUS === 'Terkirim'`, dan mencatat ke `AuditLogs`.
-3. **Dasbor Grafik Analitik RBAC (`getAdminDashboard(role)`)**: Sanitasi data finansial untuk `Customer Service` (`totalRevenue`, `aov`, `dailyRevenue`, `categorySales` disetel `null`/`0`) dan sanitasi PII untuk `Store Manager` di sisi server sebelum dikirim ke peramban; grafik dirender dengan SVG murni responsif.
+3. **Dasbor Grafik Analitik RBAC & Provinsi (`getAdminDashboard(role)`)**: Menghitung `province_analytics` (`[{province, orders_count, confirmed_orders, units_sold, revenue, avg_order_value, share_pct}]`), `kpis.top_province`, dan `kpis.active_provinces_count`; menyaring data finansial untuk `Customer Service` (`totalRevenue`, `aov`, `dailyRevenue`, `categorySales`, `province_analytics[].revenue/avg_order_value` disetel `null`/`0`) dan menyaring PII untuk `Store Manager` di sisi server; grafik dirender dengan SVG murni responsif.
+4. **Ekspor KPI Multi-Format (`exportDashboardToGoogleSheet`)**: Khusus **Super Admin ONLY**. Membuat Google Spreadsheet baru (`SpreadsheetApp.create(...)`) berisi tab terpilih (termasuk `Analisa Provinsi`) dengan header terformat, freeze row 1, dan format numerik, lalu mengembalikan `{success, url, title}`.
 
 ---
 
-## 3. KONTRAK REKAYASA ANTARMUKA PENGGUNA (`index.html` v3.0)
+## 3. KONTRAK REKAYASA ANTARMUKA PENGGUNA (`index.html` v3.2)
 
-### 3.1 Kontrak Visual Monochrome Gallery & Aksesibilitas (WCAG AA + antislop)
-- **Palet Wajib**: Kanvas `#FFFFFF`, permukaan lembut `#F5F5F5`, gelap `#1C1C1C`, tinta `#000000`, navigasi/tajuk `#1C1C1C`, CTA primer `#5E5D5D` (teks `#FFFFFF`, hover `#404040`), harga diskon/muted `#525252`, harga coret/border `#737373`, chip `In Stock` `#E5E5E5` (teks `#1C1C1C`), footer links `#D4D4D4` / `#A3A3A3` di atas `#1C1C1C`, `SOLD OUT`/danger `#B91C1C`, serta badge semantik Success `#166534`/`#DCFCE7`, Warning `#854D0E`/`#FEF9C3`, Danger `#991B1B`/`#FEE2E2`.
+### 3.1 Kontrak Visual Monochrome Gallery, Linktree `#333333` & Aksesibilitas (WCAG AA + antislop)
+- **Palet Wajib**: Kanvas `#FFFFFF`, permukaan lembut `#F5F5F5`, gelap `#1C1C1C`, Linktree matte `#333333`, tinta `#000000`, navigasi/tajuk `#1C1C1C`, CTA primer `#5E5D5D` (teks `#FFFFFF`, hover `#404040`), harga diskon/muted `#525252`, harga coret/border `#737373`, chip `In Stock` `#E5E5E5` (teks `#1C1C1C`), footer links `#D4D4D4` / `#A3A3A3` di atas `#1C1C1C`, `SOLD OUT`/danger `#B91C1C`, serta badge semantik Success `#166534`/`#DCFCE7`, Warning `#854D0E`/`#FEF9C3`, Danger `#991B1B`/`#FEE2E2`.
 - **Tipografi**: `Archivo` (500..800 + italic 700/800) untuk ALL-CAPS streetwear display/judul/nav dan `Plus Jakarta Sans` (`tabular-nums`) untuk body/UI/harga/SKU.
-- **Geometri Sudut**: `0px` pada badge persentase diskon & `SOLD OUT`; `8px` (`rounded-lg`) pada kartu produk (`.shadow-card`) & modal; `12px` (`rounded-xl`) pada CTA primer (`Buy`, `Add to Cart`, `Buy It Now`, `#quick-account-fab`).
+- **Geometri Sudut**: `0px` pada badge persentase diskon & `SOLD OUT`; `8px` (`rounded-lg`) pada kartu produk (`.shadow-card`) & modal; `12px` (`rounded-xl`) pada CTA primer (`Buy`, `Add to Cart`, `Buy It Now`, `#quick-account-fab`, `#floating-wa-cs-btn`); `rounded-full` pada tombol tautan Linktree dan titik swatch warna; `rounded-t-2xl` pada dock bawah Linktree.
 - **Dials & Gerak**: `ENERGY 2 / RHYTHM 2 / MOTION 2`. Wajib `:focus-visible { outline: 2px solid #000000; outline-offset: 2px; }` dan hormati `prefers-reduced-motion`.
 
-### 3.2 Aksesibilitas Penutupan Modal Global Keyboard ESC (21 Modal & Drawer LIFO)
+### 3.2 Aksesibilitas Penutupan Modal Global Keyboard ESC (LIFO Registry)
 - Satu pendengar global fase penangkapan: `window.addEventListener('keydown', handleGlobalEscapeKey, true);` dengan `document.activeElement.blur()` saat menutup lapisan teratas.
-- **`MODAL_ESC_REGISTRY` (21 Elemen LIFO)**: Wajib mencakup seluruh 21 overlay/modal/drawer secara terurut (konfirmasi admin/hapus, hangtag, modal admin shipping/bundle/variant/product, policy modal, added-to-cart, quick-buy, product-detail, size-guide, locale, return, order-tracker, wishlist, admin-login, search-overlay, cart-drawer, mobile-filter-drawer, mobile-nav-drawer, collections dropdown).
+- **`MODAL_ESC_REGISTRY` (LIFO)**: Wajib mencakup seluruh overlay/modal/drawer secara terurut termasuk modal baru v3.2 (`#collab-event-modal`, `#admin-collab-modal`, `#admin-kpi-export-modal`, konfirmasi admin/hapus, hangtag, modal admin shipping/bundle/variant/product, policy modal, added-to-cart, quick-buy, product-detail, size-guide, locale, return, order-tracker, wishlist, admin-login, search-overlay, cart-drawer, mobile-filter-drawer, mobile-nav-drawer, collections dropdown).
 
-### 3.3 Penyelarasan Storefront <-> Admin Console & Parity `MockDB` (v3.1)
-1. **Sinkronisasi Reaktif Tanpa Reload**:
-   - Menyimpan produk dari Tab 2 (`#admin-product-modal`, termasuk `#prod-form-compare-price`, `#prod-form-hover-image`, dan `#prod-spec-*`) wajib langsung memperbarui `AppState.products` dan merender ulang kartu etalase, lencana `%`, serta tab `DISCOUNT`.
-   - Menyimpan slide Hero Carousel dari Tab 8 (`HERO_SLIDES_JSON`) serta `ORDER_NOTICE_TEXT` / `ORDER_NOTICE_TEXT_EN` wajib langsung memperbarui `AppState.publicConfig` dan memanggil `renderHeroCarousel()` / me-render ulang modal PDP bila terbuka.
-   - Menambah kupon promo baru di Tab 5 wajib ikut menyegarkan daftar chip kupon publik di laci keranjang (`loadCartAvailableCoupons()`).
-2. **Same-Item Hover Swap & PDP Cursor-Follow Zoom**:
-   - Hover pada kartu produk di `ALL PRODUCTS` / `DISCOUNT` dilarang menampilkan foto item lain: tampilkan `hover_image_url` item bersangkutan bila tersedia atau zoom detail terfokus pada foto yang sama dengan badge `DETAIL`, dan sinkronkan saat swatch warna diklik.
-   - Modal detail produk (`#product-detail-modal`) menyediakan **auto-zoom mengikuti kursor** (`scale(2.25)`) saat hover + tap-to-zoom di perangkat sentuh + tombol panah galeri `<`/`>` (`ArrowLeft`/`ArrowRight`), tabel **Spesifikasi Material**, daftar **"PERHATIKAN SEBELUM ORDER :"**, **Fit Finder** interaktif, dan sticky buy bar di mobile.
-3. **Kepatuhan Terjemahan Murni & Ukuran Diperluas**:
-   - Kamus `I18N.id` wajib 100% Bahasa Indonesia murni dan `I18N.en` 100% English (termasuk `<option>` dan `[data-i18n-placeholder]`).
-   - Gunakan `2XL` (bukan `XXL`), ukuran Footwear `39`..`44` (dengan tab panduan ukuran EU 38-46), dan chip ukuran dapat diklik langsung pada kartu produk.
-4. **Parity Mode Pratinjau Lokal (`MockDB`)**:
-   - `MockDB` di `index.html` wajib memuat nilai `compare_at_price`, `material_specs`, `hover_image_url`, varian `VAR-0001..VAR-0116`, dan `ORDER_NOTICE_TEXT`/`_EN` yang identik dengan `setup.gs`/`code.gs`, serta handler untuk `getPublicCoupons`.
-5. **Ekspor Handler & Validasi**:
+### 3.3 Penyelarasan Storefront, Dual-View Routing, Admin PWA & Parity `MockDB` (v3.2)
+1. **Dual-View Routing (`#linktree-view` vs Home `?view=home`) & SEO/GEO**:
+   - Root (`/`) merender `#linktree-view` (kecuali terdapat parameter `?view=home`, `#home`, `?product=`, `?bundle=`, `?event=`, `?admin=1`). `?admin=1` membuka modal Login Admin secara langsung (pintu masuk Admin PWA).
+   - `<head>` memuat `<link rel="manifest" href="admin-manifest.webmanifest">`, registrasi `sw.js` yang aman (dilewati pada domain `script.google.com` / `googleusercontent.com`), `updateDynamicOgAndSeoTags()`, Rich Schema.org JSON-LD `@graph` (`Organization`, `OnlineStore`, `WebSite`, `ItemList`, `Event`, `Product`), serta SheetJS CDN + fallback pure-JS SpreadsheetML `.xls`.
+2. **Floating WA CS (`#floating-wa-cs-btn`), Jastip, 38 Provinsi, Collab Events & Future Promos**:
+   - `#floating-wa-cs-btn` & `#quick-account-fab` otomatis bergeser ke atas `#cookie-consent-banner` saat banner cookie tampil dan melayani konsultasi umum via `#wa-cs-dispatch-modal`; tombol Tanya CS per produk di Product Card, PDP, dan Quick-Buy membuka panel inline langsung di dalam modal produk (`#pdp-wa-cs-inline-panel` & `#qb-wa-cs-inline-panel`) dengan live variant sync dan pilihan agen CS aktif.
+   - Checkout mendukung dropdown **38 provinsi Indonesia**, pengiriman **Jastip** (3 mode pembayaran `FULL_PREPAID`, `DP_50`, `SPLIT_RUNNER`), dan modal/banner konfirmasi WhatsApp anti-popup-blocker.
+   - Seksi `#collab-events-section` + `#collab-event-modal` serta mesin promo masa depan (`BOGO`, `CHANNEL_EXCLUSIVE`, `SOCIAL_FOLLOW`, `FREE_SHIPPING`).
+3. **Konsol Admin 12-Tab, Print Classes & Parity Mode Pratinjau Lokal (`MockDB`)**:
+   - Tombol "Install Aplikasi Admin" hanya muncul di header `#admin-view` dan `#admin-login-modal` (tanpa daftar bocoran PIN di `#admin-login-modal`).
+   - Kelas cetak terpisah (`body.printing-hangtag`, `body.printing-kpi-report`, `body.printing-infographic`) mencegah halaman kosong saat mencetak.
+   - `MockDB` di `index.html` wajib menjaga 100% paritas dengan `setup.gs` dan `code.gs` (24 kolom `Orders`, 7 kolom `Coupons`, 3 bundle, `STAFF_ACCOUNTS_JSON`, `LINKS_PAGE_CONFIG_JSON`, `COLLAB_EVENTS_JSON`, `JASTIP_CONFIG_JSON`, `OG_*`, `province_analytics`, validasi kupon, restock batal, dan login multi-staff).
+4. **Ekspor Handler & Validasi**:
    - Seluruh fungsi handler UI baru wajib diekspor pada `window.*` di bagian bawah `index.html`.
    - Sebelum menandai tugas selesai, verifikasi skrip dengan `node --check` dan pastikan tidak ada duplikasi `id="..."` di DOM.
 

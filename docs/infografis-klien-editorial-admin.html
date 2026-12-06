@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AryaStore : Alur Kerja Staff Admin Console (Editorial Klien)</title>
+  <title>AryaStore : Alur Kerja Tim Admin Console v3.2 (Editorial Klien)</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Design Read: Fashion Lookbook Editorial Client Infographic for AryaStore RBAC Staff Workflow, dial ENERGY 2 / RHYTHM 3 / MOTION 1. */
+    /* Design Read: Fashion Lookbook Editorial Client Infographic for AryaStore v3.2 RBAC Multi-Account Staff & Admin PWA Workflow in Monochrome/Ivory aesthetic, dial ENERGY 2 / RHYTHM 3 / MOTION 1. */
     :root {
       --canvas: #FAF8F5;
       --card: #FFFFFF;
@@ -36,6 +36,10 @@
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body.is-capture .utility-bar {
+      display: none !important;
     }
 
     .utility-bar {
@@ -82,12 +86,13 @@
     }
     @media (min-width: 960px) {
       .masthead {
-        grid-template-columns: 1.45fr 1fr;
+        grid-template-columns: 1.4fr 1fr;
         align-items: end;
       }
     }
     .brand-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 12px;
       margin-bottom: 10px;
@@ -135,7 +140,7 @@
       text-align: center;
       font-family: 'Archivo', sans-serif;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 0.06em;
     }
     .security-banner h2 {
@@ -366,9 +371,10 @@
 </head>
 <body>
   <div class="utility-bar">
-    <span>Materi Presentasi Klien : Tata Kelola Tim di Admin Console AryaStore</span>
+    <span>Materi Presentasi Klien : Tata Kelola Tim &amp; Admin PWA AryaStore v3.2</span>
     <div class="utility-actions">
-      <a href="infografis-klien-editorial-website.html" class="u-btn">Lihat Slide 01 : Alur Website</a>
+      <a href="infografis-klien-editorial-website.html" class="u-btn">Slide 01 : Alur Website</a>
+      <a href="infografis-klien-panduan-admin.html" class="u-btn">Slide 03 : Cara Masuk &amp; Daftar Fitur</a>
       <button type="button" class="u-btn primary" onclick="window.print()">Cetak / Simpan PDF</button>
     </div>
   </div>
@@ -378,20 +384,20 @@
       <div>
         <div class="brand-row">
           <span class="wordmark">ARYASTORE</span>
-          <span class="edition-pill">Alur Kerja Staff &amp; Pembagian Tugas</span>
+          <span class="edition-pill">Alur Kerja Tim &amp; Admin PWA v3.2</span>
         </div>
-        <h1>Satu Konsol Operasional dengan Batasan Tugas yang Aman</h1>
+        <h1>Multi-Akun Aman, Aplikasi Admin &amp; Kendali Penuh Pemilik</h1>
       </div>
       <div class="security-banner">
-        <div class="pin-chip">PIN +<br>NAMA</div>
+        <div class="pin-chip">ADMIN PWA<br>?admin=1</div>
         <div>
-          <h2>Gerbang Masuk Berbasis Peran &amp; Kunci Otomatis</h2>
-          <p>Setiap staff masuk menggunakan PIN perannya dan wajib mengisi nama. Seluruh tindakan tercatat atas nama petugas tersebut, dan layar terkunci otomatis bila ditinggalkan 30 menit.</p>
+          <h2>Akses Mudah (?admin=1), Multi-Akun &amp; Kunci Otomatis 30 Menit</h2>
+          <p>Masuk melalui tautan ?admin=1 atau tombol Konsol Admin di footer/lacak pesanan. Petugas CS &amp; Manager memakai PIN unik masing-masing (tanpa bocoran PIN di layar login), Pemilik terkunci 1 akun utama, tersedia tombol Pasang Aplikasi Admin (PWA), dan layar terkunci otomatis bila diam 30 menit.</p>
         </div>
       </div>
     </header>
 
-    <section class="roles-grid" aria-label="Pembagian 3 peran staff Admin Console">
+    <section class="roles-grid" aria-label="Pembagian 3 peran staff Admin Console v3.2">
       <!-- Customer Service -->
       <article class="role-card role-cs">
         <div class="role-visual">
@@ -399,9 +405,9 @@
             <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Ilustrasi tim Customer Service AryaStore">
           </div>
           <div class="role-meta">
-            <span class="role-badge">Akses 4 Menu Layanan</span>
+            <span class="role-badge">5 Menu Layanan (Multi-Akun + WA)</span>
             <h2 class="role-title">Customer Service</h2>
-            <p class="role-sub">Fokus melayani pembeli, cek pembayaran, dan pantau pengiriman.</p>
+            <p class="role-sub">Fokus melayani pembeli via WhatsApp CS, cek bukti bayar, dan input resi.</p>
           </div>
         </div>
         <div class="role-body">
@@ -410,14 +416,15 @@
             <span class="m-pill">3. Pesanan</span>
             <span class="m-pill">4. Retur</span>
             <span class="m-pill">6. Pelanggan</span>
+            <span class="m-pill">12. Pedoman (CS)</span>
           </div>
           <ul class="task-list">
-            <li>Mengecek foto bukti transfer yang diunggah pembeli dan meneruskan status ke <strong>Diproses</strong>.</li>
-            <li>Mengisi nama kurir, nomor resi, dan tanggal kirim agar pembeli bisa melacak paket.</li>
-            <li>Menyetujui atau menolak pengajuan tukar ukuran dan mencatat ukuran favorit pelanggan.</li>
+            <li>Setiap akun CS aktif dapat terhubung ke nomor WhatsApp masing-masing untuk dipilih pembeli di etalase.</li>
+            <li>Mengecek foto bukti transfer, alamat 38 provinsi, serta pilihan bayar Jastip (Lunas/DP 50%/Bagi Kurir), lalu mengisi resi.</li>
+            <li>Memproses pengajuan tukar ukuran dan melihat panduan kerja khusus CS di Menu Pedoman.</li>
           </ul>
           <div class="guard-box">
-            Batasan Keamanan: Angka total omzet disembunyikan, tidak bisa mengubah harga, ongkir manual, maupun membatalkan pesanan.
+            Batasan Keamanan: Angka omzet disamarkan, tidak dapat mengubah harga, ongkir manual, maupun membatalkan pesanan.
           </div>
         </div>
       </article>
@@ -429,29 +436,30 @@
             <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80" alt="Ilustrasi Store Manager AryaStore">
           </div>
           <div class="role-meta">
-            <span class="role-badge">Akses 8 Menu Operasional</span>
+            <span class="role-badge">9 Menu Operasional (Multi-Akun)</span>
             <h2 class="role-title">Store Manager</h2>
-            <p class="role-sub">Fokus mengelola katalog produk, promo, visual beranda, dan gudang.</p>
+            <p class="role-sub">Kelola produk, promo pintar, acara kolaborasi, dan analitik 38 provinsi.</p>
           </div>
         </div>
         <div class="role-body">
           <div class="menu-pills">
-            <span class="m-pill">1. KPI</span>
-            <span class="m-pill">2. Produk</span>
+            <span class="m-pill">1. KPI &amp; Provinsi</span>
+            <span class="m-pill">2. Produk &amp; OG</span>
             <span class="m-pill">3. Pesanan</span>
             <span class="m-pill">4. Retur</span>
-            <span class="m-pill">5. Kupon</span>
-            <span class="m-pill">7. Bundle</span>
-            <span class="m-pill">8. Konten</span>
+            <span class="m-pill">5. Kupon Pintar</span>
+            <span class="m-pill">7. Bundle &amp; Kolab</span>
+            <span class="m-pill">8. Konten CMS</span>
             <span class="m-pill">9. Analitik</span>
+            <span class="m-pill">12. Pedoman</span>
           </div>
           <ul class="task-list">
-            <li>Menambah produk baru, foto per warna, stok tiap ukuran, harga diskon coret, dan cetak hangtag barcode.</li>
-            <li>Mengatur kupon diskon, timer Flash Sale, paket bundling, serta foto banner utama beranda.</li>
-            <li>Menangani penyesuaian ongkir manual, pembatalan order (stok otomatis kembali), dan grafik penjualan.</li>
+            <li>Mengatur produk XS-5XL &amp; 39-44, harga pembanding marketplace, serta pratinjau share medsos (OG Preview) per item.</li>
+            <li>Mengelola promo BOGO, ikuti media sosial, harga web lebih hemat, 3+ paket bundle, dan Acara Kolaborasi.</li>
+            <li>Menangani ongkir manual, batal pesanan (stok kembali otomatis), dan peringkat penjualan 38 provinsi.</li>
           </ul>
           <div class="guard-box">
-            Batasan Keamanan: Daftar kontak pribadi pelanggan, log audit seluruh staff, dan pengaturan PIN atau API sistem disembunyikan.
+            Batasan Keamanan: Kontak pribadi pelanggan, log audit tim, Tautan Bio, serta pengaturan PIN/sistem disembunyikan.
           </div>
         </div>
       </article>
@@ -463,9 +471,9 @@
             <img src="https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=500&q=80" alt="Ilustrasi Owner Super Admin AryaStore">
           </div>
           <div class="role-meta">
-            <span class="role-badge">Akses 12 Menu Penuh</span>
+            <span class="role-badge">12 Menu Penuh (1 Akun Terkunci)</span>
             <h2 class="role-title">Owner / Super Admin</h2>
-            <p class="role-sub">Kendali penuh seluruh operasional, keuangan, keamanan, dan sistem.</p>
+            <p class="role-sub">Kendali penuh akun staff, Tautan Bio, keuangan, dan ekspor KPI 6 format.</p>
           </div>
         </div>
         <div class="role-body">
@@ -473,15 +481,15 @@
             <span class="m-pill">Semua Menu Manager &amp; CS</span>
             <span class="m-pill">10. Log Audit</span>
             <span class="m-pill">11. Pengaturan</span>
-            <span class="m-pill">12. Pedoman</span>
+            <span class="m-pill">Ekspor KPI 6 Format</span>
           </div>
           <ul class="task-list">
-            <li>Memantau riwayat kerja semua staff secara kronologis agar setiap perubahan harga atau order transparan.</li>
-            <li>Mengganti PIN keamanan seluruh staff, mengatur koneksi kurir live, serta memasang piksel iklan.</li>
-            <li>Mengunduh laporan pesanan dan ekspor katalog ke Google Merchant, Meta, serta TikTok Catalog.</li>
+            <li>Menambah atau menonaktifkan banyak akun CS &amp; Store Manager dengan PIN unik, serta mengatur Tautan Bio (Linktree).</li>
+            <li>Mengonfigurasi tarif Jastip, tampilan OG Preview utama, kurir live, piksel iklan, dan memantau 100 catatan kerja tim.</li>
+            <li>Mengunduh Laporan KPI dalam 6 format (Excel multi-lembar, Google Sheets langsung, PDF, CSV, Markdown, Data) sekaligus.</li>
           </ul>
           <div class="guard-box full">
-            Kendali Penuh Pemilik: Dilengkapi menu Pedoman &amp; Infografis khusus untuk acuan tim dan presentasi.
+            Kendali Penuh Pemilik: Ekspor Laporan KPI, Pengelola Tautan Bio, dan Manajemen Multi-Akun Staff khusus untuk Super Admin.
           </div>
         </div>
       </article>
@@ -489,28 +497,34 @@
 
     <section class="collab-section" aria-label="Ritme kerja harian antar peran">
       <div class="collab-head">
-        <h2>Ritme Kolaborasi Harian dari Buka Toko hingga Tutup Buku</h2>
-        <span>Setiap langkah saling terhubung tanpa risiko salah hapus atau kebocoran akses</span>
+        <h2>Ritme Kolaborasi Harian dari Buka Toko hingga Ekspor Laporan</h2>
+        <span>Setiap peran bekerja dari Aplikasi Admin dengan batasan akses yang rapi dan aman</span>
       </div>
       <div class="collab-steps">
         <div class="c-step s1">
-          <strong>1. Pagi : Siapkan Etalase</strong>
-          <p>Store Manager memperbarui stok gudang, harga diskon, serta banner promo aktif dari Menu Produk &amp; Konten.</p>
+          <strong>1. Pagi : Etalase &amp; Kolaborasi</strong>
+          <p>Store Manager memperbarui stok ukuran, promo BOGO/medsos, acara kolaborasi, dan tampilan banner beranda.</p>
         </div>
         <div class="c-step s2">
-          <strong>2. Siang : Pembeli Checkout</strong>
-          <p>Pesanan masuk otomatis mencatat nomor invoice, mengunci stok, dan mengirim ringkasan ke WhatsApp toko.</p>
+          <strong>2. Siang : Tanya CS &amp; Checkout</strong>
+          <p>Pembeli memilih produk dari Tautan Bio atau Beranda, bertanya ke CS WhatsApp aktif, lalu checkout 38 provinsi atau Jastip.</p>
         </div>
         <div class="c-step s3">
-          <strong>3. Sore : Verifikasi &amp; Kirim</strong>
-          <p>CS memeriksa foto bukti bayar, gudang menempel hangtag barcode, lalu nomor resi kurir diinput ke sistem.</p>
+          <strong>3. Sore : Verifikasi &amp; Resi</strong>
+          <p>CS memeriksa bukti transfer dari menu Pesanan, gudang mencetak hangtag barcode, lalu nomor resi diinput ke sistem.</p>
         </div>
         <div class="c-step s4">
-          <strong>4. Malam : Audit &amp; Laporan</strong>
-          <p>Owner meninjau grafik omzet harian, performa iklan, log kerja staff, dan mengunduh cadangan laporan CSV.</p>
+          <strong>4. Malam : Peringkat Provinsi &amp; KPI</strong>
+          <p>Pemilik meninjau performa 38 provinsi dan catatan kerja tim, lalu mengunduh laporan KPI 6 format dalam sekali klik.</p>
         </div>
       </div>
     </section>
   </main>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('capture') === '1') {
+      document.body.classList.add('is-capture');
+    }
+  </script>
 </body>
 </html>

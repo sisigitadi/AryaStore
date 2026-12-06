@@ -90,7 +90,9 @@ var COL_ORDERS = {
   TRACKING_NUMBER: 18,
   SHIPPING_STATUS: 19,
   SHIPPED_AT: 20,
-  SHIPPING_NOTES: 21
+  SHIPPING_NOTES: 21,
+  PROVINCE: 22,
+  ADDRESS_JSON: 23
 };
 
 var COL_CUSTOMERS = {
@@ -109,7 +111,8 @@ var COL_COUPONS = {
   DISCOUNT_VALUE: 2,
   MIN_SPEND: 3,
   DESCRIPTION: 4,
-  IS_ACTIVE: 5
+  IS_ACTIVE: 5,
+  RULES_JSON: 6
 };
 
 var COL_RETURNS = {
@@ -207,7 +210,9 @@ var SCHEMA_DEFINITIONS = {
       'tracking_number',
       'shipping_status',
       'shipped_at',
-      'shipping_notes'
+      'shipping_notes',
+      'customer_province',
+      'customer_address_json'
     ],
     colMap: COL_ORDERS
   },
@@ -216,7 +221,7 @@ var SCHEMA_DEFINITIONS = {
     colMap: COL_CUSTOMERS
   },
   Coupons: {
-    headers: ['code', 'discount_type', 'discount_value', 'min_spend', 'description', 'is_active'],
+    headers: ['code', 'discount_type', 'discount_value', 'min_spend', 'description', 'is_active', 'rules_json'],
     colMap: COL_COUPONS
   },
   Returns: {
@@ -824,6 +829,214 @@ function seedDatabase() {
         key: 'ORDER_NOTICE_TEXT_EN',
         value: 'Orders confirmed before 15:00 WIB (UTC+7) are dispatched on the same working day (Monday - Saturday).\nAllow a 1 - 2 cm garment measurement tolerance due to natural fibre cutting and pre-wash finishing.\nActual color accuracy is 95% depending on individual screen brightness and calibration.\n3-day size exchange applies upon delivery provided hangtags remain attached and the garment is unworn.\nPlease record a continuous unboxing video to process any quality or fulfillment claim.',
         description: 'Points for PLEASE READ BEFORE ORDERING on product detail modal (English)'
+      },
+      {
+        key: 'LINKS_PAGE_CONFIG_JSON',
+        value: JSON.stringify({
+          title: 'AryaStore Studio Atelier',
+          bio: 'Siluet Minimalis Kontemporer & Kurasi Busana Jakarta. Kirim Seluruh Dunia.',
+          bio_en: 'Contemporary Minimalist Silhouettes & Jakarta Apparel Curation. Worldwide Dispatch.',
+          avatar_url: 'logo.svg',
+          youtube_embed_url: '',
+          dock_title: 'Kurasi Bundle Pilihan',
+          dock_title_en: 'Curated Outfit Bundles',
+          buttons: [
+            {
+              id: 'BTN-01',
+              label: 'Katalog Resmi & Belanja Langsung',
+              label_en: 'Official Storefront & Shop Direct',
+              subtitle: 'Harga Website Lebih Hemat + Promo Eksklusif',
+              subtitle_en: 'Direct Web Pricing + Exclusive Offers',
+              url: '?view=home',
+              icon: 'store',
+              is_active: true
+            },
+            {
+              id: 'BTN-02',
+              label: 'Konsultasi Ukuran & Order via WhatsApp CS',
+              label_en: 'Sizing Advice & Order via WhatsApp CS',
+              subtitle: 'Respon cepat Senin - Sabtu 09.00 - 18.00 WIB',
+              subtitle_en: 'Fast response Mon - Sat 09.00 - 18.00 WIB',
+              url: 'wa_cs',
+              icon: 'whatsapp',
+              is_active: true
+            },
+            {
+              id: 'BTN-03',
+              label: 'Penawaran Eksklusif & Bundle Capsule',
+              label_en: 'Exclusive Offers & Capsule Bundles',
+              subtitle: 'Gunakan kode WEBONLY15 khusus Linktree & Website',
+              subtitle_en: 'Use code WEBONLY15 for Linktree & Website',
+              url: '?view=home#bundles',
+              icon: 'sparkles',
+              is_active: true
+            },
+            {
+              id: 'BTN-04',
+              label: 'AryaStore Official Shopee',
+              label_en: 'AryaStore Official Shopee',
+              subtitle: 'Official Store Indonesia',
+              subtitle_en: 'Official Indonesia Marketplace',
+              url: 'https://shopee.co.id/aryastore',
+              icon: 'bag',
+              is_active: true
+            },
+            {
+              id: 'BTN-05',
+              label: 'AryaStore Official Tokopedia',
+              label_en: 'AryaStore Official Tokopedia',
+              subtitle: 'Official Store Indonesia',
+              subtitle_en: 'Official Indonesia Marketplace',
+              url: 'https://tokopedia.com/aryastore',
+              icon: 'bag',
+              is_active: true
+            },
+            {
+              id: 'BTN-06',
+              label: 'Lacak Pesanan & Upload Bukti Bayar',
+              label_en: 'Track Order & Upload Payment Proof',
+              subtitle: 'Cek status pengiriman JNE / SiCepat / J&T / Jastip',
+              subtitle_en: 'Track JNE / SiCepat / J&T / Jastip shipments',
+              url: '?view=home#tracker',
+              icon: 'truck',
+              is_active: true
+            }
+          ]
+        }),
+        description: 'Konfigurasi halaman bio link Linktree AryaStore (dikelola Super Admin)'
+      },
+      {
+        key: 'WA_CS_HOME_TEMPLATE',
+        value: 'Halo CS AryaStore ({cs_name}), saya ingin berkonsultasi mengenai koleksi busana, panduan ukuran, atau pemesanan di {store_url}.',
+        description: 'Template pesan WhatsApp CS dari halaman utama / Linktree (Bahasa Indonesia)'
+      },
+      {
+        key: 'WA_CS_HOME_TEMPLATE_EN',
+        value: 'Hello AryaStore CS ({cs_name}), I would like to inquire about your apparel collection, sizing guide, or placing an order from {store_url}.',
+        description: 'Template pesan WhatsApp CS dari halaman utama / Linktree (English)'
+      },
+      {
+        key: 'WA_CS_PRODUCT_TEMPLATE',
+        value: 'Halo CS AryaStore ({cs_name}), saya tertarik dengan produk:\n- Nama: {product_name} ({product_id})\n- Varian: {color} / Ukuran {size} (SKU: {sku})\n- Harga: {price}\n- Tautan: {product_url}\nApakah stoknya tersedia dan cocok untuk ukuran saya?',
+        description: 'Template pesan WhatsApp CS per produk (Bahasa Indonesia)'
+      },
+      {
+        key: 'WA_CS_PRODUCT_TEMPLATE_EN',
+        value: 'Hello AryaStore CS ({cs_name}), I am interested in this item:\n- Item: {product_name} ({product_id})\n- Variant: {color} / Size {size} (SKU: {sku})\n- Price: {price}\n- Link: {product_url}\nCould you confirm availability and sizing advice?',
+        description: 'Template pesan WhatsApp CS per produk (English)'
+      },
+      {
+        key: 'COLLAB_EVENTS_JSON',
+        value: JSON.stringify([
+          {
+            id: 'EVT-001',
+            title: 'AryaStore x Senopati Architectural Guild: Vol. I',
+            title_en: 'AryaStore x Senopati Architectural Guild: Vol. I',
+            subtitle: 'Instalasi Ruang Monokrom & Kapsul Outerwear Musim Ini',
+            subtitle_en: 'Monochrome Spatial Installation & Seasonal Outerwear Capsule',
+            date_label: '01 Des - 31 Des 2026',
+            date_label_en: 'Dec 01 - Dec 31, 2026',
+            location: 'Senopati Gallery Space, Jakarta Selatan',
+            description: 'Kolaborasi lintas disiplin bersama arsitek ruang Jakarta yang memadukan potongan mantel wol terstruktur dengan estetika beton brutalist dan kain alami.',
+            description_en: 'Cross-disciplinary collaboration with Jakarta spatial architects pairing structured wool tailoring with brutalist concrete geometry and natural textiles.',
+            cover_image_url: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80',
+            gallery_urls: [
+              'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80'
+            ],
+            linked_product_ids: ['PRD-001', 'PRD-003', 'PRD-006'],
+            status: 'ongoing'
+          },
+          {
+            id: 'EVT-002',
+            title: 'Atelier Textile Lab x Kemang Craft Collective',
+            title_en: 'Atelier Textile Lab x Kemang Craft Collective',
+            subtitle: 'Pameran Tenun Linen Tropis & Pewarnaan Mineral',
+            subtitle_en: 'Tropical Linen Loom Showcase & Mineral Dye Study',
+            date_label: '15 Jan - 28 Feb 2027',
+            date_label_en: 'Jan 15 - Feb 28, 2027',
+            location: 'Kemang Pop-Up Atelier, Jakarta Selatan',
+            description: 'Eksplorasi serat linen Eropa berpadu pewarnaan mineral abu arang serta sesi fitting khusus pelanggan untuk ukuran XS hingga 5XL.',
+            description_en: 'Exploring European flax linen blended with mineral charcoal dyeing plus private fitting sessions across sizes XS to 5XL.',
+            cover_image_url: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80',
+            gallery_urls: [
+              'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=1000&q=80'
+            ],
+            linked_product_ids: ['PRD-002', 'PRD-005', 'PRD-012'],
+            status: 'upcoming'
+          },
+          {
+            id: 'EVT-003',
+            title: 'Jakarta Streetwear Nocturne 2026',
+            title_en: 'Jakarta Streetwear Nocturne 2026',
+            subtitle: 'Arsip Showcase Malam & Kapsul Denim Selvedge',
+            subtitle_en: 'Nocturnal Showcase Archive & Selvedge Denim Capsule',
+            date_label: '10 Okt - 25 Okt 2026',
+            date_label_en: 'Oct 10 - Oct 25, 2026',
+            location: 'M Bloc Creative Hall, Jakarta Selatan',
+            description: 'Dokumentasi peragaan malam perdana AryaStore yang menampilkan jaket bomber, denim selvedge 14 oz, dan alas kaki kulit full-grain.',
+            description_en: 'Archive of AryaStore inaugural nocturnal presentation spotlighting matte bomber outerwear, 14 oz selvedge denim, and full-grain leather footwear.',
+            cover_image_url: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80',
+            gallery_urls: [
+              'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1000&q=80'
+            ],
+            linked_product_ids: ['PRD-010', 'PRD-007', 'PRD-004'],
+            status: 'archive'
+          }
+        ]),
+        description: 'Daftar event kolaborasi editorial Monochrome Gallery (ongoing, upcoming, archive)'
+      },
+      {
+        key: 'STAFF_ACCOUNTS_JSON',
+        value: JSON.stringify([
+          { id: 'STF-SM-01', role: 'Store Manager', name: 'Rizky Aditya', pin: '8801', whatsapp_no: '', is_active: true },
+          { id: 'STF-SM-02', role: 'Store Manager', name: 'Nadia Kusuma', pin: '8802', whatsapp_no: '', is_active: true },
+          { id: 'STF-CS-01', role: 'Customer Service', name: 'Tari Amanda', pin: '7701', whatsapp_no: '6281234567890', is_active: true },
+          { id: 'STF-CS-02', role: 'Customer Service', name: 'Bima Pratama', pin: '7702', whatsapp_no: '6281234567895', is_active: true }
+        ]),
+        description: 'Daftar akun staf Store Manager dan Customer Service beserta PIN unik (RAHASIA)'
+      },
+      {
+        key: 'JASTIP_CONFIG_JSON',
+        value: JSON.stringify({
+          domestic_enabled: true,
+          intl_enabled: true,
+          base_fee: 25000,
+          fee_pct: 5,
+          min_fee: 25000,
+          max_fee: 250000,
+          per_kg: 15000,
+          intl_base_fee: 75000,
+          intl_per_kg: 95000,
+          payment_modes: ['FULL_PREPAID', 'DP_50', 'SPLIT_RUNNER'],
+          batch_note: 'Batch Jastip berangkat setiap Rabu & Sabtu dari Jakarta Atelier.',
+          batch_note_en: 'Personal shopper (Jastip) dispatch runs every Wednesday & Saturday from Jakarta Atelier.'
+        }),
+        description: 'Konfigurasi tarif dan mode pembayaran layanan Titip Belanja (Jastip) Domestik & Internasional'
+      },
+      {
+        key: 'OG_TITLE',
+        value: 'AryaStore | Modern Minimalist Fashion & Curated Apparel',
+        description: 'Judul OpenGraph default untuk pratinjau tautan WhatsApp & media sosial'
+      },
+      {
+        key: 'OG_DESCRIPTION',
+        value: 'Koleksi busana minimalis kontemporer bergaya galeri monokrom dengan material serat alami pilihan dan pengiriman ke seluruh dunia.',
+        description: 'Deskripsi OpenGraph default untuk pratinjau tautan media sosial'
+      },
+      {
+        key: 'OG_IMAGE_URL',
+        value: 'https://sisigitadi.github.io/AryaStore/og-image.jpg',
+        description: 'URL gambar banner OpenGraph default (1200x630 px)'
+      },
+      {
+        key: 'PRODUCT_OG_OVERRIDES_JSON',
+        value: '{}',
+        description: 'Override metadata OpenGraph per ID produk dalam format JSON object'
       }
     ];
 
@@ -1893,7 +2106,7 @@ function seedDatabase() {
   }
 
   // ----------------------------------------------------------------------------
-  // C. Seed 2 Curated Outfit Bundles (BND-001 & BND-002)
+  // C. Seed 3 Curated Outfit Bundles (BND-001, BND-002 & BND-003)
   // ----------------------------------------------------------------------------
   var campaignSheet = ss.getSheetByName('CampaignsAndBundles');
   if (campaignSheet) {
@@ -1918,6 +2131,16 @@ function seedDatabase() {
     "bundle_items_json": "[{\"product_id\":\"PRD-002\",\"variant_id\":\"VAR-0007\",\"sku\":\"LNSH-WHT-M\",\"name\":\"Kemeja Linen Santai Minimalis (Putih Tulang, M)\",\"name_en\":\"Minimalist Relaxed Linen Shirt (Bone White, M)\",\"quantity\":1,\"base_price\":420000,\"bundle_image_url\":\"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80\"},{\"product_id\":\"PRD-008\",\"variant_id\":\"VAR-0030\",\"sku\":\"TOTE-TAN-M\",\"name\":\"Tas Tote Kanvas Atelier (Cokelat Pasir, M)\",\"name_en\":\"Canvas Atelier Weekender Tote (Sand Tan, M)\",\"quantity\":1,\"base_price\":350000,\"bundle_image_url\":\"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80\"}]",
     "normal_price": 770000,
     "bundle_price": 650000
+  },
+  {
+    "campaign_id": "BND-003",
+    "banner_title": "Monochrome Streetwear Capsule (Jaket Bomber + Kaos Oversized + Topi Twill)",
+    "banner_desc": "Paket kapsul streetwear monokrom lengkap berisi jaket bomber matte, kaos katun 240 GSM, dan topi twill terstruktur.",
+    "ends_at": "2026-12-31 23:59:59",
+    "is_active": "TRUE",
+    "bundle_items_json": "[{\"product_id\":\"PRD-010\",\"variant_id\":\"VAR-0098\",\"sku\":\"BMBR-BLK-XL\",\"name\":\"Jaket Bomber Terracotta Atelier (Hitam Arang, XL)\",\"name_en\":\"Atelier Bomber Jacket (Charcoal Black, XL)\",\"quantity\":1,\"base_price\":720000,\"bundle_image_url\":\"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80\"},{\"product_id\":\"PRD-005\",\"variant_id\":\"VAR-0020\",\"sku\":\"HTEE-BLK-L\",\"name\":\"Kaos Katun Tebal Oversized (Hitam Arang, L)\",\"name_en\":\"Heavyweight Cotton Oversized Tee (Charcoal Black, L)\",\"quantity\":1,\"base_price\":240000,\"bundle_image_url\":\"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80\"},{\"product_id\":\"PRD-019\",\"variant_id\":\"VAR-0073\",\"sku\":\"CAP-BLK-LXL\",\"name\":\"Topi Twill Katun Minimalis (Hitam Pekat, L-XL)\",\"name_en\":\"Structured Cotton Twill Cap (Jet Black, L-XL)\",\"quantity\":1,\"base_price\":210000,\"bundle_image_url\":\"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80\"}]",
+    "normal_price": 1170000,
+    "bundle_price": 990000
   }
 ];
 
@@ -1940,7 +2163,7 @@ function seedDatabase() {
   }
 
   // ----------------------------------------------------------------------------
-  // D. Seed Sample Coupons (WELCOME10, HEMAT50K, GLOBALSHIP)
+  // D. Seed Sample Coupons (7 Columns with Future Promo Rules Engine)
   // ----------------------------------------------------------------------------
   var couponsSheet = ss.getSheetByName('Coupons');
   if (couponsSheet) {
@@ -1953,7 +2176,8 @@ function seedDatabase() {
         discount_value: 10,
         min_spend: 200000,
         description: 'Diskon 10% untuk pelanggan baru dengan minimal pembelanjaan Rp 200.000',
-        is_active: 'TRUE'
+        is_active: 'TRUE',
+        rules_json: '{}'
       },
       {
         code: 'HEMAT50K',
@@ -1961,7 +2185,8 @@ function seedDatabase() {
         discount_value: 50000,
         min_spend: 350000,
         description: 'Potongan harga langsung Rp 50.000 untuk transaksi minimal Rp 350.000',
-        is_active: 'TRUE'
+        is_active: 'TRUE',
+        rules_json: '{}'
       },
       {
         code: 'GLOBALSHIP',
@@ -1969,22 +2194,84 @@ function seedDatabase() {
         discount_value: 100000,
         min_spend: 1000000,
         description: 'Subsidi ongkos kirim Rp 100.000 untuk pesanan minimal Rp 1.000.000',
-        is_active: 'TRUE'
+        is_active: 'TRUE',
+        rules_json: '{}'
+      },
+      {
+        code: 'BOGO2TOP',
+        discount_type: 'BOGO',
+        discount_value: 100,
+        min_spend: 300000,
+        description: 'Beli 2 Atasan Gratis 1 Atasan (diskon 100% item termurah)',
+        is_active: 'TRUE',
+        rules_json: JSON.stringify({
+          buy_qty: 2,
+          get_qty: 1,
+          reward_discount_pct: 100,
+          eligible_categories: ['Tops'],
+          eligible_products: []
+        })
+      },
+      {
+        code: 'WEBONLY15',
+        discount_type: 'CHANNEL_EXCLUSIVE',
+        discount_value: 15,
+        min_spend: 300000,
+        description: 'Diskon eksklusif 15% khusus pemesanan langsung melalui Website & Linktree',
+        is_active: 'TRUE',
+        rules_json: JSON.stringify({
+          allowed_channels: ['linktree', 'website'],
+          discount_type: 'PERCENT',
+          discount_value: 15
+        })
+      },
+      {
+        code: 'FOLLOWIG35K',
+        discount_type: 'SOCIAL_FOLLOW',
+        discount_value: 35000,
+        min_spend: 250000,
+        description: 'Potongan Rp 35.000 untuk pengikut resmi @aryastore.id di Instagram',
+        is_active: 'TRUE',
+        rules_json: JSON.stringify({
+          platform: 'Instagram',
+          account_handle: '@aryastore.id',
+          discount_type: 'FIXED',
+          discount_value: 35000
+        })
+      },
+      {
+        code: 'FREESHIPMAX',
+        discount_type: 'FREE_SHIPPING',
+        discount_value: 50000,
+        min_spend: 500000,
+        description: 'Gratis ongkos kirim hingga Rp 50.000 untuk belanja minimal Rp 500.000',
+        is_active: 'TRUE',
+        rules_json: JSON.stringify({
+          max_shipping_discount: 50000
+        })
       }
     ];
 
     for (var cp = 0; cp < sampleCoupons.length; cp++) {
       var coupon = sampleCoupons[cp];
-      if (existingCoupons.indexOf(coupon.code) === -1) {
+      var cpIdx = existingCoupons.indexOf(coupon.code);
+      if (cpIdx === -1) {
         couponsSheet.appendRow([
           coupon.code,
           coupon.discount_type,
           coupon.discount_value,
           coupon.min_spend,
           coupon.description,
-          coupon.is_active
+          coupon.is_active,
+          coupon.rules_json || '{}'
         ]);
         results.couponsAdded++;
+      } else {
+        var cpRowNum = cpIdx + 2;
+        var cpExistingRules = couponsSheet.getRange(cpRowNum, COL_COUPONS.RULES_JSON + 1).getValue();
+        if (!cpExistingRules) {
+          couponsSheet.getRange(cpRowNum, COL_COUPONS.RULES_JSON + 1).setValue(coupon.rules_json || '{}');
+        }
       }
     }
   }
@@ -2001,10 +2288,10 @@ function seedDatabase() {
         customer_id: 'CST-001',
         name: 'Dimas Pratama',
         whatsapp_no: '6281234567891',
-        total_orders: 1,
-        total_spent: 447000,
+        total_orders: 2,
+        total_spent: 1045000,
         created_at: now,
-        notes: 'Pelanggan reguler menyukai warna monokrom gelap'
+        notes: 'Pelanggan reguler Jakarta menyukai warna monokrom gelap'
       },
       {
         customer_id: 'CST-002',
@@ -2013,7 +2300,7 @@ function seedDatabase() {
         total_orders: 1,
         total_spent: 1225000,
         created_at: now,
-        notes: 'Membeli mantel wol untuk musim dingin'
+        notes: 'Pelanggan Bandung, membeli mantel wol untuk perjalanan luar negeri'
       },
       {
         customer_id: 'CST-003',
@@ -2023,6 +2310,42 @@ function seedDatabase() {
         total_spent: 540000,
         created_at: now,
         notes: 'Pelanggan internasional dari Singapura'
+      },
+      {
+        customer_id: 'CST-004',
+        name: 'Raka Mahendra',
+        whatsapp_no: '6281330112233',
+        total_orders: 1,
+        total_spent: 1005000,
+        created_at: now,
+        notes: 'Pelanggan Surabaya, kolektor blazer terstruktur'
+      },
+      {
+        customer_id: 'CST-005',
+        name: 'Ni Luh Putu Sari',
+        whatsapp_no: '6281999887766',
+        total_orders: 1,
+        total_spent: 625000,
+        created_at: now,
+        notes: 'Pelanggan Denpasar, menyukai linen bernapas'
+      },
+      {
+        customer_id: 'CST-006',
+        name: 'M. Fadli Harahap',
+        whatsapp_no: '6281166554433',
+        total_orders: 1,
+        total_spent: 760000,
+        created_at: now,
+        notes: 'Pelanggan Medan, peminat jaket bomber & streetwear'
+      },
+      {
+        customer_id: 'CST-007',
+        name: 'Andi Tenri',
+        whatsapp_no: '6281244556677',
+        total_orders: 1,
+        total_spent: 705000,
+        created_at: now,
+        notes: 'Pelanggan Makassar, peminat celana selvedge'
       }
     ];
 
@@ -2044,7 +2367,7 @@ function seedDatabase() {
   }
 
   // ----------------------------------------------------------------------------
-  // F. Seed Sample Orders (18 Columns with International & UTM Attribution)
+  // F. Seed Sample Orders (24 Columns with Diverse Indonesian Provinces & Address JSON)
   // ----------------------------------------------------------------------------
   var ordersSheet = ss.getSheetByName('Orders');
   if (ordersSheet) {
@@ -2053,7 +2376,7 @@ function seedDatabase() {
     var sampleOrders = [
       {
         invoice_no: 'INV-202611-001',
-        created_at: now,
+        created_at: '2026-11-20 10:15:00',
         customer_id: 'CST-001',
         customer_name: 'Dimas Pratama',
         whatsapp_no: '6281234567891',
@@ -2087,11 +2410,21 @@ function seedDatabase() {
         tracking_number: 'JNE8821049210',
         shipping_status: 'Terkirim',
         shipped_at: '20:11:2026',
-        shipping_notes: 'Paket diterima langsung oleh penerima di Jakarta Selatan'
+        shipping_notes: 'Paket diterima langsung oleh penerima di Jakarta Selatan',
+        customer_province: 'DKI Jakarta',
+        customer_address_json: JSON.stringify({
+          country: 'Indonesia',
+          province: 'DKI Jakarta',
+          city: 'Jakarta Selatan',
+          district: 'Kebayoran Baru',
+          postal_code: '12190',
+          street_address: 'Jl. Senopati No. 18',
+          notes: 'Titip satpam jika tidak ada orang'
+        })
       },
       {
         invoice_no: 'INV-202611-002',
-        created_at: now,
+        created_at: '2026-11-21 14:20:00',
         customer_id: 'CST-002',
         customer_name: 'Siti Rahma',
         whatsapp_no: '6281898765432',
@@ -2118,14 +2451,28 @@ function seedDatabase() {
         grand_total: 1225000,
         payment_proof_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80',
         status: 'Bukti Diupload',
-        shipping_zone: 'JAWA_BALI',
+        shipping_zone: 'JAWA_BARAT',
         currency_code: 'IDR',
         exchange_rate: 1,
-        utm_source: 'google_ads'
+        utm_source: 'google_ads',
+        tracking_number: '',
+        shipping_status: 'Belum Dikirim',
+        shipped_at: '',
+        shipping_notes: '',
+        customer_province: 'Jawa Barat',
+        customer_address_json: JSON.stringify({
+          country: 'Indonesia',
+          province: 'Jawa Barat',
+          city: 'Kota Bandung',
+          district: 'Coblong',
+          postal_code: '40132',
+          street_address: 'Jl. Ir. H. Juanda No. 84',
+          notes: 'Mohon kemas rapi untuk hadiah'
+        })
       },
       {
         invoice_no: 'INV-202611-003',
-        created_at: now,
+        created_at: '2026-11-22 09:40:00',
         customer_id: 'CST-003',
         customer_name: 'Aisyah Noor',
         whatsapp_no: '6581234567',
@@ -2159,11 +2506,21 @@ function seedDatabase() {
         tracking_number: '',
         shipping_status: 'Menunggu Pick-up',
         shipped_at: '',
-        shipping_notes: 'Pesanan sedang dikemas di studio atelier'
+        shipping_notes: 'Pesanan sedang dikemas di studio atelier',
+        customer_province: 'Internasional (Singapura)',
+        customer_address_json: JSON.stringify({
+          country: 'Singapore',
+          province: 'Internasional (Singapura)',
+          city: 'Singapore',
+          district: 'Orchard',
+          postal_code: '238801',
+          street_address: '390 Orchard Road #04-12',
+          notes: 'Leave with lobby concierge'
+        })
       },
       {
         invoice_no: 'INV-202611-004',
-        created_at: now,
+        created_at: '2026-11-23 11:05:00',
         customer_id: 'CST-001',
         customer_name: 'Dimas Pratama',
         whatsapp_no: '6281234567891',
@@ -2197,13 +2554,216 @@ function seedDatabase() {
         tracking_number: 'SICEPAT004192883',
         shipping_status: 'Dalam Pengiriman',
         shipped_at: '23:11:2026',
-        shipping_notes: 'Paket sedang dalam perjalanan menuju hub Jakarta Selatan'
+        shipping_notes: 'Paket sedang dalam perjalanan menuju hub Jakarta Selatan',
+        customer_province: 'DKI Jakarta',
+        customer_address_json: JSON.stringify({
+          country: 'Indonesia',
+          province: 'DKI Jakarta',
+          city: 'Jakarta Pusat',
+          district: 'Menteng',
+          postal_code: '10310',
+          street_address: 'Jl. Teuku Umar No. 12',
+          notes: ''
+        })
+      },
+      {
+        invoice_no: 'INV-202611-005',
+        created_at: '2026-11-24 15:30:00',
+        customer_id: 'CST-004',
+        customer_name: 'Raka Mahendra',
+        whatsapp_no: '6281330112233',
+        items_json: JSON.stringify([
+          {
+            product_id: 'PRD-006',
+            name: 'Blazer Single-Breasted Terstruktur',
+            name_en: 'Tailored Single-Breasted Blazer',
+            variant_id: 'VAR-0024',
+            sku: 'BLZR-NVY-M',
+            color: 'Biru Dongker',
+            size: 'M',
+            quantity: 1,
+            price: 980000,
+            weight_gram: 780,
+            subtotal: 980000
+          }
+        ]),
+        subtotal: 980000,
+        coupon_code: '',
+        coupon_discount: 0,
+        shipping_method: 'JNE Express REG',
+        shipping_cost: 25000,
+        grand_total: 1005000,
+        payment_proof_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80',
+        status: 'Selesai',
+        shipping_zone: 'JAWA_TIMUR',
+        currency_code: 'IDR',
+        exchange_rate: 1,
+        utm_source: 'linktree',
+        tracking_number: 'JNE9912300412',
+        shipping_status: 'Terkirim',
+        shipped_at: '25:11:2026',
+        shipping_notes: 'Diterima di Surabaya Pusat',
+        customer_province: 'Jawa Timur',
+        customer_address_json: JSON.stringify({
+          country: 'Indonesia',
+          province: 'Jawa Timur',
+          city: 'Kota Surabaya',
+          district: 'Gubeng',
+          postal_code: '60281',
+          street_address: 'Jl. Dharmawangsa No. 45',
+          notes: ''
+        })
+      },
+      {
+        invoice_no: 'INV-202611-006',
+        created_at: '2026-11-25 10:45:00',
+        customer_id: 'CST-005',
+        customer_name: 'Ni Luh Putu Sari',
+        whatsapp_no: '6281999887766',
+        items_json: JSON.stringify([
+          {
+            product_id: 'PRD-017',
+            name: 'Sneakers Kanvas Low-Top Minimalis',
+            name_en: 'Minimalist Low-Top Canvas Sneakers',
+            variant_id: 'VAR-0065',
+            sku: 'SNKR-WHT-41',
+            color: 'Putih Bersih',
+            size: '41',
+            quantity: 1,
+            price: 590000,
+            weight_gram: 950,
+            subtotal: 590000
+          }
+        ]),
+        subtotal: 590000,
+        coupon_code: '',
+        coupon_discount: 0,
+        shipping_method: 'SiCepat REG',
+        shipping_cost: 35000,
+        grand_total: 625000,
+        payment_proof_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80',
+        status: 'Selesai',
+        shipping_zone: 'BALI_NTB_NTT',
+        currency_code: 'IDR',
+        exchange_rate: 1,
+        utm_source: 'instagram',
+        tracking_number: 'SICEPAT771200912',
+        shipping_status: 'Terkirim',
+        shipped_at: '26:11:2026',
+        shipping_notes: 'Diterima oleh Ni Luh di Denpasar',
+        customer_province: 'Bali',
+        customer_address_json: JSON.stringify({
+          country: 'Indonesia',
+          province: 'Bali',
+          city: 'Kota Denpasar',
+          district: 'Denpasar Selatan',
+          postal_code: '80227',
+          street_address: 'Jl. Danau Tamblingan No. 102',
+          notes: ''
+        })
+      },
+      {
+        invoice_no: 'INV-202611-007',
+        created_at: '2026-11-26 13:10:00',
+        customer_id: 'CST-006',
+        customer_name: 'M. Fadli Harahap',
+        whatsapp_no: '6281166554433',
+        items_json: JSON.stringify([
+          {
+            product_id: 'PRD-010',
+            name: 'Jaket Bomber Terracotta Atelier',
+            name_en: 'Atelier Terracotta Bomber Jacket',
+            variant_id: 'VAR-0037',
+            sku: 'BMBR-TER-M',
+            color: 'Terracotta',
+            size: 'M',
+            quantity: 1,
+            price: 720000,
+            weight_gram: 760,
+            subtotal: 720000
+          }
+        ]),
+        subtotal: 720000,
+        coupon_code: '',
+        coupon_discount: 0,
+        shipping_method: 'J&T Express EZ',
+        shipping_cost: 40000,
+        grand_total: 760000,
+        payment_proof_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80',
+        status: 'Diproses',
+        shipping_zone: 'SUMATERA',
+        currency_code: 'IDR',
+        exchange_rate: 1,
+        utm_source: 'tiktok',
+        tracking_number: '',
+        shipping_status: 'Menunggu Pick-up',
+        shipped_at: '',
+        shipping_notes: 'Sedang dipacking di studio',
+        customer_province: 'Sumatera Utara',
+        customer_address_json: JSON.stringify({
+          country: 'Indonesia',
+          province: 'Sumatera Utara',
+          city: 'Kota Medan',
+          district: 'Medan Baru',
+          postal_code: '20153',
+          street_address: 'Jl. Iskandar Muda No. 21',
+          notes: ''
+        })
+      },
+      {
+        invoice_no: 'INV-202611-008',
+        created_at: '2026-11-27 16:00:00',
+        customer_id: 'CST-007',
+        customer_name: 'Andi Tenri',
+        whatsapp_no: '6281244556677',
+        items_json: JSON.stringify([
+          {
+            product_id: 'PRD-007',
+            name: 'Celana Jeans Selvedge Potongan Lurus',
+            name_en: 'Raw Selvedge Straight Cut Jeans',
+            variant_id: 'VAR-0028',
+            sku: 'SLVG-IND-M',
+            color: 'Indigo Klasik',
+            size: 'M',
+            quantity: 1,
+            price: 650000,
+            weight_gram: 540,
+            subtotal: 650000
+          }
+        ]),
+        subtotal: 650000,
+        coupon_code: '',
+        coupon_discount: 0,
+        shipping_method: 'JNE Express REG',
+        shipping_cost: 55000,
+        grand_total: 705000,
+        payment_proof_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80',
+        status: 'Dikirim',
+        shipping_zone: 'SULAWESI_MALUKU_PAPUA',
+        currency_code: 'IDR',
+        exchange_rate: 1,
+        utm_source: 'direct',
+        tracking_number: 'JNE7733110099',
+        shipping_status: 'Dalam Pengiriman',
+        shipped_at: '28:11:2026',
+        shipping_notes: 'Transit menuju hub Makassar',
+        customer_province: 'Sulawesi Selatan',
+        customer_address_json: JSON.stringify({
+          country: 'Indonesia',
+          province: 'Sulawesi Selatan',
+          city: 'Kota Makassar',
+          district: 'Panakkukang',
+          postal_code: '90231',
+          street_address: 'Jl. Boulevard Raya No. 7',
+          notes: ''
+        })
       }
     ];
 
     for (var o = 0; o < sampleOrders.length; o++) {
       var ord = sampleOrders[o];
-      if (existingOrders.indexOf(ord.invoice_no) === -1) {
+      var ordIdx = existingOrders.indexOf(ord.invoice_no);
+      if (ordIdx === -1) {
         ordersSheet.appendRow([
           ord.invoice_no,
           ord.created_at,
@@ -2226,9 +2786,21 @@ function seedDatabase() {
           ord.tracking_number || '',
           ord.shipping_status || 'Belum Dikirim',
           ord.shipped_at || '',
-          ord.shipping_notes || ''
+          ord.shipping_notes || '',
+          ord.customer_province || '',
+          ord.customer_address_json || '{}'
         ]);
         results.ordersAdded++;
+      } else {
+        var oRowNum = ordIdx + 2;
+        var existingProv = ordersSheet.getRange(oRowNum, COL_ORDERS.PROVINCE + 1).getValue();
+        var existingAddr = ordersSheet.getRange(oRowNum, COL_ORDERS.ADDRESS_JSON + 1).getValue();
+        if (!existingProv && ord.customer_province) {
+          ordersSheet.getRange(oRowNum, COL_ORDERS.PROVINCE + 1).setValue(ord.customer_province);
+        }
+        if (!existingAddr && ord.customer_address_json) {
+          ordersSheet.getRange(oRowNum, COL_ORDERS.ADDRESS_JSON + 1).setValue(ord.customer_address_json);
+        }
       }
     }
   }

@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Infografis Alur Kerja Staff Admin Console : AryaStore RBAC 11-Tab</title>
+  <title>Panduan Alur Kerja Tim Admin : AryaStore</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Design Read: Interactive RBAC Staff Operations Workflow Infographic for AryaStore Admin Console (11 Tabs and 3 Roles), in Monochrome Gallery editorial style, dial ENERGY 2 / RHYTHM 2 / MOTION 2. */
+    /* Design Read: Plain-Indonesian Role-Scoped Staff Workflow Infographic (?scope=cs|manager|all) for AryaStore Admin Console, Monochrome Gallery editorial style, dial ENERGY 2 / RHYTHM 2 / MOTION 2. */
     :root {
       --bg-canvas: #FFFFFF;
       --bg-subtle: #F5F5F5;
@@ -85,6 +85,7 @@
 
     .brand-lockup {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 12px;
     }
@@ -182,7 +183,7 @@
       font-family: 'Archivo', system-ui, sans-serif;
       font-weight: 800;
       text-transform: uppercase;
-      font-size: clamp(24px, 3.2vw, 38px);
+      font-size: clamp(24px, 3.1vw, 36px);
       line-height: 1.12;
       margin: 0 0 12px;
       color: #FFFFFF;
@@ -220,11 +221,11 @@
     .sec-val {
       font-family: 'Archivo', sans-serif;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       color: #FFFFFF;
     }
 
-    /* Role Simulator Controls */
+    /* Role Controls */
     .role-bar {
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
@@ -310,8 +311,8 @@
       margin: 0;
     }
 
-    /* Auth Gate SVG Flow */
-    .svg-card {
+    /* Auth Gate Diagram */
+    .diagram-card {
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
@@ -319,19 +320,19 @@
       margin-bottom: 24px;
     }
 
-    .svg-scroll {
+    .diagram-scroll {
       width: 100%;
       overflow-x: auto;
     }
 
-    .svg-diagram {
+    .diagram-svg {
       width: 100%;
-      min-width: 720px;
+      min-width: 740px;
       height: auto;
       display: block;
     }
 
-    /* 11-Tab RBAC Matrix Grid */
+    /* Tabs Matrix Grid */
     .tabs-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -433,7 +434,7 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-    /* 4 Daily Operations Workflows */
+    /* Daily Operations Workflows */
     .sop-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -494,16 +495,6 @@
       gap: 8px;
       font-size: 13px;
       color: var(--text-charcoal);
-    }
-
-    .sop-steps code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-subtle);
-      padding: 1px 5px;
-      border-radius: 3px;
-      color: #000000;
     }
 
     /* Inspector Modal Drawer */
@@ -623,16 +614,16 @@
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Langsung ke konten alur kerja staff</a>
+  <a href="#main-content" class="skip-link">Langsung ke panduan alur kerja tim</a>
 
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-lockup">
         <span class="brand-wordmark">ARYASTORE</span>
-        <span class="brand-tag">Infografis 02 : Alur Kerja Staff Admin Console</span>
+        <span class="brand-tag" id="topbar-scope-tag">Panduan 02 : Alur Kerja Tim Admin</span>
       </div>
       <div class="topbar-actions">
-        <a href="infografis-alur-transaksi.html" class="nav-link-btn">Lihat Infografis 01 : Alur Transaksi</a>
+        <a href="infografis-alur-transaksi.html" class="nav-link-btn">Lihat Panduan 01 : Alur Belanja</a>
         <button type="button" class="print-btn" id="btn-print-admin">Cetak / Simpan PDF</button>
       </div>
     </div>
@@ -641,382 +632,597 @@
   <main id="main-content" class="container">
     <section class="hero-panel" aria-labelledby="hero-heading">
       <div>
-        <h1 id="hero-heading" class="hero-title">Alur Kerja Staff &amp; Tata Kelola RBAC Admin Console</h1>
-        <p class="hero-desc">
-          Peta operasional internal AryaStore Admin Console untuk 3 peran staff (Super Admin, Store Manager, dan Customer Service) pada 11 tab manajemen toko, lengkap dengan perlindungan otorisasi server, pencatatan operator, dan kunci otomatis 30 menit.
+        <h1 id="hero-heading" class="hero-title">Alur Kerja Tim &amp; Pembagian Tugas Admin</h1>
+        <p class="hero-desc" id="hero-scope-desc">
+          Panduan operasional harian tim AryaStore dengan pembagian tugas yang aman bagi Customer Service, Store Manager, dan Pemilik (Super Admin), lengkap dengan aplikasi admin yang dapat dipasang di layar utama HP atau komputer.
         </p>
       </div>
-      <div class="security-grid" aria-label="Ringkasan Kontrol Keamanan">
+      <div class="security-grid" aria-label="Ringkasan Keamanan Tim">
         <div class="sec-box">
-          <span class="sec-label">Autentikasi Masuk</span>
-          <span class="sec-val">PIN + Nama Operator</span>
+          <span class="sec-label">Masuk Sistem</span>
+          <span class="sec-val">PIN Pribadi Tiap Petugas</span>
         </div>
         <div class="sec-box">
           <span class="sec-label">Kunci Otomatis</span>
           <span class="sec-val">30 Menit Tanpa Aktivitas</span>
         </div>
         <div class="sec-box">
-          <span class="sec-label">Pembagian Modul</span>
-          <span class="sec-val">3 Peran / 11 Tab</span>
+          <span class="sec-label">Aplikasi Admin</span>
+          <span class="sec-val">Bisa Dipasang di Layar Utama</span>
         </div>
         <div class="sec-box">
-          <span class="sec-label">Jejak Akuntabilitas</span>
-          <span class="sec-val">AuditLogs + Server Check</span>
+          <span class="sec-label">Akuntabilitas</span>
+          <span class="sec-val" id="hero-scope-summary">Tercatat Atas Nama Petugas</span>
         </div>
       </div>
     </section>
 
-    <section class="role-bar" aria-label="Simulator Peran Staff RBAC">
+    <section class="role-bar" id="role-bar-section" aria-label="Pilihan Sudut Pandang Peran">
       <div class="role-bar-top">
-        <div class="role-btn-group" role="group" aria-label="Simulasikan hak akses peran staff">
-          <button type="button" class="role-btn" data-role="all" aria-pressed="true">Semua Peran (Tampilan Penuh)</button>
-          <button type="button" class="role-btn" data-role="Super Admin" aria-pressed="false">Super Admin (11 Tab : PIN 9999)</button>
-          <button type="button" class="role-btn" data-role="Store Manager" aria-pressed="false">Store Manager (8 Tab : PIN 8888)</button>
-          <button type="button" class="role-btn" data-role="Customer Service" aria-pressed="false">Customer Service (4 Tab : PIN 7777)</button>
+        <div class="role-btn-group" id="role-btn-group" role="group" aria-label="Pilih peran staff">
+          <!-- Diisi otomatis sesuai cakupan (?scope=cs|manager|all) -->
         </div>
       </div>
-      <div class="role-summary-banner" id="role-summary-banner">
-        <strong>Semua Peran:</strong> Klik tombol peran di atas untuk melihat tab mana saja yang terbuka, dibatasi, atau disanitasi di server, serta alur kerja harian masing-masing staff.
-      </div>
+      <div class="role-summary-banner" id="role-summary-banner"></div>
     </section>
 
-    <!-- SVG Auth & Session Governance Diagram -->
-    <section class="svg-card" aria-labelledby="auth-flow-title">
+    <!-- Visual Governance Flow -->
+    <section class="diagram-card" aria-labelledby="auth-flow-title">
       <p id="auth-flow-title" style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#525252; margin:0 0 10px;">
-        Gerbang Otorisasi Masuk, Penegakan RBAC Server &amp; Navigasi Konsol (Desktop Sidebar / Mobile Select)
+        Alur Masuk Aman, Pembagian Tugas &amp; Kunci Otomatis Layar Admin
       </p>
-      <div class="svg-scroll">
-        <svg class="svg-diagram" viewBox="0 0 1160 150" role="img" aria-label="Diagram alur login admin berbasis PIN, verifikasi role di backend, sanitasi data, dan auto lock 30 menit">
+      <div class="diagram-scroll">
+        <svg class="diagram-svg" viewBox="0 0 1160 150" role="img" aria-label="Diagram alur masuk admin memakai PIN pribadi petugas, tampilan menu sesuai tugas, pencatatan nama petugas, dan kunci otomatis 30 menit">
           <defs>
             <marker id="arrow-adm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
               <path d="M0,0 L8,4 L0,8 Z" fill="#1C1C1C"></path>
             </marker>
           </defs>
 
-          <rect x="10" y="24" width="196" height="92" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
-          <text x="24" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">1. ADMIN LOGIN MODAL</text>
-          <text x="24" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Input PIN + Nama Operator</text>
-          <text x="24" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">adminLogin(pin, operatorName)</text>
-          <text x="24" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Wajib isi nama untuk AuditLogs</text>
+          <rect x="10" y="24" width="204" height="92" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+          <text x="24" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">1. BUKA APLIKASI ADMIN</text>
+          <text x="24" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Masukkan PIN Pribadi</text>
+          <text x="24" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Bisa dipasang di layar HP/PC</text>
+          <text x="24" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Tanpa bocoran PIN di layar login</text>
 
-          <line x1="206" y1="70" x2="238" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
+          <line x1="214" y1="70" x2="246" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
 
-          <rect x="240" y="24" width="214" height="92" rx="6" fill="#FEF9C3" stroke="#854D0E" stroke-width="1.5"></rect>
-          <text x="254" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#854D0E">2. VERIFIKASI SERVER</text>
-          <text x="254" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Cek PIN di Sheet Settings</text>
-          <text x="254" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">PIN tidak pernah dikirim ke browser</text>
-          <text x="254" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Set aktor: Role (Nama Operator)</text>
+          <rect x="248" y="24" width="214" height="92" rx="6" fill="#FEF9C3" stroke="#854D0E" stroke-width="1.5"></rect>
+          <text x="262" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#854D0E">2. KENALI AKUN STAFF</text>
+          <text x="262" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Banyak Akun CS &amp; Manager</text>
+          <text x="262" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Pemilik tetap 1 akun terkunci</text>
+          <text x="262" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Nama petugas otomatis terbaca</text>
 
-          <line x1="454" y1="70" x2="486" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
+          <line x1="462" y1="70" x2="494" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
 
-          <rect x="488" y="24" width="218" height="92" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
-          <text x="502" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">3. RENDER TAB &amp; SANITASI</text>
-          <text x="502" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">setupAdminRoleUI()</text>
-          <text x="502" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Desktop Sidebar / Mobile Select</text>
-          <text x="502" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">CS: omzet null | Manager: tanpa PII</text>
+          <rect x="496" y="24" width="214" height="92" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+          <text x="510" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">3. MENU SESUAI TUGAS</text>
+          <text x="510" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Hak Akses Terpisah Jelas</text>
+          <text x="510" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">CS: tanpa angka omzet</text>
+          <text x="510" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Manager: tanpa kontak pribadi</text>
 
-          <line x1="706" y1="70" x2="738" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
+          <line x1="710" y1="70" x2="742" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
 
-          <rect x="740" y="24" width="204" height="92" rx="6" fill="#DCFCE7" stroke="#166534" stroke-width="1.5"></rect>
-          <text x="754" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#166534">4. EKSEKUSI &amp; MUTEX</text>
-          <text x="754" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">verifyRoleAuthorization()</text>
-          <text x="754" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#166534">Setiap endpoint cek role lagi</text>
-          <text x="754" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#166534">Simpan + flush() + logAudit()</text>
+          <rect x="744" y="24" width="204" height="92" rx="6" fill="#DCFCE7" stroke="#166534" stroke-width="1.5"></rect>
+          <text x="758" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#166534">4. CATATAN KERJA</text>
+          <text x="758" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Semua Perubahan Tercatat</text>
+          <text x="758" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#166534">Tertulis nama &amp; waktu petugas</text>
+          <text x="758" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#166534">Etalase langsung ikut terbarui</text>
 
-          <line x1="944" y1="70" x2="976" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
+          <line x1="948" y1="70" x2="980" y2="70" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-adm)"></line>
 
-          <rect x="978" y="24" width="172" height="92" rx="6" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.5"></rect>
-          <text x="992" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#991B1B">5. AUTO-LOCK 30 MENIT</text>
-          <text x="992" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">logoutAdmin()</text>
-          <text x="992" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#991B1B">Timer reset tiap aktivitas</text>
-          <text x="992" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#991B1B">Kembali ke Storefront</text>
+          <rect x="982" y="24" width="168" height="92" rx="6" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.5"></rect>
+          <text x="996" y="48" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#991B1B">5. KUNCI 30 MENIT</text>
+          <text x="996" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Keluar Otomatis</text>
+          <text x="996" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#991B1B">Waktu reset tiap klik</text>
+          <text x="996" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#991B1B">Aman bila meja ditinggal</text>
         </svg>
       </div>
     </section>
 
     <div class="section-head">
-      <h2 class="section-title">Matriks 11 Tab Admin Console &amp; Hak Akses RBAC</h2>
-      <p class="section-sub">Klik kartu tab untuk melihat tugas staff, endpoint server, dan batasan keamanan</p>
+      <h2 class="section-title" id="tabs-section-title">Daftar Menu Admin &amp; Pembagian Tugas</h2>
+      <p class="section-sub">Klik kartu menu untuk melihat rincian tugas dan batasan keamanannya</p>
     </div>
 
-    <section class="tabs-grid" id="admin-tabs-grid" aria-label="Daftar 11 tab admin console">
-      <!-- Rendered cleanly from ADMIN_TABS_DATA -->
+    <section class="tabs-grid" id="admin-tabs-grid" aria-label="Daftar menu kerja di panel admin">
+      <!-- Diisi otomatis sesuai cakupan peran -->
     </section>
 
     <div class="section-head">
-      <h2 class="section-title">4 Alur Kerja Operasional Harian Staff (SOP)</h2>
-      <p class="section-sub">Pembagian alur kerja nyata dari buka toko hingga tutup buku harian</p>
+      <h2 class="section-title" id="sop-section-title">Panduan Alur Kerja Harian Tim</h2>
+      <p class="section-sub">Urutan langkah kerja sehari-hari sesuai peran yang terbuka</p>
     </div>
 
-    <section class="sop-grid" id="sop-workflows-grid" aria-label="4 alur kerja operasional staff">
-      <article class="sop-card" data-roles="Super Admin,Store Manager">
-        <div class="sop-header">
-          <h3 class="sop-title">Alur A : Katalog, Harga Diskon &amp; Visual CMS</h3>
-          <span class="sop-owner">Store Manager &amp; Super Admin</span>
-        </div>
-        <ol class="sop-steps">
-          <li>Buka <strong>Tab 2 (Produk &amp; Varian)</strong> untuk tambah/ubah produk dwibahasa (ID/EN), bobot gram, dan tabel <code>material_specs</code>.</li>
-          <li>Isi <code>compare_at_price</code> lebih tinggi dari harga jual untuk mengaktifkan lencana diskon % dan tab <code>DISCOUNT</code>.</li>
-          <li>Unggah foto utama, <code>hover_image_url</code>, dan foto warna ke Drive (<code>ARYASTORE_PRODUCTS</code>), lalu atur stok varian <code>XS</code>-<code>5XL</code> / <code>39</code>-<code>44</code>.</li>
-          <li>Cetak <strong>Hangtag Barcode (50mm x 90mm)</strong> berisi QR Code + Code128 untuk ditempel pada stok gudang.</li>
-          <li>Atur kupon di <strong>Tab 5</strong>, Flash Sale &amp; Bundle di <strong>Tab 7</strong>, serta Hero Carousel + <code>ORDER_NOTICE_TEXT</code> di <strong>Tab 8</strong> (etalase langsung sinkron tanpa muat ulang).</li>
-        </ol>
-      </article>
-
-      <article class="sop-card" data-roles="Super Admin,Store Manager,Customer Service">
-        <div class="sop-header">
-          <h3 class="sop-title">Alur B : Verifikasi Pembayaran &amp; Resi Pengiriman</h3>
-          <span class="sop-owner">CS + Store Manager + Super Admin</span>
-        </div>
-        <ol class="sop-steps">
-          <li>Pantau pesanan baru di <strong>Tab 3 (Pesanan)</strong> berstatus <code>Menunggu Pembayaran</code> atau filter <code>Verifikasi Pembayaran</code>.</li>
-          <li>Buka pratinjau foto bukti transfer yang diunggah pelanggan dari folder Drive <code>ARYASTORE_PAYMENTS</code> dan cocokkan dengan mutasi bank.</li>
-          <li><em>Khusus Store Manager / Super Admin</em>: jika ada penyesuaian ongkir manual atau permintaan batal (<code>Dibatalkan</code> -&gt; stok SKU otomatis kembali), lakukan dari Tab 3.</li>
-          <li>Ubah status ke <code>Diproses</code> saat paket disiapkan, lalu buka <code>#admin-shipping-modal</code> untuk mengisi kurir, nomor resi, dan tanggal <code>dd:mm:yyyy</code>.</li>
-          <li>Setel status kirim ke <code>Dalam Pengiriman</code> (order menjadi <code>Dikirim</code>), lalu ubah ke <code>Terkirim</code> saat paket sampai agar order otomatis menjadi <code>Selesai</code>.</li>
-        </ol>
-      </article>
-
-      <article class="sop-card" data-roles="Super Admin,Store Manager,Customer Service">
-        <div class="sop-header">
-          <h3 class="sop-title">Alur C : Penanganan Retur &amp; Direktori Pelanggan</h3>
-          <span class="sop-owner">CS + Store Manager (Retur) + Super Admin</span>
-        </div>
-        <ol class="sop-steps">
-          <li>Buka <strong>Tab 4 (Retur &amp; Pengembalian)</strong> untuk meninjau tiket <code>RTR-YYYYMM-XXX</code> yang berstatus <code>Diajukan</code>.</li>
-          <li>Periksa nomor invoice terkait, alasan retur, dan ketersediaan stok ukuran pengganti (<code>requested_size</code>) di Tab 2/Order Tracker.</li>
-          <li>Putuskan status menjadi <code>Disetujui</code>, <code>Ditolak</code>, atau <code>Selesai</code> disertai alasan tertulis di <code>admin_notes</code>.</li>
-          <li><em>Khusus Customer Service &amp; Super Admin</em>: buka <strong>Tab 6 (Direktori Pelanggan)</strong> untuk melihat riwayat jumlah order serta mencatat preferensi pelanggan atau status VIP.</li>
-        </ol>
-      </article>
-
-      <article class="sop-card" data-roles="Super Admin,Store Manager">
-        <div class="sop-header">
-          <h3 class="sop-title">Alur D : Analitik, Audit Keamanan &amp; Pengaturan</h3>
-          <span class="sop-owner">Store Manager (Tab 9) &amp; Super Admin (Tab 9-11)</span>
-        </div>
-        <ol class="sop-steps">
-          <li>Tinjau <strong>Tab 1 (Ringkasan KPI)</strong> dan <strong>Tab 9 (Analitik &amp; UTM)</strong>: grafik SVG menampilkan funnel 4 tahap, omzet harian, dan kategori terlaris (PII disanitasi untuk Manager, omzet disanitasi untuk CS).</li>
-          <li><em>Khusus Super Admin</em>: periksa <strong>Tab 10 (Log Audit &amp; Event)</strong> untuk melacak 100 aktivitas operator terbaru beserta nama aktornya.</li>
-          <li><em>Khusus Super Admin</em>: gunakan <strong>Tab 11 (Pengaturan Toko)</strong> untuk mengganti PIN RBAC, mengatur kunci API RajaOngkir/Biteship dan menjalankan <em>Test Carrier</em>.</li>
-          <li>Lakukan <strong>Ekspor CSV</strong> (pesanan &amp; feed Google/Meta/TikTok Catalog) serta periksa panel <strong>Diagnostik Piksel</strong> secara berkala.</li>
-        </ol>
-      </article>
+    <section class="sop-grid" id="sop-workflows-grid" aria-label="Daftar panduan alur kerja harian tim">
+      <!-- Diisi otomatis sesuai cakupan peran -->
     </section>
   </main>
 
   <footer class="page-footer">
     <div class="page-footer-inner">
-      <span>AryaStore E-Commerce Engine v3.1.0 : Dokumentasi Operasional Staff Admin Console</span>
-      <span>Matriks RBAC: Super Admin (9999) | Store Manager (8888) | Customer Service (7777)</span>
+      <span>AryaStore : Panduan Alur Kerja Tim Operasional Admin</span>
+      <span id="footer-scope-note">Cakupan Tampilan: Semua Peran Tim (CS, Store Manager, Pemilik)</span>
     </div>
   </footer>
 
-  <!-- Inspector Drawer -->
+  <!-- Panel Rincian Samping -->
   <div class="inspector-backdrop" id="inspector-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="inspector-title">
     <div class="inspector-panel">
       <div class="inspector-header">
         <div>
-          <span class="tab-num" id="inspector-tab-badge">TAB 01</span>
-          <h2 id="inspector-title" class="tab-name" style="margin-top:8px;">Judul Tab</h2>
+          <span class="tab-num" id="inspector-tab-badge">MENU 01</span>
+          <h2 id="inspector-title" class="tab-name" style="margin-top:8px;">Judul Menu</h2>
         </div>
-        <button type="button" class="close-btn" id="inspector-close-btn" aria-label="Tutup rincian tab">Tutup</button>
+        <button type="button" class="close-btn" id="inspector-close-btn" aria-label="Tutup rincian menu">Tutup</button>
       </div>
       <dl class="kv-list" id="inspector-details"></dl>
     </div>
   </div>
 
   <script>
+    const params = new URLSearchParams(window.location.search);
+    const rawScope = (params.get('scope') || 'all').toLowerCase();
+    const ACTIVE_SCOPE = (rawScope === 'cs' || rawScope === 'manager') ? rawScope : 'all';
+
     const ADMIN_TABS_DATA = [
       {
-        num: 'TAB 01',
+        num: 'MENU 01',
         key: 'overview',
-        name: '1. Ringkasan & KPI',
-        desc: 'Kartu KPI operasional dan grafik tren SVG responsif untuk memantau kondisi toko harian.',
+        name: '1. Ringkasan & Provinsi',
+        desc: 'Memantau jumlah pesanan harian, pengiriman berjalan, peringkat 38 provinsi, dan (khusus Pemilik) unduh laporan KPI 6 format.',
         access: {
-          'Super Admin': { level: 'full', label: 'Akses Penuh' },
+          'Super Admin': { level: 'full', label: 'Akses Penuh + Ekspor' },
           'Store Manager': { level: 'full', label: 'Akses Penuh' },
-          'Customer Service': { level: 'limited', label: 'Finansial Disanitasi' }
+          'Customer Service': { level: 'limited', label: 'Tanpa Angka Omzet' }
         },
-        endpoints: 'getAdminDashboard(role)',
-        sheets: 'Orders, Customers, ProductVariants, Returns',
-        detail: 'Menampilkan total pesanan, pengiriman aktif, dan antrean verifikasi. Khusus Customer Service, nilai totalRevenue, aov, dailyRevenue, dan categorySales disetel null/0 di sisi server.'
+        detailByScope: {
+          cs: 'Customer Service melihat jumlah pesanan masuk, status pengiriman, antrean bukti bayar, dan antrean retur untuk segera ditangani. Angka omzet dan nilai uang disamarkan demi keamanan data keuangan.',
+          manager: 'Store Manager melihat jumlah pesanan, penjualan kategori, grafik performa harian, serta peringkat provinsi terlaris tanpa melihat data kontak pribadi pembeli.',
+          all: 'Pemilik melihat seluruh angka omzet, grafik tren penjualan, peringkat 38 provinsi, serta tombol Unduh Laporan KPI (6 format: Excel multi-lembar, Google Sheets langsung, PDF Cetak, CSV, Dokumen Ringkasan, dan Cadangan Data).'
+        }
       },
       {
-        num: 'TAB 02',
+        num: 'MENU 02',
         key: 'products',
-        name: '2. Produk & Varian',
-        desc: 'Kelola artikel produk, harga diskon compare_at_price, spesifikasi material, stok SKU, upload foto Drive, dan cetak Hangtag.',
+        name: '2. Produk & Stok Ukuran',
+        desc: 'Menambah atau mengubah produk (Indonesia & Inggris), harga diskon, harga pembanding marketplace, pratinjau share medsos, stok XS-5XL & 39-44, serta cetak hangtag.',
         access: {
           'Super Admin': { level: 'full', label: 'Akses Penuh' },
           'Store Manager': { level: 'full', label: 'Akses Penuh' },
           'Customer Service': { level: 'denied', label: 'Tersembunyi' }
         },
-        endpoints: 'addProduct(), updateProduct(), deleteProduct(), addVariant(), updateVariant(), updateVariantStock(), deleteVariant(), uploadProductImage()',
-        sheets: 'Products (16 kolom), ProductVariants, AuditLogs',
-        detail: 'Mendukung upload foto utama, hover_image_url, dan color_images ke folder Drive ARYASTORE_PRODUCTS, serta generator cetak Hangtag 50mm x 90mm (QR 2D + Code128 1D).'
+        detailByScope: {
+          cs: 'Menu ini khusus untuk pengelola katalog dan tidak ditampilkan pada akun Customer Service.',
+          manager: 'Mengunggah foto utama, foto detail kedua, dan foto per warna ke Google Drive; mengisi rincian bahan; mengatur stok ukuran baju XS-5XL atau sepatu 39-44; memasang harga pembanding marketplace; memeriksa kartu pratinjau share link media sosial; dan mencetak hangtag 50mm x 90mm.',
+          all: 'Mengunggah foto utama, foto detail kedua, dan foto per warna ke Google Drive; mengisi rincian bahan; mengatur stok ukuran; memasang harga pembanding marketplace; melihat pratinjau share link media sosial; dan mencetak hangtag barcode.'
+        }
       },
       {
-        num: 'TAB 03',
+        num: 'MENU 03',
         key: 'orders',
-        name: '3. Pesanan',
-        desc: 'Verifikasi bukti bayar Drive, perbarui status proses, atur ongkir manual, input nomor resi dd:mm:yyyy, atau batalkan pesanan.',
+        name: '3. Pesanan & Pengiriman',
+        desc: 'Mengecek bukti transfer, memproses alamat 38 provinsi dan pesanan Jastip (Lunas/DP 50%/Bagi Bayar), mengisi nomor resi, serta penyesuaian ongkir atau batal.',
         access: {
           'Super Admin': { level: 'full', label: 'Akses Penuh' },
           'Store Manager': { level: 'full', label: 'Akses Penuh' },
-          'Customer Service': { level: 'limited', label: 'Tanpa Batal & Ongkir' }
+          'Customer Service': { level: 'limited', label: 'Cek Bayar & Isi Resi' }
         },
-        endpoints: 'getOrders(filters), updateOrderStatus(), updateOrderShipping()',
-        sheets: 'Orders (22 kolom), ProductVariants, Customers, AuditLogs, EventLogs',
-        detail: 'CS hanya dapat verifikasi bukti bayar, mengubah ke Diproses, dan menginput resi. Pembatalan (Dibatalkan -> restock otomatis) dan input ongkir manual diblokir server untuk CS.'
+        detailByScope: {
+          cs: 'Customer Service memeriksa foto bukti bayar dari pembeli, melihat rincian alamat 38 provinsi dan pilihan metode bayar Jastip, mengubah status menjadi Diproses, lalu mengisi kurir, nomor resi, dan tanggal kirim. Untuk menjaga keamanan, CS tidak bisa mengubah ongkos kirim manual atau membatalkan pesanan.',
+          manager: 'Selain memeriksa bukti bayar dan mengisi nomor resi, Store Manager berwenang mengubah ongkos kirim manual (total tagihan otomatis terhitung ulang) dan membatalkan pesanan sehingga stok ukuran otomatis kembali.',
+          all: 'Kendali penuh memeriksa bukti bayar, menangani pesanan kurir dan Jastip, mengubah ongkos kirim manual, mengisi resi, dan membatalkan pesanan.'
+        }
       },
       {
-        num: 'TAB 04',
+        num: 'MENU 04',
         key: 'returns',
-        name: '4. Retur & Pengembalian',
-        desc: 'Kelola antrean pengajuan tukar ukuran atau pengembalian dana (RTR-YYYYMM-XXX) beserta catatan keputusan admin.',
+        name: '4. Retur & Tukar Ukuran',
+        desc: 'Memeriksa antrean permintaan tukar ukuran atau pengembalian dari pelanggan serta mencatat keputusan admin.',
         access: {
           'Super Admin': { level: 'full', label: 'Akses Penuh' },
           'Store Manager': { level: 'full', label: 'Akses Penuh' },
           'Customer Service': { level: 'full', label: 'Akses Penuh' }
         },
-        endpoints: 'getReturns(), updateReturn(returnId, newStatus, adminNotes, role)',
-        sheets: 'Returns, AuditLogs',
-        detail: 'Ketiga peran berwenang memproses status Diajukan menjadi Disetujui, Ditolak, atau Selesai dan menulis alasan pada kolom admin_notes.'
+        detailByScope: {
+          cs: 'Customer Service meninjau alasan retur dan ukuran pengganti yang diminta pembeli, lalu mengubah status menjadi Disetujui, Ditolak, atau Selesai disertai catatan alasan.',
+          manager: 'Store Manager dapat meninjau dan memutus pengajuan retur serta memastikan ketersediaan stok ukuran pengganti di gudang.',
+          all: 'Seluruh tim (CS, Store Manager, dan Pemilik) dapat memproses antrean retur dengan catatan keputusan yang tercatat rapi.'
+        }
       },
       {
-        num: 'TAB 05',
+        num: 'MENU 05',
         key: 'coupons',
-        name: '5. Kupon & Promo',
-        desc: 'Buat kode promo diskon persentase atau nominal tetap beserta syarat minimum belanja.',
+        name: '5. Kupon & Promo Pintar',
+        desc: 'Membuat promo potongan persen, rupiah, Beli X Gratis Y, promo khusus web/tautan bio, promo ikuti media sosial, dan gratis ongkir.',
         access: {
           'Super Admin': { level: 'full', label: 'Akses Penuh' },
           'Store Manager': { level: 'full', label: 'Akses Penuh' },
           'Customer Service': { level: 'denied', label: 'Tersembunyi' }
         },
-        endpoints: 'getCoupons(), addCoupon(couponData, role), updateCoupon(couponData, role)',
-        sheets: 'Coupons, AuditLogs',
-        detail: 'Kupon aktif otomatis muncul sebagai chip promo 1-klik di laci keranjang storefront melalui endpoint publik getPublicCoupons().'
+        detailByScope: {
+          cs: 'Menu pengaturan promo tidak dibuka untuk Customer Service.',
+          manager: 'Mengatur jenis promo baru: potongan persen/rupiah, Beli X Gratis/Diskon Y (BOGO), promo khusus pengunjung web atau Tautan Bio, serta promo ikuti akun media sosial resmi. Kupon aktif otomatis tampil sebagai tombol 1-klik di tas belanja.',
+          all: 'Mengatur semua jenis promo dan mengaktifkan atau menonaktifkan kupon kapan saja tanpa perlu memuat ulang toko.'
+        }
       },
       {
-        num: 'TAB 06',
+        num: 'MENU 06',
         key: 'customers',
         name: '6. Direktori Pelanggan',
-        desc: 'Lihat profil pelanggan (CST-XXX), nomor WhatsApp, jumlah pesanan, total belanja, dan catatan layanan/VIP.',
+        desc: 'Melihat daftar pelanggan, nomor WhatsApp, riwayat jumlah belanja, serta menyimpan catatan ukuran favorit atau tanda VIP.',
         access: {
           'Super Admin': { level: 'full', label: 'Akses Penuh + VIP' },
-          'Store Manager': { level: 'denied', label: 'Tersembunyi (PII)' },
-          'Customer Service': { level: 'full', label: 'Akses Penuh + CS' }
+          'Store Manager': { level: 'denied', label: 'Tersembunyi' },
+          'Customer Service': { level: 'full', label: 'Akses Penuh + Catatan CS' }
         },
-        endpoints: 'getCustomers()',
-        sheets: 'Customers',
-        detail: 'Data kontak pelanggan pribadi disembunyikan dari Store Manager untuk menjaga privasi PII; tersedia bagi Customer Service untuk layanan dan Super Admin untuk tata kelola VIP.'
+        detailByScope: {
+          cs: 'Customer Service memakai daftar ini untuk melayani pembeli dengan lebih personal dan menyimpan catatan ukuran favorit pelanggan.',
+          manager: 'Daftar nomor WhatsApp pribadi pelanggan disembunyikan dari Store Manager untuk menjaga kerahasiaan data pelanggan.',
+          all: 'Tersedia penuh bagi Customer Service untuk pelayanan harian dan bagi Pemilik untuk pengelolaan pelanggan VIP.'
+        }
       },
       {
-        num: 'TAB 07',
+        num: 'MENU 07',
         key: 'bundles',
-        name: '7. Flash Sale & Bundle',
-        desc: 'Atur jadwal hitung mundur Flash Sale, paket bundling beberapa SKU dengan harga paket khusus, dan foto sampul.',
+        name: '7. Paket Hemat & Acara Kolaborasi',
+        desc: 'Mengelola timer Flash Sale, 3+ paket bundling hemat, dan etalase Acara Kolaborasi lengkap dengan foto dan produk terkait.',
         access: {
           'Super Admin': { level: 'full', label: 'Akses Penuh' },
           'Store Manager': { level: 'full', label: 'Akses Penuh' },
           'Customer Service': { level: 'denied', label: 'Tersembunyi' }
         },
-        endpoints: 'getCampaigns(), addCampaign(), updateCampaign(), deleteCampaign(), uploadBundleImage()',
-        sheets: 'CampaignsAndBundles, AuditLogs',
-        detail: 'Kampanye aktif otomatis menampilkan strip pengumuman atas (#top-announcement-bar) beserta timer hitung mundur dan kartu paket di tab BUNDLES.'
+        detailByScope: {
+          cs: 'Pengaturan paket hemat dan acara kolaborasi dikelola oleh Store Manager dan Pemilik.',
+          manager: 'Menambah, mengubah, mengaktifkan, atau menghapus paket bundling serta Acara Kolaborasi (status sedang berjalan, akan datang, atau arsip) lengkap dengan unggah foto sampul dan galeri kegiatan.',
+          all: 'Perubahan paket bundling dan acara kolaborasi langsung memperbarui halaman Tautan Bio dan Beranda Toko.'
+        }
       },
       {
-        num: 'TAB 08',
+        num: 'MENU 08',
         key: 'content',
-        name: '8. Konten & Tampilan',
-        desc: 'CMS terpadu untuk slide Hero Campaign Carousel, teks editorial ID/EN, alamat studio, dan poin peringatan order PDP.',
+        name: '8. Konten & Tampilan Toko',
+        desc: 'Mengedit banner slide beranda, teks pengumuman atas, template pesan WhatsApp CS, catatan sebelum memesan, dan kartu keunggulan toko.',
         access: {
           'Super Admin': { level: 'full', label: 'Akses Penuh' },
           'Store Manager': { level: 'full', label: 'Akses Penuh' },
           'Customer Service': { level: 'denied', label: 'Tersembunyi' }
         },
-        endpoints: 'updateStorefrontContent(contentSettings, role), uploadHeroImage(..., skipOverwriteMain)',
-        sheets: 'Settings (HERO_SLIDES_JSON, ORDER_NOTICE_TEXT, dll.), AuditLogs',
-        detail: 'Perubahan langsung memperbarui AppState.publicConfig di browser sehingga Hero Carousel dan daftar PERHATIKAN SEBELUM ORDER di PDP terbarui tanpa reload.'
+        detailByScope: {
+          cs: 'Pengaturan tampilan dan teks etalase toko dikelola oleh Store Manager dan Pemilik.',
+          manager: 'Mengelola daftar slide banner beranda, mengatur teks template Tanya CS via WhatsApp, mengubah daftar poin Perhatikan Sebelum Order, dan memperbarui kartu layanan kepercayaan toko dalam bahasa Indonesia dan Inggris.',
+          all: 'Seluruh perubahan tampilan langsung muncul di Beranda Toko tanpa perlu menutup atau membuka ulang halaman.'
+        }
       },
       {
-        num: 'TAB 09',
+        num: 'MENU 09',
         key: 'analytics',
-        name: '9. Analitik & Atribusi UTM',
-        desc: 'Pantau corong konversi 4 tahap (Views -> Cart -> WA Checkout -> Completed), performa kategori, dan sumber trafik UTM.',
+        name: '9. Analitik Provinsi & Iklan',
+        desc: 'Melihat peringkat performa 38 provinsi, perjalanan pengunjung dari lihat barang hingga beli, dan efektivitas tautan iklan.',
         access: {
           'Super Admin': { level: 'full', label: 'Akses Penuh' },
-          'Store Manager': { level: 'limited', label: 'Tanpa PII Pelanggan' },
+          'Store Manager': { level: 'limited', label: 'Tanpa Kontak Pribadi' },
           'Customer Service': { level: 'denied', label: 'Tersembunyi' }
         },
-        endpoints: 'getAdminDashboard(role), getConversionFunnel()',
-        sheets: 'EventLogs, Orders',
-        detail: 'Merender grafik SVG murni responsif untuk omzet harian, penjualan per kategori, dan sumber atribusi iklan tanpa mengekspos PII individual kepada Store Manager.'
+        detailByScope: {
+          cs: 'Laporan analitik iklan dan peringkat wilayah dibuka khusus untuk Store Manager dan Pemilik.',
+          manager: 'Menampilkan tabel peringkat 38 provinsi Indonesia, grafik alur pengunjung (lihat produk -> masuk tas -> checkout WhatsApp -> selesai), serta asal tautan promosi iklan tanpa menampilkan kontak pribadi pembeli.',
+          all: 'Menampilkan gambaran lengkap performa provinsi, sumber iklan terbaik, dan tingkat konversi toko.'
+        }
       },
       {
-        num: 'TAB 10',
+        num: 'MENU 10',
         key: 'audit',
-        name: '10. Log Audit & Event',
-        desc: 'Inspeksi 100 aktivitas perubahan terakhir oleh setiap operator serta catatan event telemetri storefront.',
+        name: '10. Catatan Kerja Tim',
+        desc: 'Meninjau 100 riwayat aktivitas perubahan terbaru yang dilakukan setiap staff beserta waktu dan nama petugasnya.',
         access: {
           'Super Admin': { level: 'full', label: 'Akses Penuh' },
           'Store Manager': { level: 'denied', label: 'Tersembunyi' },
           'Customer Service': { level: 'denied', label: 'Tersembunyi' }
         },
-        endpoints: 'getAuditLogs(), getConversionFunnel()',
-        sheets: 'AuditLogs, EventLogs',
-        detail: 'Eksklusif Super Admin untuk melacak siapa yang mengubah harga, stok, status order, retur, atau pengaturan toko.'
+        detailByScope: {
+          cs: 'Catatan pengawasan kerja tim hanya dapat dilihat oleh Pemilik.',
+          manager: 'Catatan pengawasan kerja seluruh tim hanya dapat dilihat oleh Pemilik.',
+          all: 'Eksklusif untuk Pemilik agar setiap perubahan harga, stok, status pesanan, promo, dan pengaturan selalu jelas siapa petugas yang mengerjakannya.'
+        }
       },
       {
-        num: 'TAB 11',
+        num: 'MENU 11',
         key: 'settings',
-        name: '11. Pengaturan Toko',
-        desc: 'Kelola PIN RBAC, API RajaOngkir/Biteship + Test Carrier, editor JSON tarif Matrix, ID Piksel, Ekspor CSV Feed, dan Setup DB.',
+        name: '11. Pengaturan Toko & Akun Staff',
+        desc: 'Mengelola banyak akun CS & Store Manager, Tautan Bio (Linktree), tarif Jastip, tampilan share link utama, kurir, piksel iklan, dan ekspor katalog.',
         access: {
           'Super Admin': { level: 'full', label: 'Akses Penuh' },
           'Store Manager': { level: 'denied', label: 'Tersembunyi' },
           'Customer Service': { level: 'denied', label: 'Tersembunyi' }
         },
-        endpoints: 'getSettings(role), updateSettings(newSettings, role), testShippingProvider(), exportOrdersCSV(), setupDatabase()',
-        sheets: 'Settings, Seluruh 10 Sheet (saat Export/Setup)',
-        detail: 'Pusat kendali teknis tertinggi yang dilindungi otorisasi Super Admin. Mencakup Diagnostik Piksel dan ekspor feed CSV ke Google Merchant, Meta, dan TikTok Catalog.'
+        detailByScope: {
+          cs: 'Pusat pengaturan sistem dan akun hanya dibuka untuk Pemilik.',
+          manager: 'Pusat pengaturan sistem, akun PIN staff, Tautan Bio, dan sambungan kurir otomatis hanya dibuka untuk Pemilik.',
+          all: 'Pemilik dapat menambah atau menonaktifkan beberapa akun Store Manager dan Customer Service (dengan PIN unik dan nomor WhatsApp masing-masing untuk CS), mengatur halaman Tautan Bio (Linktree), tarif Jastip, pratinjau tampilan share link utama (OG Preview), akun marketplace dan media sosial, kurir ekspedisi, serta ekspor katalog untuk iklan.'
+        }
+      },
+      {
+        num: 'MENU 12',
+        key: 'infographics',
+        name: '12. Pedoman & Infografis',
+        desc: 'Panduan interaktif alur belanja dan alur kerja tim yang otomatis menyesuaikan tampilan sesuai peran staff yang sedang masuk.',
+        access: {
+          'Super Admin': { level: 'full', label: 'Semua Panduan' },
+          'Store Manager': { level: 'limited', label: 'Cakupan CS + Manager' },
+          'Customer Service': { level: 'limited', label: 'Khusus Cakupan CS' }
+        },
+        detailByScope: {
+          cs: 'Customer Service hanya melihat panduan alur belanja dan langkah kerja khusus Customer Service agar fokus dan tidak membingungkan.',
+          manager: 'Store Manager melihat panduan alur belanja serta alur kerja Customer Service dan Store Manager tanpa bagian rahasia khusus Pemilik.',
+          all: 'Pemilik dapat melihat seluruh panduan lengkap termasuk tata kelola multi-akun staff, pengaturan Tautan Bio, dan ekspor laporan KPI.'
+        }
       }
     ];
 
-    const ROLE_DESCRIPTIONS = {
-      'all': '<strong>Semua Peran:</strong> Klik tombol peran di atas untuk melihat tab mana saja yang terbuka, dibatasi, atau disanitasi di server, serta alur kerja harian masing-masing staff.',
-      'Super Admin': '<strong>Super Admin (PIN Default: 9999):</strong> Memiliki kendali penuh seluruh 11 tab termasuk direktori pelanggan VIP, log audit operator, pengelolaan PIN RBAC, kunci API ekspedisi, ekspor CSV, dan inisialisasi database.',
-      'Store Manager': '<strong>Store Manager (PIN Default: 8888):</strong> Fokus pada operasional katalog, stok SKU, harga diskon, promosi/bundle, CMS etalase, analitik, serta persetujuan ongkir/batal order (8 tab aktif; data PII pelanggan dan pengaturan sistem disembunyikan).',
-      'Customer Service': '<strong>Customer Service (PIN Default: 7777):</strong> Fokus pada layanan pesanan dan purna jual pada 4 tab (Ringkasan tanpa angka omzet, Verifikasi & Resi Pesanan tanpa hak batal/ongkir manual, Antrean Retur, dan Direktori Pelanggan).'
+    const SOP_CARDS_DATA = [
+      {
+        id: 'sop-cs-orders',
+        roles: ['Customer Service', 'Store Manager', 'Super Admin'],
+        title: 'Alur A : Cek Pembayaran & Kirim Resi',
+        ownerLabel: {
+          cs: 'Tugas Utama Customer Service',
+          manager: 'CS + Store Manager',
+          all: 'CS + Store Manager + Pemilik'
+        },
+        stepsByScope: {
+          cs: [
+            'Buka Menu 3 (Pesanan) dan saring pesanan baru berstatus Menunggu Pembayaran atau Bukti Diupload.',
+            'Periksa foto struk transfer yang diunggah pembeli serta rincian alamat 38 provinsi dan catatan Jastip (Lunas, DP 50%, atau Bagi Bayar).',
+            'Jika pembayaran sudah cocok dengan rekening toko, ubah status pesanan menjadi Diproses agar tim gudang segera mengemas paket.',
+            'Setelah paket diserahkan ke kurir, isi nama kurir, nomor resi, dan tanggal kirim agar pembeli dapat langsung memantaunya di menu Lacak Pesanan.',
+            'Saat paket sudah diterima pembeli, ubah status pengiriman menjadi Terkirim supaya pesanan otomatis selesai.'
+          ],
+          manager: [
+            'Pantau pesanan baru di Menu 3 (Pesanan), termasuk pesanan dalam negeri 38 provinsi, luar negeri, dan layanan Jastip.',
+            'Periksa foto bukti transfer dari pembeli. Jika pembayaran sah, ubah status menjadi Diproses.',
+            'Khusus Store Manager: sesuaikan ongkos kirim manual bila ada permintaan khusus atau batalkan pesanan jika diminta pembeli (stok ukuran otomatis kembali).',
+            'Isi kurir, nomor resi, dan tanggal pengiriman; setelah paket tiba ubah ke Terkirim agar pesanan otomatis selesai.'
+          ],
+          all: [
+            'Pantau pesanan baru di Menu 3 (Pesanan), termasuk alamat 38 provinsi dan metode pembayaran Jastip (Lunas, DP 50%, Bagi Bayar).',
+            'CS atau Store Manager memeriksa foto struk transfer lalu mengubah status ke Diproses.',
+            'Store Manager atau Pemilik menangani penyesuaian ongkos kirim manual maupun pembatalan pesanan (stok otomatis kembali).',
+            'Tim mengisi nama kurir, nomor resi, dan tanggal kirim; saat status menjadi Terkirim maka pesanan otomatis Selesai.'
+          ]
+        }
+      },
+      {
+        id: 'sop-cs-returns',
+        roles: ['Customer Service', 'Store Manager', 'Super Admin'],
+        title: 'Alur B : Layanan Retur & Data Pelanggan',
+        ownerLabel: {
+          cs: 'Customer Service',
+          manager: 'CS (Pelanggan) & Manager (Retur)',
+          all: 'CS + Store Manager + Pemilik'
+        },
+        stepsByScope: {
+          cs: [
+            'Buka Menu 4 (Retur) untuk memeriksa pengajuan tukar ukuran baru dari pelanggan.',
+            'Pastikan ukuran pengganti yang diinginkan pelanggan masih tersedia dan tulis alasan keputusan dengan sopan pada kolom catatan admin.',
+            'Buka Menu 6 (Direktori Pelanggan) untuk melihat riwayat jumlah belanja dan mencatat ukuran atau preferensi pelanggan agar layanan WhatsApp CS semakin ramah.',
+            'Jika ada lebih dari satu petugas CS aktif, pastikan nomor WhatsApp petugas Anda sudah terdaftar dengan benar melalui Pemilik.'
+          ],
+          manager: [
+            'Buka Menu 4 (Retur) untuk memeriksa pengajuan tukar ukuran beserta alasan dari pembeli.',
+            'Cek ketersediaan stok ukuran pengganti pada Menu 2 (Produk & Stok Ukuran), lalu setujui atau tolak dengan catatan yang jelas.',
+            'Koordinasikan penanganan lanjutan dengan tim CS melalui catatan pesanan atau catatan retur (kontak pribadi pelanggan tetap dikelola di akun CS dan Pemilik).'
+          ],
+          all: [
+            'Semua peran (CS, Store Manager, dan Pemilik) dapat meninjau antrean retur di Menu 4 dan memutuskan Disetujui, Ditolak, atau Selesai.',
+            'Customer Service dan Pemilik dapat membuka Menu 6 (Direktori Pelanggan) untuk mencatat ukuran favorit dan menandai pelanggan VIP.',
+            'Store Manager tetap menjaga kerahasiaan data pribadi pelanggan karena daftar nomor WhatsApp pelanggan tidak ditampilkan di akun Manager.'
+          ]
+        }
+      },
+      {
+        id: 'sop-sm-catalog',
+        roles: ['Store Manager', 'Super Admin'],
+        title: 'Alur C : Katalog, Promo & Acara Kolaborasi',
+        ownerLabel: {
+          cs: '',
+          manager: 'Tugas Utama Store Manager',
+          all: 'Store Manager & Pemilik'
+        },
+        stepsByScope: {
+          cs: [],
+          manager: [
+            'Di Menu 2 (Produk), tambah atau perbarui produk dwibahasa, rincian bahan, foto per warna, harga pembanding marketplace, dan stok ukuran XS-5XL serta sepatu 39-44.',
+            'Periksa tampilan pratinjau share link media sosial pada tiap produk, lalu cetak label hangtag barcode untuk ditempel di gudang.',
+            'Di Menu 5 (Kupon), aktifkan promo baru seperti Beli X Gratis Y, promo khusus web, atau promo ikuti media sosial.',
+            'Di Menu 7 & Menu 8, kelola 3+ paket bundling, Acara Kolaborasi, banner slide beranda, template pesan WhatsApp CS, serta poin catatan sebelum memesan.'
+          ],
+          all: [
+            'Di Menu 2 (Produk), kelola produk dwibahasa, stok XS-5XL / 39-44, harga pembanding marketplace, foto warna/hover, pratinjau share link media sosial, dan hangtag.',
+            'Di Menu 5 (Kupon), atur kupon persen, rupiah, Beli X Gratis Y, promo khusus pengunjung web/tautan bio, dan promo ikuti media sosial.',
+            'Di Menu 7 & Menu 8, atur paket bundling, Acara Kolaborasi, banner beranda, template WhatsApp CS, dan catatan order.',
+            'Setiap perubahan langsung menyegarkan etalase toko tanpa perlu membuka ulang halaman.'
+          ]
+        }
+      },
+      {
+        id: 'sop-owner-control',
+        roles: ['Super Admin'],
+        title: 'Alur D : Akun Tim, Tautan Bio & Ekspor KPI',
+        ownerLabel: {
+          cs: '',
+          manager: '',
+          all: 'Khusus Pemilik (Super Admin)'
+        },
+        stepsByScope: {
+          cs: [],
+          manager: [],
+          all: [
+            'Di Menu 1 (Ringkasan) & Menu 9 (Analitik), tinjau peringkat 38 provinsi dan klik Unduh Laporan KPI untuk mengekspor hingga 6 format sekaligus (Excel multi-lembar, Google Sheets, PDF, CSV, Dokumen Ringkasan, atau Cadangan Data).',
+            'Di Menu 10 (Catatan Kerja Tim), periksa 100 aktivitas terbaru setiap petugas agar operasional tetap transparan.',
+            'Di Menu 11 (Pengaturan), kelola beberapa akun Store Manager dan Customer Service (beserta nomor WhatsApp tiap petugas CS dan PIN unik; akun Pemilik tetap 1 akun).',
+            'Atur juga halaman Tautan Bio (Linktree), tarif layanan Jastip, pratinjau share link utama toko, kurir ekspedisi, piksel iklan, dan pasang Aplikasi Admin di HP atau komputer.'
+          ]
+        }
+      },
+      {
+        id: 'sop-pwa-security',
+        roles: ['Customer Service', 'Store Manager', 'Super Admin'],
+        title: 'Alur E : Aplikasi Admin & Kebiasaan Kerja Aman',
+        ownerLabel: {
+          cs: 'Wajib Semua Petugas CS',
+          manager: 'Wajib CS & Store Manager',
+          all: 'Wajib Seluruh Tim'
+        },
+        stepsByScope: {
+          cs: [
+            'Pasang Aplikasi Admin ke layar utama HP atau komputer melalui tombol Pasang Aplikasi Admin di halaman masuk atau bagian atas dasbor.',
+            'Selalu gunakan PIN pribadi Anda sendiri agar setiap pemrosesan pesanan dan retur tercatat dengan nama Anda yang sebenarnya.',
+            'Layar admin akan terkunci otomatis jika ditinggalkan selama 30 menit tanpa klik untuk menjaga keamanan data pelanggan.'
+          ],
+          manager: [
+            'Pasang Aplikasi Admin melalui tombol Pasang Aplikasi Admin yang tersedia khusus di layar masuk dan header dasbor admin.',
+            'Gunakan PIN pribadi masing-masing petugas sehingga perubahan katalog, stok, promo, dan pesanan tercatat rapi atas nama petugas yang aktif.',
+            'Layar otomatis keluar setelah 30 menit tidak dipakai agar akun tetap aman di perangkat bersama.'
+          ],
+          all: [
+            'Gunakan tombol Pasang Aplikasi Admin di layar masuk atau header dasbor untuk membuka konsol admin langsung dari layar utama HP atau komputer.',
+            'Setiap petugas CS dan Store Manager masuk memakai PIN unik masing-masing (tidak ada bocoran PIN di halaman login publik).',
+            'Sesi otomatis terkunci setelah 30 menit tanpa aktivitas dan setiap aksi tercatat di riwayat kerja tim.'
+          ]
+        }
+      }
+    ];
+
+    const SCOPE_CONFIG = {
+      cs: {
+        tag: 'Panduan Khusus : Customer Service',
+        desc: 'Tampilan terfokus hanya untuk tim Customer Service: verifikasi bukti bayar, pantau alamat 38 provinsi dan pesanan Jastip, isi nomor resi, layani retur tukar ukuran, dan kelola catatan pelanggan.',
+        summary: 'Khusus Alur Kerja CS (5 Menu)',
+        footer: 'Cakupan Tampilan: Khusus Customer Service',
+        visibleRoles: ['Customer Service'],
+        defaultRole: 'Customer Service',
+        roleDescriptions: {
+          'Customer Service': '<strong>Customer Service:</strong> Fokus melayani pembeli, mengecek bukti transfer, melihat pesanan 38 provinsi dan Jastip, mengisi resi, memproses tukar ukuran, dan mencatat preferensi pelanggan (5 menu terbuka; angka omzet disamarkan).'
+        }
+      },
+      manager: {
+        tag: 'Panduan Khusus : Store Manager & CS',
+        desc: 'Tampilan operasional harian untuk Store Manager dan tim Customer Service: pengelolaan produk, harga pembanding marketplace, promo baru, acara kolaborasi, analitik 38 provinsi, serta layanan pesanan dan retur.',
+        summary: 'Cakupan Manager + CS (10 Menu)',
+        footer: 'Cakupan Tampilan: Store Manager & Customer Service',
+        visibleRoles: ['all_sm_cs', 'Store Manager', 'Customer Service'],
+        defaultRole: 'all_sm_cs',
+        roleDescriptions: {
+          'all_sm_cs': '<strong>Gabungan CS &amp; Store Manager:</strong> Menampilkan seluruh alur kerja operasional toko mulai dari katalog, promo, dan acara kolaborasi hingga verifikasi pembayaran, resi, retur, serta analitik provinsi.',
+          'Store Manager': '<strong>Store Manager:</strong> Mengelola produk, foto warna, stok ukuran, kupon BOGO/medsos/web, acara kolaborasi, konten toko, analitik provinsi, serta penyesuaian ongkir dan pembatalan pesanan (9 menu terbuka; kontak pribadi pelanggan disembunyikan).',
+          'Customer Service': '<strong>Customer Service:</strong> Fokus melayani pesanan, mengecek bukti transfer, mengisi nomor resi, menangani retur tukar ukuran, dan mengelola catatan pelanggan (5 menu terbuka; angka omzet disamarkan).'
+        }
+      },
+      all: {
+        tag: 'Panduan 02 : Alur Kerja Semua Peran Admin',
+        desc: 'Peta kerja lengkap tim AryaStore untuk Pemilik (Super Admin), Store Manager, dan Customer Service pada 12 menu operasional, termasuk multi-akun petugas, analitik 38 provinsi, ekspor KPI 6 format, dan Aplikasi Admin.',
+        summary: '3 Peran / 12 Menu Lengkap',
+        footer: 'Cakupan Tampilan: Semua Peran Tim (Customer Service, Store Manager, Pemilik)',
+        visibleRoles: ['all', 'Super Admin', 'Store Manager', 'Customer Service'],
+        defaultRole: 'all',
+        roleDescriptions: {
+          'all': '<strong>Semua Peran Tim:</strong> Klik tombol peran di atas untuk melihat menu mana saja yang terbuka, dibatasi, atau disembunyikan untuk setiap anggota tim.',
+          'Super Admin': '<strong>Pemilik (Super Admin, 1 Akun Terkunci):</strong> Kendali penuh seluruh 12 menu termasuk multi-akun CS &amp; Store Manager, Pengelola Tautan Bio (Linktree), tarif Jastip, catatan kerja tim, dan Ekspor Laporan KPI 6 Format.',
+          'Store Manager': '<strong>Store Manager (Bisa Banyak Akun):</strong> Fokus mengelola produk, harga pembanding marketplace, promo BOGO/medsos/web, acara kolaborasi, tampilan toko, analitik 38 provinsi, serta ongkir/batal order (kontak pribadi pelanggan dan pengaturan rahasia disembunyikan).',
+          'Customer Service': '<strong>Customer Service (Bisa Banyak Akun + Nomor WA Masing-Masing):</strong> Fokus memeriksa bukti bayar, mengisi resi, menangani retur, dan mencatat data pelanggan (angka omzet serta hak ubah harga, ongkir, dan batal pesanan disembunyikan).'
+        }
+      }
     };
 
-    let selectedRole = 'all';
+    const scopeInfo = SCOPE_CONFIG[ACTIVE_SCOPE];
+    let selectedRole = scopeInfo.defaultRole;
     let selectedTabIdx = null;
     let lastFocusedTab = null;
 
-    const tabsGrid = document.getElementById('admin-tabs-grid');
-    const roleBtns = document.querySelectorAll('.role-btn');
+    document.getElementById('topbar-scope-tag').textContent = scopeInfo.tag;
+    document.getElementById('hero-scope-desc').textContent = scopeInfo.desc;
+    document.getElementById('hero-scope-summary').textContent = scopeInfo.summary;
+    document.getElementById('footer-scope-note').textContent = scopeInfo.footer;
+
+    const roleBtnGroup = document.getElementById('role-btn-group');
     const roleSummary = document.getElementById('role-summary-banner');
-    const sopCards = document.querySelectorAll('.sop-card');
+    const tabsGrid = document.getElementById('admin-tabs-grid');
+    const sopGrid = document.getElementById('sop-workflows-grid');
     const backdrop = document.getElementById('inspector-backdrop');
     const closeBtn = document.getElementById('inspector-close-btn');
 
+    const ROLE_BUTTON_LABELS = {
+      'all': 'Semua Peran (12 Menu Lengkap)',
+      'all_sm_cs': 'Gabungan CS & Store Manager (10 Menu)',
+      'Super Admin': 'Pemilik / Super Admin (12 Menu)',
+      'Store Manager': 'Store Manager (9 Menu)',
+      'Customer Service': 'Customer Service (5 Menu)'
+    };
+
+    function isTabAllowedInScope(tab) {
+      if (ACTIVE_SCOPE === 'cs') {
+        return tab.access['Customer Service'].level !== 'denied';
+      }
+      if (ACTIVE_SCOPE === 'manager') {
+        return tab.access['Store Manager'].level !== 'denied' || tab.access['Customer Service'].level !== 'denied';
+      }
+      return true;
+    }
+
+    function renderRoleButtons() {
+      roleBtnGroup.innerHTML = '';
+      if (scopeInfo.visibleRoles.length <= 1) {
+        roleBtnGroup.style.display = 'none';
+      } else {
+        roleBtnGroup.style.display = 'flex';
+        scopeInfo.visibleRoles.forEach(roleKey => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'role-btn';
+          btn.setAttribute('data-role', roleKey);
+          btn.setAttribute('aria-pressed', selectedRole === roleKey ? 'true' : 'false');
+          btn.textContent = ROLE_BUTTON_LABELS[roleKey] || roleKey;
+          btn.addEventListener('click', () => {
+            selectedRole = roleKey;
+            renderAll();
+          });
+          roleBtnGroup.appendChild(btn);
+        });
+      }
+      roleSummary.innerHTML = scopeInfo.roleDescriptions[selectedRole] || '';
+    }
+
     function renderTabs() {
       tabsGrid.innerHTML = '';
+      const visibleTabs = ADMIN_TABS_DATA.filter(isTabAllowedInScope);
 
-      ADMIN_TABS_DATA.forEach((tab, idx) => {
+      visibleTabs.forEach(tab => {
+        const realIdx = ADMIN_TABS_DATA.indexOf(tab);
         const card = document.createElement('button');
         card.type = 'button';
 
         let badgeClass = 'acc-full';
-        let badgeText = '3 Peran';
+        let badgeText = 'Terbuka';
         let isLocked = false;
 
         if (selectedRole === 'all') {
-          const fullRoles = Object.values(tab.access).filter(a => a.level !== 'denied').length;
-          badgeClass = fullRoles === 3 ? 'acc-full' : fullRoles === 2 ? 'acc-limited' : 'acc-denied';
-          badgeText = fullRoles + ' / 3 Peran';
+          const openCount = Object.values(tab.access).filter(a => a.level !== 'denied').length;
+          badgeClass = openCount === 3 ? 'acc-full' : openCount === 2 ? 'acc-limited' : 'acc-denied';
+          badgeText = openCount + ' / 3 Peran';
+        } else if (selectedRole === 'all_sm_cs') {
+          const sm = tab.access['Store Manager'].level !== 'denied';
+          const cs = tab.access['Customer Service'].level !== 'denied';
+          if (sm && cs) {
+            badgeClass = 'acc-full';
+            badgeText = 'CS + Manager';
+          } else if (sm) {
+            badgeClass = 'acc-limited';
+            badgeText = 'Khusus Manager';
+          } else {
+            badgeClass = 'acc-limited';
+            badgeText = 'Khusus CS';
+          }
         } else {
           const roleState = tab.access[selectedRole];
           badgeText = roleState.label;
@@ -1028,12 +1234,18 @@
           }
         }
 
-        card.className = 'tab-card' + (isLocked ? ' is-locked' : '') + (selectedTabIdx === idx ? ' is-selected' : '');
+        card.className = 'tab-card' + (isLocked ? ' is-locked' : '') + (selectedTabIdx === realIdx ? ' is-selected' : '');
         card.setAttribute('aria-label', tab.name + ' (' + badgeText + ')');
 
-        const allowedSummary = Object.keys(tab.access)
+        const scopeRoles = ACTIVE_SCOPE === 'cs'
+          ? ['Customer Service']
+          : ACTIVE_SCOPE === 'manager'
+            ? ['Store Manager', 'Customer Service']
+            : ['Super Admin', 'Store Manager', 'Customer Service'];
+
+        const allowedSummary = scopeRoles
           .filter(r => tab.access[r].level !== 'denied')
-          .map(r => r === 'Super Admin' ? 'SA' : r === 'Store Manager' ? 'SM' : 'CS')
+          .map(r => r === 'Super Admin' ? 'Pemilik' : r === 'Store Manager' ? 'Manager' : 'CS')
           .join(' / ');
 
         card.innerHTML =
@@ -1045,23 +1257,47 @@
             '<h3 class="tab-name">' + tab.name + '</h3>' +
             '<p class="tab-desc">' + tab.desc + '</p>' +
           '</div>' +
-          '<div class="tab-roles-line">Akses Aktif: ' + allowedSummary + '</div>';
+          '<div class="tab-roles-line">Terbuka Untuk: ' + allowedSummary + '</div>';
 
         card.addEventListener('click', () => {
           lastFocusedTab = card;
-          openInspector(idx);
+          openInspector(realIdx);
         });
 
         tabsGrid.appendChild(card);
       });
+    }
 
-      sopCards.forEach(card => {
-        const roles = (card.getAttribute('data-roles') || '').split(',');
-        const active = selectedRole === 'all' || roles.includes(selectedRole);
-        card.classList.toggle('is-dimmed', !active);
+    function renderSops() {
+      sopGrid.innerHTML = '';
+      const visibleSops = SOP_CARDS_DATA.filter(sop => {
+        if (ACTIVE_SCOPE === 'cs') return sop.roles.includes('Customer Service');
+        if (ACTIVE_SCOPE === 'manager') return sop.roles.includes('Store Manager') || sop.roles.includes('Customer Service');
+        return true;
       });
 
-      roleSummary.innerHTML = ROLE_DESCRIPTIONS[selectedRole] || '';
+      visibleSops.forEach(sop => {
+        const card = document.createElement('article');
+        let isActive = true;
+        if (selectedRole !== 'all' && selectedRole !== 'all_sm_cs') {
+          isActive = sop.roles.includes(selectedRole);
+        }
+        card.className = 'sop-card' + (isActive ? '' : ' is-dimmed');
+
+        const steps = sop.stepsByScope[ACTIVE_SCOPE] || sop.stepsByScope.all;
+        const ownerText = sop.ownerLabel[ACTIVE_SCOPE] || sop.ownerLabel.all;
+
+        card.innerHTML =
+          '<div class="sop-header">' +
+            '<h3 class="sop-title">' + sop.title + '</h3>' +
+            '<span class="sop-owner">' + ownerText + '</span>' +
+          '</div>' +
+          '<ol class="sop-steps">' +
+            steps.map(s => '<li>' + s + '</li>').join('') +
+          '</ol>';
+
+        sopGrid.appendChild(card);
+      });
     }
 
     function openInspector(idx) {
@@ -1070,16 +1306,25 @@
       document.getElementById('inspector-tab-badge').textContent = tab.num;
       document.getElementById('inspector-title').textContent = tab.name;
 
-      const matrixHtml = Object.entries(tab.access)
-        .map(([roleName, st]) => '<div><strong>' + roleName + ':</strong> ' + st.label + '</div>')
+      const scopeRoles = ACTIVE_SCOPE === 'cs'
+        ? ['Customer Service']
+        : ACTIVE_SCOPE === 'manager'
+          ? ['Store Manager', 'Customer Service']
+          : ['Super Admin', 'Store Manager', 'Customer Service'];
+
+      const matrixHtml = scopeRoles
+        .map(roleName => {
+          const displayRole = roleName === 'Super Admin' ? 'Pemilik (Super Admin)' : roleName;
+          return '<div><strong>' + displayRole + ':</strong> ' + tab.access[roleName].label + '</div>';
+        })
         .join('');
 
+      const scopeDetail = tab.detailByScope[ACTIVE_SCOPE] || tab.detailByScope.all;
+
       document.getElementById('inspector-details').innerHTML =
-        '<div class="kv-item"><dt>Fungsi Operasional</dt><dd>' + tab.desc + '</dd></div>' +
-        '<div class="kv-item"><dt>Matriks Izin RBAC</dt><dd>' + matrixHtml + '</dd></div>' +
-        '<div class="kv-item"><dt>Endpoint Backend (code.gs)</dt><dd><code>' + tab.endpoints + '</code></dd></div>' +
-        '<div class="kv-item"><dt>Sheet Database Terkait</dt><dd>' + tab.sheets + '</dd></div>' +
-        '<div class="kv-item"><dt>Detail Keamanan &amp; Sinkronisasi</dt><dd>' + tab.detail + '</dd></div>';
+        '<div class="kv-item"><dt>Fungsi Utama Menu</dt><dd>' + tab.desc + '</dd></div>' +
+        '<div class="kv-item"><dt>Izin Akses Tim</dt><dd>' + matrixHtml + '</dd></div>' +
+        '<div class="kv-item"><dt>Penjelasan Kerja &amp; Keamanan</dt><dd>' + scopeDetail + '</dd></div>';
 
       backdrop.hidden = false;
       closeBtn.focus();
@@ -1095,13 +1340,11 @@
       }
     }
 
-    roleBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedRole = btn.getAttribute('data-role');
-        roleBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-        renderTabs();
-      });
-    });
+    function renderAll() {
+      renderRoleButtons();
+      renderTabs();
+      renderSops();
+    }
 
     closeBtn.addEventListener('click', closeInspector);
     backdrop.addEventListener('click', (e) => {
@@ -1119,7 +1362,7 @@
       }
     });
 
-    renderTabs();
+    renderAll();
   </script>
 </body>
 </html>

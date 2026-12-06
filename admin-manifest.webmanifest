@@ -1,0 +1,27 @@
+{
+  "id": "./?admin=1",
+  "name": "AryaStore Admin Console",
+  "short_name": "AryaStore Admin",
+  "description": "RBAC Admin Dashboard for AryaStore catalog, inventory, orders, shipping, and CMS management.",
+  "start_url": "./?admin=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#1C1C1C",
+  "background_color": "#FFFFFF",
+  "categories": ["business", "shopping"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

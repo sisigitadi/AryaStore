@@ -1,12 +1,36 @@
 # AryaStore : Global Fashion & Apparel E-Commerce Engine
 
-> **Monochrome Gallery Storefront & Operational RBAC Admin Dashboard v3.1.0**  
-> Terinspirasi estetika streetwear editorial kontemporer, dibangun di atas arsitektur serverless **Google Apps Script (GAS) + Google Sheets Database**, dan dapat dijalankan langsung sebagai Single Page Application (SPA) di **GitHub Pages**.  
-> Kepatuhan Standar: **RetroBOT Core v3.1** & **antislop Filter**
+> **Linktree Bio-Links, Monochrome Gallery Storefront & Multi-Account RBAC Admin Console PWA v3.2.0**  
+> Terinspirasi estetika streetwear editorial kontemporer, dibangun di atas arsitektur serverless **Google Apps Script (GAS) + Google Sheets Database**, dan dapat dijalankan langsung sebagai Dual-View Single Page Application (SPA) di **GitHub Pages** maupun **Admin PWA**.  
+> Kepatuhan Standar: **RetroBOT Core v3.2** & **antislop Filter**
 
-**Demo Live:** [https://sisigitadi.github.io/AryaStore/](https://sisigitadi.github.io/AryaStore/)  
+**Demo Live (Linktree Root):** [https://sisigitadi.github.io/AryaStore/](https://sisigitadi.github.io/AryaStore/)  
+**Storefront Beranda:** [https://sisigitadi.github.io/AryaStore/?view=home](https://sisigitadi.github.io/AryaStore/?view=home)  
 **Portal Klien Real-Time:** [https://sisigitadi.github.io/AryaStore/docs/portal-klien.html](https://sisigitadi.github.io/AryaStore/docs/portal-klien.html)  
 **Repositori:** [https://github.com/sisigitadi/AryaStore](https://github.com/sisigitadi/AryaStore)
+
+---
+
+## Pembaruan Rilis v3.2.0 (Linktree Dual-View, Floating & Product WA CS, Jastip 38 Provinsi, Collab Events, Future Promos, Multi-Account RBAC, Province KPI Export, Admin PWA & SEO/GEO)
+
+1. **Dual-View Routing & Halaman Linktree (`/`, `?view=home`, `?admin=1`)**:
+   - Rute root (`/`) menampilkan halaman **Linktree (`#linktree-view`)** berlatar matte `#333333` dengan foto profil lingkaran, bio ringkas, video YouTube opsional, tombol tautan berbingkai putih, ikon media sosial, serta **Bottom Dock Putih Mengambang** berisi 3 thumbnail paket bundle (`BND-001`..`BND-003`) + tombol masuk ke Beranda Toko (`?view=home`).
+   - Parameter `?view=home`, `#home`, `?product=`, `?bundle=`, `?event=`, dan `?admin=1` langsung membuka Beranda Storefront, detail item, atau jendela Login Admin PWA.
+2. **Floating Home & Inline Product WhatsApp CS (`#floating-wa-cs-btn`, `#pdp-wa-cs-inline-panel`, `#qb-wa-cs-inline-panel`)**:
+   - Tombol mengambang WhatsApp CS di pojok kanan bawah Home (otomatis bergeser naik di atas `#cookie-consent-banner` bersama `#quick-account-fab`) melayani konsultasi umum toko melalui `#wa-cs-dispatch-modal`.
+   - Tombol **Tanya CS via WhatsApp** di setiap Kartu Produk, PDP, dan Quick-Buy tampil **langsung di dalam Modal Produk** (`#pdp-wa-cs-inline-panel` & `#qb-wa-cs-inline-panel`) lengkap dengan template pesan produk (sinkron real-time dengan nama produk, SKU, warna, ukuran, harga aktif, dan URL) serta daftar tombol petugas CS aktif dari `CS_WHATSAPP_CONTACTS`, tanpa memanggil dialog Chat CS halaman utama.
+3. **Pengiriman Jastip (3 Mode Bayar), Alamat 38 Provinsi & Anti-Popup-Blocker**:
+   - Formulir alamat lengkap dengan dropdown baku **38 Provinsi Indonesia** (domestik, terpetakan otomatis ke zona ongkir) dan alamat internasional (`Orders` 24 kolom: `customer_province`, `customer_address_json`).
+   - Opsi **Pengiriman Jastip** domestik dan internasional dengan rincian biaya transparan dan 3 mode pembayaran (**Bayar Lunas / `FULL_PREPAID`**, **DP 50% / `DP_50`**, **Bagi Bayar Kurir / `SPLIT_RUNNER`**), plus catatan runner/perjalanan dan modal konfirmasi checkout anti-popup-blocker.
+4. **Showoff Kolaborasi Event (`#collab-events-section`) & Mesin Promo Masa Depan (`Coupons` 7 Kolom)**:
+   - Seksi editorial 12 kolom + arsip acara kolaborasi dengan modal lookbook (`#collab-event-modal`) dan CRUD di Admin Tab 7 (`COLLAB_EVENTS_JSON`).
+   - Ekstensi `Coupons.rules_json` mendukung `PERCENT`, `FIXED`, **BOGO** (*Buy X Get Y*), **Channel Exclusive** (harga web/Linktree lebih hemat dibanding marketplace luar), **Social Follow** (input handle media sosial pembeli di keranjang), dan **Free Shipping**, beserta 3 bundle (`BND-001`..`BND-003`).
+5. **Multi-Account RBAC, Analitik 38 Provinsi, Ekspor KPI 6 Format & Admin PWA**:
+   - Dukungan **multi-akun Store Manager dan Customer Service** (`STAFF_ACCOUNTS_JSON`, PIN unik, nama staff tercatat di `AuditLogs`) sementara **Super Admin terkunci 1 akun utama**; tanpa bocoran daftar PIN di `#admin-login-modal`.
+   - **Analitik Peringkat 38 Provinsi** di Tab 1 & Tab 9; tombol **Unduh Laporan KPI 6 Format** (`XLSX` SheetJS + fallback SpreadsheetML `.xls`, `CSV`, `Google Sheets` via `exportDashboardToGoogleSheet`, `Markdown`, `PDF`, `JSON`) **eksklusif Super Admin**.
+   - **Admin PWA** (`admin-manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, tombol *Install Aplikasi Admin* khusus di `#admin-view` header & `#admin-login-modal`) serta **Tab 12 Panduan & Infografis** berbahasa awam dengan cakupan `?scope=cs|manager|all`.
+6. **SEO / GEO / `llms.txt` & Server-Side OG Injection**:
+   - Penambahan `llms.txt`, perluasan `robots.txt` untuk perayap AI search, `sitemap.xml` (25 URL), `og-image.jpg` (1200x630), `logo.svg`/`favicon.svg` monokrom, injeksi OpenGraph server-side di `doGet(e)`, `updateDynamicOgAndSeoTags()`, Rich Schema.org JSON-LD `@graph`, serta **Live OG Preview Simulator** di Admin Tab 2 & Tab 11.
 
 ---
 
@@ -223,10 +247,10 @@
 
 ---
 
-## 📈 Technical SEO & Tracking Integrations
+## 📈 Technical SEO, GEO, AI Search & Tracking Integrations
 
-- **Aset SEO Lengkap**: `robots.txt` ramah perayap, `sitemap.xml` XML sitemap index dengan anotasi `xhtml:link` hreflang untuk seluruh artikel dan bahasa, URL kanonikal, dan tag OpenGraph / Twitter Cards.
-- **Data Terstruktur Schema.org (JSON-LD)**: Menyediakan skema `Organization`, `WebSite` dengan SearchAction, `ItemList`, dan skema dinamis `Product` / `Offer`.
+- **Aset SEO & GEO Lengkap**: `robots.txt` ramah perayap mesin pencari & AI search (`Googlebot`, `Bingbot`, `Google-Extended`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `Applebot-Extended`), `llms.txt` sesuai standar `llmstxt.org`, `sitemap.xml` (25 URL mencakup `/`, `?view=home`, `llms.txt`, `BND-001`..`BND-003`, `PRD-001`..`PRD-019`), `og-image.jpg` (1200x630), URL kanonikal, dan tag OpenGraph / Twitter Cards dinamis (`doGet(e)` server-side + `updateDynamicOgAndSeoTags()`).
+- **Data Terstruktur Schema.org (JSON-LD `@graph`)**: Menyediakan skema `Organization`, `OnlineStore` (`hasMerchantReturnPolicy` & `shippingDetails`), `WebSite` dengan SearchAction, `ItemList`, `Event`, dan skema dinamis `Product` / `Offer`.
 - **Integrasi Piksel Iklan Terpadu**:
   - Google Analytics 4 (`GA4_MEASUREMENT_ID`)
   - Google Ads Conversion & Remarketing (`GOOGLE_ADS_ID`, `GOOGLE_ADS_CONVERSION_LABEL`)
@@ -241,25 +265,32 @@
 
 ```
 AryaStore/
-├── index.html                        # Single Page Application (Storefront Global + Dashboard Admin RBAC 12 Tab)
-├── code.gs                           # All-in-One Server-Side Backend API (32+ endpoint GAS, LockService, Google Drive)
-├── setup.gs                          # Skrip inisialisasi skema 10 sheet & injeksi 19 produk terkurasi (idempotent seed)
-├── PRD.md                            # Product Requirements Document 2-Zona (Blueprint & Living Context)
-├── design.md                         # Sistem desain visual Monochrome Gallery, token warna & antislop
-├── AGENTS.md                         # Panduan rekayasa sistem, kontrak pengembang, dan konvensi teknis
+├── index.html                        # Dual-View SPA (Linktree / + Monochrome Storefront ?view=home + Admin Console 12 Tab)
+├── code.gs                           # Server-Side Backend API (LockService, Server-side price/coupon/Jastip check, doGet OG, Drive)
+├── setup.gs                          # Skrip inisialisasi skema 10 sheet (Orders 24 kol, Coupons 7 kol, 3 bundle, idempotent seed v3.2)
+├── logo.svg / favicon.svg            # Identitas logo & favicon Monochrome Gallery (Archivo bold italic)
+├── icon-192.png / icon-512.png       # Ikon raster Admin PWA
+├── og-image.jpg                      # Banner OpenGraph default (1200x630)
+├── admin-manifest.webmanifest        # Manifest Admin PWA (start_url ./?admin=1, standalone)
+├── sw.js                             # Service Worker Admin PWA
+├── PRD.md                            # Product Requirements Document 2-Zona (Blueprint & Living Context v3.2)
+├── design.md                         # Sistem desain visual Monochrome Gallery, Linktree #333333 & antislop v3.2
+├── AGENTS.md                         # Panduan rekayasa sistem, kontrak pengembang, dan konvensi teknis v3.2
 ├── PROJECT_DOCS_CHECKLIST.md         # Peta lengkap dokumen pengembangan proyek (Fase 0 sampai Fase 7)
-├── infografis-alur-transaksi.html    # Infografis interaktif alur pembelian & penjualan website
-├── infografis-alur-admin.html        # Infografis interaktif alur kerja staff & matriks RBAC Admin Console
-├── docs/                             # Paket dokumen klien (SOW, Form Isian Klien, Form Revisi Fitur, UAT, BAST/SLA, SOP, & Visual Editorial)
-├── robots.txt                        # Kebijakan perayapan mesin pencari & pointer ke sitemap
-├── sitemap.xml                       # Indeks peta situs XML produk, bundling & halaman statis
+├── infografis-alur-transaksi.html    # Infografis interaktif alur belanja & penjualan (100% bahasa sehari-hari)
+├── infografis-alur-admin.html        # Infografis interaktif alur kerja staff (?scope=cs|manager|all, bahasa sehari-hari)
+├── docs/                             # Paket dokumen klien (SOW, Portal Klien, Form Data, Revisi, UAT, BAST/SLA, SOP, Visual Editorial)
+├── robots.txt                        # Kebijakan perayapan mesin pencari & AI crawlers + pointer ke sitemap
+├── llms.txt                          # Ringkasan terstruktur Markdown standar llmstxt.org untuk AI Search / GEO
+├── sitemap.xml                       # Indeks peta situs XML 25 URL (/, ?view=home, llms.txt, BND-001..003, PRD-001..019)
 └── README.md                         # Dokumentasi arsitektur, panduan konfigurasi & panduan deploy (file ini)
 ```
 
 ### 📚 Dokumentasi Klien, Presentasi & Tata Kelola Proyek
 - **Peta Dokumen Lengkap**: [PROJECT_DOCS_CHECKLIST.md](./PROJECT_DOCS_CHECKLIST.md)
 - **Infografis Teknis Interaktif (Standalone & Tersemat di Admin Tab 12)**: [infografis-alur-transaksi.html](./infografis-alur-transaksi.html) & [infografis-alur-admin.html](./infografis-alur-admin.html)
-- **Visual Editorial Presentasi Klien (HTML + PNG)**: [infografis-klien-editorial-website.html](./docs/infografis-klien-editorial-website.html) ([PNG](./docs/infografis-klien-editorial-website.png)) & [infografis-klien-editorial-admin.html](./docs/infografis-klien-editorial-admin.html) ([PNG](./docs/infografis-klien-editorial-admin.png))
+- **Visual Editorial Presentasi Klien (HTML + PNG)**: [infografis-klien-editorial-website.html](./docs/infografis-klien-editorial-website.html) ([PNG](./docs/infografis-klien-editorial-website.png)), [infografis-klien-editorial-admin.html](./docs/infografis-klien-editorial-admin.html) ([PNG](./docs/infografis-klien-editorial-admin.png)), & Slide 03 Panduan Masuk Admin & List Fitur Sederhana [infografis-klien-panduan-admin.html](./docs/infografis-klien-panduan-admin.html) ([PNG](./docs/infografis-klien-panduan-admin.png))
+- **PDF Panduan Gabungan Siap Kirim Klien (3 Halaman)**: [Panduan-Website-dan-Admin-AryaStore-untuk-Klien.pdf](./docs/Panduan-Website-dan-Admin-AryaStore-untuk-Klien.pdf) (berisi Alur Website, Alur Tim Admin, Cara Masuk Ruang Admin `?admin=1`, serta List Fitur Sederhana)
 - **Portal Dokumen Klien Terpadu (Real-Time Google Sheets + Email/Telegram)**: [portal-klien.html](./docs/portal-klien.html) ([Live](https://sisigitadi.github.io/AryaStore/docs/portal-klien.html)) & backend GAS mandiri [portal-backend.gs](./docs/portal-backend.gs)
 - **Formulir Isian Data Toko Klien (Standalone)**: [FORM_ISIAN_DATA_KLIEN.md](./docs/FORM_ISIAN_DATA_KLIEN.md) & versi web interaktif [form-isian-data-klien.html](./docs/form-isian-data-klien.html)
 - **Paket Dokumen Komersial, Revisi & Serah Terima**: [01_PROPOSAL_DAN_SOW_KLIEN.md](./docs/01_PROPOSAL_DAN_SOW_KLIEN.md), [02_CLIENT_ONBOARDING_ASET_DAN_KREDENSIAL.md](./docs/02_CLIENT_ONBOARDING_ASET_DAN_KREDENSIAL.md), [03_FORM_TAMBAH_KURANG_DAN_REVISI_FITUR.md](./docs/03_FORM_TAMBAH_KURANG_DAN_REVISI_FITUR.md), [04_QA_UAT_DAN_SIGN_OFF.md](./docs/04_QA_UAT_DAN_SIGN_OFF.md), [05_BAST_SERAH_TERIMA_AKSES_DAN_SLA.md](./docs/05_BAST_SERAH_TERIMA_AKSES_DAN_SLA.md), dan [06_SOP_OPERASIONAL_STAFF_DAN_INSIDEN.md](./docs/06_SOP_OPERASIONAL_STAFF_DAN_INSIDEN.md)
@@ -288,7 +319,7 @@ Aplikasi ini dapat dipublikasikan menggunakan backend serverless Google Sheets &
 - Pilih fungsi **`setupDatabase`** dari dropdown fungsi di bilah atas Apps Script, lalu klik **Run (Jalankan)**.
 - Izinkan otorisasi akses akun Google Anda.
 - Spreadsheet Anda otomatis terisi 10 sheet lengkap beserta 19 artikel fashion terkurasi awal, varian ukuran XS s.d. 5XL, paket bundling, kupon diskon, dan seluruh parameter pengaturan toko.
-- **Upgrade Database Eksisting (v2.x / v3.0 ke v3.1)**: Menjalankan `setupDatabase()` pada database yang sudah berisi data produksi bersifat aman dan idempoten: sistem tidak memanggil `clear()`, hanya menambahkan kolom `compare_at_price` (14), `material_specs_json` (15), dan `hover_image_url` (16) di sisi paling kanan sheet `Products` serta entri `HERO_SLIDES_JSON` dan `ORDER_NOTICE_TEXT`/`_EN` di `Settings` tanpa menimpa data toko Anda.
+- **Upgrade Database Eksisting (v2.x / v3.0 / v3.1 ke v3.2)**: Menjalankan `setupDatabase()` pada database yang sudah berisi data produksi bersifat aman dan idempoten: sistem tidak memanggil `clear()`, hanya menambahkan kolom baru di sisi paling kanan (*rightmost append*: `Products` 16 kolom, `Orders` 24 kolom dengan `customer_province` dan `customer_address_json`, `Coupons` 7 kolom dengan `rules_json`), paket `BND-003`, serta kunci `Settings` v3.2 (`LINKS_PAGE_CONFIG_JSON`, `WA_CS_*`, `COLLAB_EVENTS_JSON`, `STAFF_ACCOUNTS_JSON`, `JASTIP_CONFIG_JSON`, `OG_*`) tanpa menimpa data toko Anda.
 
 ### 5. Deploy sebagai Web App Publik
 1. Klik tombol **Deploy** di pojok kanan atas > pilih **New deployment**.
@@ -328,14 +359,18 @@ Setelah masuk ke Dashboard Admin menggunakan PIN Super Admin (`9999`), Anda dapa
 3. **Piksel Pelacak Digital**: Masukkan ID akun Anda untuk GA4, Google Ads, GTM, Meta Pixel, atau TikTok Pixel. Tag pelacak akan aktif secara otomatis.
 4. **Mata Uang & Kurs**: Perbarui nilai tukar valuta asing pada kolom `CURRENCY_RATES_JSON`.
 5. **Marketplace & Sosial**: Isi tautan toko Shopee, Tokopedia, TikTok Shop, serta akun Instagram dan media sosial brand Anda.
-6. **Folder Google Drive Foto Produk**: Sesuaikan `DRIVE_PRODUCTS_FOLDER_NAME` (default: `ARYASTORE_PRODUCTS`) untuk menentukan nama folder Google Drive penampung foto katalog produk dan galeri varian warna pakaian.
+6. **Folder Google Drive Foto Produk**: Sesuaikan `DRIVE_PRODUCTS_FOLDER_NAME` (default: `ARYASTORE_PRODUCTS`) untuk menentukan nama folder Google Drive penampung foto katalog produk, varian warna, dan galeri acara kolaborasi.
+7. **Multi-Akun Staff, Linktree, Jastip & OG Preview (Tab 11 Super Admin)**:
+   - Kelola banyak akun **Store Manager** & **Customer Service** (PIN unik, nama staff, dan nomor WhatsApp tiap petugas CS; Super Admin tetap terkunci 1 akun utama).
+   - Atur tombol dan profil **Linktree (`/`)** melalui *Linktree Bio-Link Manager*, konfigurasi biaya **Jastip**, serta **Main OG Preview Editor + Live Card Simulator**.
 
 ---
 
-## Palet Warna & Tipografi (v3.0 Monochrome Gallery)
+## Palet Warna & Tipografi (v3.2 Monochrome Gallery + Linktree)
 
 - **Canvas / Card**: `#FFFFFF` (Pure White untuk etalase, kartu produk `.shadow-card`, header, dan modal)
 - **Subtle Surface**: `#F5F5F5` (Bingkai foto, sidebar filter, bar ringkasan cart, header tabel admin)
+- **Linktree Matte Surface**: `#333333` (Kanvas gerbang Linktree `/` dengan pil tautan garis putih dan dock putih bawah)
 - **Dark Surface**: `#1C1C1C` (Footer matte, strip pengumuman kondisional, badge diskon tajam `0px`)
 - **Primary Ink**: `#000000` (Judul artikel ALL-CAPS, tajuk aktif, harga final)
 - **Primary CTA**: `#5E5D5D` (Tombol utama `Buy It Now`, `Add to Cart`, FAB dengan teks `#FFFFFF`, hover `#404040`)
@@ -348,4 +383,4 @@ Setelah masuk ke Dashboard Admin menggunakan PIN Super Admin (`9999`), Anda dapa
 
 ## 📄 Lisensi & Hak Cipta
 
-Dikelola secara independen oleh **AryaStore**. Kepatuhan standar rekayasa sistem RetroBOT v3.0 dan antislop.
+Dikelola secara independen oleh **AryaStore**. Kepatuhan standar rekayasa sistem RetroBOT v3.2 dan antislop.

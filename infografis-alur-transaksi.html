@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Infografis Alur Pembelian &amp; Penjualan : AryaStore E-Commerce Engine</title>
+  <title>Panduan Alur Belanja &amp; Penjualan : AryaStore</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Design Read: Interactive E-Commerce Transaction Flowchart Infographic for AryaStore customers and stakeholders, in Monochrome Gallery editorial style, dial ENERGY 2 / RHYTHM 2 / MOTION 2. */
+    /* Design Read: Plain-Indonesian Interactive Shopping & Sales Infographic for AryaStore, Monochrome Gallery editorial style, dial ENERGY 2 / RHYTHM 2 / MOTION 2. */
     :root {
       --bg-canvas: #FFFFFF;
       --bg-subtle: #F5F5F5;
@@ -47,10 +47,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .font-display {
-      font-family: 'Archivo', system-ui, sans-serif;
-    }
-
     :focus-visible {
       outline: 2px solid #000000;
       outline-offset: 2px;
@@ -71,7 +67,7 @@
       top: 16px;
     }
 
-    /* Top Sticky Bar */
+    /* Sticky Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -93,6 +89,7 @@
 
     .brand-lockup {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 12px;
     }
@@ -161,14 +158,13 @@
       border-color: var(--btn-primary-hover);
     }
 
-    /* Main Container */
     .container {
       max-width: 1280px;
       margin: 0 auto;
       padding: 28px 20px 64px;
     }
 
-    /* Editorial Header Block */
+    /* Editorial Hero Block */
     .hero-panel {
       background-color: var(--bg-dark);
       color: #FFFFFF;
@@ -182,7 +178,7 @@
 
     @media (min-width: 900px) {
       .hero-panel {
-        grid-template-columns: 1.7fr 1fr;
+        grid-template-columns: 1.65fr 1fr;
         align-items: end;
       }
     }
@@ -191,7 +187,7 @@
       font-family: 'Archivo', system-ui, sans-serif;
       font-weight: 800;
       text-transform: uppercase;
-      font-size: clamp(24px, 3.2vw, 38px);
+      font-size: clamp(24px, 3.1vw, 36px);
       line-height: 1.12;
       letter-spacing: -0.01em;
       margin: 0 0 12px;
@@ -230,7 +226,7 @@
     .fact-val {
       font-family: 'Archivo', system-ui, sans-serif;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       color: #FFFFFF;
     }
 
@@ -313,8 +309,8 @@
       margin: 0;
     }
 
-    /* Visual SVG Architecture Ribbon */
-    .svg-overview-card {
+    /* Visual Map Ribbon */
+    .map-card {
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
@@ -322,28 +318,28 @@
       margin-bottom: 28px;
     }
 
-    .svg-caption {
+    .map-caption {
       font-size: 12px;
       color: var(--text-muted);
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
-    .svg-scroll-wrap {
+    .map-scroll-wrap {
       width: 100%;
       overflow-x: auto;
     }
 
-    .svg-diagram {
+    .map-diagram {
       width: 100%;
-      min-width: 720px;
+      min-width: 760px;
       height: auto;
       display: block;
     }
 
-    /* Swimlane Flow Grid */
+    /* Stage Cards Grid */
     .flow-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -421,25 +417,10 @@
       letter-spacing: 0.04em;
     }
 
-    .lane-buyer {
-      background-color: #E5E5E5;
-      color: #1C1C1C;
-    }
-
-    .lane-system {
-      background-color: var(--status-warning-bg);
-      color: var(--status-warning-fg);
-    }
-
-    .lane-seller {
-      background-color: var(--status-success-bg);
-      color: var(--status-success-fg);
-    }
-
-    .lane-exception {
-      background-color: var(--status-danger-bg);
-      color: var(--status-danger-fg);
-    }
+    .lane-buyer { background-color: #E5E5E5; color: #1C1C1C; }
+    .lane-system { background-color: var(--status-warning-bg); color: var(--status-warning-fg); }
+    .lane-seller { background-color: var(--status-success-bg); color: var(--status-success-fg); }
+    .lane-exception { background-color: var(--status-danger-bg); color: var(--status-danger-fg); }
 
     .stage-title {
       font-family: 'Archivo', system-ui, sans-serif;
@@ -468,13 +449,43 @@
       gap: 4px;
     }
 
-    .stage-meta code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
-      background-color: #EFEFEF;
-      color: #000000;
-      padding: 1px 5px;
-      border-radius: 3px;
+    /* Highlight Grid (Promos, Jastip, Channels) */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .highlights-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .highlight-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .highlight-card h3 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+      color: var(--text-primary);
+    }
+
+    .highlight-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-charcoal);
     }
 
     /* Status Lifecycle Strip */
@@ -534,7 +545,7 @@
       font-size: 13px;
     }
 
-    /* Detail Inspector Drawer / Panel */
+    /* Detail Inspector Drawer */
     .inspector-backdrop {
       position: fixed;
       inset: 0;
@@ -643,7 +654,6 @@
       cursor: not-allowed;
     }
 
-    /* Footer */
     .page-footer {
       background-color: var(--bg-dark);
       color: #D4D4D4;
@@ -674,7 +684,7 @@
       body {
         background: #FFFFFF;
       }
-      .stage-card {
+      .stage-card, .highlight-card, .lifecycle-panel {
         break-inside: avoid;
         opacity: 1 !important;
       }
@@ -685,16 +695,16 @@
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Langsung ke konten alur transaksi</a>
+  <a href="#main-content" class="skip-link">Langsung ke alur belanja dan penjualan</a>
 
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-lockup">
         <span class="brand-wordmark">ARYASTORE</span>
-        <span class="brand-tag">Infografis 01 : Alur Pembelian &amp; Penjualan</span>
+        <span class="brand-tag">Panduan 01 : Alur Belanja &amp; Penjualan</span>
       </div>
       <div class="topbar-actions">
-        <a href="infografis-alur-admin.html" class="nav-link-btn">Lihat Infografis 02 : Alur Admin</a>
+        <a href="infografis-alur-admin.html" class="nav-link-btn">Lihat Panduan 02 : Alur Kerja Tim</a>
         <button type="button" class="print-btn" id="btn-print-flow">Cetak / Simpan PDF</button>
       </div>
     </div>
@@ -703,47 +713,47 @@
   <main id="main-content" class="container">
     <section class="hero-panel" aria-labelledby="hero-heading">
       <div>
-        <h1 id="hero-heading" class="hero-title">Alur Pembelian Pelanggan &amp; Pemrosesan Penjualan</h1>
+        <h1 id="hero-heading" class="hero-title">Perjalanan Belanja Pelanggan Hingga Paket Tiba</h1>
         <p class="hero-desc">
-          Peta alur transaksi lengkap pada platform AryaStore E-Commerce Engine v3.1.0, mulai dari penjelajahan katalog Monochrome Gallery, penguncian stok atomik saat checkout WhatsApp, unggah bukti pembayaran ke Google Drive, hingga pengiriman resi, pembatalan, dan retur.
+          Panduan lengkap alur transaksi AryaStore dari pintu masuk halaman Tautan Bio, menjelajahi Beranda Toko, bertanya langsung ke petugas CS lewat WhatsApp, memilih promo dan pengiriman Jastip atau kurir di 38 provinsi, hingga pelacakan paket dan layanan tukar ukuran.
         </p>
       </div>
-      <div class="hero-facts" aria-label="Fakta Arsitektur Transaksi">
+      <div class="hero-facts" aria-label="Ringkasan Kemudahan Belanja">
         <div class="fact-box">
-          <span class="fact-label">Mekanisme Checkout</span>
-          <span class="fact-val">WA + LockService Mutex</span>
+          <span class="fact-label">Pintu Masuk Toko</span>
+          <span class="fact-val">Tautan Bio &amp; Beranda Toko</span>
         </div>
         <div class="fact-box">
-          <span class="fact-label">Penyimpanan Bukti</span>
-          <span class="fact-val">Google Drive CDN</span>
+          <span class="fact-label">Bantuan Petugas</span>
+          <span class="fact-val">Tanya CS via WhatsApp</span>
         </div>
         <div class="fact-box">
-          <span class="fact-label">Ekspedisi Hibrida</span>
-          <span class="fact-val">RajaOngkir / Biteship / Matrix</span>
+          <span class="fact-label">Jalur Pengiriman</span>
+          <span class="fact-val">38 Provinsi, Luar Negeri &amp; Jastip</span>
         </div>
         <div class="fact-box">
-          <span class="fact-label">Format Nomor</span>
-          <span class="fact-val">INV &amp; RTR-YYYYMM-XXX</span>
+          <span class="fact-label">Keamanan Stok</span>
+          <span class="fact-val">Otomatis Terkunci saat Pesan</span>
         </div>
       </div>
     </section>
 
-    <section class="controls-bar" aria-label="Filter Fokus Jalur">
-      <div class="filter-group" role="group" aria-label="Pilih fokus alur transaksi">
-        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua Alur (9 Tahap)</button>
-        <button type="button" class="filter-btn" data-filter="buyer" aria-pressed="false">Sisi Pembeli</button>
-        <button type="button" class="filter-btn" data-filter="system" aria-pressed="false">Mesin Backend GAS</button>
-        <button type="button" class="filter-btn" data-filter="seller" aria-pressed="false">Penjualan &amp; Logistik</button>
-        <button type="button" class="filter-btn" data-filter="exception" aria-pressed="false">Batal &amp; Retur</button>
+    <section class="controls-bar" aria-label="Filter Fokus Alur Belanja">
+      <div class="filter-group" role="group" aria-label="Pilih sudut pandang alur">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua Tahap (10 Langkah)</button>
+        <button type="button" class="filter-btn" data-filter="buyer" aria-pressed="false">Langkah Pembeli</button>
+        <button type="button" class="filter-btn" data-filter="system" aria-pressed="false">Pengamanan Otomatis</button>
+        <button type="button" class="filter-btn" data-filter="seller" aria-pressed="false">Proses Tim Toko</button>
+        <button type="button" class="filter-btn" data-filter="exception" aria-pressed="false">Batal &amp; Tukar Ukuran</button>
       </div>
-      <span class="controls-hint" id="filter-status-text">Menampilkan seluruh 9 tahap transaksi. Klik kartu mana saja untuk inspeksi teknis.</span>
+      <span class="controls-hint" id="filter-status-text">Menampilkan seluruh 10 langkah belanja dan penjualan. Klik kartu mana saja untuk membaca rincian.</span>
     </section>
 
-    <!-- SVG Visual Flow Map -->
-    <section class="svg-overview-card" aria-labelledby="svg-map-title">
-      <p id="svg-map-title" class="svg-caption">Diagram Aliran End-to-End (Storefront -&gt; Google Apps Script -&gt; WhatsApp -&gt; Fulfillment)</p>
-      <div class="svg-scroll-wrap">
-        <svg class="svg-diagram" viewBox="0 0 1160 220" role="img" aria-label="Diagram alur utama pembelian hingga pengiriman selesai serta cabang batal dan retur">
+    <!-- Visual Flow Diagram -->
+    <section class="map-card" aria-labelledby="map-title">
+      <p id="map-title" class="map-caption">Peta Alur Belanja dari Awal Sampai Selesai</p>
+      <div class="map-scroll-wrap">
+        <svg class="map-diagram" viewBox="0 0 1180 230" role="img" aria-label="Diagram langkah belanja pembeli mulai dari halaman Tautan Bio dan Beranda Toko hingga pengiriman selesai, batal, dan tukar ukuran">
           <defs>
             <marker id="arrow-dark" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
               <path d="M0,0 L8,4 L0,8 Z" fill="#1C1C1C"></path>
@@ -753,93 +763,136 @@
             </marker>
           </defs>
 
-          <!-- Main horizontal chain -->
-          <rect x="10" y="24" width="142" height="74" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
-          <text x="22" y="46" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">01. ETALASE</text>
-          <text x="22" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Katalog &amp; PDP</text>
-          <text x="22" y="83" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Filter, Zoom, Fit</text>
+          <rect x="8" y="20" width="132" height="76" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+          <text x="18" y="42" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700" fill="#525252">01. PINTU MASUK</text>
+          <text x="18" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#000000">Tautan Bio &amp; Home</text>
+          <text x="18" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#525252">3 Paket &amp; Tombol Toko</text>
 
-          <line x1="152" y1="61" x2="174" y2="61" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
+          <line x1="140" y1="58" x2="156" y2="58" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
 
-          <rect x="176" y="24" width="146" height="74" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
-          <text x="188" y="46" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">02. KERANJANG</text>
-          <text x="188" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Kupon &amp; Ongkir</text>
-          <text x="188" y="83" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Live / Fallback Matrix</text>
+          <rect x="158" y="20" width="136" height="76" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+          <text x="168" y="42" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700" fill="#525252">02. PILIH BARANG</text>
+          <text x="168" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#000000">Katalog &amp; Tanya CS</text>
+          <text x="168" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#525252">Ukuran, Kolaborasi, WA</text>
 
-          <line x1="322" y1="61" x2="344" y2="61" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
+          <line x1="294" y1="58" x2="310" y2="58" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
 
-          <rect x="346" y="24" width="154" height="74" rx="6" fill="#FEF9C3" stroke="#854D0E" stroke-width="1.5"></rect>
-          <text x="358" y="46" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#854D0E">03. LOCKSERVICE</text>
-          <text x="358" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">createOrder()</text>
-          <text x="358" y="83" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Potong Stok &amp; INV</text>
+          <rect x="312" y="20" width="144" height="76" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+          <text x="322" y="42" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700" fill="#525252">03. TAS &amp; KIRIM</text>
+          <text x="322" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#000000">Promo &amp; 38 Provinsi</text>
+          <text x="322" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#525252">Kurir / Jastip 3 Bayar</text>
 
-          <line x1="500" y1="61" x2="522" y2="61" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
+          <line x1="456" y1="58" x2="472" y2="58" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
 
-          <rect x="524" y="24" width="146" height="74" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
-          <text x="536" y="46" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">04. WHATSAPP</text>
-          <text x="536" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Konfirmasi Order</text>
-          <text x="536" y="83" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Info Rekening Toko</text>
+          <rect x="474" y="20" width="136" height="76" rx="6" fill="#FEF9C3" stroke="#854D0E" stroke-width="1.5"></rect>
+          <text x="484" y="42" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700" fill="#854D0E">04. AMANKAN STOK</text>
+          <text x="484" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#000000">Kunci Stok &amp; Nota</text>
+          <text x="484" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#525252">Nomor Invoice Unik</text>
 
-          <line x1="670" y1="61" x2="692" y2="61" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
+          <line x1="610" y1="58" x2="626" y2="58" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
 
-          <rect x="694" y="24" width="146" height="74" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
-          <text x="706" y="46" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">05. ORDER TRACKER</text>
-          <text x="706" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Upload Bukti Bayar</text>
-          <text x="706" y="83" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">Drive ARYASTORE_PAY</text>
+          <rect x="628" y="20" width="134" height="76" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+          <text x="638" y="42" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700" fill="#525252">05. WHATSAPP</text>
+          <text x="638" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#000000">Lanjut Chat Toko</text>
+          <text x="638" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#525252">Salin &amp; Kirim Pesan</text>
 
-          <line x1="840" y1="61" x2="862" y2="61" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
+          <line x1="762" y1="58" x2="778" y2="58" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
 
-          <rect x="864" y="24" width="136" height="74" rx="6" fill="#FEF9C3" stroke="#854D0E" stroke-width="1.5"></rect>
-          <text x="876" y="46" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#854D0E">06. STAFF PROSES</text>
-          <text x="876" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Verifikasi &amp; Resi</text>
-          <text x="876" y="83" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#525252">dd:mm:yyyy Dikirim</text>
+          <rect x="780" y="20" width="134" height="76" rx="6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="1.5"></rect>
+          <text x="790" y="42" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700" fill="#525252">06. PEMBAYARAN</text>
+          <text x="790" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#000000">Unggah Foto Struk</text>
+          <text x="790" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#525252">Cek di Lacak Pesanan</text>
 
-          <line x1="1000" y1="61" x2="1020" y2="61" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
+          <line x1="914" y1="58" x2="930" y2="58" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
 
-          <rect x="1022" y="24" width="128" height="74" rx="6" fill="#DCFCE7" stroke="#166534" stroke-width="1.5"></rect>
-          <text x="1034" y="46" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#166534">07. SELESAI</text>
-          <text x="1034" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Terkirim</text>
-          <text x="1034" y="83" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#166534">Update Total Spent</text>
+          <rect x="932" y="20" width="126" height="76" rx="6" fill="#FEF9C3" stroke="#854D0E" stroke-width="1.5"></rect>
+          <text x="942" y="42" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700" fill="#854D0E">07. TIM TOKO</text>
+          <text x="942" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#000000">Kemas &amp; Isi Resi</text>
+          <text x="942" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#525252">Label &amp; Kirim Paket</text>
 
-          <!-- Exception branches -->
-          <path d="M 423 98 L 423 140 L 500 140" fill="none" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-danger)"></path>
-          <rect x="504" y="122" width="236" height="68" rx="6" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.5"></rect>
-          <text x="516" y="143" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#991B1B">CABANG PEMBATALAN</text>
-          <text x="516" y="161" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Status: Dibatalkan (Manager/Admin)</text>
-          <text x="516" y="179" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#991B1B">Otomatis kembalikan stok SKU</text>
+          <line x1="1058" y1="58" x2="1072" y2="58" stroke="#1C1C1C" stroke-width="1.5" marker-end="url(#arrow-dark)"></line>
 
-          <path d="M 1086 98 L 1086 156 L 1044 156" fill="none" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-danger)"></path>
-          <rect x="780" y="122" width="260" height="68" rx="6" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.5"></rect>
-          <text x="792" y="143" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#991B1B">CABANG PURNA JUAL (RETUR)</text>
-          <text x="792" y="161" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">submitReturn() : RTR-YYYYMM-XXX</text>
-          <text x="792" y="179" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#991B1B">Diajukan -&gt; Disetujui / Ditolak / Selesai</text>
+          <rect x="1074" y="20" width="98" height="76" rx="6" fill="#DCFCE7" stroke="#166534" stroke-width="1.5"></rect>
+          <text x="1084" y="42" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700" fill="#166534">08. TIBA</text>
+          <text x="1084" y="60" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#000000">Selesai</text>
+          <text x="1084" y="78" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#166534">Data Terbarui</text>
 
-          <!-- Marketplace alt branch -->
-          <path d="M 81 98 L 81 156 L 174 156" fill="none" stroke="#525252" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-dark)"></path>
-          <rect x="176" y="128" width="214" height="58" rx="6" fill="#FFFFFF" stroke="#737373" stroke-width="1.5"></rect>
-          <text x="188" y="148" font-family="Archivo, sans-serif" font-size="11" font-weight="700" fill="#525252">JALUR ALTERNATIF EKSTERNAL</text>
-          <text x="188" y="166" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#000000">Shopee / Tokopedia / TikTok Shop</text>
+          <!-- Alt branches -->
+          <path d="M 74 96 L 74 162 L 156 162" fill="none" stroke="#525252" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-dark)"></path>
+          <rect x="158" y="130" width="234" height="64" rx="6" fill="#FFFFFF" stroke="#737373" stroke-width="1.5"></rect>
+          <text x="170" y="151" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700" fill="#525252">PILIHAN BELANJA LAINNYA</text>
+          <text x="170" y="169" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#000000">Shopee / Tokopedia / TikTok Shop</text>
+          <text x="170" y="185" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#525252">Harga di web dan tautan bio bisa lebih hemat</text>
+
+          <path d="M 542 96 L 542 162 L 502 162" fill="none" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-danger)"></path>
+          <rect x="444" y="130" width="270" height="64" rx="6" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.5"></rect>
+          <text x="456" y="151" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700" fill="#991B1B">JIKA PESANAN DIBATALKAN</text>
+          <text x="456" y="169" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#000000">Dibatalkan oleh Manager atau Pemilik</text>
+          <text x="456" y="185" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#991B1B">Jumlah stok ukuran otomatis kembali ke etalase</text>
+
+          <path d="M 1123 96 L 1123 162 L 1068 162" fill="none" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-danger)"></path>
+          <rect x="760" y="130" width="304" height="64" rx="6" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.5"></rect>
+          <text x="772" y="151" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700" fill="#991B1B">LAYANAN TUKAR UKURAN / RETUR</text>
+          <text x="772" y="169" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#000000">Ajukan Tiket Retur setelah Paket Diterima</text>
+          <text x="772" y="185" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#991B1B">Diajukan -&gt; Disetujui / Ditolak -&gt; Selesai</text>
         </svg>
       </div>
     </section>
 
     <div class="section-head">
-      <h2 class="section-title">Rincian 9 Tahap Alur Transaksi</h2>
-      <p class="section-sub">Klik setiap kartu untuk melihat fungsi backend, sheet database, dan elemen UI terkait</p>
+      <h2 class="section-title">10 Langkah Alur Belanja &amp; Penjualan</h2>
+      <p class="section-sub">Klik kartu mana saja untuk membaca penjelasan lengkap tiap tahap</p>
     </div>
 
-    <section class="flow-grid" id="flow-cards-grid" aria-label="Daftar tahap alur transaksi">
-      <!-- Populated cleanly via JS array bound to real system facts -->
+    <section class="flow-grid" id="flow-cards-grid" aria-label="Daftar 10 langkah alur belanja dan penjualan">
+      <!-- Diisi otomatis dari daftar langkah -->
     </section>
 
     <div class="section-head">
-      <h2 class="section-title">Siklus Status Pesanan, Pengiriman &amp; Retur</h2>
-      <p class="section-sub">Standar status resmi yang tersimpan di sheet Orders dan Returns</p>
+      <h2 class="section-title">Fitur Unggulan Pengalaman Belanja Terbaru</h2>
+      <p class="section-sub">Dirancang agar pembeli nyaman memilih, bertanya, dan membayar sesuai kebutuhan</p>
     </div>
 
-    <section class="lifecycle-grid" aria-label="Siklus status transaksi">
+    <section class="highlights-grid" aria-label="Ringkasan fitur promo, Jastip, dan WhatsApp CS">
+      <article class="highlight-card">
+        <h3>Ragam Promo Pintar di Tas Belanja</h3>
+        <ul class="highlight-list">
+          <li><strong>Potongan Persen &amp; Rupiah:</strong> Diskon langsung sesuai syarat minimum belanja.</li>
+          <li><strong>Beli X Gratis / Diskon Y:</strong> Potongan otomatis saat membeli jumlah barang tertentu.</li>
+          <li><strong>Promo Khusus Web &amp; Tautan Bio:</strong> Harga lebih hemat dibanding toko marketplace luar.</li>
+          <li><strong>Promo Ikuti Media Sosial:</strong> Pembeli cukup menuliskan nama akun media sosialnya untuk klaim diskon.</li>
+          <li><strong>Gratis Ongkos Kirim:</strong> Memantau batas belanja agar ongkos kirim menjadi gratis.</li>
+        </ul>
+      </article>
+      <article class="highlight-card">
+        <h3>Pengiriman Jastip (3 Pilihan Bayar)</h3>
+        <ul class="highlight-list">
+          <li>Tersedia untuk pengiriman dalam negeri (38 provinsi) maupun luar negeri.</li>
+          <li>Rincian biaya jasa titip dihitung transparan beserta catatan perjalanan atau titipan.</li>
+          <li><strong>Bayar Lunas di Awal:</strong> Melunasi barang sekaligus ongkos titip saat memesan.</li>
+          <li><strong>Uang Muka 50% (DP):</strong> Membayar separuh dulu, sisanya saat barang siap dikirim.</li>
+          <li><strong>Bagi Bayar Kurir Titip:</strong> Pembayaran dibagi sesuai kesepakatan dengan kurir titip.</li>
+        </ul>
+      </article>
+      <article class="highlight-card">
+        <h3>Tanya CS WhatsApp &amp; Acara Kolaborasi</h3>
+        <ul class="highlight-list">
+          <li><strong>Tombol WhatsApp Mengambang:</strong> Selalu mudah dijangkau di pojok kanan bawah dan otomatis bergeser di atas kotak persetujuan cookie.</li>
+          <li><strong>Tanya Langsung per Produk:</strong> Tersedia di kartu produk, jendela beli cepat, dan halaman detail produk dengan isi pesan otomatis.</li>
+          <li><strong>Pilih Petugas CS:</strong> Jika ada lebih dari satu CS aktif, pembeli bisa memilih petugas yang ingin dihubungi.</li>
+          <li><strong>Acara Kolaborasi:</strong> Menampilkan koleksi edisi khusus, galeri foto kegiatan, dan arsip acara sebelumnya.</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">Perjalanan Status Pesanan, Pengiriman &amp; Retur</h2>
+      <p class="section-sub">Urutan status resmi yang dapat dipantau oleh pembeli maupun tim toko</p>
+    </div>
+
+    <section class="lifecycle-grid" aria-label="Perjalanan status pesanan dan retur">
       <article class="lifecycle-panel">
-        <h3>Status Pesanan Utama (Orders Kolom 13)</h3>
+        <h3>Status Pesanan Utama</h3>
         <div class="status-chain">
           <span class="status-pill pill-neutral">Menunggu Pembayaran</span>
           <span class="chain-sep" aria-hidden="true">-&gt;</span>
@@ -851,19 +904,19 @@
           <span class="chain-sep" aria-hidden="true">-&gt;</span>
           <span class="status-pill pill-ok">Selesai</span>
           <span class="chain-sep" aria-hidden="true">|</span>
-          <span class="status-pill pill-danger">Dibatalkan (Restock SKU)</span>
+          <span class="status-pill pill-danger">Dibatalkan (Stok Kembali)</span>
         </div>
       </article>
       <article class="lifecycle-panel">
-        <h3>Status Pengiriman &amp; Retur (Orders Kolom 19 &amp; Returns Kolom 5)</h3>
+        <h3>Status Pengiriman &amp; Pengajuan Tukar Ukuran</h3>
         <div class="status-chain" style="margin-bottom: 10px;">
           <span class="status-pill pill-neutral">Belum Dikirim</span>
           <span class="chain-sep" aria-hidden="true">-&gt;</span>
-          <span class="status-pill pill-warn">Menunggu Pick-up</span>
+          <span class="status-pill pill-warn">Menunggu Dijemput Kurir</span>
           <span class="chain-sep" aria-hidden="true">-&gt;</span>
-          <span class="status-pill pill-warn">Dalam Pengiriman / Transit</span>
+          <span class="status-pill pill-warn">Dalam Perjalanan</span>
           <span class="chain-sep" aria-hidden="true">-&gt;</span>
-          <span class="status-pill pill-ok">Terkirim (Auto Selesai)</span>
+          <span class="status-pill pill-ok">Terkirim (Pesanan Otomatis Selesai)</span>
         </div>
         <div class="status-chain">
           <span class="status-pill pill-neutral">Retur: Diajukan</span>
@@ -880,25 +933,25 @@
 
   <footer class="page-footer">
     <div class="page-footer-inner">
-      <span>AryaStore E-Commerce Engine v3.1.0 : Dokumentasi Alur Pembelian &amp; Penjualan</span>
-      <span>Arsitektur: Google Apps Script + Google Sheets + Monochrome Gallery SPA</span>
+      <span>AryaStore : Panduan Alur Belanja Pelanggan &amp; Penjualan Toko</span>
+      <span>Dari Tautan Bio hingga Paket Diterima dengan Aman</span>
     </div>
   </footer>
 
-  <!-- Inspector Drawer -->
+  <!-- Panel Rincian Samping -->
   <div class="inspector-backdrop" id="inspector-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="inspector-title">
     <div class="inspector-panel">
       <div class="inspector-header">
         <div>
-          <span class="stage-step" id="inspector-step-badge">TAHAP 01</span>
-          <h2 id="inspector-title" class="stage-title" style="margin-top:8px;">Judul Tahap</h2>
+          <span class="stage-step" id="inspector-step-badge">LANGKAH 01</span>
+          <h2 id="inspector-title" class="stage-title" style="margin-top:8px;">Judul Langkah</h2>
         </div>
-        <button type="button" class="close-btn" id="inspector-close-btn" aria-label="Tutup panel detail">Tutup</button>
+        <button type="button" class="close-btn" id="inspector-close-btn" aria-label="Tutup panel rincian">Tutup</button>
       </div>
       <dl class="kv-list" id="inspector-details"></dl>
       <div class="inspector-nav">
-        <button type="button" class="inspector-step-btn" id="inspector-prev-btn">Tahap Sebelumnya</button>
-        <button type="button" class="inspector-step-btn" id="inspector-next-btn">Tahap Berikutnya</button>
+        <button type="button" class="inspector-step-btn" id="inspector-prev-btn">Langkah Sebelumnya</button>
+        <button type="button" class="inspector-step-btn" id="inspector-next-btn">Langkah Berikutnya</button>
       </div>
     </div>
   </div>
@@ -906,112 +959,114 @@
   <script>
     const TRANSACTION_STAGES = [
       {
-        step: 'TAHAP 01',
+        step: 'LANGKAH 01',
         lane: 'buyer',
-        laneLabel: 'Sisi Pembeli',
-        title: 'Penjelajahan Katalog & Seleksi Produk',
-        summary: 'Pembeli membuka etalase Monochrome Gallery, mengatur bahasa (ID/EN) serta 8 mata uang, lalu memfilter katalog lewat tab All Products, Discount, atau Bundles.',
-        actor: 'Pelanggan Publik (Storefront)',
-        uiComponents: '#locale-modal, #hero-carousel-section, #katalog-section, #product-detail-modal, #quick-buy-modal',
-        endpoints: 'getPublicConfig(), getProducts(filters), getProductDetail(productId), getActiveCampaigns()',
-        sheets: 'Settings, Products, ProductVariants, CampaignsAndBundles, EventLogs',
-        rules: 'Same-item hover detail pada kartu, auto-zoom 2.25x di PDP, tabel Spesifikasi Material, poin ORDER_NOTICE_TEXT, Fit Finder, serta tautan opsional ke Shopee, Tokopedia, atau TikTok Shop.'
+        laneLabel: 'Langkah Pembeli',
+        title: 'Masuk lewat Tautan Bio atau Beranda Toko',
+        summary: 'Pengunjung dari media sosial langsung disambut Halaman Tautan Bio yang rapi berisi tombol tautan utama, video profil opsional, 3 foto paket hemat di bagian bawah, dan tombol menuju Beranda Toko.',
+        actor: 'Calon Pembeli',
+        whereSeen: 'Halaman Depan Tautan Bio & Tombol Masuk Beranda Toko',
+        savedData: 'Pilihan bahasa (Indonesia atau Inggris) dan mata uang pilihan pembeli',
+        rules: 'Dari Tautan Bio, pembeli bisa langsung melihat 3 paket promo unggulan, membuka menu Beranda Toko lengkap, atau menekan tautan resmi lainnya tanpa tersesat.'
       },
       {
-        step: 'TAHAP 02',
+        step: 'LANGKAH 02',
         lane: 'buyer',
-        laneLabel: 'Sisi Pembeli',
-        title: 'Keranjang, Kupon 1-Klik & Kalkulator Ongkir',
-        summary: 'Item masuk ke Cart Drawer. Pembeli dapat mengklaim chip kupon promo aktif, memantau bilah progres gratis ongkir, dan menghitung tarif kurir.',
-        actor: 'Pelanggan Publik (Cart Drawer)',
-        uiComponents: '#added-to-cart-modal, #cart-drawer, #cart-available-coupons',
-        endpoints: 'getPublicCoupons(), validateCoupon(code, subtotal), searchShippingDestination(), calculateLiveShippingRates()',
-        sheets: 'Coupons, Settings (FREE_SHIPPING_THRESHOLD_IDR Rp 1.500.000, SHIPPING_RATES_JSON)',
-        rules: 'Mode AUTO memprioritaskan RajaOngkir Komerce v2 atau Biteship v1 dan otomatis beralih (fail-safe) ke tarif MATRIX lokal jika API eksternal tidak merespons.'
+        laneLabel: 'Langkah Pembeli',
+        title: 'Jelajahi Katalog, Acara Kolaborasi & Tanya CS',
+        summary: 'Di Beranda Toko, pembeli memfilter barang berdasarkan ukuran baju (XS sampai 5XL) atau sepatu (39 sampai 44), melihat detail bahan dan foto warna, membaca acara kolaborasi, dan bisa bertanya ke CS lewat WhatsApp kapan saja.',
+        actor: 'Calon Pembeli & Petugas CS',
+        whereSeen: 'Etalase Produk, Halaman Detail Produk, Seksi Acara Kolaborasi, Tombol Tanya CS via WhatsApp',
+        savedData: 'Daftar barang favorit (Wishlist) dan riwayat barang yang baru dilihat',
+        rules: 'Menggeser kursor di kartu produk menampilkan foto detail bahan dari barang yang sama. Di halaman detail produk tersedia pembesar gambar 2,25x, panduan ukuran, dan rekomendasi ukuran otomatis. Jika CS lebih dari satu orang, pembeli dapat memilih nama CS yang ingin dihubungi.'
       },
       {
-        step: 'TAHAP 03',
+        step: 'LANGKAH 03',
+        lane: 'buyer',
+        laneLabel: 'Langkah Pembeli',
+        title: 'Isi Tas Belanja, Pasang Promo & Alamat 38 Provinsi',
+        summary: 'Pembeli memasukkan barang ke tas belanja, memilih promo yang berlaku (termasuk BOGO, promo khusus web, atau promo ikuti media sosial), lalu mengisi alamat lengkap sesuai daftar 38 provinsi Indonesia atau luar negeri.',
+        actor: 'Pembeli di Tas Belanja',
+        whereSeen: 'Laci Tas Belanja, Deretan Chip Promo 1-Klik, Formulir Alamat Lengkap',
+        savedData: 'Daftar belanja, kode promo terpilih, nama akun media sosial (untuk promo ikuti akun), dan alamat lengkap',
+        rules: 'Alamat dalam negeri menyediakan pilihan baku 38 provinsi di Indonesia beserta kota, kecamatan, kode pos, dan alamat jalan agar pengiriman lebih akurat dan otomatis masuk laporan wilayah toko.'
+      },
+      {
+        step: 'LANGKAH 04',
+        lane: 'buyer',
+        laneLabel: 'Langkah Pembeli',
+        title: 'Pilih Ekspedisi Reguler atau Jastip (3 Opsi Bayar)',
+        summary: 'Pembeli menghitung perkiraan ongkos kirim kurir reguler atau memilih layanan Pengiriman Jastip dengan rincian biaya yang jelas dan 3 pilihan metode pembayaran.',
+        actor: 'Pembeli di Bagian Pengiriman',
+        whereSeen: 'Kalkulator Ongkir & Pilihan Pengiriman Jastip di Tas Belanja',
+        savedData: 'Kurir atau layanan Jastip pilihan, metode bayar Jastip, dan catatan perjalanan',
+        rules: 'Untuk pengiriman Jastip (dalam negeri maupun luar negeri), pembeli dapat memilih: Bayar Lunas di Awal, Uang Muka 50% (DP), atau Bagi Bayar dengan Kurir Titip. Jika kurir otomatis sedang gangguan, tarif memakai daftar zona toko agar pembeli tetap bisa checkout.'
+      },
+      {
+        step: 'LANGKAH 05',
         lane: 'system',
-        laneLabel: 'Mesin Backend GAS',
-        title: 'Checkout Atomik & Penguncian Stok SKU',
-        summary: 'Pembeli mengisi Nama, WhatsApp, dan Alamat lalu menekan Checkout. Backend mengunci transaksi dengan LockService agar stok tidak pernah minus (anti-overselling).',
-        actor: 'Sistem Backend (Google Apps Script)',
-        uiComponents: 'executeCheckout() -> #cart-checkout-btn',
-        endpoints: 'createOrder(payload)',
-        sheets: 'ProductVariants (kurangi stok), Orders (tulis 22 kolom), Customers (CST-XXX), AuditLogs, EventLogs (wa_checkout)',
-        rules: 'Memvalidasi stok tiap SKU di dalam LockService.getScriptLock(). Jika stok kurang, transaksi ditolak. Jika cukup, membuat nomor urut INV-YYYYMM-XXX dengan status awal Menunggu Pembayaran.'
+        laneLabel: 'Pengamanan Otomatis',
+        title: 'Hitung Ulang Harga, Kunci Stok & Buat Nomor Invoice',
+        summary: 'Saat tombol pesan ditekan, toko langsung mengunci jumlah stok ukuran yang dibeli, menghitung ulang harga dan potongan promo dengan aman, lalu menerbitkan nomor invoice unik.',
+        actor: 'Sistem Otomatis Toko',
+        whereSeen: 'Proses di Balik Layar saat Menekan Tombol Pesan',
+        savedData: 'Daftar Pesanan, pengurangan stok ukuran barang, dan profil pelanggan',
+        rules: 'Jika stok ukuran ternyata habis karena baru saja dibeli orang lain, pesanan otomatis ditolak sebelum transaksi tercatat. Harga dan diskon selalu dihitung ulang dari daftar resmi toko agar tidak bisa diubah secara tidak sah.'
       },
       {
-        step: 'TAHAP 04',
+        step: 'LANGKAH 06',
         lane: 'buyer',
-        laneLabel: 'Sisi Pembeli',
-        title: 'Pengalihan Otomatis ke WhatsApp Toko',
-        summary: 'Setelah invoice tercatat di database, browser otomatis membuka WhatsApp resmi toko (WA_NUMBER) dengan ringkasan SKU, diskon, ongkir, dan total bayar.',
-        actor: 'Pelanggan & Admin/CS WhatsApp',
-        uiComponents: 'Redirect window.open(wa.me/...)',
-        endpoints: 'Konfigurasi WA_NUMBER dari getPublicConfig()',
-        sheets: 'Settings (WA_NUMBER), Orders (utm_source, currency_code, exchange_rate)',
-        rules: 'Menampilkan konversi harga mata uang pilihan sekaligus ekuivalen IDR agar transfer bank domestik atau internasional tetap jelas.'
+        laneLabel: 'Langkah Pembeli',
+        title: 'Layar Konfirmasi & Kirim Rincian ke WhatsApp Toko',
+        summary: 'Setelah invoice jadi, muncul layar konfirmasi yang aman dari pemblokir jendela otomatis browser, berisi tombol buka WhatsApp dan tombol salin ringkasan pesanan.',
+        actor: 'Pembeli & Admin WhatsApp Toko',
+        whereSeen: 'Jendela Konfirmasi Pesanan & Aplikasi WhatsApp',
+        savedData: 'Nomor invoice, rincian mata uang belanja, dan sumber iklan tempat pembeli datang',
+        rules: 'Pesan WhatsApp sudah terisi otomatis dengan nomor invoice, nama barang, ukuran, warna, potongan promo, alamat 38 provinsi, ongkos kirim atau Jastip, serta total tagihan.'
       },
       {
-        step: 'TAHAP 05',
+        step: 'LANGKAH 07',
         lane: 'buyer',
-        laneLabel: 'Sisi Pembeli',
-        title: 'Pelacakan Mandiri & Unggah Bukti Bayar',
-        summary: 'Pembeli membuka Lacak Pesanan memakai nomor INV dan nomor WhatsApp, lalu mengunggah foto struk transfer yang tersimpan langsung ke Google Drive.',
-        actor: 'Pelanggan Publik (#order-tracker-modal)',
-        uiComponents: '#quick-account-fab, #order-tracker-modal',
-        endpoints: 'lookupOrder(invoiceNo, whatsappNo), uploadPaymentProof(invoiceNo, base64Data, mimeType, fileName)',
-        sheets: 'Orders (kolom 12 payment_proof_url & kolom 13 status), AuditLogs',
-        rules: 'File disimpan ke folder Drive ARYASTORE_PAYMENTS dengan akses baca tautan, URL CDN disimpan ke Orders, dan status berubah ke Bukti Diupload / Verifikasi Pembayaran.'
+        laneLabel: 'Langkah Pembeli',
+        title: 'Transfer & Unggah Foto Struk di Lacak Pesanan',
+        summary: 'Pembeli melakukan pembayaran lalu membuka menu Lacak Pesanan memakai nomor invoice dan nomor WhatsApp untuk mengunggah foto bukti transfer.',
+        actor: 'Pembeli',
+        whereSeen: 'Tombol Lacak Pesanan & Menu Unggah Bukti Bayar',
+        savedData: 'Foto struk transfer di folder Google Drive toko dan perubahan status menjadi Bukti Diupload',
+        rules: 'Sistem memastikan nomor WhatsApp yang dimasukkan cocok dengan pemilik nomor invoice tersebut sebelum menerima foto struk agar data pesanan pelanggan lain tetap aman.'
       },
       {
-        step: 'TAHAP 06',
+        step: 'LANGKAH 08',
         lane: 'seller',
-        laneLabel: 'Penjualan & Logistik',
-        title: 'Verifikasi Pembayaran & Penyesuaian Ongkir',
-        summary: 'Staff CS atau Store Manager memeriksa foto bukti bayar dari Drive dan mutasi rekening, lalu memindahkan pesanan ke tahap Diproses untuk pengemasan.',
-        actor: 'Customer Service / Store Manager / Super Admin',
-        uiComponents: 'Admin Console Tab 3 (#admin-panel-orders)',
-        endpoints: 'getOrders(filters), updateOrderStatus(invoiceNo, newStatus, manualOngkir, notes, role)',
-        sheets: 'Orders, AuditLogs',
-        rules: 'Store Manager dan Super Admin dapat memperbarui ongkos kirim manual (grand_total otomatis dihitung ulang). Customer Service dilarang mengubah ongkir manual.'
+        laneLabel: 'Proses Tim Toko',
+        title: 'Cek Pembayaran, Cetak Hangtag & Isi Nomor Resi',
+        summary: 'Petugas CS atau Store Manager memeriksa foto struk pembayaran dan mutasi rekening, gudang mencetak label hangtag barcode, lalu petugas memasukkan nama kurir dan nomor resi.',
+        actor: 'Customer Service, Store Manager & Tim Gudang',
+        whereSeen: 'Menu Pesanan di Dasbor Admin & Cetak Label Hangtag',
+        savedData: 'Status pesanan, nomor resi, kurir, tanggal kirim, dan catatan pengiriman',
+        rules: 'Khusus Store Manager dan Pemilik dapat menyesuaikan ongkos kirim manual bila ada permintaan khusus. Nomor resi yang sudah disimpan langsung terlihat di halaman Lacak Pesanan pembeli.'
       },
       {
-        step: 'TAHAP 07',
+        step: 'LANGKAH 09',
         lane: 'seller',
-        laneLabel: 'Penjualan & Logistik',
-        title: 'Pengemasan, Hangtag & Input Resi Pengiriman',
-        summary: 'Gudang mencetak hangtag barcode (50mm x 90mm) bila diperlukan, menyerahkan paket ke kurir, dan staff menginput nomor resi serta tanggal kirim dd:mm:yyyy.',
-        actor: 'Staff Operasional & Tim Gudang',
-        uiComponents: '#admin-shipping-modal, #hangtag-modal',
-        endpoints: 'updateOrderShipping(invoiceNo, shippingPayload, role)',
-        sheets: 'Orders (kolom 18..21: tracking_number, shipping_status, shipped_at, shipping_notes), AuditLogs',
-        rules: 'Pengisian resi otomatis memperbarui status pesanan ke Dikirim dan status pengiriman ke Dalam Pengiriman. Nomor resi langsung terlihat oleh pembeli di Order Tracker.'
+        laneLabel: 'Proses Tim Toko',
+        title: 'Paket Tiba, Pesanan Selesai & Analitik Provinsi Terbarui',
+        summary: 'Ketika status pengiriman diperbarui menjadi Terkirim, pesanan otomatis ditutup sebagai Selesai, total belanja pelanggan bertambah, dan grafik penjualan 38 provinsi ikut terbarui.',
+        actor: 'Tim Toko & Sistem Otomatis',
+        whereSeen: 'Menu Ringkasan KPI & Analitik Provinsi di Dasbor Admin',
+        savedData: 'Status Selesai, akumulasi belanja pelanggan, dan statistik wilayah provinsi',
+        rules: 'Peringkat provinsi membantu Store Manager dan Pemilik melihat daerah mana yang paling ramai pesanan dan omzetnya.'
       },
       {
-        step: 'TAHAP 08',
-        lane: 'seller',
-        laneLabel: 'Penjualan & Logistik',
-        title: 'Paket Terkirim & Penyelesaian Transaksi',
-        summary: 'Saat status pengiriman diperbarui menjadi Terkirim, sistem otomatis menandai pesanan Selesai dan mengakumulasikan nilai belanja ke profil pelanggan.',
-        actor: 'Staff Operasional & Sistem Backend',
-        uiComponents: '#admin-shipping-modal, Admin Console Tab 1 & Tab 9',
-        endpoints: 'updateOrderShipping(), updateOrderStatus(), getAdminDashboard(role)',
-        sheets: 'Orders (status: Selesai), Customers (total_spent bertambah), EventLogs (order_completed)',
-        rules: 'Data omzet dan funnel konversi masuk ke grafik SVG Tab 1 dan Tab 9 untuk Store Manager dan Super Admin (disanitasi untuk Customer Service).'
-      },
-      {
-        step: 'TAHAP 09',
+        step: 'LANGKAH 10',
         lane: 'exception',
-        laneLabel: 'Batal & Retur',
-        title: 'Pembatalan Pesanan & Pengajuan Retur Ukuran',
-        summary: 'Jika pesanan dibatalkan, stok SKU otomatis kembali. Jika pembeli meminta tukar ukuran setelah terima barang, pengajuan dicatat dengan ID RTR-YYYYMM-XXX.',
-        actor: 'Pelanggan (#return-modal) & Staff RBAC',
-        uiComponents: '#return-modal, Admin Console Tab 3 & Tab 4 (#admin-panel-returns)',
-        endpoints: 'updateOrderStatus(..., "Dibatalkan"), submitReturn(payload), updateReturn(returnId, newStatus, adminNotes, role)',
-        sheets: 'ProductVariants (restock saat Dibatalkan), Returns (RTR-YYYYMM-XXX), AuditLogs',
-        rules: 'Hanya Store Manager dan Super Admin yang berwenang membatalkan pesanan. Semua peran staff dapat meninjau antrean retur (Disetujui / Ditolak / Selesai).'
+        laneLabel: 'Batal & Tukar Ukuran',
+        title: 'Pembatalan Pesanan & Pengajuan Tukar Ukuran',
+        summary: 'Jika pesanan dibatalkan sebelum dikirim, stok ukuran otomatis kembali ke etalase. Jika pembeli ingin menukar ukuran setelah barang tiba, pengajuan dicatat dengan nomor tiket retur khusus.',
+        actor: 'Pembeli & Tim Admin Toko',
+        whereSeen: 'Formulir Pengajuan Retur & Menu Retur di Dasbor Admin',
+        savedData: 'Pengembalian stok ukuran (saat batal) atau tiket pengajuan retur lengkap dengan catatan admin',
+        rules: 'Hanya Store Manager dan Pemilik yang berwenang membatalkan pesanan. Semua peran tim (CS, Store Manager, Pemilik) dapat memproses antrean permintaan tukar ukuran.'
       }
     ];
 
@@ -1059,9 +1114,8 @@
             '<p class="stage-summary">' + item.summary + '</p>' +
           '</div>' +
           '<ul class="stage-meta">' +
-            '<li><strong>Aktor:</strong> ' + item.actor + '</li>' +
-            '<li><strong>Endpoint:</strong> <code>' + item.endpoints.split(',')[0] + '</code></li>' +
-            '<li><strong>Sheet:</strong> ' + item.sheets.split(',')[0] + '</li>' +
+            '<li><strong>Pihak Terlibat:</strong> ' + item.actor + '</li>' +
+            '<li><strong>Bagian di Layar:</strong> ' + item.whereSeen + '</li>' +
           '</ul>';
 
         card.addEventListener('click', () => {
@@ -1073,9 +1127,9 @@
       });
 
       const filterLabel = activeFilter === 'all'
-        ? 'Menampilkan seluruh 9 tahap transaksi.'
-        : 'Menyorot ' + matchCount + ' tahap pada jalur terpilih.';
-      statusText.textContent = filterLabel + ' Klik kartu mana saja untuk inspeksi teknis.';
+        ? 'Menampilkan seluruh 10 langkah belanja dan penjualan.'
+        : 'Menyorot ' + matchCount + ' langkah pada jalur yang dipilih.';
+      statusText.textContent = filterLabel + ' Klik kartu mana saja untuk membaca rincian.';
     }
 
     function openInspector(idx) {
@@ -1086,12 +1140,11 @@
 
       const dl = document.getElementById('inspector-details');
       dl.innerHTML =
-        '<div class="kv-item"><dt>Ringkasan Proses</dt><dd>' + item.summary + '</dd></div>' +
-        '<div class="kv-item"><dt>Aktor Terlibat</dt><dd>' + item.actor + '</dd></div>' +
-        '<div class="kv-item"><dt>Komponen UI (index.html)</dt><dd><code>' + item.uiComponents + '</code></dd></div>' +
-        '<div class="kv-item"><dt>Fungsi Backend (code.gs)</dt><dd><code>' + item.endpoints + '</code></dd></div>' +
-        '<div class="kv-item"><dt>Tabel Google Sheets Terkait</dt><dd>' + item.sheets + '</dd></div>' +
-        '<div class="kv-item"><dt>Aturan Bisnis &amp; Pengamanan</dt><dd>' + item.rules + '</dd></div>';
+        '<div class="kv-item"><dt>Penjelasan Singkat</dt><dd>' + item.summary + '</dd></div>' +
+        '<div class="kv-item"><dt>Pihak yang Terlibat</dt><dd>' + item.actor + '</dd></div>' +
+        '<div class="kv-item"><dt>Bagian di Layar Toko</dt><dd>' + item.whereSeen + '</dd></div>' +
+        '<div class="kv-item"><dt>Catatan yang Tersimpan</dt><dd>' + item.savedData + '</dd></div>' +
+        '<div class="kv-item"><dt>Aturan &amp; Kemudahan Utama</dt><dd>' + item.rules + '</dd></div>';
 
       prevBtn.disabled = idx === 0;
       nextBtn.disabled = idx === TRANSACTION_STAGES.length - 1;

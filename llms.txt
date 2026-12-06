@@ -1,0 +1,70 @@
+# AryaStore
+
+> AryaStore is an independent modern minimalist fashion and curated apparel studio based in Jakarta, Indonesia, built on a Monochrome Gallery aesthetic. The platform provides a bilingual storefront (Indonesian and English), 8-currency conversion (IDR, USD, EUR, SGD, MYR, JPY, GBP, AUD), curated outfit bundles, domestic and international shipping, Jastip runner fulfillment, and a 3-day size exchange guarantee.
+
+Studio Atelier Address: Jl. Senopati No. 42, Kebayoran Baru, Jakarta Selatan 12190, Indonesia
+Concierge Hours: Monday to Saturday, 09:00 - 18:00 WIB (UTC+7)
+Concierge Email: concierge@aryastore.id
+Official WhatsApp: https://wa.me/6281234567890
+
+## Storefront Entry Points
+
+- [AryaStore Linktree Root](https://sisigitadi.github.io/AryaStore/): Primary social-hub landing view featuring curated links, editorial bio, media dock, and quick access to the storefront catalog, bundles, and concierge.
+- [AryaStore Home Storefront](https://sisigitadi.github.io/AryaStore/?view=home): Full Monochrome Gallery e-commerce storefront with Hero Campaign Carousel, tabbed catalog (All Products, Discount, Bundles), 3-state attribute filters, Quick-Buy, Product Detail Modal with cursor-follow zoom and Fit Finder, and Cart Drawer.
+- [AryaStore Home (English)](https://sisigitadi.github.io/AryaStore/?view=home&lang=en): Full storefront localized in English.
+- [AryaStore Home (Indonesian)](https://sisigitadi.github.io/AryaStore/?view=home&lang=id): Full storefront localized in Bahasa Indonesia.
+
+## Categories & Sizing
+
+AryaStore curates 19 core articles across 5 categories:
+
+- **Outerwear**: Structured coats, tailored blazers, bomber jackets, and sherpa denim jackets.
+- **Tops**: Pure flax linen shirts, heavyweight 240 GSM oversized tees, merino turtleneck sweaters, and French terry pullovers.
+- **Bottoms**: Pleated wide-leg trousers, 14 oz raw selvedge straight-cut jeans, 5-pocket twill pants, and utility tapered trousers.
+- **Footwear**: Full-grain leather heritage boots, calfskin derby shoes, and vulcanized low-top canvas sneakers.
+- **Accessories**: Heavyweight 16 oz canvas weekender totes, merino ribbed beanies, UV400 round sunglasses, and cotton twill caps.
+
+Sizing matrix:
+- **Apparel (Outerwear, Tops, Bottoms)**: `XS`, `S`, `M`, `L`, `XL`, `2XL`, `3XL`, `4XL`, `5XL` (XS - 5XL)
+- **Footwear**: `EU 39`, `EU 40`, `EU 41`, `EU 42`, `EU 43`, `EU 44` (EU 39 - 44; size guide charts EU 38 - 46)
+- **Accessories**: `S-M`, `L-XL`, `One Size`
+
+## Shipping, Jastip & 3-Day Exchange Policy
+
+- **Domestic Shipping (Indonesia)**: 8 Indonesian regions (Jabodetabek, Jawa Barat & Banten, Jawa Tengah & DIY, Jawa Timur, Bali & Nusa Tenggara, Sumatera, Kalimantan & Sulawesi, Maluku & Papua) served by JNE Regular/YES, J&T Express, SiCepat, Paxel Same Day (Jabodetabek), and Studio Pickup. Free domestic shipping applies automatically for orders above IDR 1,500,000.
+- **International Shipping**: 8 global zones (Singapore & Malaysia, Southeast Asia, East Asia, Australia & New Zealand, Middle East, Western Europe, North America, Rest of World) via Pos Indonesia EMS, Aramex Priority Express, FedEx International Priority, and DHL Express Worldwide.
+- **Jastip (Personal Shopper / Runner Service)**: Supports domestic and international curated sourcing with transparent base fee, percentage fee, and per-kg rate calculation, plus flexible payment modes (`FULL_PREPAID`, `DP_50`, `SPLIT_RUNNER`).
+- **3-Day Size Exchange Policy**: Customers can request a size exchange within 3 calendar days of parcel delivery provided garments remain unworn, unwashed, and with original hangtags attached. A continuous, unedited unboxing video is required for manufacturing defect or fulfillment discrepancy claims.
+
+## Curated Bundles
+
+- [BND-001: Atelier Monochrome Set](https://sisigitadi.github.io/AryaStore/?bundle=BND-001): Mantel Wol Terstruktur Atelier + Celana Lipit Wide-Leg Atelier (Bundle IDR 1,550,000; Normal IDR 1,830,000).
+- [BND-002: Urban Terracotta Duo](https://sisigitadi.github.io/AryaStore/?bundle=BND-002): Kemeja Linen Santai Minimalis + Tas Tote Kanvas Atelier (Bundle IDR 650,000; Normal IDR 770,000).
+- [BND-003: Monochrome Streetwear Capsule](https://sisigitadi.github.io/AryaStore/?bundle=BND-003): Curated monochrome streetwear capsule outfit pairing.
+
+## Products (PRD-001 to PRD-019)
+
+- [PRD-001: Atelier Structured Wool Coat / Mantel Wol Terstruktur Atelier](https://sisigitadi.github.io/AryaStore/?product=PRD-001): Outerwear, IDR 1,250,000 (Compare-at IDR 1,590,000), Best Seller, Sizing XS - 5XL.
+- [PRD-002: Minimalist Relaxed Linen Shirt / Kemeja Linen Santai Minimalis](https://sisigitadi.github.io/AryaStore/?product=PRD-002): Tops, IDR 420,000, New Arrival, Sizing XS - 5XL.
+- [PRD-003: Pleated Wide-Leg Trousers / Celana Lipit Wide-Leg Atelier](https://sisigitadi.github.io/AryaStore/?product=PRD-003): Bottoms, IDR 580,000 (Compare-at IDR 740,000), Best Seller, Sizing XS - 5XL.
+- [PRD-004: Minimalist Leather Heritage Boots / Sepatu Bot Kulit Heritage Minimalis](https://sisigitadi.github.io/AryaStore/?product=PRD-004): Footwear, IDR 1,150,000, Limited Edition, Sizing EU 39 - 44.
+- [PRD-005: Heavyweight Cotton Oversized Tee / Kaos Katun Tebal Oversized](https://sisigitadi.github.io/AryaStore/?product=PRD-005): Tops, IDR 240,000 (Compare-at IDR 320,000), Best Seller, Sizing XS - 5XL.
+- [PRD-006: Tailored Single-Breasted Blazer / Blazer Single-Breasted Terstruktur](https://sisigitadi.github.io/AryaStore/?product=PRD-006): Outerwear, IDR 980,000 (Compare-at IDR 1,250,000), New Arrival, Sizing XS - 5XL.
+- [PRD-007: Raw Selvedge Straight Cut Jeans / Celana Jeans Selvedge Potongan Lurus](https://sisigitadi.github.io/AryaStore/?product=PRD-007): Bottoms, IDR 650,000, Limited Edition, Sizing XS - 5XL.
+- [PRD-008: Canvas Atelier Weekender Tote / Tas Tote Kanvas Atelier](https://sisigitadi.github.io/AryaStore/?product=PRD-008): Accessories, IDR 350,000 (Compare-at IDR 450,000), Best Seller, Sizing S-M / L-XL.
+- [PRD-009: Merino Wool Ribbed Beanie / Kupluk Rajut Wol Merino](https://sisigitadi.github.io/AryaStore/?product=PRD-009): Accessories, IDR 180,000, Sizing One Size.
+- [PRD-010: Atelier Terracotta Bomber Jacket / Jaket Bomber Terracotta Atelier](https://sisigitadi.github.io/AryaStore/?product=PRD-010): Outerwear, IDR 720,000 (Compare-at IDR 920,000), New Arrival, Sizing XS - 5XL.
+- [PRD-011: Studio Sherpa Collar Denim Jacket / Jaket Denim Kerah Sherpa Studio](https://sisigitadi.github.io/AryaStore/?product=PRD-011): Outerwear, IDR 790,000, Limited Edition, Sizing XS - 5XL.
+- [PRD-012: Merino Ribbed Turtleneck Sweater / Sweater Turtleneck Rajut Merino](https://sisigitadi.github.io/AryaStore/?product=PRD-012): Tops, IDR 640,000, Best Seller, Sizing XS - 5XL.
+- [PRD-013: Atelier Cotton Crewneck Pullover / Pullover Crewneck Katun Atelier](https://sisigitadi.github.io/AryaStore/?product=PRD-013): Tops, IDR 480,000, Sizing XS - 5XL.
+- [PRD-014: Minimalist 5-Pocket Twill Pants / Celana Twill 5-Pocket Minimalis](https://sisigitadi.github.io/AryaStore/?product=PRD-014): Bottoms, IDR 490,000 (Compare-at IDR 620,000), New Arrival, Sizing XS - 5XL.
+- [PRD-015: Relaxed Utility Tapered Trousers / Celana Utility Tapered Santai](https://sisigitadi.github.io/AryaStore/?product=PRD-015): Bottoms, IDR 440,000, Sizing XS - 5XL.
+- [PRD-016: Full-Grain Leather Derby Shoes / Sepatu Derby Kulit Full-Grain](https://sisigitadi.github.io/AryaStore/?product=PRD-016): Footwear, IDR 950,000, Best Seller, Sizing EU 39 - 44.
+- [PRD-017: Minimalist Low-Top Canvas Sneakers / Sneakers Kanvas Low-Top Minimalis](https://sisigitadi.github.io/AryaStore/?product=PRD-017): Footwear, IDR 590,000 (Compare-at IDR 750,000), New Arrival, Sizing EU 39 - 44.
+- [PRD-018: Atelier Minimalist Round Sunglasses / Kacamata Hitam Bingkai Tipis Atelier](https://sisigitadi.github.io/AryaStore/?product=PRD-018): Accessories, IDR 320,000, New Arrival, Sizing One Size.
+- [PRD-019: Structured Cotton Twill Cap / Topi Twill Katun Minimalis](https://sisigitadi.github.io/AryaStore/?product=PRD-019): Accessories, IDR 210,000, Sizing S-M / L-XL.
+
+## Optional
+
+- [XML Sitemap](https://sisigitadi.github.io/AryaStore/sitemap.xml): Canonical index of storefront routes, bundles, and products.
+- [Robots Policy](https://sisigitadi.github.io/AryaStore/robots.txt): Search and AI crawler access directives.

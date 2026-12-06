@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AryaStore : Alur Belanja &amp; Penjualan Website (Editorial Klien)</title>
+  <title>AryaStore : Alur Belanja &amp; Penjualan Website v3.2 (Editorial Klien)</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Design Read: Fashion Lookbook Editorial Client Infographic for AryaStore Customer & Sales Flow, dial ENERGY 2 / RHYTHM 3 / MOTION 1. */
+    /* Design Read: Fashion Lookbook Editorial Client Infographic for AryaStore v3.2 Customer & Sales Flow in Monochrome/Ivory aesthetic, dial ENERGY 2 / RHYTHM 3 / MOTION 1. */
     :root {
       --canvas: #FAF8F5;
       --card: #FFFFFF;
@@ -40,6 +40,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    body.is-capture .utility-bar {
+      display: none !important;
+    }
+
     .sheet {
       max-width: 1400px;
       margin: 0 auto;
@@ -64,6 +68,7 @@
 
     .brand-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 12px;
       margin-bottom: 10px;
@@ -115,7 +120,7 @@
       color: var(--muted);
     }
 
-    /* Asymmetric Editorial Grid (2 rows x 3 spreads with rich visual vignettes) */
+    /* Editorial 6-Card Spread */
     .flow-spread {
       display: grid;
       grid-template-columns: 1fr;
@@ -142,10 +147,9 @@
       box-shadow: 0 4px 18px rgba(28, 28, 28, 0.04);
     }
 
-    /* Visual Vignette Area (Photo + UI Preview Overlay) */
     .visual-stage {
       position: relative;
-      height: 186px;
+      height: 192px;
       padding: 16px;
       display: flex;
       align-items: center;
@@ -162,8 +166,8 @@
     .theme-ink .visual-stage { background: var(--stone); border-bottom: 2px solid var(--ink); }
 
     .photo-frame {
-      width: 116px;
-      height: 148px;
+      width: 112px;
+      height: 152px;
       border-radius: 6px;
       overflow: hidden;
       flex-shrink: 0;
@@ -189,7 +193,6 @@
       letter-spacing: 0.04em;
     }
 
-    /* Mini UI Explanation Mockup beside the Photo */
     .ui-vignette {
       flex: 1;
       background: #FFFFFF;
@@ -238,7 +241,7 @@
       display: block;
       height: 100%;
       background: #2F5D46;
-      width: 78%;
+      width: 82%;
     }
     .mini-chat {
       background: #ECF5F0;
@@ -257,8 +260,32 @@
       font-size: 10px;
       font-weight: 700;
     }
+    .linktree-mini {
+      background: #333333;
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 7px 8px;
+      display: grid;
+      gap: 4px;
+    }
+    .lt-pill {
+      border: 1px solid #FFFFFF;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 9.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .lt-dock {
+      background: #FFFFFF;
+      color: #1C1C1C;
+      border-radius: 5px;
+      padding: 3px 6px;
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+    }
 
-    /* Card Editorial Copy */
     .story-body {
       padding: 18px 20px 20px;
       display: flex;
@@ -329,7 +356,7 @@
       color: var(--ink);
     }
 
-    /* Bottom Narrative Strip */
+    /* Closing Narrative Strip */
     .closing-strip {
       margin-top: 22px;
       background: var(--ink);
@@ -342,7 +369,7 @@
     }
     @media (min-width: 900px) {
       .closing-strip {
-        grid-template-columns: 1.4fr 1fr;
+        grid-template-columns: 1.35fr 1fr;
         align-items: center;
       }
     }
@@ -378,7 +405,7 @@
       font-weight: 600;
     }
 
-    /* Print & screen utility bar (hidden in print) */
+    /* Utility bar (hidden in print & capture) */
     .utility-bar {
       background: #FFFFFF;
       border-bottom: 1px solid var(--line);
@@ -422,9 +449,10 @@
 </head>
 <body>
   <div class="utility-bar">
-    <span>Materi Presentasi Klien : Konsep Editorial Lookbook AryaStore</span>
+    <span>Materi Presentasi Klien : Konsep Editorial Lookbook AryaStore v3.2</span>
     <div class="utility-actions">
-      <a href="infografis-klien-editorial-admin.html" class="u-btn">Lihat Slide 02 : Alur Kerja Staff</a>
+      <a href="infografis-klien-editorial-admin.html" class="u-btn">Slide 02 : Alur Kerja Tim</a>
+      <a href="infografis-klien-panduan-admin.html" class="u-btn">Slide 03 : Cara Masuk &amp; Daftar Fitur</a>
       <button type="button" class="u-btn primary" onclick="window.print()">Cetak / Simpan PDF</button>
     </div>
   </div>
@@ -434,50 +462,44 @@
       <div>
         <div class="brand-row">
           <span class="wordmark">ARYASTORE</span>
-          <span class="edition-pill">Alur Belanja &amp; Penjualan Website</span>
+          <span class="edition-pill">Alur Belanja &amp; Penjualan v3.2</span>
         </div>
-        <h1>Dari Layar Pilihan Pelanggan Hingga Paket Tiba dengan Aman</h1>
+        <h1>Dari Tautan Bio Hingga Paket Tiba dengan Aman</h1>
       </div>
       <div class="masthead-note">
-        <strong>Ringkasan Pengalaman Pengguna</strong>
-        Dirancang selaras dengan nuansa butik digital AryaStore: pembeli bebas memilih ukuran, menghitung ongkir otomatis, memesan langsung lewat WhatsApp tanpa proses daftar akun yang rumit, lalu memantau pengiriman hingga layanan tukar ukuran.
+        <strong>Ringkasan Pengalaman Pelanggan</strong>
+        Dirancang selaras dengan gaya butik digital Monochrome Gallery: pengunjung masuk lewat Tautan Bio atau Beranda Toko, bertanya ke CS lewat WhatsApp, memakai promo pintar, mengisi alamat 38 provinsi atau layanan Jastip, hingga melacak paket dan tukar ukuran.
       </div>
     </header>
 
-    <section class="flow-spread" aria-label="6 tahapan alur belanja dan penjualan AryaStore">
+    <section class="flow-spread" aria-label="6 tahapan alur belanja dan penjualan AryaStore v3.2">
       <!-- Tahap 01 -->
       <article class="story-card theme-slate">
         <div class="visual-stage">
           <div class="photo-frame">
             <img src="https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=600&q=80" alt="Koleksi jaket editorial AryaStore">
-            <span class="photo-tag">ZOOM 2.25X</span>
+            <span class="photo-tag">BIO &amp; HOME</span>
           </div>
           <div class="ui-vignette">
-            <div class="ui-title">Tampilan Produk &amp; Ukuran</div>
-            <div class="pill-row">
-              <span class="mini-pill active">ID / EN</span>
-              <span class="mini-pill">IDR / USD</span>
+            <div class="ui-title">Tautan Bio (/) &amp; Beranda</div>
+            <div class="linktree-mini">
+              <div class="lt-pill">Buka Beranda Toko</div>
+              <div class="lt-pill">Koleksi &amp; Promo Terbaru</div>
+              <div class="lt-dock">3 Paket Bundle + Tombol Home</div>
             </div>
-            <div class="pill-row">
-              <span class="mini-pill">S</span>
-              <span class="mini-pill active">M</span>
-              <span class="mini-pill">L</span>
-              <span class="mini-pill">XL</span>
-              <span class="mini-pill">42</span>
-            </div>
-            <div style="color:#4A4A4A; font-size:10px;">Cek detail kain, warna, &amp; rekomendasi ukuran Fit Finder</div>
+            <div style="color:#4A4A4A; font-size:10px; margin-top:5px;">Bilingual ID/EN, 8 mata uang, XS-5XL &amp; EU 39-44</div>
           </div>
         </div>
         <div class="story-body">
           <div class="step-header">
             <span class="step-num">Tahap 01</span>
-            <span class="actor-label">Pelanggan di Etalase</span>
+            <span class="actor-label">Pintu Masuk &amp; Etalase</span>
           </div>
-          <h2 class="story-title">Jelajahi Koleksi &amp; Cek Ukuran Pas</h2>
-          <p class="story-text">Pembeli memilih bahasa Indonesia atau Inggris serta 8 mata uang, lalu melihat detail bahan, harga diskon, dan foto tiap warna.</p>
+          <h2 class="story-title">Tautan Bio, Katalog &amp; Acara Kolaborasi</h2>
+          <p class="story-text">Pengunjung media sosial disambut halaman Tautan Bio bergaya modern dengan dock 3 paket hemat dan tombol masuk ke Beranda Toko lengkap.</p>
           <ul class="detail-points">
-            <li>Arahkan kursor untuk memperbesar serat kain dan jahitan.</li>
-            <li>Bantu tentukan ukuran baju (XS sampai 5XL) atau sepatu (39 sampai 44).</li>
+            <li>Pembesar foto 2,25x, ganti warna langsung, rincian bahan, dan Fit Finder.</li>
+            <li>Seksi Acara Kolaborasi khusus beserta arsip kegiatan dan produk terkait.</li>
           </ul>
         </div>
       </article>
@@ -486,30 +508,33 @@
       <article class="story-card theme-ochre">
         <div class="visual-stage">
           <div class="photo-frame">
-            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Koleksi outerwear dan paket bundle AryaStore">
-            <span class="photo-tag">-20%</span>
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Koleksi outerwear dan promo pintar AryaStore">
+            <span class="photo-tag">WA CS + PROMO</span>
           </div>
           <div class="ui-vignette">
-            <div class="ui-title">Tas Belanja &amp; Estimasi Ongkir</div>
+            <div class="ui-title">Tanya CS &amp; Ragam Promo</div>
             <div class="pill-row">
-              <span class="mini-pill active">WELCOME10</span>
-              <span class="mini-pill">HEMAT50K</span>
+              <span class="mini-pill active">Tanya CS via WA</span>
+              <span class="mini-pill">Pilih Petugas</span>
             </div>
-            <div style="font-size:10px; font-weight:600;">Progres Gratis Ongkir</div>
-            <div class="mini-bar"><span></span></div>
-            <div style="color:#4A4A4A; font-size:10px;">Tarif kurir otomatis JNE, SiCepat, J&amp;T, Pos, hingga DHL</div>
+            <div class="pill-row">
+              <span class="mini-pill">BOGO</span>
+              <span class="mini-pill active">Ikuti Medsos</span>
+              <span class="mini-pill">Web &lt; Market</span>
+            </div>
+            <div style="color:#4A4A4A; font-size:10px;">Template pesan produk tampil langsung di dalam Modal Produk</div>
           </div>
         </div>
         <div class="story-body">
           <div class="step-header">
             <span class="step-num">Tahap 02</span>
-            <span class="actor-label">Tas Belanja</span>
+            <span class="actor-label">Konsultasi &amp; Promo</span>
           </div>
-          <h2 class="story-title">Pasang Kupon &amp; Hitung Ongkir Otomatis</h2>
-          <p class="story-text">Di dalam tas belanja, pembeli langsung melihat promo kupon aktif dan menghitung perkiraan ongkos kirim sebelum memesan.</p>
+          <h2 class="story-title">Tanya CS WhatsApp &amp; Promo Pintar</h2>
+          <p class="story-text">Pembeli dapat berkonsultasi via tombol CS mengambang di halaman utama, atau klik Tanya CS langsung di dalam Modal Detail Produk &amp; Beli Cepat dengan pratinjau pesan otomatis.</p>
           <ul class="detail-points">
-            <li>Mendukung alamat seluruh kecamatan di Indonesia maupun pengiriman luar negeri.</li>
-            <li>Jika layanan kurir sedang padat, tarif otomatis memakai daftar zona cadangan toko.</li>
+            <li>Mendukung promo BOGO, promo ikuti media sosial, dan gratis ongkir.</li>
+            <li>Promo khusus Web &amp; Tautan Bio dengan harga pembanding marketplace.</li>
           </ul>
         </div>
       </article>
@@ -518,33 +543,30 @@
       <article class="story-card theme-sage">
         <div class="visual-stage">
           <div class="photo-frame">
-            <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=600&q=80" alt="Busana pilihan siap checkout AryaStore">
-            <span class="photo-tag">TERKUNCI</span>
+            <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=600&q=80" alt="Busana pilihan siap kirim ke 38 provinsi">
+            <span class="photo-tag">38 PROVINSI</span>
           </div>
           <div class="ui-vignette">
-            <div class="ui-title">Pesan WhatsApp Otomatis</div>
-            <div class="mini-chat">
-              <strong>INV-202612-008</strong><br>
-              Item: Heritage Coat (M) x1<br>
-              Total: Rp 1.290.000<br>
-              <em>Stok langsung diamankan</em>
+            <div class="ui-title">Alamat 38 Provinsi &amp; Jastip</div>
+            <div class="mini-bar"><span></span></div>
+            <div class="pill-row">
+              <span class="mini-pill active">Lunas</span>
+              <span class="mini-pill">DP 50%</span>
+              <span class="mini-pill">Bagi Kurir</span>
             </div>
-            <div class="mini-badge-row">
-              <span>Status Awal:</span>
-              <span style="color:#8A5A12;">Menunggu Pembayaran</span>
-            </div>
+            <div style="color:#4A4A4A; font-size:10px;">Kurir reguler otomatis atau Jastip dalam &amp; luar negeri</div>
           </div>
         </div>
         <div class="story-body">
           <div class="step-header">
             <span class="step-num">Tahap 03</span>
-            <span class="actor-label">Checkout &amp; Sistem</span>
+            <span class="actor-label">Tas &amp; Pengiriman</span>
           </div>
-          <h2 class="story-title">Invoice Otomatis &amp; Lanjut WhatsApp</h2>
-          <p class="story-text">Cukup isi nama, nomor WhatsApp, dan alamat. Sistem langsung membuat nomor invoice unik dan memesan stok agar tidak dibeli orang lain.</p>
+          <h2 class="story-title">Alamat 38 Provinsi &amp; Layanan Jastip</h2>
+          <p class="story-text">Formulir alamat terstandar mencakup 38 provinsi Indonesia atau pengiriman internasional, dengan pilihan kurir reguler maupun layanan Jastip.</p>
           <ul class="detail-points">
-            <li>Mencegah jual beli melebihi stok gudang yang tersisa.</li>
-            <li>Pesan berisi rincian belanja langsung terbuka menuju WhatsApp admin toko.</li>
+            <li>Rincian biaya Jastip transparan beserta catatan perjalanan dan titipan.</li>
+            <li>3 opsi bayar Jastip: Bayar Lunas, DP 50%, atau Bagi Bayar Kurir Titip.</li>
           </ul>
         </div>
       </article>
@@ -553,29 +575,32 @@
       <article class="story-card theme-clay">
         <div class="visual-stage">
           <div class="photo-frame">
-            <img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80" alt="Koleksi kemeja linen AryaStore">
-            <span class="photo-tag">TRACKER</span>
+            <img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80" alt="Koleksi kemeja linen siap checkout AryaStore">
+            <span class="photo-tag">TERKUNCI</span>
           </div>
           <div class="ui-vignette">
-            <div class="ui-title">Lacak Pesanan Mandiri</div>
-            <div style="background:#FAF8F5; border:1px solid #E2DDD5; padding:5px 8px; border-radius:4px; margin-bottom:6px;">
-              <strong>Cari:</strong> INV-202612-008 + No. WA
+            <div class="ui-title">Kunci Stok &amp; Anti-Blokir</div>
+            <div class="mini-chat">
+              <strong>INV-202612-008</strong><br>
+              Harga &amp; promo dihitung aman<br>
+              <em>Stok ukuran langsung terkunci</em>
             </div>
-            <div style="border:1px dashed #9C422B; padding:6px 8px; border-radius:4px; text-align:center; color:#9C422B; font-weight:700;">
-              Unggah Foto Struk Transfer
+            <div class="mini-badge-row">
+              <span>Tombol Buka WA</span>
+              <span style="color:#9C422B;">+ Salin Pesanan</span>
             </div>
           </div>
         </div>
         <div class="story-body">
           <div class="step-header">
             <span class="step-num">Tahap 04</span>
-            <span class="actor-label">Pembayaran Pembeli</span>
+            <span class="actor-label">Checkout Aman</span>
           </div>
-          <h2 class="story-title">Transfer &amp; Unggah Bukti di Web</h2>
-          <p class="story-text">Setelah transfer ke rekening toko atau QRIS, pembeli membuka menu Lacak Pesanan untuk mengunggah foto bukti pembayaran.</p>
+          <h2 class="story-title">Invoice Otomatis &amp; Konfirmasi WA</h2>
+          <p class="story-text">Saat tombol pesan ditekan, harga dan diskon dihitung ulang secara aman, stok ukuran langsung dikunci, lalu muncul layar konfirmasi anti-blokir.</p>
           <ul class="detail-points">
-            <li>Foto bukti bayar tersimpan rapi dan aman di folder Google Drive khusus toko.</li>
-            <li>Status pesanan langsung berganti menjadi Bukti Diupload untuk dicek admin.</li>
+            <li>Mencegah stok minus saat dua pembeli memesan ukuran yang sama.</li>
+            <li>Tombol langsung buka WhatsApp dan salin teks rincian siap kirim.</li>
           </ul>
         </div>
       </article>
@@ -585,27 +610,27 @@
         <div class="visual-stage">
           <div class="photo-frame">
             <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=600&q=80" alt="Produk dikemas dengan label hangtag AryaStore">
-            <span class="photo-tag">HANGTAG</span>
+            <span class="photo-tag">VERIFIKASI</span>
           </div>
           <div class="ui-vignette">
-            <div class="ui-title">Verifikasi &amp; Pengiriman Staff</div>
+            <div class="ui-title">Bukti Bayar &amp; Resi Kurir</div>
             <div style="display:grid; gap:4px;">
-              <div style="display:flex; justify-content:space-between;"><span>1. Cek Mutasi</span><strong style="color:#2F5D46;">Valid</strong></div>
-              <div style="display:flex; justify-content:space-between;"><span>2. Cetak Hangtag</span><strong>QR + Barcode</strong></div>
-              <div style="display:flex; justify-content:space-between;"><span>3. Input Resi</span><strong style="color:#573B68;">JNE882104...</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span>1. Cek Pemilik WA</span><strong style="color:#2F5D46;">Cocok</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span>2. Struk ke Drive</span><strong>Aman</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span>3. Hangtag &amp; Resi</span><strong style="color:#573B68;">Tercatat</strong></div>
             </div>
           </div>
         </div>
         <div class="story-body">
           <div class="step-header">
             <span class="step-num">Tahap 05</span>
-            <span class="actor-label">Tim Toko &amp; Gudang</span>
+            <span class="actor-label">Lacak &amp; Gudang</span>
           </div>
-          <h2 class="story-title">Verifikasi, Kemas &amp; Input Resi</h2>
-          <p class="story-text">Staff memastikan pembayaran sudah masuk, menyiapkan barang beserta hangtag barcode gudang, lalu menginput kurir dan nomor resi.</p>
+          <h2 class="story-title">Unggah Bukti Bayar, Hangtag &amp; Resi</h2>
+          <p class="story-text">Pembeli mengunggah foto struk di Lacak Pesanan setelah nomor WhatsApp terverifikasi, lalu tim toko mengecek mutasi, mencetak hangtag, dan mengisi resi.</p>
           <ul class="detail-points">
-            <li>Manager atau Pemilik dapat menyesuaikan ongkir manual bila ada permintaan khusus.</li>
-            <li>Nomor resi langsung muncul di halaman Lacak Pesanan milik pembeli.</li>
+            <li>Manager atau Pemilik dapat menyesuaikan ongkir manual bila perlu.</li>
+            <li>Nomor resi langsung muncul untuk disalin di halaman Lacak Pesanan.</li>
           </ul>
         </div>
       </article>
@@ -618,12 +643,12 @@
             <span class="photo-tag">SELESAI</span>
           </div>
           <div class="ui-vignette">
-            <div class="ui-title">Paket Tiba &amp; Layanan Retur</div>
+            <div class="ui-title">Tiba, Peringkat Provinsi &amp; Retur</div>
             <div class="pill-row">
               <span class="mini-pill active">Terkirim -&gt; Selesai</span>
             </div>
-            <div style="font-size:10px; color:#2F5D46; font-weight:700; margin-bottom:4px;">Tukar Ukuran: RTR-202612-001</div>
-            <div style="font-size:10px; color:#9C422B; font-weight:600;">Jika Batal: Stok SKU otomatis kembali</div>
+            <div style="font-size:10px; color:#2F5D46; font-weight:700; margin-bottom:4px;">Tukar Ukuran: Tiket RTR Otomatis</div>
+            <div style="font-size:10px; color:#9C422B; font-weight:600;">Jika Batal: Stok ukuran kembali</div>
           </div>
         </div>
         <div class="story-body">
@@ -631,11 +656,11 @@
             <span class="step-num">Tahap 06</span>
             <span class="actor-label">Selesai &amp; Purna Jual</span>
           </div>
-          <h2 class="story-title">Pesanan Tuntas atau Tukar Ukuran</h2>
-          <p class="story-text">Saat paket diterima, transaksi otomatis ditutup sebagai Selesai dan laporan omzet toko langsung terbarui secara nyata.</p>
+          <h2 class="story-title">Transaksi Tuntas, Laporan &amp; Retur</h2>
+          <p class="story-text">Saat status pengiriman menjadi Terkirim, pesanan otomatis Selesai, total belanja pelanggan bertambah, dan peringkat penjualan provinsi terbarui.</p>
           <ul class="detail-points">
-            <li>Pembeli dapat mengajukan tukar ukuran lewat menu Retur dengan nomor tiket khusus.</li>
-            <li>Jika pesanan dibatalkan sebelum kirim, stok otomatis dikembalikan ke etalase.</li>
+            <li>Pembeli dapat mengajukan tukar ukuran dalam masa garansi 3 hari.</li>
+            <li>Jika dibatalkan sebelum kirim, stok ukuran otomatis kembali ke etalase.</li>
           </ul>
         </div>
       </article>
@@ -643,16 +668,22 @@
 
     <footer class="closing-strip">
       <div>
-        <h2>Jalur Belanja Fleksibel &amp; Terhubung ke Semua Saluran Resmi</h2>
-        <p>Selain belanja langsung melalui WhatsApp website, setiap halaman produk dapat mengarahkan pembeli yang lebih nyaman bertransaksi via marketplace ke akun resmi toko Anda.</p>
+        <h2>Terhubung Penuh dari Tautan Bio, Beranda Toko, hingga Pencarian AI</h2>
+        <p>Mendukung pratinjau share link media sosial (OpenGraph) dinamis serta kesiapan indeks mesin pencari dan asisten AI (SEO, GEO &amp; llms.txt) tanpa mengorbankan kesederhanaan belanja WhatsApp maupun marketplace resmi.</p>
       </div>
       <div class="channel-pills" aria-label="Saluran penjualan terhubung">
-        <span class="channel-tag">Checkout WhatsApp</span>
-        <span class="channel-tag">Shopee Resmi</span>
-        <span class="channel-tag">Tokopedia Resmi</span>
-        <span class="channel-tag">TikTok Shop</span>
+        <span class="channel-tag">Tautan Bio (/)</span>
+        <span class="channel-tag">WhatsApp CS</span>
+        <span class="channel-tag">Layanan Jastip</span>
+        <span class="channel-tag">Shopee / Tokopedia / TikTok</span>
       </div>
     </footer>
   </main>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('capture') === '1') {
+      document.body.classList.add('is-capture');
+    }
+  </script>
 </body>
 </html>

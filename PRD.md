@@ -1,13 +1,13 @@
 # Product Requirements Document (PRD): AryaStore E-Commerce Engine
 
-> **Spesifikasi Resmi Platform Global Fashion & Apparel E-Commerce Terpadu (Storefront & RBAC Admin Dashboard)**  
-> Versi Dokumen: **v3.1.0 (Bilingual I18N Purification, Material Specs & Order Notice CMS, Same-Item Hover Detail, Expanded Sizes XS-5XL/EU 39-44, PDP Cursor-Follow Zoom & Fit Finder)**  
+> **Spesifikasi Resmi Platform Global Fashion & Apparel E-Commerce Terpadu (Linktree, Storefront & RBAC Admin Console PWA)**  
+> Versi Dokumen: **v3.2.0 (Linktree Dual-View Routing, Floating & Product WA CS, Jastip 3-Payment & 38-Province Checkout, Collab Events, Future Promos, Multi-Account RBAC, Province KPI & 6-Format Export, Admin PWA, SEO/GEO/llms.txt & Dynamic OG)**  
 > Arsitektur Target: **Serverless Google Apps Script + Google Sheets Database**  
-> Standar Kepatuhan: **RetroBOT Core v3.1 & antislop Filter**
+> Standar Kepatuhan: **RetroBOT Core v3.2 & antislop Filter**
 
 ---
 
-## ZONA ATAS: SPESIFIKASI KEBUTUHAN PRODUK (BLUEPRINT v3.0)
+## ZONA ATAS: SPESIFIKASI KEBUTUHAN PRODUK (BLUEPRINT v3.2)
 
 ### 1. Identitas & Ruang Lingkup Produk
 
@@ -15,8 +15,8 @@
 
 - **Nama Resmi Brand / Toko**: **AryaStore** (Modern Minimalist Fashion & Curated Apparel).
 - **Domain Publikasi / Basis URL**: `https://sisigitadi.github.io/AryaStore/`
-- **Identitas Visual v3.0**: **Monochrome Gallery** bergaya streetwear kontemporer (`#FFFFFF` kanvas galeri, `#F5F5F5` permukaan lembut, `#1C1C1C` footer/strip gelap/lencana tajam, `#5E5D5D` CTA primer, `Archivo` + `Plus Jakarta Sans`, Dials `ENERGY 2 / RHYTHM 2 / MOTION 2`).
-- **Tujuan Utama**: Menyediakan platform e-commerce fashion kurasi tingkat global dengan storefront Monochrome Gallery berkonversi tinggi, checkout WhatsApp multibahasa, konversi nilai tukar 8 valas dunia, kalkulasi diskon `compare_at_price` otomatis, perhitungan ongkir hibrida berbasis zona geografis dan bobot pakaian, verifikasi bukti pembayaran mandiri via Google Drive, integrasi marketplace eksternal, generator hangtag barcode gudang (`@media print`), pelacak analitik digital multi-platform dengan Consent Mode v2, serta panel operasional internal 11 tab berbasis peran (RBAC dengan autentikasi PIN).
+- **Identitas Visual v3.2**: **Monochrome Gallery** bergaya streetwear kontemporer (`#FFFFFF` kanvas galeri, `#F5F5F5` permukaan lembut, `#1C1C1C` footer/strip gelap/lencana tajam, `#5E5D5D` CTA primer, `Archivo` + `Plus Jakarta Sans`, Dials `ENERGY 2 / RHYTHM 2 / MOTION 2`) dipadukan dengan halaman gerbang **Linktree (`#linktree-view` pada `/`)** berlatar matte `#333333` dan identitas `logo.svg`/`favicon.svg` monokrom murni.
+- **Tujuan Utama**: Menyediakan platform e-commerce fashion kurasi tingkat global dengan gerbang tautan bio (`/`), etalase toko Monochrome Gallery (`?view=home`), konsultasi WhatsApp CS mengambang & per produk, pengiriman kurir & **Jastip (3 metode pembayaran)** berbasis **38 provinsi Indonesia**, etalase **Kolaborasi Event**, mesin promo masa depan (**BOGO**, **Channel Exclusive**, **Social Follow**, **Free Shipping**), generator hangtag barcode, **Admin PWA**, SEO/GEO/`llms.txt` & injeksi OpenGraph server-side (`doGet(e)`), serta konsol operasional internal **12 tab berbasis multi-akun RBAC**.
 - **Dukungan Bahasa Ganda (Bilingual i18n)**: Antarmuka mendukung penuh **Bahasa Indonesia (ID)** dan **Bahasa Inggris (EN)** yang dapat dialihkan secara instan melalui `#locale-modal` di header desktop maupun kontrol bahasa di `#mobile-nav-drawer`.
 
 #### 1.2 Target Pengguna & Matriks Hak Akses (RBAC Berbasis PIN)
@@ -28,11 +28,11 @@ Sistem melayani dua segmen pengguna secara terpisah:
    - Melihat detail bahan pada saat hover kartu (foto sudut kedua item yang sama atau crop close-up `DETAIL`), mengganti warna via swatch, dan langsung menekan chip ukuran pada kartu untuk membuka Quick-Buy pada ukuran terpilih.
    - Menggunakan modal detail produk (`#product-detail-modal`) dengan **Auto-Zoom mengikuti kursor** (`scale(2.25)`), navigasi galeri `<`/`>` (`ArrowLeft`/`ArrowRight`), tabel **Spesifikasi Material & Detail**, daftar **"PERHATIKAN SEBELUM ORDER :"**, serta **Fit Finder** rekomendasi ukuran otomatis.
    - Mengklaim kode promo aktif via chip **1-klik** (`#cart-available-coupons`) di dalam laci keranjang, menghitung estimasi ongkir hibrida, melacak status pesanan via `#order-tracker-modal` / `#quick-account-fab`, dan menggunakan tab panduan ukuran terstruktur termasuk **Alas Kaki (EU 38-46)**.
-2. **Tim Operasional Internal (RBAC Berbasis PIN)**:
-   Autentikasi panel admin diamankan dengan PIN numerik yang divalidasi ke lembar kerja `Settings` dan dilengkapi pencatatan nama operator serta penguncian otomatis 30 menit tanpa aktivitas:
-   - **Super Admin (PIN Default: `9999`)**: Akses penuh ke seluruh 11 tab konsol (Ringkasan KPI & Grafik SVG, Produk & Varian SKU + `compare_at_price`, Pesanan & Resi + Ongkir Manual, Antrean Retur & Refund, Kupon Promo, Direktori Pelanggan, Flash Sale & Bundling, Konten CMS & Hero Campaign Carousel Manager, Analitik Funnel & Atribusi UTM, Log Audit & Telemetri Event, serta Pengaturan Toko, Ekspor CSV Feed, Diagnostik Piksel & Reset DB).
-   - **Store Manager (PIN Default: `8888`)**: Akses operasional katalog, `compare_at_price`, stok varian SKU, cetak hangtag barcode, manajemen pesanan & resi, retur, kupon promo, kampanye flash sale & bundling, konten CMS & Hero Carousel, serta analitik produk (data PII pelanggan individual disanitasi di server).
-   - **Customer Service (PIN Default: `7777`)**: Akses layanan purna jual (Ringkasan KPI tanpa data finansial sensitif, Manajemen Pesanan & Verifikasi Bukti Transfer & Input Resi tanpa hak batal/ongkir manual, Antrean Retur & Refund, serta Direktori Pelanggan).
+2. **Tim Operasional Internal (Multi-Account RBAC Berbasis PIN)**:
+   Autentikasi panel admin diamankan dengan PIN numerik unik (tanpa bocoran daftar PIN di `#admin-login-modal`) yang divalidasi di server (`STAFF_ACCOUNTS_JSON` + `PIN_SUPER_ADMIN`) dengan pencatatan nama operator terdaftar serta penguncian otomatis 30 menit tanpa aktivitas:
+   - **Super Admin (Terkunci 1 Akun Utama, `PIN_SUPER_ADMIN`)**: Akses penuh seluruh 12 tab konsol termasuk multi-akun Store Manager & Customer Service, Linktree Bio-Link Manager, konfigurasi Jastip & OG utama, ekspor laporan KPI 6 format (`#admin-kpi-export-modal` & `exportDashboardToGoogleSheet`), Log Audit, Pengaturan API/Piksel/CSV, dan Tab 12 Pedoman lengkap (`?scope=all`).
+   - **Store Manager (Multi-Akun di `STAFF_ACCOUNTS_JSON`)**: Akses operasional katalog, `compare_at_price`, harga pembanding marketplace & OG per produk, stok SKU, hangtag, pesanan & Jastip & resi, retur, kupon masa depan, Flash Sale/Bundle/Collab Events, CMS konten & template WA CS, analitik 38 provinsi/Funnel/UTM, serta Tab 12 Pedoman (`?scope=manager`, mencakup CS+SM). Data PII pelanggan individual dan pengaturan sensitif disanitasi/tersembunyi.
+   - **Customer Service (Multi-Akun di `STAFF_ACCOUNTS_JSON` + Nomor WhatsApp Masing-Masing)**: Akses layanan purna jual (Ringkasan KPI tanpa angka omzet/finansial, Manajemen Pesanan & Verifikasi Bukti Transfer & Input Resi tanpa hak batal/ongkir manual, Antrean Retur, Direktori Pelanggan, serta Tab 12 Pedoman khusus CS `?scope=cs`). Nomor WhatsApp aktif CS tampil otomatis pada panel Tanya CS inline di dalam Modal Produk/Quick-Buy serta dialog konsultasi CS Halaman Utama.
 
 ---
 
@@ -82,7 +82,11 @@ Platform mengintegrasikan arsitektur pengiriman hibrida multi-penyedia yang tang
 #### 2.6 Fitur 6: SEO Teknis & Router Deep-Link
 
 - Parameter URL `?product=PRD-001&lang=en&cur=USD` secara otomatis menerapkan bahasa, mata uang, dan membuka `#product-detail-modal` produk bersangkutan.
-- Tag meta lengkap: Canonical URL, alternate hreflang (`id`, `en`, `x-default`), OpenGraph, Twitter Cards, `robots.txt`, `sitemap.xml`, dan Schema.org JSON-LD.
+- **Aset SEO, GEO & AI Search (`robots.txt`, `llms.txt`, `sitemap.xml`, `og-image.jpg`)**:
+  - `robots.txt` mengizinkan perayap mesin pencari dan AI search (`Googlebot`, `Bingbot`, `Google-Extended`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `Applebot-Extended`).
+  - `llms.txt` di root mengikuti standar `llmstxt.org` (ringkasan toko, rute `/` vs `?view=home`, 5 kategori, ukuran `XS`-`5XL` / `EU 39`-`44`, pengiriman Domestik/Internasional/Jastip, garansi tukar 3 hari, tautan produk & bundle).
+  - `sitemap.xml` memuat 25 URL (`/`, `?view=home`, `llms.txt`, `BND-001`..`BND-003`, `PRD-001`..`PRD-019`).
+  - **Dynamic & Server-Side OG Injection**: `doGet(e)` menyuntikkan tag `og:*` & `twitter:*` berdasarkan `PRODUCT_OG_OVERRIDES_JSON` atau `OG_*` dari `Settings`, diperkuat `updateDynamicOgAndSeoTags()` dan Rich Schema.org JSON-LD `@graph` (`Organization`, `OnlineStore`, `WebSite`, `ItemList`, `Event`, `Product`) di sisi klien.
 
 #### 2.7 Fitur 7: Piksel Iklan Multi-Platform, Consent Mode v2 & Add-On Pemasaran
 
@@ -118,64 +122,66 @@ Platform mengintegrasikan arsitektur pengiriman hibrida multi-penyedia yang tang
    - PDP menghadirkan galeri thumbnail, lencana `In Stock`, `Add to Cart` + `Buy It Now`, *Embedded Delivery Estimator Box*, karusel *You Might Also Like*, dan strip *Recently Viewed*.
    - `#cart-drawer` menampilkan lencana penghematan, tombol `Move to wishlist`, serta bilah total menempel `#F5F5F5`.
    - `#quick-account-fab` di pojok kiri bawah memberi akses 1-ketukan ke `#order-tracker-modal` (dengan pintasan ke Retur & Admin Console).
+5. **Pilar Baru v3.2: Linktree Dual-View, WhatsApp CS, Jastip 38 Provinsi, Collab Events, Future Promos, Admin PWA & KPI Export**:
+   - **Dual-View Routing (`/`, `?view=home`, `?admin=1`)**: Root `/` menampilkan `#linktree-view` (latar `#333333`, foto profil bulat, bio, YouTube opsional, pil tautan garis putih, ikon sosial, dan bottom dock putih berisi 3 thumbnail bundle `BND-001`..`BND-003` + tombol Home). Parameter `?view=home`, `#home`, `?product=`, `?bundle=`, `?event=`, `?admin=1` langsung menuju tampilan terkait; tautan halus `Bio Links` tersedia di footer/navigasi Home.
+   - **Floating Home & Inline Product WhatsApp CS**: `#floating-wa-cs-btn` (otomatis bergeser naik di atas `#cookie-consent-banner` bersama `#quick-account-fab`) melayani konsultasi toko via `#wa-cs-dispatch-modal`; sementara tombol Tanya CS per produk di Kartu Produk, PDP, serta Quick-Buy menampilkan panel inline langsung di dalam Modal Produk (`#pdp-wa-cs-inline-panel` & `#qb-wa-cs-inline-panel`) dengan live variant template dan daftar agen CS aktif (`CS_WHATSAPP_CONTACTS`).
+   - **Jastip Shipping & Alamat 38 Provinsi**: Formulir alamat baku **38 Provinsi Indonesia** (domestik) / wilayah internasional yang memetakan provinsi ke zona ongkir; layanan **Jastip** (`JASTIP_CONFIG_JSON`) dengan rincian biaya transparan dan 3 mode pembayaran (`FULL_PREPAID`, `DP_50`, `SPLIT_RUNNER`); serta modal konfirmasi checkout anti-popup-blocker.
+   - **Showoff Kolaborasi Event (`#collab-events-section` & `#collab-event-modal`)**: Seksi editorial 12 kolom + arsip acara yang dikelola via CRUD & Drive upload di Admin Tab 7.
+   - **Future Promo Rules Engine (`Coupons.rules_json`)**: Mendukung `PERCENT`, `FIXED`, `BOGO`, `CHANNEL_EXCLUSIVE` (Linktree/Web lebih hemat dibanding harga pembanding marketplace), `SOCIAL_FOLLOW` (input handle akun pembeli di keranjang), dan `FREE_SHIPPING`, dengan validasi penuh di sisi server saat `createOrder`.
+   - **Admin PWA & Ekspor KPI 6 Format**: `admin-manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, tombol `Install Aplikasi Admin` eksklusif di header `#admin-view` dan `#admin-login-modal`; analitik **38 Provinsi** (`province_analytics`) di Tab 1 & Tab 9; serta `#admin-kpi-export-modal` **khusus Super Admin** (6 format: XLSX/SpreadsheetML `.xls`, CSV, Google Sheets via `exportDashboardToGoogleSheet`, Markdown, PDF cetak terisolasi `body.printing-kpi-report`, JSON).
 
 ---
 
-### 3. Arsitektur Data & Struktur Lembar Kerja (Google Sheets v3.0)
+### 3. Arsitektur Data & Struktur Lembar Kerja (Google Sheets v3.2)
 
 Seluruh data transaksi dan katalog disimpan dalam satu Google Spreadsheet dengan **10 tab lembar kerja mandiri tanpa karakter garis bawah (*underscore*)**:
 
 ```
 Google Spreadsheet (AryaStore Database Engine)
- ├── Products               # 14 Kolom (0..13): Penambahan kolom 13 compare_at_price di sebelah kanan
- ├── ProductVariants        # 7 Kolom (0..6): Matriks SKU, varian warna, ukuran XS-5XL, stok & foto
- ├── CampaignsAndBundles    # 8 Kolom (0..7): Flash sale timer & paket bundling pakaian
- ├── Orders                 # 22 Kolom (0..21): Transaksi global, atribusi UTM & logistik resi pengiriman
+ ├── Products               # 16 Kolom (0..15): Termasuk compare_at_price (13), material_specs_json (14), hover_image_url (15)
+ ├── ProductVariants        # 7 Kolom (0..6): Matriks SKU, varian warna, ukuran XS-5XL / EU 39-44, stok & foto
+ ├── CampaignsAndBundles    # 8 Kolom (0..7): Flash sale timer & 3 paket bundling pakaian (BND-001..BND-003)
+ ├── Orders                 # 24 Kolom (0..23): Transaksi global, UTM, resi pengiriman, customer_province (22), customer_address_json (23)
  ├── Customers              # 7 Kolom (0..6): Buku kontak pelanggan & akumulasi belanja
- ├── Coupons                # 6 Kolom (0..5): Kode promo diskon persen & nominal tetap
+ ├── Coupons                # 7 Kolom (0..6): Kode promo & rules_json (6) untuk BOGO, Channel Exclusive, Social Follow, Free Shipping
  ├── Returns                # 7 Kolom (0..6): Pengajuan tukar ukuran / refund & keputusan admin
  ├── AuditLogs              # 4 Kolom (0..3): Jejak audit aktivitas operator internal
  ├── EventLogs              # 3 Kolom (0..2): Telemetri corong konversi & analitik pengunjung
- └── Settings               # 3 Kolom (0..2): Parameter konfigurasi sistem, HERO_SLIDES_JSON, SEO & pelacak
+ └── Settings               # 3 Kolom (0..2): Konfigurasi sistem, Linktree, Collab Events, Jastip, Multi-Account Staff, OG & Piksel
 ```
 
-#### 3.1 Pemetaan Kolom Berbasis Indeks Nol (Zero-Based Index Mapping v3.0)
+#### 3.1 Pemetaan Kolom Berbasis Indeks Nol (Zero-Based Index Mapping v3.2)
 
-1. **`Products`** (Katalog Busana Utama, 14 Kolom `0..13`)
-   - Indeks 0: `id` (String, format `PRD-001` s.d. `PRD-019`)
-   - Indeks 1: `name` (String, nama artikel dalam Bahasa Indonesia)
-   - Indeks 2: `category` (Enum: `Outerwear`, `Tops`, `Bottoms`, `Footwear`, `Accessories`)
-   - Indeks 3: `base_price` (Number, harga jual aktif dalam IDR)
-   - Indeks 4: `badge` (Enum: `New Arrival`, `Best Seller`, `Limited Edition`, `None`)
-   - Indeks 5: `description` (String, deskripsi material & fitting dalam Bahasa Indonesia)
-   - Indeks 6: `image_url` (String, URL gambar resolusi tinggi)
-   - Indeks 7: `created_at` (String, format `YYYY-MM-DD HH:mm:ss`)
-   - Indeks 8: `name_en` (String, nama artikel dalam Bahasa Inggris)
-   - Indeks 9: `description_en` (String, deskripsi dalam Bahasa Inggris)
-   - Indeks 10: `weight_gram` (Number, bobot pakaian riil dalam gram)
-   - Indeks 11: `marketplace_links_json` (String JSON, tautan Shopee, Tokopedia, dan TikTok Shop)
-   - Indeks 12: `color_images_json` (String JSON, peta foto per warna produk `{ [namaWarna]: urlGambarDrive }`)
-   - **Indeks 13 (Baru v3.0)**: `compare_at_price` (Number, harga coret / harga asli dalam IDR sebelum diskon; `0` bila tidak sedang diskon)
+1. **`Products`** (Katalog Busana Utama, 16 Kolom `0..15`)
+   - Indeks 0..13: `id`, `name`, `category`, `base_price`, `badge`, `description`, `image_url`, `created_at`, `name_en`, `description_en`, `weight_gram`, `marketplace_links_json`, `color_images_json`, `compare_at_price`.
+   - Indeks 14: `material_specs_json` (String JSON rincian bahan, gramasi, fit, perawatan, dan rentang ukuran dwibahasa).
+   - Indeks 15: `hover_image_url` (String URL foto detail kedua item yang sama).
 
 2. **`ProductVariants`** (Matriks SKU, Warna, Ukuran, Stok & Foto Varian, 7 Kolom `0..6`)
-   - Indeks 0: `variant_id` (`VAR-0001`), Indeks 1: `product_id`, Indeks 2: `sku`, Indeks 3: `color`, Indeks 4: `size` (`XS` s.d. `5XL`), Indeks 5: `stock`, Indeks 6: `image_url`.
+   - Indeks 0: `variant_id` (`VAR-0001`), Indeks 1: `product_id`, Indeks 2: `sku`, Indeks 3: `color`, Indeks 4: `size` (`XS` s.d. `5XL`, `39`..`44`, `S-M`/`L-XL`/`One Size`), Indeks 5: `stock`, Indeks 6: `image_url`.
 
-3. **`Orders`** (Transaksi, Pengiriman Global & Pelacakan Resi, 22 Kolom `0..21`)
+3. **`Orders`** (Transaksi, Pengiriman Global, Jastip & Alamat 38 Provinsi, 24 Kolom `0..23`)
    - Indeks 0..17: `invoice_no`, `created_at`, `customer_id`, `customer_name`, `whatsapp_no`, `items_json`, `subtotal`, `coupon_code`, `coupon_discount`, `shipping_method`, `shipping_cost`, `grand_total`, `payment_proof_url`, `status`, `shipping_zone`, `currency_code`, `exchange_rate`, `utm_source`.
    - Indeks 18..21: `tracking_number`, `shipping_status`, `shipped_at`, `shipping_notes`.
+   - **Indeks 22 (Baru v3.2)**: `customer_province` (String nama provinsi baku dari 38 Provinsi Indonesia / wilayah tujuan).
+   - **Indeks 23 (Baru v3.2)**: `customer_address_json` (String JSON rincian alamat lengkap: `country`, `province`, `city`, `district`, `postal_code`, `street`, `notes`, serta metadata mode bayar Jastip bila dipilih).
+
+4. **`Coupons`** (Kupon & Mesin Promo Masa Depan, 7 Kolom `0..6`)
+   - Indeks 0..5: `code`, `discount_type`, `discount_value`, `min_spend`, `description`, `is_active`.
+   - **Indeks 6 (Baru v3.2)**: `rules_json` (String JSON aturan terstruktur untuk `BOGO`, `CHANNEL_EXCLUSIVE`, `SOCIAL_FOLLOW`, `FREE_SHIPPING`, `PERCENT`, dan `FIXED`).
 
 ---
 
-## ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT v3.0)
+## ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT v3.2)
 
 ### 1. Status Arsitektur Aktif
 
-- **Runtime Target**: Google Apps Script Web App (Serverless V8 Engine).
+- **Runtime Target**: Google Apps Script Web App (Serverless V8 Engine) + GitHub Pages Static Hosting + Admin PWA Service Worker (`sw.js`).
 - **Database Engine**: Google Sheets Database (10 Tab Mandiri tanpa underscore).
-- **Frontend Architecture**: Single Page Application terpadu di dalam `index.html` (HTML5, Tailwind CSS via CDN, Vanilla JavaScript modular, Lucide Icons SVG, inline Code128 SVG generator, inline QRCode.js, SVG KPI Charts).
+- **Frontend Architecture**: Dual-View Single Page Application di dalam `index.html` (Linktree `/` + Monochrome Storefront `?view=home` + RBAC Admin Console 12 Tab; Tailwind CSS CDN, Vanilla JS modular, SheetJS `xlsx.full.min.js` + fallback SpreadsheetML `.xls`, Lucide SVG, Code128 SVG, QRCode.js, SVG Charts).
 - **Status Integrasi**:
-  - Sinkronisasi skema aman (safe rightmost-append) aktif untuk `compare_at_price` tanpa pernah menghapus data lama.
-  - Endpoint `getPublicConfig()` menyertakan `HERO_SLIDES_JSON` dalam daftar putih (*publicKeys*) serta tetap menyaring PIN rahasia, API key kurir, dan nama folder Drive.
+  - Sinkronisasi skema aman (safe rightmost-append) aktif untuk 16 kolom `Products`, 24 kolom `Orders`, dan 7 kolom `Coupons` tanpa pernah menghapus data lama.
+  - `getPublicConfig()` menyertakan whitelist v3.2 (`HERO_SLIDES_JSON`, `ORDER_NOTICE_TEXT`, `LINKS_PAGE_CONFIG_JSON`, `WA_CS_*`, `COLLAB_EVENTS_JSON`, `JASTIP_CONFIG_JSON`, `OG_*`, `PRODUCT_OG_OVERRIDES_JSON`, serta array tersanitasi `CS_WHATSAPP_CONTACTS`) dan tetap menyaring `PIN_*`, `STAFF_ACCOUNTS_JSON`, API key kurir, dan nama folder Drive.
 
 ### 2. Matriks 19 Produk Busana Terverifikasi Visual (Baseline Catalog v3.0 dengan Compare-At Price)
 
@@ -211,8 +217,10 @@ Google Spreadsheet (AryaStore Database Engine)
    - Komponen: Kemeja Linen Santai Minimalis (`PRD-002`) + Tas Tote Kanvas Atelier (`PRD-008`).
    - Harga Normal: Rp 770.000 | **Harga Spesial Bundle: Rp 650.000** (Hemat Rp 120.000).
    - Foto Lookbook: `photo-1512436991641-6745cdb1723f`.
+3. **`BND-003` (Monochrome Streetwear Capsule)**:
+   - Paket kapsul streetwear monokrom ketiga pada `CampaignsAndBundles` dan ditautkan langsung pada 3 thumbnail dock bawah di Linktree (`/`).
 
-### 4. Matriks Konfigurasi Global Lengkap (`Settings` v3.0)
+### 4. Matriks Konfigurasi Global Lengkap (`Settings` v3.2)
 
 | Kunci Konfigurasi | Nilai Default | Penjelasan |
 | --- | --- | --- |
@@ -267,9 +275,17 @@ Google Spreadsheet (AryaStore Database Engine)
 | `FOOTER_ABOUT_TEXT` / `_EN` | `Studio busana kontemporer independen yang berdedikasi...` | Teks profil atelier di footer |
 | `VALUE_PROPOSITIONS_JSON` | `[{"title":"Pengiriman Seluruh Dunia",...}]` | Konfigurasi 4 kartu nilai kepercayaan (Trust Bar) |
 | `ORDER_NOTICE_TEXT` / `_EN` | `Pesanan terkonfirmasi sebelum 15.00 WIB...` | Poin catatan "PERHATIKAN SEBELUM ORDER :" dwibahasa pada modal detail produk |
+| `LINKS_PAGE_CONFIG_JSON` | `{"title":"ARYASTORE",...}` | Konfigurasi halaman Linktree `/` (title, bio, avatar, YouTube, dock, buttons) |
+| `WA_CS_HOME_TEMPLATE` / `_EN` | `Halo CS AryaStore...` | Template pesan tombol WhatsApp CS mengambang di Beranda |
+| `WA_CS_PRODUCT_TEMPLATE` / `_EN` | `Halo CS AryaStore, saya tanya {product_name}...` | Template pesan WhatsApp CS per produk (interpolasi SKU, warna, ukuran, harga, URL) |
+| `COLLAB_EVENTS_JSON` | `[{"id":"EVT-001",...}]` | Daftar 3+ acara kolaborasi editorial (`ongoing`, `upcoming`, `archive`) |
+| `STAFF_ACCOUNTS_JSON` | `[{"id":"SM-01",...}]` | Multi-akun Store Manager & Customer Service ber-PIN unik & WhatsApp CS (RAHASIA) |
+| `JASTIP_CONFIG_JSON` | `{"domestic_enabled":true,...}` | Pengaturan biaya Jastip (`base_fee`, `fee_pct`, `min_fee`, `max_fee`, `per_kg`, `payment_modes`, `batch_note`) |
+| `OG_TITLE` / `OG_DESCRIPTION` / `OG_IMAGE_URL` | `AryaStore...` / `.../og-image.jpg` | Pengaturan OpenGraph global untuk `doGet(e)` dan pratinjau media sosial |
+| `PRODUCT_OG_OVERRIDES_JSON` | `{}` | Peta override OpenGraph khusus per produk/bundle |
 
 #### Aturan Sanitasi Keamanan `getPublicConfig()`
-Fungsi endpoint publik `getPublicConfig()` yang melayani antarmuka browser `index.html` **WAJIB MENYARING DAN MENIADAKAN** kunci PIN otorisasi (`PIN_SUPER_ADMIN`, `PIN_STORE_MANAGER`, `PIN_CUSTOMER_SERVICE`), API key pihak ketiga (`RAJAONGKIR_API_KEY`, `BITESHIP_API_KEY`), serta nama folder internal Google Drive (`DRIVE_FOLDER_NAME`, `DRIVE_PRODUCTS_FOLDER_NAME`). Kunci `HERO_SLIDES_JSON` wajib disertakan dalam daftar putih `publicKeys` agar Hero Campaign Carousel dapat dirender dinamis di etalase publik. Sebagai pengganti kunci rahasia kurir, sertakan boolean `RAJAONGKIR_CONFIGURED: !!settings.RAJAONGKIR_API_KEY` dan `BITESHIP_CONFIGURED: !!settings.BITESHIP_API_KEY`.
+Fungsi endpoint publik `getPublicConfig()` yang melayani antarmuka browser `index.html` **WAJIB MENYARING DAN MENIADAKAN** kunci PIN otorisasi (`PIN_SUPER_ADMIN`, `PIN_STORE_MANAGER`, `PIN_CUSTOMER_SERVICE`), data kredensial tim (`STAFF_ACCOUNTS_JSON`), API key pihak ketiga (`RAJAONGKIR_API_KEY`, `BITESHIP_API_KEY`), serta nama folder internal Google Drive (`DRIVE_FOLDER_NAME`, `DRIVE_PRODUCTS_FOLDER_NAME`). Kunci publik v3.2 (`HERO_SLIDES_JSON`, `ORDER_NOTICE_TEXT`, `LINKS_PAGE_CONFIG_JSON`, `WA_CS_*`, `COLLAB_EVENTS_JSON`, `JASTIP_CONFIG_JSON`, `OG_*`, `PRODUCT_OG_OVERRIDES_JSON`) disertakan dalam whitelist beserta array tersanitasi `CS_WHATSAPP_CONTACTS` (`[{id, name, whatsapp_no}]`) tanpa pernah mengekspos PIN staff. Sebagai pengganti kunci rahasia kurir, sertakan boolean `RAJAONGKIR_CONFIGURED: !!settings.RAJAONGKIR_API_KEY` dan `BITESHIP_CONFIGURED: !!settings.BITESHIP_API_KEY`.
 
 ---
 
@@ -302,3 +318,4 @@ Fungsi endpoint publik `getPublicConfig()` yang melayani antarmuka browser `inde
 - **v3.0.0 (2026-12-06)**: Redesign penuh **Monochrome Gallery** bergaya streetwear kontemporer (Evilfact-inspired) dengan palet WCAG AA (`#FFFFFF`, `#F5F5F5`, `#1C1C1C`, `#5E5D5D`, `#B91C1C`), tipografi `Archivo` + `Plus Jakarta Sans`, dan kalibrasi dial `ENERGY 2 / RHYTHM 2 / MOTION 2`. Penambahan kolom `compare_at_price` (indeks 13) pada `Products` dengan kalkulasi otomatis `discount_percent` serta filter/sortir 8 mode di backend (`code.gs` & `setup.gs`). Penambahan `HERO_SLIDES_JSON` di `Settings` & `getPublicConfig()` untuk **Hero Campaign Carousel** dinamis yang dikelola penuh di Admin Tab 8 (`uploadHeroImage` dengan opsi `skipOverwriteMain`). Pembaruan storefront menyeluruh, ekspansi LIFO ESC ke **21 modal/drawer**, serta penyelarasan 11 tab RBAC Admin Console.
 - **v3.1.0 (2026-12-06)**: Pemurnian kamus dwibahasa penuh ID & EN (233 kunci terjemahan termasuk `placeholder`, `<option>`, lencana, modal retur/tracker, dan footer); penambahan skema kolom `material_specs_json` (indeks 14) & `hover_image_url` (indeks 15) di `Products` serta `ORDER_NOTICE_TEXT`/`ORDER_NOTICE_TEXT_EN` di `Settings`; bagian **"PERHATIKAN SEBELUM ORDER :"** & tabel **Spesifikasi Material** pada setiap item dengan editor CMS penuh di Admin Tab 2 & Tab 8; perbaikan efek hover gambar kartu produk agar selalu menampilkan sudut kedua atau zoom detail item yang sama (serta sinkron swatch warna); ekspansi ukuran menjadi `XS`-`5XL` (`2XL` menggantikan `XXL`), sepatu `EU 39`-`44` (+ tab Alas Kaki di Size Guide), aksesoris `S-M`/`L-XL`/`One Size`, serta pill ukuran dapat diklik langsung di kartu; **auto-zoom mengikuti kursor (`2.25x`)** + galeri multi-sudut (`ArrowLeft`/`ArrowRight`) di PDP; serta peningkatan konversi baru (**Fit Finder** rekomendasi ukuran interaktif, **Active Filter Pills**, **Sticky Mobile PDP Buy Bar**, dan **1-Click Promo Coupon Chips** terhubung ke `getPublicCoupons()`).
 - **v3.1.1 (2026-12-06)**: Penambahan **Tab 12 (`12. Panduan & Infografis`)** khusus **Super Admin** pada Admin Console (`index.html`), 2 infografis interaktif standalone (`infografis-alur-transaksi.html`, `infografis-alur-admin.html`), daftar dokumen SDLC lengkap (`PROJECT_DOCS_CHECKLIST.md`), serta paket dokumen klien di folder `docs/` (Proposal/SOW, Form Onboarding & Form Isian Data Klien interaktif, Form Tambah/Kurang/Revisi Fitur, QA/UAT, BAST/SLA, SOP Staff, serta infografis editorial lookbook klien).
+- **v3.2.0 (2026-12-07)**: Peluncuran **Dual-View Routing** dengan **Linktree Landing Page (`#linktree-view` pada `/`)** berlatar `#333333` dan bottom dock 3 paket (`BND-001`..`BND-003`) + Beranda Toko (`?view=home`); **Floating & Per-Product WhatsApp CS** dengan pemilih agen aktif (`CS_WHATSAPP_CONTACTS`) dan penyesuaian posisi terhadap `#cookie-consent-banner`; **Pengiriman Jastip (3 mode bayar: `FULL_PREPAID`, `DP_50`, `SPLIT_RUNNER`)**, **Formulir Alamat 38 Provinsi Indonesia**, dan modal konfirmasi checkout anti-popup-blocker; **Showoff Kolaborasi Event (`#collab-events-section`, `#collab-event-modal`, `COLLAB_EVENTS_JSON`)**; **Mesin Promo Masa Depan (`Coupons` 7 kolom dengan `rules_json`: `BOGO`, `CHANNEL_EXCLUSIVE`, `SOCIAL_FOLLOW`, `FREE_SHIPPING`)** serta **Orders 24 kolom (`customer_province`, `customer_address_json`)**; **Multi-Account RBAC (`STAFF_ACCOUNTS_JSON`, 1 Super Admin terkunci + multi CS & Store Manager)** serta penguatan otorisasi server & validasi harga/kupon/ongkir di `createOrder` + verifikasi `whatsappNo` di `uploadPaymentProof`; **Analitik Peringkat 38 Provinsi** dan **Ekspor Laporan KPI 6 Format (`#admin-kpi-export-modal`, `exportDashboardToGoogleSheet`) khusus Super Admin**; **Admin PWA (`admin-manifest.webmanifest`, `sw.js`, ikon `192/512`, `logo.svg`/`favicon.svg` monokrom)**; **SEO/GEO/`llms.txt` (`robots.txt` AI search crawlers, 25-URL `sitemap.xml`, `og-image.jpg`, `doGet(e)` Server-Side OG Injection, Live OG Preview Card Simulator)**; kelas cetak terpisah (`printing-hangtag`, `printing-kpi-report`, `printing-infographic`); serta Tab 12 & infografis **100% bahasa awam** dengan cakupan peran `?scope=cs|manager|all`.

@@ -88,7 +88,9 @@ var COL_ORDERS = {
   TRACKING_NUMBER: 18,
   SHIPPING_STATUS: 19,
   SHIPPED_AT: 20,
-  SHIPPING_NOTES: 21
+  SHIPPING_NOTES: 21,
+  PROVINCE: 22,
+  ADDRESS_JSON: 23
 };
 
 var COL_CUSTOMERS = {
@@ -107,7 +109,8 @@ var COL_COUPONS = {
   DISCOUNT_VALUE: 2,
   MIN_SPEND: 3,
   DESCRIPTION: 4,
-  IS_ACTIVE: 5
+  IS_ACTIVE: 5,
+  RULES_JSON: 6
 };
 
 var COL_RETURNS = {
@@ -188,7 +191,9 @@ var SCHEMA_DEFINITIONS = {
       'tracking_number',
       'shipping_status',
       'shipped_at',
-      'shipping_notes'
+      'shipping_notes',
+      'customer_province',
+      'customer_address_json'
     ],
     colMap: COL_ORDERS
   },
@@ -197,7 +202,7 @@ var SCHEMA_DEFINITIONS = {
     colMap: COL_CUSTOMERS
   },
   Coupons: {
-    headers: ['code', 'discount_type', 'discount_value', 'min_spend', 'description', 'is_active'],
+    headers: ['code', 'discount_type', 'discount_value', 'min_spend', 'description', 'is_active', 'rules_json'],
     colMap: COL_COUPONS
   },
   Returns: {
@@ -219,28 +224,212 @@ var SCHEMA_DEFINITIONS = {
 };
 
 // ================================================================================
-// 2. WEB APP ENTRY POINT (doGet)
+// 2. WEB APP ENTRY POINT (doGet) WITH SERVER-SIDE OG/TWITTER INJECTION
 // ================================================================================
 
 /**
- * Serves the Single Page Application HTML interface.
+ * Escapes text for safe HTML attribute and title injection.
+ */
+function escapeHtmlAttr_(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * Resolves dynamic OpenGraph and Twitter Card metadata from URL query parameters and Settings.
+ */
+function resolveDynamicOgMetadata_(params) {
+  params = params || {};
+  var settings = {};
+  try {
+    settings = loadSettingsDictionary();
+  } catch (e) {
+    settings = {};
+  }
+
+  var brandName = settings['BRAND_NAME'] || 'AryaStore';
+  var baseUrl = (settings['STORE_BASE_URL'] || 'https://sisigitadi.github.io/AryaStore').replace(/\/+$/, '');
+  var ogTitle = settings['OG_TITLE'] || settings['SEO_TITLE'] || (brandName + ' | Modern Minimalist Fashion & Curated Apparel');
+  var ogDesc = settings['OG_DESCRIPTION'] || settings['SEO_DESCRIPTION'] || 'Koleksi busana minimalis kontemporer bergaya galeri monokrom dengan material serat alami pilihan.';
+  var ogImage = settings['OG_IMAGE_URL'] || (baseUrl + '/og-image.jpg');
+  var ogUrl = baseUrl + '/';
+  var ogType = 'website';
+
+  var productParam = params.product ? String(params.product).trim() : '';
+  var bundleParam = params.bundle ? String(params.bundle).trim() : '';
+  var eventParam = params.event ? String(params.event).trim() : '';
+  var viewParam = params.view ? String(params.view).trim().toLowerCase() : '';
+
+  if (productParam) {
+    ogUrl = baseUrl + '/?product=' + encodeURIComponent(productParam);
+    ogType = 'product';
+    var overrides = {};
+    try {
+      if (settings['PRODUCT_OG_OVERRIDES_JSON']) {
+        overrides = JSON.parse(settings['PRODUCT_OG_OVERRIDES_JSON']);
+      }
+    } catch (e) {
+      overrides = {};
+    }
+
+    var prodRes = getProductDetail(productParam);
+    var prod = prodRes && prodRes.success ? prodRes.product : null;
+    if (prod) {
+      ogTitle = prod.name + ' | ' + brandName;
+      ogDesc = String(prod.description || ogDesc).substring(0, 160);
+      ogImage = prod.image_url || ogImage;
+    }
+
+    var ov = overrides && overrides[productParam];
+    if (ov && typeof ov === 'object') {
+      if (ov.title) ogTitle = String(ov.title);
+      if (ov.description) ogDesc = String(ov.description);
+      if (ov.image_url) ogImage = String(ov.image_url);
+    }
+  } else if (bundleParam) {
+    ogUrl = baseUrl + '/?bundle=' + encodeURIComponent(bundleParam);
+    try {
+      var cRows = getSheetDisplayRows(SHEET_NAMES.CAMPAIGNS);
+      for (var c = 0; c < cRows.length; c++) {
+        if (String(cRows[c][COL_CAMPAIGNS.CAMPAIGN_ID]).trim() === bundleParam) {
+          ogTitle = (cRows[c][COL_CAMPAIGNS.BANNER_TITLE] || 'Bundle Capsule') + ' | ' + brandName;
+          ogDesc = String(cRows[c][COL_CAMPAIGNS.BANNER_DESC] || ogDesc).substring(0, 160);
+          try {
+            var bItems = JSON.parse(cRows[c][COL_CAMPAIGNS.BUNDLE_ITEMS_JSON] || '[]');
+            if (bItems.length > 0 && bItems[0].bundle_image_url) {
+              ogImage = bItems[0].bundle_image_url;
+            }
+          } catch (e2) {}
+          break;
+        }
+      }
+    } catch (e) {}
+  } else if (eventParam) {
+    ogUrl = baseUrl + '/?event=' + encodeURIComponent(eventParam);
+    try {
+      var evList = JSON.parse(settings['COLLAB_EVENTS_JSON'] || '[]');
+      for (var ev = 0; ev < evList.length; ev++) {
+        if (String(evList[ev].id) === eventParam) {
+          ogTitle = (evList[ev].title || 'Collab Event') + ' | ' + brandName;
+          ogDesc = String(evList[ev].description || evList[ev].subtitle || ogDesc).substring(0, 160);
+          if (evList[ev].cover_image_url) ogImage = evList[ev].cover_image_url;
+          break;
+        }
+      }
+    } catch (e) {}
+  } else if (viewParam === 'links') {
+    ogUrl = baseUrl + '/?view=links';
+    try {
+      var lCfg = JSON.parse(settings['LINKS_PAGE_CONFIG_JSON'] || '{}');
+      if (lCfg.title) ogTitle = lCfg.title + ' | Official Links';
+      if (lCfg.bio) ogDesc = lCfg.bio;
+    } catch (e) {}
+  } else if (viewParam === 'home') {
+    ogUrl = baseUrl + '/?view=home';
+  }
+
+  return {
+    title: ogTitle,
+    description: ogDesc,
+    image: ogImage,
+    url: ogUrl,
+    type: ogType
+  };
+}
+
+/**
+ * Replaces or injects dynamic OpenGraph, Twitter, title, and description meta tags into HTML output.
+ */
+function injectOgMetaTagsIntoHtml_(htmlStr, ogMeta) {
+  var escTitle = escapeHtmlAttr_(ogMeta.title);
+  var escDesc = escapeHtmlAttr_(ogMeta.description);
+  var escImg = escapeHtmlAttr_(ogMeta.image);
+  var escUrl = escapeHtmlAttr_(ogMeta.url);
+  var escType = escapeHtmlAttr_(ogMeta.type || 'website');
+
+  var out = String(htmlStr || '');
+
+  var replaceMeta = function(pattern, replacementTag) {
+    if (pattern.test(out)) {
+      out = out.replace(pattern, replacementTag);
+      return true;
+    }
+    return false;
+  };
+
+  replaceMeta(/<title>[\s\S]*?<\/title>/i, '<title>' + escTitle + '</title>');
+
+  var extraTags = [];
+  if (!replaceMeta(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="' + escDesc + '">')) {
+    extraTags.push('<meta name="description" content="' + escDesc + '">');
+  }
+  if (!replaceMeta(/<meta\s+property=["']og:type["'][^>]*>/i, '<meta property="og:type" content="' + escType + '">')) {
+    extraTags.push('<meta property="og:type" content="' + escType + '">');
+  }
+  if (!replaceMeta(/<meta\s+property=["']og:url["'][^>]*>/i, '<meta property="og:url" content="' + escUrl + '">')) {
+    extraTags.push('<meta property="og:url" content="' + escUrl + '">');
+  }
+  if (!replaceMeta(/<meta\s+property=["']og:title["'][^>]*>/i, '<meta property="og:title" content="' + escTitle + '">')) {
+    extraTags.push('<meta property="og:title" content="' + escTitle + '">');
+  }
+  if (!replaceMeta(/<meta\s+property=["']og:description["'][^>]*>/i, '<meta property="og:description" content="' + escDesc + '">')) {
+    extraTags.push('<meta property="og:description" content="' + escDesc + '">');
+  }
+  if (!replaceMeta(/<meta\s+property=["']og:image["'][^>]*>/i, '<meta property="og:image" content="' + escImg + '">')) {
+    extraTags.push('<meta property="og:image" content="' + escImg + '">');
+  }
+  if (!replaceMeta(/<meta\s+name=["']twitter:url["'][^>]*>/i, '<meta name="twitter:url" content="' + escUrl + '">')) {
+    extraTags.push('<meta name="twitter:url" content="' + escUrl + '">');
+  }
+  if (!replaceMeta(/<meta\s+name=["']twitter:title["'][^>]*>/i, '<meta name="twitter:title" content="' + escTitle + '">')) {
+    extraTags.push('<meta name="twitter:title" content="' + escTitle + '">');
+  }
+  if (!replaceMeta(/<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + escDesc + '">')) {
+    extraTags.push('<meta name="twitter:description" content="' + escDesc + '">');
+  }
+  if (!replaceMeta(/<meta\s+name=["']twitter:image["'][^>]*>/i, '<meta name="twitter:image" content="' + escImg + '">')) {
+    extraTags.push('<meta name="twitter:image" content="' + escImg + '">');
+  }
+
+  if (extraTags.length > 0 && /<\/head>/i.test(out)) {
+    out = out.replace(/<\/head>/i, extraTags.join('\n  ') + '\n</head>');
+  }
+
+  return out;
+}
+
+/**
+ * Serves the Single Page Application HTML interface with server-side dynamic OG/Twitter meta tags.
  */
 function doGet(e) {
+  var params = (e && e.parameter) ? e.parameter : {};
+  var ogMeta = resolveDynamicOgMetadata_(params);
   var htmlOutput;
   try {
     var template = HtmlService.createTemplateFromFile('index');
-    htmlOutput = template.evaluate();
+    template.serverOg = ogMeta;
+    var rawHtml = template.evaluate().getContent();
+    var injectedHtml = injectOgMetaTagsIntoHtml_(rawHtml, ogMeta);
+    htmlOutput = HtmlService.createHtmlOutput(injectedHtml);
   } catch (err) {
     htmlOutput = HtmlService.createHtmlOutput(
-      '<!DOCTYPE html><html><head><title>AryaStore</title></head><body>' +
+      '<!DOCTYPE html><html><head><title>' + escapeHtmlAttr_(ogMeta.title) + '</title>' +
+      '<meta property="og:title" content="' + escapeHtmlAttr_(ogMeta.title) + '">' +
+      '<meta property="og:description" content="' + escapeHtmlAttr_(ogMeta.description) + '">' +
+      '<meta property="og:image" content="' + escapeHtmlAttr_(ogMeta.image) + '">' +
+      '</head><body>' +
       '<h2>AryaStore E-Commerce Engine</h2>' +
-      '<p>Gagal memuat file index.html: ' + err.toString() + '</p>' +
+      '<p>Gagal memuat file index.html: ' + escapeHtmlAttr_(err.toString()) + '</p>' +
       '</body></html>'
     );
   }
 
   return htmlOutput
-    .setTitle('AryaStore | Modern Minimalist Fashion & Curated Apparel')
+    .setTitle(ogMeta.title)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
@@ -336,13 +525,139 @@ function normalizePhoneNumber(phone) {
   return cleaned;
 }
 
+/**
+ * Infers a clean Indonesian province label from a shipping zone code when province column is empty.
+ */
+function inferProvinceFromZone_(zone) {
+  var z = String(zone || '').trim().toUpperCase();
+  if (!z) return 'Lainnya';
+  if (z === 'JABODETABEK' || z.indexOf('JAKARTA') > -1) return 'DKI Jakarta';
+  if (z === 'JAWA_BARAT' || z.indexOf('BANDUNG') > -1 || z.indexOf('BANTEN') > -1) return 'Jawa Barat';
+  if (z === 'JAWA_TENGAH_DIY' || z.indexOf('SEMARANG') > -1 || z.indexOf('YOGYA') > -1) return 'Jawa Tengah';
+  if (z === 'JAWA_TIMUR' || z.indexOf('SURABAYA') > -1) return 'Jawa Timur';
+  if (z === 'BALI_NTB_NTT' || z.indexOf('BALI') > -1 || z.indexOf('DENPASAR') > -1) return 'Bali';
+  if (z === 'JAWA_BALI') return 'Jawa Barat';
+  if (z === 'SUMATERA' || z.indexOf('MEDAN') > -1 || z.indexOf('PALEMBANG') > -1) return 'Sumatera Utara';
+  if (z === 'KALIMANTAN' || z.indexOf('BALIKPAPAN') > -1) return 'Kalimantan Timur';
+  if (z === 'SULAWESI_MALUKU_PAPUA' || z.indexOf('MAKASSAR') > -1) return 'Sulawesi Selatan';
+  if (z === 'SINGAPORE' || z === 'MALAYSIA' || z === 'SOUTHEAST_ASIA' || z === 'EAST_ASIA' || z === 'AUSTRALIA_NZ' || z === 'EUROPE' || z === 'NORTH_AMERICA' || z === 'REST_OF_WORLD' || z.indexOf('INTERNATIONAL') > -1) {
+    return 'Internasional';
+  }
+  return 'Lainnya';
+}
+
+/**
+ * Maps any Indonesian province name to its standard shipping matrix zone key.
+ */
+function mapProvinceToZone_(province) {
+  var p = String(province || '').trim().toLowerCase();
+  if (!p) return 'JABODETABEK';
+  if (p.indexOf('jakarta') > -1 || p === 'dki jakarta') return 'JABODETABEK';
+  if (p.indexOf('jawa barat') > -1 || p.indexOf('banten') > -1) return 'JAWA_BARAT';
+  if (p.indexOf('jawa tengah') > -1 || p.indexOf('yogyakarta') > -1 || p.indexOf('diy') > -1) return 'JAWA_TENGAH_DIY';
+  if (p.indexOf('jawa timur') > -1) return 'JAWA_TIMUR';
+  if (p.indexOf('bali') > -1 || p.indexOf('nusa tenggara') > -1) return 'BALI_NTB_NTT';
+  if (p.indexOf('aceh') > -1 || p.indexOf('sumatera') > -1 || p.indexOf('riau') > -1 || p.indexOf('jambi') > -1 || p.indexOf('bengkulu') > -1 || p.indexOf('lampung') > -1 || p.indexOf('bangka') > -1) return 'SUMATERA';
+  if (p.indexOf('kalimantan') > -1) return 'KALIMANTAN';
+  if (p.indexOf('sulawesi') > -1 || p.indexOf('gorontalo') > -1 || p.indexOf('maluku') > -1 || p.indexOf('papua') > -1) return 'SULAWESI_MALUKU_PAPUA';
+  return 'JABODETABEK';
+}
+
+/**
+ * Computes Jastip (Personal Shopper) service + weight fee from JASTIP_CONFIG_JSON.
+ */
+function calculateJastipFee_(subtotalIDR, weightGram, isInternational, jastipCfg) {
+  jastipCfg = jastipCfg || {};
+  var weightKg = Math.max(1, Math.ceil((parseFloat(weightGram) || 500) / 1000));
+  var baseFee = isInternational
+    ? (parseFloat(jastipCfg.intl_base_fee) || parseFloat(jastipCfg.base_fee) || 75000)
+    : (parseFloat(jastipCfg.base_fee) || 25000);
+  var feePct = parseFloat(jastipCfg.fee_pct) || 5;
+  var minFee = parseFloat(jastipCfg.min_fee) || 25000;
+  var maxFee = parseFloat(jastipCfg.max_fee) || 250000;
+  var perKg = isInternational
+    ? (parseFloat(jastipCfg.intl_per_kg) || parseFloat(jastipCfg.per_kg) || 95000)
+    : (parseFloat(jastipCfg.per_kg) || 15000);
+
+  var pctFee = Math.round((parseFloat(subtotalIDR) || 0) * (feePct / 100));
+  var serviceFee = baseFee + pctFee;
+  if (minFee > 0 && serviceFee < minFee) serviceFee = minFee;
+  if (maxFee > 0 && serviceFee > maxFee) serviceFee = maxFee;
+  var weightFee = weightKg * perKg;
+  return {
+    totalCost: serviceFee + weightFee,
+    serviceFee: serviceFee,
+    weightFee: weightFee,
+    weightKg: weightKg
+  };
+}
+
+/**
+ * Parses STAFF_ACCOUNTS_JSON safely, discarding malformed or Super Admin entries.
+ */
+function parseStaffAccounts_(rawJson) {
+  var list = [];
+  try {
+    var parsed = typeof rawJson === 'string' ? JSON.parse(rawJson || '[]') : rawJson;
+    if (Array.isArray(parsed)) {
+      for (var i = 0; i < parsed.length; i++) {
+        var acc = parsed[i];
+        if (!acc || typeof acc !== 'object') continue;
+        var rName = String(acc.role || '').trim();
+        if (rName === 'Super Admin') continue;
+        if (rName !== 'Store Manager' && rName !== 'Customer Service') continue;
+        list.push({
+          id: String(acc.id || ('STF-' + (i + 1))),
+          role: rName,
+          name: String(acc.name || '').trim(),
+          pin: String(acc.pin || '').trim(),
+          whatsapp_no: normalizePhoneNumber(acc.whatsapp_no || ''),
+          is_active: acc.is_active !== false && String(acc.is_active).toUpperCase() !== 'FALSE'
+        });
+      }
+    }
+  } catch (e) {
+    list = [];
+  }
+  return list;
+}
+
+/**
+ * Builds sanitized public CS WhatsApp contact list (zero PIN exposure).
+ */
+function buildPublicCsContacts_(dict) {
+  var contacts = [];
+  try {
+    var staff = parseStaffAccounts_(dict['STAFF_ACCOUNTS_JSON'] || '[]');
+    for (var i = 0; i < staff.length; i++) {
+      if (staff[i].is_active && staff[i].role === 'Customer Service' && staff[i].whatsapp_no) {
+        contacts.push({
+          id: staff[i].id,
+          name: staff[i].name || 'Customer Service',
+          whatsapp_no: staff[i].whatsapp_no
+        });
+      }
+    }
+  } catch (e) {}
+
+  if (contacts.length === 0) {
+    var fallbackWa = normalizePhoneNumber(dict['WA_NUMBER'] || '6281234567890');
+    contacts.push({
+      id: 'CS-DEFAULT',
+      name: 'Concierge ' + (dict['BRAND_NAME'] || 'AryaStore'),
+      whatsapp_no: fallbackWa
+    });
+  }
+  return contacts;
+}
+
 // ================================================================================
 // 4. PUBLIC STOREFRONT API ENDPOINTS
 // ================================================================================
 
 /**
  * Returns safe public storefront configuration parameters.
- * STRICTLY redacts and filters out administrative PINs, private API keys, and internal folder names.
+ * STRICTLY redacts and filters out administrative PINs, staff PIN rosters, private API keys, and internal folder names.
  */
 function getPublicConfig() {
   try {
@@ -400,7 +715,18 @@ function getPublicConfig() {
       'FOOTER_ABOUT_TEXT_EN',
       'VALUE_PROPOSITIONS_JSON',
       'ORDER_NOTICE_TEXT',
-      'ORDER_NOTICE_TEXT_EN'
+      'ORDER_NOTICE_TEXT_EN',
+      'LINKS_PAGE_CONFIG_JSON',
+      'WA_CS_HOME_TEMPLATE',
+      'WA_CS_HOME_TEMPLATE_EN',
+      'WA_CS_PRODUCT_TEMPLATE',
+      'WA_CS_PRODUCT_TEMPLATE_EN',
+      'COLLAB_EVENTS_JSON',
+      'JASTIP_CONFIG_JSON',
+      'OG_TITLE',
+      'OG_DESCRIPTION',
+      'OG_IMAGE_URL',
+      'PRODUCT_OG_OVERRIDES_JSON'
     ];
 
     var publicConfig = {};
@@ -414,11 +740,13 @@ function getPublicConfig() {
     publicConfig['SHIPPING_PROVIDER'] = dict['SHIPPING_PROVIDER'] || 'AUTO';
     publicConfig['RAJAONGKIR_CONFIGURED'] = Boolean(dict['RAJAONGKIR_API_KEY'] && String(dict['RAJAONGKIR_API_KEY']).trim() !== '');
     publicConfig['BITESHIP_CONFIGURED'] = Boolean(dict['BITESHIP_API_KEY'] && String(dict['BITESHIP_API_KEY']).trim() !== '');
+    publicConfig['CS_WHATSAPP_CONTACTS'] = buildPublicCsContacts_(dict);
 
-    // Explicit security purge to prevent any secret leak
+    // Explicit security purge to prevent any secret or PIN leak
     delete publicConfig['PIN_SUPER_ADMIN'];
     delete publicConfig['PIN_STORE_MANAGER'];
     delete publicConfig['PIN_CUSTOMER_SERVICE'];
+    delete publicConfig['STAFF_ACCOUNTS_JSON'];
     delete publicConfig['DRIVE_FOLDER_NAME'];
     delete publicConfig['DRIVE_PRODUCTS_FOLDER_NAME'];
     delete publicConfig['RAJAONGKIR_API_KEY'];
@@ -832,6 +1160,14 @@ function getActiveCampaigns() {
         bundleItems = [];
       }
 
+      var imageUrl = '';
+      if (bundleItems.length > 0 && bundleItems[0].bundle_image_url) {
+        imageUrl = bundleItems[0].bundle_image_url;
+      }
+
+      var normPrice = parseFloat(row[COL_CAMPAIGNS.NORMAL_PRICE]) || 0;
+      var bndPrice = parseFloat(row[COL_CAMPAIGNS.BUNDLE_PRICE]) || 0;
+
       activeCampaigns.push({
         campaign_id: row[COL_CAMPAIGNS.CAMPAIGN_ID],
         banner_title: row[COL_CAMPAIGNS.BANNER_TITLE],
@@ -839,34 +1175,48 @@ function getActiveCampaigns() {
         ends_at: row[COL_CAMPAIGNS.ENDS_AT],
         is_active: true,
         bundle_items: bundleItems,
-        normal_price: parseFloat(row[COL_CAMPAIGNS.NORMAL_PRICE]) || 0,
-        bundle_price: parseFloat(row[COL_CAMPAIGNS.BUNDLE_PRICE]) || 0,
-        savings: (parseFloat(row[COL_CAMPAIGNS.NORMAL_PRICE]) || 0) - (parseFloat(row[COL_CAMPAIGNS.BUNDLE_PRICE]) || 0)
+        items: bundleItems,
+        image_url: imageUrl,
+        normal_price: normPrice,
+        bundle_price: bndPrice,
+        savings: normPrice - bndPrice
       });
     }
 
+    var flashSaleObj = activeCampaigns.length > 0
+      ? {
+          title: activeCampaigns[0].banner_title,
+          ends_at: activeCampaigns[0].ends_at
+        }
+      : { title: 'Seasonal Curation', ends_at: '2026-12-31 23:59:59' };
+
     return {
       success: true,
-      campaigns: activeCampaigns
+      campaigns: activeCampaigns,
+      bundles: activeCampaigns,
+      flashSale: flashSaleObj
     };
   } catch (err) {
     return {
       success: false,
       message: 'Gagal mengambil kampanye aktif: ' + err.toString(),
-      campaigns: []
+      campaigns: [],
+      bundles: []
     };
   }
 }
 
 /**
- * Validates a coupon code against minimum spend rules and returns calculated discount.
+ * Validates a coupon code against minimum spend and promo rules engine:
+ * PERCENT, FIXED, BOGO, CHANNEL_EXCLUSIVE, SOCIAL_FOLLOW, FREE_SHIPPING.
  */
-function validateCoupon(code, subtotal) {
+function validateCoupon(code, subtotal, context) {
   try {
     if (!code) {
-      return { success: false, valid: false, message: 'Kode kupon wajib diisi' };
+      return { success: false, valid: false, discount: 0, message: 'Kode kupon wajib diisi' };
     }
 
+    context = context || {};
     var cleanCode = String(code).trim().toUpperCase();
     subtotal = parseFloat(subtotal) || 0;
 
@@ -877,38 +1227,183 @@ function validateCoupon(code, subtotal) {
       var row = rows[i];
       var cCode = String(row[COL_COUPONS.CODE]).trim().toUpperCase();
       if (cCode === cleanCode) {
+        var rawRules = row.length > COL_COUPONS.RULES_JSON ? (row[COL_COUPONS.RULES_JSON] || '{}') : '{}';
+        var parsedRules = {};
+        try {
+          parsedRules = rawRules ? JSON.parse(rawRules) : {};
+        } catch (e) {
+          parsedRules = {};
+        }
         matchedCoupon = {
           code: cCode,
-          discount_type: row[COL_COUPONS.DISCOUNT_TYPE],
+          discount_type: String(row[COL_COUPONS.DISCOUNT_TYPE] || 'PERCENT').trim().toUpperCase(),
           discount_value: parseFloat(row[COL_COUPONS.DISCOUNT_VALUE]) || 0,
           min_spend: parseFloat(row[COL_COUPONS.MIN_SPEND]) || 0,
           description: row[COL_COUPONS.DESCRIPTION],
-          is_active: String(row[COL_COUPONS.IS_ACTIVE]).toUpperCase() === 'TRUE'
+          is_active: String(row[COL_COUPONS.IS_ACTIVE]).toUpperCase() === 'TRUE',
+          rules: parsedRules,
+          rules_json: rawRules
         };
         break;
       }
     }
 
     if (!matchedCoupon) {
-      return { success: true, valid: false, message: 'Kode kupon ' + cleanCode + ' tidak ditemukan' };
+      return { success: false, valid: false, discount: 0, message: 'Kode kupon ' + cleanCode + ' tidak ditemukan' };
     }
 
     if (!matchedCoupon.is_active) {
-      return { success: true, valid: false, message: 'Kupon promo sudah tidak aktif' };
+      return { success: false, valid: false, discount: 0, message: 'Kupon promo sudah tidak aktif' };
     }
 
     if (subtotal < matchedCoupon.min_spend) {
       var deficit = matchedCoupon.min_spend - subtotal;
       return {
-        success: true,
+        success: false,
         valid: false,
+        discount: 0,
         message: 'Minimal pembelanjaan untuk kupon ini adalah Rp ' + matchedCoupon.min_spend.toLocaleString('id-ID') + ' (kurang Rp ' + deficit.toLocaleString('id-ID') + ')'
       };
     }
 
+    var dType = matchedCoupon.discount_type;
+    var rules = matchedCoupon.rules || {};
     var discountAmount = 0;
-    if (matchedCoupon.discount_type === 'PERCENT') {
+    var shippingDiscount = 0;
+    var isFreeShippingPromo = false;
+
+    if (dType === 'PERCENT' || dType === 'PERCENTAGE') {
       discountAmount = Math.round((subtotal * matchedCoupon.discount_value) / 100);
+      if (rules.max_discount && parseFloat(rules.max_discount) > 0) {
+        discountAmount = Math.min(discountAmount, parseFloat(rules.max_discount));
+      }
+    } else if (dType === 'FIXED') {
+      discountAmount = matchedCoupon.discount_value;
+    } else if (dType === 'BOGO') {
+      var cartItems = Array.isArray(context.items) ? context.items : [];
+      if (cartItems.length === 0) {
+        return {
+          success: false,
+          valid: false,
+          discount: 0,
+          message: 'Rincian item keranjang diperlukan untuk menghitung promo Beli X Gratis Y.'
+        };
+      }
+
+      var buyQty = Math.max(1, parseInt(rules.buy_qty, 10) || 1);
+      var getQty = Math.max(1, parseInt(rules.get_qty, 10) || 1);
+      var rewardPct = Math.min(100, Math.max(0, parseFloat(rules.reward_discount_pct !== undefined ? rules.reward_discount_pct : (matchedCoupon.discount_value || 100)) || 100));
+      var eligibleCats = Array.isArray(rules.eligible_categories) ? rules.eligible_categories.map(function(x) { return String(x).toLowerCase(); }) : [];
+      var eligibleProds = Array.isArray(rules.eligible_products) ? rules.eligible_products.map(function(x) { return String(x).toUpperCase(); }) : [];
+
+      var prodCatMap = {};
+      var needCatLookup = false;
+      for (var ci = 0; ci < cartItems.length; ci++) {
+        if (!cartItems[ci].category && eligibleCats.length > 0) {
+          needCatLookup = true;
+          break;
+        }
+      }
+      if (needCatLookup) {
+        var prodRows = getSheetDisplayRows(SHEET_NAMES.PRODUCTS);
+        for (var pr = 0; pr < prodRows.length; pr++) {
+          prodCatMap[prodRows[pr][COL_PRODUCTS.ID]] = String(prodRows[pr][COL_PRODUCTS.CATEGORY] || '').toLowerCase();
+        }
+      }
+
+      var eligibleUnitPrices = [];
+      for (var it = 0; it < cartItems.length; it++) {
+        var item = cartItems[it];
+        var pid = String(item.product_id || '').toUpperCase();
+        var cat = String(item.category || prodCatMap[item.product_id] || '').toLowerCase();
+        var qty = Math.max(1, parseInt(item.quantity !== undefined ? item.quantity : item.qty, 10) || 1);
+        var unitPrice = parseFloat(item.price !== undefined ? item.price : item.base_price) || 0;
+
+        var catOk = eligibleCats.length === 0 || eligibleCats.indexOf(cat) > -1;
+        var prodOk = eligibleProds.length === 0 || eligibleProds.indexOf(pid) > -1;
+        if (catOk && prodOk && unitPrice > 0) {
+          for (var q = 0; q < qty; q++) {
+            eligibleUnitPrices.push(unitPrice);
+          }
+        }
+      }
+
+      var groupSize = buyQty + getQty;
+      if (eligibleUnitPrices.length < groupSize) {
+        var needed = groupSize - eligibleUnitPrices.length;
+        return {
+          success: false,
+          valid: false,
+          discount: 0,
+          message: 'Promo BOGO (' + buyQty + ' + ' + getQty + ') membutuhkan ' + needed + ' item memenuhi syarat lagi di keranjang.'
+        };
+      }
+
+      eligibleUnitPrices.sort(function(a, b) { return a - b; });
+      var freeUnitsCount = Math.floor(eligibleUnitPrices.length / groupSize) * getQty;
+      var rewardSum = 0;
+      for (var f = 0; f < freeUnitsCount; f++) {
+        rewardSum += eligibleUnitPrices[f] * (rewardPct / 100);
+      }
+      discountAmount = Math.round(rewardSum);
+    } else if (dType === 'CHANNEL_EXCLUSIVE') {
+      var allowedChannels = Array.isArray(rules.allowed_channels) && rules.allowed_channels.length > 0
+        ? rules.allowed_channels.map(function(ch) { return String(ch).trim().toLowerCase(); })
+        : ['linktree', 'website'];
+      var currentChannel = String(context.channel || 'website').trim().toLowerCase();
+      if (currentChannel === 'direct' || currentChannel === 'web' || currentChannel === 'organic') {
+        currentChannel = 'website';
+      }
+      if (allowedChannels.indexOf(currentChannel) === -1) {
+        return {
+          success: false,
+          valid: false,
+          discount: 0,
+          message: 'Kupon ' + cleanCode + ' hanya berlaku untuk pemesanan via: ' + allowedChannels.join(', ')
+        };
+      }
+
+      var subType = String(rules.discount_type || 'PERCENT').toUpperCase();
+      var subVal = parseFloat(rules.discount_value !== undefined ? rules.discount_value : matchedCoupon.discount_value) || 0;
+      if (subType === 'FIXED') {
+        discountAmount = subVal;
+      } else {
+        discountAmount = Math.round((subtotal * subVal) / 100);
+      }
+    } else if (dType === 'SOCIAL_FOLLOW') {
+      var platform = String(rules.platform || 'Instagram');
+      var handleTarget = String(rules.account_handle || '@aryastore.id');
+      var followerHandle = String(context.social_handle || context.follower_handle || '').trim();
+      var socialVerified = context.social_verified === true || followerHandle.length >= 2;
+      if (!socialVerified) {
+        return {
+          success: false,
+          valid: false,
+          discount: 0,
+          requires_social_handle: true,
+          platform: platform,
+          account_handle: handleTarget,
+          message: 'Masukkan username akun ' + platform + ' Anda yang telah mengikuti ' + handleTarget + ' untuk mengklaim promo.'
+        };
+      }
+
+      var sType = String(rules.discount_type || 'FIXED').toUpperCase();
+      var sVal = parseFloat(rules.discount_value !== undefined ? rules.discount_value : matchedCoupon.discount_value) || 0;
+      if (sType === 'PERCENT' || sType === 'PERCENTAGE') {
+        discountAmount = Math.round((subtotal * sVal) / 100);
+      } else {
+        discountAmount = sVal;
+      }
+    } else if (dType === 'FREE_SHIPPING') {
+      isFreeShippingPromo = true;
+      var maxShipCap = parseFloat(rules.max_shipping_discount !== undefined ? rules.max_shipping_discount : matchedCoupon.discount_value) || 0;
+      var ctxShipping = parseFloat(context.shipping_cost) || 0;
+      if (ctxShipping > 0) {
+        shippingDiscount = maxShipCap > 0 ? Math.min(ctxShipping, maxShipCap) : ctxShipping;
+      } else {
+        shippingDiscount = maxShipCap;
+      }
+      discountAmount = 0;
     } else {
       discountAmount = matchedCoupon.discount_value;
     }
@@ -916,32 +1411,43 @@ function validateCoupon(code, subtotal) {
     if (discountAmount > subtotal) {
       discountAmount = subtotal;
     }
+    if (discountAmount < 0) {
+      discountAmount = 0;
+    }
 
     return {
       success: true,
       valid: true,
+      discount: discountAmount,
+      shipping_discount: shippingDiscount,
+      free_shipping: isFreeShippingPromo,
       coupon: {
         code: matchedCoupon.code,
         discount_type: matchedCoupon.discount_type,
         discount_value: matchedCoupon.discount_value,
         min_spend: matchedCoupon.min_spend,
         description: matchedCoupon.description,
-        discount_amount: discountAmount
+        rules: rules,
+        rules_json: matchedCoupon.rules_json,
+        discount_amount: discountAmount,
+        shipping_discount: shippingDiscount,
+        free_shipping: isFreeShippingPromo
       }
     };
   } catch (err) {
     return {
       success: false,
       valid: false,
+      discount: 0,
       message: 'Gagal memvalidasi kupon: ' + err.toString()
     };
   }
 }
 
 /**
- * Creates an order, deducts variant stock, records customer history,
- * and generates a unique sequential invoice ID protected by a 10-second LockService mutex.
- * Supports shipping zone, calculated shipping fee, currency, exchange rate, and UTM attribution.
+ * Creates an order, recomputes authoritative prices, coupons, and shipping server-side,
+ * deducts variant stock atomically, records customer history + 24-column province/address data,
+ * and generates a sequential invoice ID protected by LockService mutex.
  */
 function createOrder(payload) {
   var lock = LockService.getScriptLock();
@@ -973,26 +1479,58 @@ function createOrder(payload) {
     var ordersSheet = ss.getSheetByName(SHEET_NAMES.ORDERS);
     var variantsSheet = ss.getSheetByName(SHEET_NAMES.VARIANTS);
     var customersSheet = ss.getSheetByName(SHEET_NAMES.CUSTOMERS);
+    var productsSheet = ss.getSheetByName(SHEET_NAMES.PRODUCTS);
+    var campaignsSheet = ss.getSheetByName(SHEET_NAMES.CAMPAIGNS);
 
-    if (!ordersSheet || !variantsSheet || !customersSheet) {
+    if (!ordersSheet || !variantsSheet || !customersSheet || !productsSheet) {
       return { success: false, message: 'Struktur sheet transaksi belum lengkap' };
     }
 
-    // 1. Verify and deduct inventory for each item
+    // Load authoritative product prices, categories, and weights
+    var productRows = getSheetDisplayRows(SHEET_NAMES.PRODUCTS);
+    var productMap = {};
+    for (var p = 0; p < productRows.length; p++) {
+      var pRow = productRows[p];
+      productMap[pRow[COL_PRODUCTS.ID]] = {
+        id: pRow[COL_PRODUCTS.ID],
+        name: pRow[COL_PRODUCTS.NAME],
+        name_en: pRow[COL_PRODUCTS.NAME_EN] || pRow[COL_PRODUCTS.NAME],
+        category: pRow[COL_PRODUCTS.CATEGORY] || '',
+        base_price: parseFloat(pRow[COL_PRODUCTS.BASE_PRICE]) || 0,
+        weight_gram: parseInt(pRow[COL_PRODUCTS.WEIGHT_GRAM], 10) || 300
+      };
+    }
+
+    // 1. Validate variant SKUs, stock sufficiency, and authoritative unit prices BEFORE mutating stock
     var variantDataRange = variantsSheet.getDataRange();
     var variantValues = variantDataRange.getDisplayValues();
+    var stockDeductions = [];
+    var verifiedItems = [];
+    var totalWeightGram = 0;
+
+    // Track simulated remaining stock per row in case the same SKU appears twice in payload.items
+    var rowStockTracker = {};
 
     for (var it = 0; it < items.length; it++) {
       var item = items[it];
-      var requestedQty = parseInt(item.quantity, 10) || 1;
-      var skuToFind = item.sku;
+      var requestedQty = Math.max(1, parseInt(item.quantity !== undefined ? item.quantity : item.qty, 10) || 1);
+      var skuToFind = String(item.sku || '').trim();
+      var varIdToFind = String(item.variant_id || '').trim();
       var foundRowIndex = -1;
       var currentStock = 0;
+      var matchedPid = String(item.product_id || '').trim();
 
       for (var vr = 1; vr < variantValues.length; vr++) {
-        if (variantValues[vr][COL_VARIANTS.SKU] === skuToFind) {
+        var rowSku = String(variantValues[vr][COL_VARIANTS.SKU] || '').trim();
+        var rowVarId = String(variantValues[vr][COL_VARIANTS.VARIANT_ID] || '').trim();
+        if ((skuToFind && rowSku === skuToFind) || (varIdToFind && rowVarId === varIdToFind)) {
           foundRowIndex = vr + 1;
-          currentStock = parseInt(variantValues[vr][COL_VARIANTS.STOCK], 10) || 0;
+          currentStock = rowStockTracker[foundRowIndex] !== undefined
+            ? rowStockTracker[foundRowIndex]
+            : (parseInt(variantValues[vr][COL_VARIANTS.STOCK], 10) || 0);
+          matchedPid = variantValues[vr][COL_VARIANTS.PRODUCT_ID] || matchedPid;
+          if (!skuToFind) skuToFind = rowSku;
+          if (!varIdToFind) varIdToFind = rowVarId;
           break;
         }
       }
@@ -1000,23 +1538,206 @@ function createOrder(payload) {
       if (foundRowIndex === -1) {
         return {
           success: false,
-          message: 'Varian barang dengan SKU ' + skuToFind + ' tidak ditemukan di sistem'
+          message: 'Varian barang dengan SKU ' + (skuToFind || varIdToFind) + ' tidak ditemukan di sistem'
         };
       }
 
       if (currentStock < requestedQty) {
         return {
           success: false,
-          message: 'Stok tidak mencukupi untuk item ' + item.name + ' (' + skuToFind + '). Tersisa: ' + currentStock + ' unit.'
+          message: 'Stok tidak mencukupi untuk item ' + (item.name || skuToFind) + ' (' + skuToFind + '). Tersisa: ' + currentStock + ' unit.'
         };
       }
 
-      var updatedStock = currentStock - requestedQty;
-      variantsSheet.getRange(foundRowIndex, COL_VARIANTS.STOCK + 1).setValue(updatedStock);
-      variantValues[foundRowIndex - 1][COL_VARIANTS.STOCK] = updatedStock;
+      var prodInfo = productMap[matchedPid];
+      if (!prodInfo) {
+        return {
+          success: false,
+          message: 'Data produk induk (' + matchedPid + ') untuk SKU ' + skuToFind + ' tidak ditemukan.'
+        };
+      }
+
+      rowStockTracker[foundRowIndex] = currentStock - requestedQty;
+      stockDeductions.push({
+        rowIndex: foundRowIndex,
+        newStock: currentStock - requestedQty
+      });
+
+      var itemWeight = prodInfo.weight_gram || 300;
+      totalWeightGram += itemWeight * requestedQty;
+
+      verifiedItems.push({
+        product_id: matchedPid,
+        variant_id: varIdToFind,
+        sku: skuToFind,
+        name: prodInfo.name || item.name,
+        name_en: prodInfo.name_en || item.name_en || prodInfo.name,
+        category: prodInfo.category,
+        color: item.color || '',
+        size: item.size || '',
+        quantity: requestedQty,
+        price: prodInfo.base_price,
+        base_price: prodInfo.base_price,
+        weight_gram: itemWeight,
+        subtotal: prodInfo.base_price * requestedQty
+      });
     }
 
-    // 2. Sequential Mutex ID Generation for Invoice (INV-YYYYMM-XXX)
+    // Apply verified active bundle pricing if full bundle SKU sets are present in verifiedItems
+    var verifiedSubtotal = 0;
+    for (var vi = 0; vi < verifiedItems.length; vi++) {
+      verifiedSubtotal += verifiedItems[vi].subtotal;
+    }
+
+    if (campaignsSheet) {
+      var campRows = getSheetDisplayRows(SHEET_NAMES.CAMPAIGNS);
+      var remainingQtyByPid = {};
+      for (var rq = 0; rq < verifiedItems.length; rq++) {
+        var rPid = verifiedItems[rq].product_id;
+        remainingQtyByPid[rPid] = (remainingQtyByPid[rPid] || 0) + verifiedItems[rq].quantity;
+      }
+
+      for (var cb = 0; cb < campRows.length; cb++) {
+        var cRow = campRows[cb];
+        if (String(cRow[COL_CAMPAIGNS.IS_ACTIVE]).toUpperCase() !== 'TRUE') continue;
+        var normP = parseFloat(cRow[COL_CAMPAIGNS.NORMAL_PRICE]) || 0;
+        var bndP = parseFloat(cRow[COL_CAMPAIGNS.BUNDLE_PRICE]) || 0;
+        if (bndP <= 0 || normP <= bndP) continue;
+
+        var bItems = [];
+        try {
+          bItems = JSON.parse(cRow[COL_CAMPAIGNS.BUNDLE_ITEMS_JSON] || '[]');
+        } catch (e) {
+          bItems = [];
+        }
+        if (!Array.isArray(bItems) || bItems.length === 0) continue;
+
+        // Determine how many complete bundle sets fit in remaining item quantities
+        var bundleSets = 999999;
+        for (var bi = 0; bi < bItems.length; bi++) {
+          var reqPid = bItems[bi].product_id;
+          var reqPerSet = Math.max(1, parseInt(bItems[bi].quantity, 10) || 1);
+          var avail = remainingQtyByPid[reqPid] || 0;
+          var possible = Math.floor(avail / reqPerSet);
+          if (possible < bundleSets) bundleSets = possible;
+        }
+
+        if (bundleSets > 0 && bundleSets < 999999) {
+          var normalSetSum = 0;
+          for (var bi2 = 0; bi2 < bItems.length; bi2++) {
+            var pInf = productMap[bItems[bi2].product_id];
+            var qPerSet = Math.max(1, parseInt(bItems[bi2].quantity, 10) || 1);
+            if (pInf) {
+              normalSetSum += pInf.base_price * qPerSet;
+              remainingQtyByPid[bItems[bi2].product_id] -= bundleSets * qPerSet;
+            }
+          }
+          var savingsPerSet = Math.max(0, normalSetSum - bndP);
+          verifiedSubtotal = Math.max(0, verifiedSubtotal - (savingsPerSet * bundleSets));
+        }
+      }
+    }
+
+    // 2. Parse structured address & province, and validate shipping_cost server-side
+    var settings = loadSettingsDictionary();
+    var addressObj = {};
+    if (payload.customer_address && typeof payload.customer_address === 'object') {
+      addressObj = payload.customer_address;
+    } else if (payload.customer_address_json) {
+      try {
+        addressObj = typeof payload.customer_address_json === 'string'
+          ? JSON.parse(payload.customer_address_json)
+          : payload.customer_address_json;
+      } catch (e) {
+        addressObj = {};
+      }
+    }
+
+    var customerProvince = String(payload.customer_province || (addressObj && addressObj.province) || '').trim();
+    var shippingMethod = String(payload.shipping_method || 'Reguler (JNE/J&T)').trim();
+    var shippingZone = String(payload.shipping_zone || '').trim();
+    var countryStr = String((addressObj && addressObj.country) || payload.country_code || 'Indonesia').trim();
+    var isIntl = (payload.destination_type === 'international') ||
+      (countryStr.toLowerCase() !== 'indonesia' && countryStr.toLowerCase() !== 'id') ||
+      ['SINGAPORE', 'MALAYSIA', 'SOUTHEAST_ASIA', 'EAST_ASIA', 'AUSTRALIA_NZ', 'EUROPE', 'NORTH_AMERICA', 'REST_OF_WORLD', 'INTERNATIONAL_SEA', 'INTERNATIONAL_GLOBAL'].indexOf(shippingZone.toUpperCase()) > -1;
+
+    if (!shippingZone) {
+      shippingZone = isIntl ? 'INTERNATIONAL_GLOBAL' : mapProvinceToZone_(customerProvince);
+    }
+    if (!customerProvince) {
+      customerProvince = isIntl ? ('Internasional (' + countryStr + ')') : inferProvinceFromZone_(shippingZone);
+    }
+
+    var shippingCost = 0;
+    var isPickup = shippingMethod.toLowerCase().indexOf('ambil di') > -1 || shippingMethod.toUpperCase() === 'STORE';
+    var isJastip = payload.is_jastip === true || shippingMethod.toLowerCase().indexOf('jastip') > -1;
+
+    if (isPickup) {
+      shippingCost = 0;
+    } else if (isJastip) {
+      var jastipCfg = {};
+      try {
+        jastipCfg = JSON.parse(settings['JASTIP_CONFIG_JSON'] || '{}');
+      } catch (e) {
+        jastipCfg = {};
+      }
+      var jastipCalc = calculateJastipFee_(verifiedSubtotal, totalWeightGram, isIntl, jastipCfg);
+      shippingCost = jastipCalc.totalCost;
+    } else {
+      var freeThreshold = parseFloat(settings['FREE_SHIPPING_THRESHOLD_IDR']) || 1500000;
+      var clientShipCost = Math.max(0, parseFloat(payload.shipping_cost) || 0);
+      var hasLiveCarrier = Boolean((settings['RAJAONGKIR_API_KEY'] || '').trim() || (settings['BITESHIP_API_KEY'] || '').trim());
+
+      var zoneMatrix = { zones: {} };
+      try {
+        if (settings['SHIPPING_RATES_JSON']) zoneMatrix = JSON.parse(settings['SHIPPING_RATES_JSON']);
+      } catch (e) {}
+      var zoneKey = isIntl ? (zoneMatrix.zones[shippingZone] ? shippingZone : 'INTERNATIONAL_GLOBAL') : (zoneMatrix.zones[shippingZone] ? shippingZone : mapProvinceToZone_(customerProvince));
+      var zoneCfg = (zoneMatrix.zones && zoneMatrix.zones[zoneKey]) || (isIntl ? { flat: 350000, perKg: 200000 } : { flat: 15000, perKg: 10000 });
+      var weightKg = Math.max(1, Math.ceil(Math.max(200, totalWeightGram) / 1000));
+      var matrixCost = (parseFloat(zoneCfg.flat) || 15000) + Math.max(0, weightKg - 1) * (parseFloat(zoneCfg.perKg) || 10000);
+
+      if (!isIntl && verifiedSubtotal >= freeThreshold) {
+        var isNextDay = shippingMethod.toLowerCase().indexOf('yes') > -1 || shippingMethod.toLowerCase().indexOf('next day') > -1;
+        shippingCost = isNextDay ? Math.max(15000, clientShipCost) : 0;
+      } else if (hasLiveCarrier && clientShipCost > 0) {
+        shippingCost = clientShipCost;
+      } else {
+        shippingCost = clientShipCost >= matrixCost ? clientShipCost : matrixCost;
+      }
+    }
+
+    // 3. Server-side coupon validation (prevent discount tampering)
+    var couponCode = String(payload.coupon_code || '').trim().toUpperCase();
+    var couponDiscount = 0;
+    if (couponCode) {
+      var couponRes = validateCoupon(couponCode, verifiedSubtotal, {
+        items: verifiedItems,
+        channel: payload.channel || payload.utm_source || 'website',
+        shipping_cost: shippingCost,
+        social_handle: payload.social_handle || ''
+      });
+      if (!couponRes || !couponRes.valid) {
+        return {
+          success: false,
+          message: couponRes && couponRes.message ? couponRes.message : 'Kode kupon tidak valid untuk pesanan ini.'
+        };
+      }
+      if (couponRes.free_shipping) {
+        couponDiscount = Math.min(shippingCost, parseFloat(couponRes.shipping_discount) || shippingCost);
+      } else {
+        couponDiscount = parseFloat(couponRes.discount) || 0;
+      }
+    }
+
+    var grandTotal = Math.max(0, verifiedSubtotal - couponDiscount + shippingCost);
+
+    // 4. Commit inventory deductions now that all price, coupon, and shipping validations passed
+    for (var sd = 0; sd < stockDeductions.length; sd++) {
+      variantsSheet.getRange(stockDeductions[sd].rowIndex, COL_VARIANTS.STOCK + 1).setValue(stockDeductions[sd].newStock);
+    }
+
+    // 5. Sequential Mutex ID Generation for Invoice (INV-YYYYMM-XXX)
     var nowStr = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyyMM');
     var targetPrefix = 'INV-' + nowStr + '-';
     var maxSeq = 0;
@@ -1038,7 +1759,7 @@ function createOrder(payload) {
     var nextInvoiceSeq = maxSeq + 1;
     var invoiceNo = targetPrefix + ('000' + nextInvoiceSeq).slice(-3);
 
-    // 3. Customer Directory lookup or insertion
+    // 6. Customer Directory lookup or insertion
     var customerLastRow = customersSheet.getLastRow();
     var customerId = '';
     var existingCustomerRowIdx = -1;
@@ -1055,10 +1776,6 @@ function createOrder(payload) {
       }
     }
 
-    var subtotal = parseFloat(payload.subtotal) || 0;
-    var couponDiscount = parseFloat(payload.coupon_discount) || 0;
-    var shippingCost = parseFloat(payload.shipping_cost) || 0;
-    var grandTotal = Math.max(0, subtotal - couponDiscount + shippingCost);
     var timestamp = getTimestamp();
 
     if (existingCustomerRowIdx > 0) {
@@ -1078,11 +1795,22 @@ function createOrder(payload) {
       ]);
     }
 
-    // 4. Append Order record (full 18-column schema v2.0)
-    var shippingZone = payload.shipping_zone || 'JABODETABEK';
+    // 7. Append Order record (full 24-column schema including province & structured address JSON)
     var currencyCode = payload.currency_code || 'IDR';
     var exchangeRate = parseFloat(payload.exchange_rate) || 1;
     var utmSource = payload.utm_source || 'direct';
+
+    if (addressObj && typeof addressObj === 'object') {
+      if (!addressObj.province) addressObj.province = customerProvince;
+      if (isJastip && payload.jastip_payment_mode) {
+        addressObj.jastip_payment_mode = payload.jastip_payment_mode;
+      }
+      if (isJastip && payload.jastip_note) {
+        addressObj.jastip_note = payload.jastip_note;
+      }
+    }
+    var addressJsonStr = JSON.stringify(addressObj || {});
+    var initialShipNotes = payload.jastip_note ? ('[Jastip ' + (payload.jastip_payment_mode || 'FULL_PREPAID') + '] ' + payload.jastip_note) : '';
 
     var newOrderRow = [
       invoiceNo,
@@ -1090,11 +1818,11 @@ function createOrder(payload) {
       customerId,
       customerName,
       cleanPhone,
-      JSON.stringify(items),
-      subtotal,
-      payload.coupon_code || '',
+      JSON.stringify(verifiedItems),
+      verifiedSubtotal,
+      couponCode,
       couponDiscount,
-      payload.shipping_method || 'Reguler (JNE/J&T)',
+      shippingMethod,
       shippingCost,
       grandTotal,
       '', // payment_proof_url initially empty
@@ -1106,26 +1834,32 @@ function createOrder(payload) {
       '',
       'Belum Dikirim',
       '',
-      ''
+      initialShipNotes,
+      customerProvince,
+      addressJsonStr
     ];
 
     ordersSheet.appendRow(newOrderRow);
     SpreadsheetApp.flush();
 
-    logAudit('Customer', 'Orders', 'Pesanan baru berhasil dibuat: ' + invoiceNo + ' (' + currencyCode + ' ' + grandTotal + ') oleh ' + customerName);
+    logAudit('Customer', 'Orders', 'Pesanan baru berhasil dibuat: ' + invoiceNo + ' (' + currencyCode + ' ' + grandTotal + ', ' + customerProvince + ') oleh ' + customerName);
     logEvent('wa_checkout', {
       invoice_no: invoiceNo,
       grand_total: grandTotal,
       currency: currencyCode,
-      utm_source: utmSource
+      utm_source: utmSource,
+      province: customerProvince
     });
 
     return {
       success: true,
       invoice_no: invoiceNo,
       customer_id: customerId,
-      grand_total: grandTotal,
+      subtotal: verifiedSubtotal,
+      coupon_discount: couponDiscount,
       shipping_cost: shippingCost,
+      grand_total: grandTotal,
+      customer_province: customerProvince,
       status: 'Menunggu Pembayaran',
       message: 'Pesanan berhasil dibuat dengan nomor invoice ' + invoiceNo
     };
@@ -1174,6 +1908,17 @@ function lookupOrder(invoiceNo, whatsappNo) {
           parsedItems = [];
         }
 
+        var rawAddr = row.length > COL_ORDERS.ADDRESS_JSON ? (row[COL_ORDERS.ADDRESS_JSON] || '{}') : '{}';
+        var parsedAddr = {};
+        try {
+          parsedAddr = rawAddr ? JSON.parse(rawAddr) : {};
+        } catch (e) {
+          parsedAddr = {};
+        }
+        var custProv = row.length > COL_ORDERS.PROVINCE && row[COL_ORDERS.PROVINCE]
+          ? row[COL_ORDERS.PROVINCE]
+          : (parsedAddr.province || inferProvinceFromZone_(row[COL_ORDERS.SHIPPING_ZONE]));
+
         foundOrder = {
           invoice_no: row[COL_ORDERS.INVOICE_NO],
           created_at: row[COL_ORDERS.CREATED_AT],
@@ -1196,7 +1941,10 @@ function lookupOrder(invoiceNo, whatsappNo) {
           tracking_number: row[COL_ORDERS.TRACKING_NUMBER] || '',
           shipping_status: row[COL_ORDERS.SHIPPING_STATUS] || (row[COL_ORDERS.STATUS] === 'Selesai' ? 'Terkirim' : (row[COL_ORDERS.STATUS] === 'Dikirim' ? 'Dalam Pengiriman' : 'Belum Dikirim')),
           shipped_at: row[COL_ORDERS.SHIPPED_AT] || '',
-          shipping_notes: row[COL_ORDERS.SHIPPING_NOTES] || ''
+          shipping_notes: row[COL_ORDERS.SHIPPING_NOTES] || '',
+          customer_province: custProv,
+          customer_address: parsedAddr,
+          customer_address_json: rawAddr
         };
         break;
       }
@@ -1236,16 +1984,21 @@ function lookupOrder(invoiceNo, whatsappNo) {
 }
 
 /**
- * Uploads a base64-encoded payment proof receipt to Google Drive,
- * sets public view permissions, and saves direct embed lh3 URL to the Orders sheet.
+ * Uploads a base64-encoded payment proof receipt to Google Drive after verifying WhatsApp ownership.
+ * Sets public view permissions, and saves direct embed lh3 URL to the Orders sheet.
  */
-function uploadPaymentProof(invoiceNo, base64Data, mimeType, fileName) {
+function uploadPaymentProof(invoiceNo, base64Data, mimeType, fileName, whatsappNo) {
   try {
     if (!invoiceNo || !base64Data) {
       return { success: false, message: 'Nomor invoice dan file bukti pembayaran wajib disediakan' };
     }
 
+    if (!whatsappNo || String(whatsappNo).trim() === '') {
+      return { success: false, message: 'Nomor WhatsApp wajib disertakan untuk verifikasi kepemilikan pesanan.' };
+    }
+
     var cleanInv = String(invoiceNo).trim().toUpperCase();
+    var cleanPhone = normalizePhoneNumber(whatsappNo);
 
     var ss = getSpreadsheet();
     if (!ss) return { success: false, message: 'Spreadsheet tidak dapat diakses' };
@@ -1255,18 +2008,28 @@ function uploadPaymentProof(invoiceNo, base64Data, mimeType, fileName) {
     var lastRow = ordersSheet.getLastRow();
     if (lastRow <= 1) return { success: false, message: 'Data pesanan kosong' };
 
-    var invoiceValues = ordersSheet.getRange(2, COL_ORDERS.INVOICE_NO + 1, lastRow - 1, 1).getDisplayValues();
+    var orderRows = ordersSheet.getRange(2, 1, lastRow - 1, ordersSheet.getLastColumn()).getDisplayValues();
     var targetRowIndex = -1;
+    var registeredPhone = '';
 
-    for (var i = 0; i < invoiceValues.length; i++) {
-      if (String(invoiceValues[i][0]).trim().toUpperCase() === cleanInv) {
+    for (var i = 0; i < orderRows.length; i++) {
+      if (String(orderRows[i][COL_ORDERS.INVOICE_NO]).trim().toUpperCase() === cleanInv) {
         targetRowIndex = i + 2;
+        registeredPhone = normalizePhoneNumber(orderRows[i][COL_ORDERS.WHATSAPP_NO]);
         break;
       }
     }
 
     if (targetRowIndex === -1) {
       return { success: false, message: 'Pesanan ' + cleanInv + ' tidak ditemukan' };
+    }
+
+    if (!cleanPhone || cleanPhone !== registeredPhone) {
+      logAudit('System', 'Security', 'Penolakan unggah bukti transfer untuk ' + cleanInv + ': nomor WhatsApp tidak cocok.');
+      return {
+        success: false,
+        message: 'Nomor WhatsApp tidak cocok dengan nomor yang terdaftar pada invoice ' + cleanInv
+      };
     }
 
     var cleanBase64 = base64Data;
@@ -1308,6 +2071,7 @@ function uploadPaymentProof(invoiceNo, base64Data, mimeType, fileName) {
         success: true,
         fileId: fileId,
         url: directEmbedUrl,
+        proof_url: directEmbedUrl,
         driveViewUrl: driveFile.getUrl(),
         status: 'Bukti Diupload',
         message: 'Bukti pembayaran berhasil diunggah. Tim admin akan segera memverifikasi pembayaran Anda.'
@@ -1322,6 +2086,7 @@ function uploadPaymentProof(invoiceNo, base64Data, mimeType, fileName) {
         success: true,
         fileId: 'simulated_' + cleanInv,
         url: simulatedUrl,
+        proof_url: simulatedUrl,
         status: 'Bukti Diupload',
         message: 'Bukti pembayaran tercatat (Mode Simulasi).'
       };
@@ -1955,12 +2720,13 @@ function calculateLiveShippingRates(payload) {
         }
       ];
     } else {
-      var domCfg = zoneMatrix.zones.JABODETABEK;
+      var domZoneKey = payload.province ? mapProvinceToZone_(payload.province) : 'JABODETABEK';
       if (destinationId === '18000' || destinationId === '17500' || destinationId === '17600' || destinationId === '17700' || destinationId === '17800') {
-        domCfg = zoneMatrix.zones.JAWA_BALI;
+        domZoneKey = 'JAWA_BALI';
       } else if (destinationId === '17900' || destinationId === '18100' || destinationId === '18200' || destinationId === '18300') {
-        domCfg = zoneMatrix.zones.LUAR_JAWA;
+        domZoneKey = 'LUAR_JAWA';
       }
+      var domCfg = (zoneMatrix.zones && zoneMatrix.zones[domZoneKey]) || zoneMatrix.zones.JABODETABEK || { flat: 15000, perKg: 10000 };
 
       var baseDomCost = (domCfg.flat || 15000) + Math.max(0, weightKg - 1) * (domCfg.perKg || 10000);
 
@@ -2022,6 +2788,30 @@ function calculateLiveShippingRates(payload) {
         }
       ];
     }
+
+    // Append Jastip (Personal Shopper) rate option when enabled in JASTIP_CONFIG_JSON
+    try {
+      var jastipCfg = JSON.parse(settings['JASTIP_CONFIG_JSON'] || '{}');
+      var jEnabled = destinationType === 'international' ? (jastipCfg.intl_enabled !== false) : (jastipCfg.domestic_enabled !== false);
+      if (jEnabled) {
+        var jFee = calculateJastipFee_(subtotalIDR, weightGram, destinationType === 'international', jastipCfg);
+        matrixRates.push({
+          id: 'jastip_' + (destinationType === 'international' ? 'intl' : 'dom'),
+          courierCode: 'JASTIP',
+          courierName: 'AryaStore Jastip Runner',
+          serviceName: destinationType === 'international' ? 'Jastip Handcarry Internasional' : 'Jastip Runner Domestik',
+          etd: jastipCfg.batch_note || 'Batch Rabu & Sabtu',
+          costIDR: jFee.totalCost,
+          effectiveCostIDR: jFee.totalCost,
+          serviceFeeIDR: jFee.serviceFee,
+          weightFeeIDR: jFee.weightFee,
+          paymentModes: jastipCfg.payment_modes || ['FULL_PREPAID', 'DP_50', 'SPLIT_RUNNER'],
+          isJastip: true,
+          isFreeShipping: false,
+          provider: 'JASTIP'
+        });
+      }
+    } catch (eJastip) {}
 
     return {
       success: true,
@@ -2162,7 +2952,74 @@ function testShippingProvider(provider, role) {
 // ================================================================================
 
 /**
- * Authenticates admin operator using 4-digit PIN and Operator Name stored in Settings.
+ * Resolves a PIN against Super Admin (strictly 1), active STAFF_ACCOUNTS_JSON (Store Manager / Customer Service),
+ * and legacy fallback PINs (PIN_STORE_MANAGER / PIN_CUSTOMER_SERVICE).
+ */
+function verifyAdminPin(pin) {
+  if (!pin) return null;
+  var cleanPin = String(pin).trim();
+  if (!cleanPin) return null;
+
+  var settings = loadSettingsDictionary();
+  var pinSuperAdmin = String(settings['PIN_SUPER_ADMIN'] || '9999').trim();
+
+  if (cleanPin === pinSuperAdmin) {
+    return {
+      role: 'Super Admin',
+      staff_id: 'SUPER-ADMIN',
+      staff_name: '',
+      permissions: ['ALL'],
+      source: 'PIN_SUPER_ADMIN'
+    };
+  }
+
+  var staffAccounts = parseStaffAccounts_(settings['STAFF_ACCOUNTS_JSON'] || '[]');
+  for (var i = 0; i < staffAccounts.length; i++) {
+    var acc = staffAccounts[i];
+    if (!acc.is_active) continue;
+    // Strict guard: never grant Super Admin via STAFF_ACCOUNTS_JSON
+    if (acc.role === 'Super Admin') continue;
+    if (acc.pin && acc.pin === cleanPin) {
+      return {
+        role: acc.role,
+        staff_id: acc.id,
+        staff_name: acc.name,
+        whatsapp_no: acc.whatsapp_no || '',
+        permissions: acc.role === 'Store Manager'
+          ? ['PRODUCTS', 'VARIANTS', 'ORDERS', 'CAMPAIGNS', 'CMS']
+          : ['ORDERS', 'RETURNS', 'CUSTOMERS'],
+        source: 'STAFF_ACCOUNTS_JSON'
+      };
+    }
+  }
+
+  var pinStoreManager = String(settings['PIN_STORE_MANAGER'] || '8888').trim();
+  var pinCustomerService = String(settings['PIN_CUSTOMER_SERVICE'] || '7777').trim();
+
+  if (cleanPin === pinStoreManager) {
+    return {
+      role: 'Store Manager',
+      staff_id: 'LEGACY-SM',
+      staff_name: '',
+      permissions: ['PRODUCTS', 'VARIANTS', 'ORDERS', 'CAMPAIGNS', 'CMS'],
+      source: 'PIN_STORE_MANAGER'
+    };
+  }
+  if (cleanPin === pinCustomerService) {
+    return {
+      role: 'Customer Service',
+      staff_id: 'LEGACY-CS',
+      staff_name: '',
+      permissions: ['ORDERS', 'RETURNS', 'CUSTOMERS'],
+      source: 'PIN_CUSTOMER_SERVICE'
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Authenticates admin operator using PIN and optional Operator Name against Settings & STAFF_ACCOUNTS_JSON.
  */
 function adminLogin(pin, operatorName) {
   try {
@@ -2170,42 +3027,26 @@ function adminLogin(pin, operatorName) {
       return { success: false, message: 'PIN otentikasi wajib diisi' };
     }
 
-    var cleanPin = String(pin).trim();
     var cleanOperator = String(operatorName || '').trim();
-    var settings = loadSettingsDictionary();
+    var resolved = verifyAdminPin(pin);
 
-    var pinSuperAdmin = settings['PIN_SUPER_ADMIN'] || '9999';
-    var pinStoreManager = settings['PIN_STORE_MANAGER'] || '8888';
-    var pinCustomerService = settings['PIN_CUSTOMER_SERVICE'] || '7777';
-
-    var role = null;
-    var permissions = [];
-
-    if (cleanPin === pinSuperAdmin) {
-      role = 'Super Admin';
-      permissions = ['ALL'];
-    } else if (cleanPin === pinStoreManager) {
-      role = 'Store Manager';
-      permissions = ['PRODUCTS', 'VARIANTS', 'ORDERS', 'CAMPAIGNS', 'CMS'];
-    } else if (cleanPin === pinCustomerService) {
-      role = 'Customer Service';
-      permissions = ['ORDERS', 'RETURNS', 'CUSTOMERS'];
-    }
-
-    if (!role) {
+    if (!resolved) {
       logAudit('System', 'Security', 'Percobaan login admin gagal dengan PIN tidak dikenal' + (cleanOperator ? ' (Petugas: ' + cleanOperator + ')' : ''));
       return { success: false, message: 'PIN otentikasi salah. Akses ditolak.' };
     }
 
-    var actorDisplay = cleanOperator ? role + ' (' + cleanOperator + ')' : role;
+    var role = resolved.role;
+    var finalName = resolved.staff_name || cleanOperator;
+    var actorDisplay = finalName ? (role + ' (' + finalName + ')') : role;
     logAudit(actorDisplay, 'Auth', 'Login admin berhasil sebagai ' + actorDisplay);
 
     return {
       success: true,
       role: role,
-      operator: cleanOperator,
+      staff_id: resolved.staff_id || '',
+      operator: finalName,
       actorDisplay: actorDisplay,
-      permissions: permissions,
+      permissions: resolved.permissions,
       message: 'Login berhasil sebagai ' + actorDisplay
     };
   } catch (err) {
@@ -2232,7 +3073,11 @@ function verifyRoleAuthorization(role, allowedRoles) {
  */
 function getAdminDashboard(role) {
   try {
-    var baseRole = String(role || 'Super Admin').split('(')[0].trim();
+    if (!verifyRoleAuthorization(role, ['Super Admin', 'Store Manager', 'Customer Service'])) {
+      return { success: false, message: 'Otorisasi ditolak. Akses ringkasan KPI memerlukan peran Admin/Staff.' };
+    }
+
+    var baseRole = String(role || '').split('(')[0].trim();
     var isCS = baseRole === 'Customer Service';
     var isManager = baseRole === 'Store Manager';
 
@@ -2283,6 +3128,7 @@ function getAdminDashboard(role) {
       'Accessories': { revenue: 0, units: 0 }
     };
 
+    var provinceMap = {};
     var dailyMap = {};
     var recentOrders = [];
 
@@ -2311,6 +3157,33 @@ function getAdminDashboard(role) {
       if (isRevOrder) {
         totalRevenue += grandTotal;
         validRevenueOrders++;
+      }
+
+      // Resolve province from col 22, address JSON col 23, or shipping zone fallback
+      var rowProvince = row.length > COL_ORDERS.PROVINCE ? String(row[COL_ORDERS.PROVINCE] || '').trim() : '';
+      if (!rowProvince && row.length > COL_ORDERS.ADDRESS_JSON && row[COL_ORDERS.ADDRESS_JSON]) {
+        try {
+          var addrTmp = JSON.parse(row[COL_ORDERS.ADDRESS_JSON]);
+          if (addrTmp && addrTmp.province) rowProvince = String(addrTmp.province).trim();
+        } catch (eAddr) {}
+      }
+      if (!rowProvince) {
+        rowProvince = inferProvinceFromZone_(row[COL_ORDERS.SHIPPING_ZONE]);
+      }
+
+      if (!provinceMap[rowProvince]) {
+        provinceMap[rowProvince] = {
+          province: rowProvince,
+          orders_count: 0,
+          confirmed_orders: 0,
+          units_sold: 0,
+          revenue: 0
+        };
+      }
+      provinceMap[rowProvince].orders_count += 1;
+      if (isRevOrder) {
+        provinceMap[rowProvince].confirmed_orders += 1;
+        provinceMap[rowProvince].revenue += grandTotal;
       }
 
       // Parse daily date key YYYY-MM-DD for chronological sorting
@@ -2342,6 +3215,7 @@ function getAdminDashboard(role) {
           var itemPrice = parseFloat(items[it].price || items[it].base_price) || 0;
           if (status === 'Selesai') unitsSold += qty;
           if (isRevOrder) {
+            provinceMap[rowProvince].units_sold += qty;
             var cat = productCategoryMap[items[it].product_id] || 'Outerwear';
             if (!categorySales[cat]) categorySales[cat] = { revenue: 0, units: 0 };
             categorySales[cat].units += qty;
@@ -2360,6 +3234,7 @@ function getAdminDashboard(role) {
           status: status,
           payment_proof_url: row[COL_ORDERS.PAYMENT_PROOF_URL],
           shipping_zone: row[COL_ORDERS.SHIPPING_ZONE] || 'DOMESTIK',
+          customer_province: rowProvince,
           currency_code: row[COL_ORDERS.CURRENCY_CODE] || 'IDR',
           tracking_number: row[COL_ORDERS.TRACKING_NUMBER] || '',
           shipping_status: shipStatus,
@@ -2409,6 +3284,37 @@ function getAdminDashboard(role) {
       };
     });
 
+    // Build province analytics sorted by revenue then orders_count
+    var provinceAnalytics = Object.keys(provinceMap).map(function(pk) {
+      var pm = provinceMap[pk];
+      var avgOrderVal = pm.confirmed_orders > 0 ? Math.round(pm.revenue / pm.confirmed_orders) : 0;
+      var sharePct = 0;
+      if (totalRevenue > 0) {
+        sharePct = Math.round((pm.revenue / totalRevenue) * 1000) / 10;
+      } else if (totalOrders > 0) {
+        sharePct = Math.round((pm.orders_count / totalOrders) * 1000) / 10;
+      }
+      return {
+        province: pm.province,
+        orders_count: pm.orders_count,
+        confirmed_orders: pm.confirmed_orders,
+        units_sold: pm.units_sold,
+        revenue: isCS ? null : pm.revenue,
+        avg_order_value: isCS ? null : avgOrderVal,
+        share_pct: sharePct
+      };
+    });
+
+    provinceAnalytics.sort(function(a, b) {
+      var revA = a.revenue === null ? 0 : a.revenue;
+      var revB = b.revenue === null ? 0 : b.revenue;
+      if (revB !== revA) return revB - revA;
+      return b.orders_count - a.orders_count;
+    });
+
+    var topProvince = provinceAnalytics.length > 0 ? provinceAnalytics[0].province : '-';
+    var activeProvincesCount = provinceAnalytics.length;
+
     var aov = validRevenueOrders > 0 ? Math.round(totalRevenue / validRevenueOrders) : 0;
 
     // Sanitize category revenue for Customer Service
@@ -2431,11 +3337,14 @@ function getAdminDashboard(role) {
         pending_verification: pendingVerification,
         low_stock_count: lowStockCount,
         units_sold: unitsSold,
+        top_province: topProvince,
+        active_provinces_count: activeProvincesCount,
         totalRevenue: isCS ? null : totalRevenue,
         totalOrders: totalOrders,
         totalCustomers: isManager ? null : totalCustomers,
         lowStockCount: lowStockCount
       },
+      province_analytics: provinceAnalytics,
       series_daily: seriesDaily,
       status_breakdown: statusCounts,
       statusCounts: statusCounts,
@@ -2460,10 +3369,29 @@ function getAdminDashboard(role) {
 
 /**
  * Returns filtered and searched orders for Order Manager module.
+ * Enforces RBAC role authorization.
  */
-function getOrders(filters) {
+function getOrders(filters, role) {
   try {
+    var effectiveRole = role;
+    if (typeof filters === 'string') {
+      effectiveRole = filters;
+      filters = {};
+    }
     filters = filters || {};
+    if (!effectiveRole && filters.role) {
+      effectiveRole = filters.role;
+    }
+
+    if (!verifyRoleAuthorization(effectiveRole, ['Super Admin', 'Store Manager', 'Customer Service'])) {
+      return {
+        success: false,
+        message: 'Otorisasi ditolak. Akses daftar pesanan memerlukan peran Admin/Staff.',
+        orders: [],
+        totalCount: 0
+      };
+    }
+
     var status = filters.status || 'All';
     var search = (filters.search || '').trim().toLowerCase();
     var page = parseInt(filters.page, 10) || 1;
@@ -2479,13 +3407,24 @@ function getOrders(filters) {
       var rCust = row[COL_ORDERS.CUSTOMER_NAME];
       var rPhone = row[COL_ORDERS.WHATSAPP_NO];
 
+      var rawAddr = row.length > COL_ORDERS.ADDRESS_JSON ? (row[COL_ORDERS.ADDRESS_JSON] || '{}') : '{}';
+      var parsedAddr = {};
+      try {
+        parsedAddr = rawAddr ? JSON.parse(rawAddr) : {};
+      } catch (eAddr) {
+        parsedAddr = {};
+      }
+      var rProv = row.length > COL_ORDERS.PROVINCE && row[COL_ORDERS.PROVINCE]
+        ? row[COL_ORDERS.PROVINCE]
+        : (parsedAddr.province || inferProvinceFromZone_(row[COL_ORDERS.SHIPPING_ZONE]));
+
       if (status !== 'All' && status !== 'Semua' && rStatus.toLowerCase() !== status.toLowerCase()) {
         continue;
       }
 
       if (search) {
         var rTrack = row[COL_ORDERS.TRACKING_NUMBER] || '';
-        var haystack = (rInv + ' ' + rCust + ' ' + rPhone + ' ' + rTrack).toLowerCase();
+        var haystack = (rInv + ' ' + rCust + ' ' + rPhone + ' ' + rTrack + ' ' + rProv).toLowerCase();
         if (haystack.indexOf(search) === -1) {
           continue;
         }
@@ -2518,7 +3457,10 @@ function getOrders(filters) {
         tracking_number: row[COL_ORDERS.TRACKING_NUMBER] || '',
         shipping_status: row[COL_ORDERS.SHIPPING_STATUS] || (rStatus === 'Selesai' ? 'Terkirim' : (rStatus === 'Dikirim' ? 'Dalam Pengiriman' : 'Belum Dikirim')),
         shipped_at: row[COL_ORDERS.SHIPPED_AT] || '',
-        shipping_notes: row[COL_ORDERS.SHIPPING_NOTES] || ''
+        shipping_notes: row[COL_ORDERS.SHIPPING_NOTES] || '',
+        customer_province: rProv,
+        customer_address: parsedAddr,
+        customer_address_json: rawAddr
       });
     }
 
@@ -3235,22 +4177,36 @@ function updateVariantStock(variantId, newStock, role) {
 }
 
 /**
- * Returns all promo coupons.
+ * Returns all promo coupons including parsed promo rules_json.
  */
-function getCoupons() {
+function getCoupons(role) {
   try {
+    if (role !== undefined && role !== null && role !== '') {
+      if (!verifyRoleAuthorization(role, ['Super Admin', 'Store Manager'])) {
+        return { success: false, message: 'Otorisasi ditolak. Peran tidak berwenang melihat daftar kupon admin.', coupons: [] };
+      }
+    }
     var rows = getSheetDisplayRows(SHEET_NAMES.COUPONS);
     var list = [];
 
     for (var i = 0; i < rows.length; i++) {
       var row = rows[i];
+      var rawRules = row.length > COL_COUPONS.RULES_JSON ? (row[COL_COUPONS.RULES_JSON] || '{}') : '{}';
+      var parsedRules = {};
+      try {
+        parsedRules = rawRules ? JSON.parse(rawRules) : {};
+      } catch (e) {
+        parsedRules = {};
+      }
       list.push({
         code: row[COL_COUPONS.CODE],
         discount_type: row[COL_COUPONS.DISCOUNT_TYPE],
         discount_value: parseFloat(row[COL_COUPONS.DISCOUNT_VALUE]) || 0,
         min_spend: parseFloat(row[COL_COUPONS.MIN_SPEND]) || 0,
         description: row[COL_COUPONS.DESCRIPTION],
-        is_active: String(row[COL_COUPONS.IS_ACTIVE]).toUpperCase() === 'TRUE'
+        is_active: String(row[COL_COUPONS.IS_ACTIVE]).toUpperCase() === 'TRUE',
+        rules: parsedRules,
+        rules_json: rawRules
       });
     }
 
@@ -3271,12 +4227,21 @@ function getPublicCoupons() {
     for (var i = 0; i < rows.length; i++) {
       var row = rows[i];
       if (String(row[COL_COUPONS.IS_ACTIVE]).toUpperCase() === 'TRUE') {
+        var rawRules = row.length > COL_COUPONS.RULES_JSON ? (row[COL_COUPONS.RULES_JSON] || '{}') : '{}';
+        var parsedRules = {};
+        try {
+          parsedRules = rawRules ? JSON.parse(rawRules) : {};
+        } catch (e) {
+          parsedRules = {};
+        }
         active.push({
           code: row[COL_COUPONS.CODE],
           discount_type: row[COL_COUPONS.DISCOUNT_TYPE],
           discount_value: parseFloat(row[COL_COUPONS.DISCOUNT_VALUE]) || 0,
           min_spend: parseFloat(row[COL_COUPONS.MIN_SPEND]) || 0,
-          description: row[COL_COUPONS.DESCRIPTION]
+          description: row[COL_COUPONS.DESCRIPTION],
+          rules: parsedRules,
+          rules_json: rawRules
         });
       }
     }
@@ -3288,7 +4253,7 @@ function getPublicCoupons() {
 }
 
 /**
- * Creates a new promotional coupon code.
+ * Creates a new promotional coupon code with optional rules_json (7-column schema).
  */
 function addCoupon(couponData, role) {
   try {
@@ -3317,17 +4282,22 @@ function addCoupon(couponData, role) {
       return { success: false, message: 'Kode kupon ' + cleanCode + ' sudah pernah dibuat' };
     }
 
+    var rulesJson = typeof couponData.rules === 'object' && couponData.rules !== null
+      ? JSON.stringify(couponData.rules)
+      : (couponData.rules_json || '{}');
+
     sheet.appendRow([
       cleanCode,
-      couponData.discount_type || 'PERCENT',
+      String(couponData.discount_type || 'PERCENT').toUpperCase(),
       parseFloat(couponData.discount_value) || 0,
       parseFloat(couponData.min_spend) || 0,
       couponData.description || '',
-      couponData.is_active === false ? 'FALSE' : 'TRUE'
+      couponData.is_active === false ? 'FALSE' : 'TRUE',
+      rulesJson
     ]);
 
     SpreadsheetApp.flush();
-    logAudit(role, 'Coupons', 'Kupon promo baru ditambahkan: ' + cleanCode);
+    logAudit(role, 'Coupons', 'Kupon promo baru ditambahkan: ' + cleanCode + ' (' + (couponData.discount_type || 'PERCENT') + ')');
 
     return { success: true, message: 'Kupon ' + cleanCode + ' berhasil ditambahkan' };
   } catch (err) {
@@ -3336,7 +4306,7 @@ function addCoupon(couponData, role) {
 }
 
 /**
- * Modifies an existing promotional coupon code.
+ * Modifies an existing promotional coupon code including rules_json.
  */
 function updateCoupon(couponData, role) {
   try {
@@ -3372,11 +4342,17 @@ function updateCoupon(couponData, role) {
       return { success: false, message: 'Kupon ' + cleanCode + ' tidak ditemukan' };
     }
 
-    if (couponData.discount_type !== undefined) sheet.getRange(targetRowIdx, COL_COUPONS.DISCOUNT_TYPE + 1).setValue(couponData.discount_type);
+    if (couponData.discount_type !== undefined) sheet.getRange(targetRowIdx, COL_COUPONS.DISCOUNT_TYPE + 1).setValue(String(couponData.discount_type).toUpperCase());
     if (couponData.discount_value !== undefined) sheet.getRange(targetRowIdx, COL_COUPONS.DISCOUNT_VALUE + 1).setValue(parseFloat(couponData.discount_value) || 0);
     if (couponData.min_spend !== undefined) sheet.getRange(targetRowIdx, COL_COUPONS.MIN_SPEND + 1).setValue(parseFloat(couponData.min_spend) || 0);
     if (couponData.description !== undefined) sheet.getRange(targetRowIdx, COL_COUPONS.DESCRIPTION + 1).setValue(couponData.description);
     if (couponData.is_active !== undefined) sheet.getRange(targetRowIdx, COL_COUPONS.IS_ACTIVE + 1).setValue(couponData.is_active ? 'TRUE' : 'FALSE');
+    if (couponData.rules !== undefined || couponData.rules_json !== undefined) {
+      var updRulesJson = typeof couponData.rules === 'object' && couponData.rules !== null
+        ? JSON.stringify(couponData.rules)
+        : (couponData.rules_json || '{}');
+      sheet.getRange(targetRowIdx, COL_COUPONS.RULES_JSON + 1).setValue(updRulesJson);
+    }
 
     SpreadsheetApp.flush();
     logAudit(role, 'Coupons', 'Kupon ' + cleanCode + ' diperbarui');
@@ -3389,9 +4365,18 @@ function updateCoupon(couponData, role) {
 
 /**
  * Returns all registered customers in the Customer Directory.
+ * Restricted strictly to Super Admin and Customer Service.
  */
-function getCustomers() {
+function getCustomers(role) {
   try {
+    if (!verifyRoleAuthorization(role, ['Super Admin', 'Customer Service'])) {
+      return {
+        success: false,
+        message: 'Otorisasi ditolak. Direktori pelanggan hanya untuk Super Admin dan Customer Service.',
+        customers: []
+      };
+    }
+
     var rows = getSheetDisplayRows(SHEET_NAMES.CUSTOMERS);
     var list = [];
 
@@ -3690,8 +4675,16 @@ function uploadBundleImage(base64Data, mimeType, fileName, campaignId, role) {
   }
 }
 
-function getReturns() {
+function getReturns(role) {
   try {
+    if (!verifyRoleAuthorization(role, ['Super Admin', 'Store Manager', 'Customer Service'])) {
+      return {
+        success: false,
+        message: 'Otorisasi ditolak. Akses daftar retur memerlukan peran Admin/Staff.',
+        returns: []
+      };
+    }
+
     var rows = getSheetDisplayRows(SHEET_NAMES.RETURNS);
     var list = [];
 
@@ -3765,9 +4758,18 @@ function updateReturn(returnId, newStatus, adminNotes, role) {
 
 /**
  * Returns latest 100 chronological audit log activities.
+ * Strictly restricted to Super Admin.
  */
-function getAuditLogs() {
+function getAuditLogs(role) {
   try {
+    if (!verifyRoleAuthorization(role, ['Super Admin'])) {
+      return {
+        success: false,
+        message: 'Otorisasi ditolak. Log audit hanya dapat diakses oleh Super Admin.',
+        logs: []
+      };
+    }
+
     var rows = getSheetDisplayRows(SHEET_NAMES.AUDIT_LOGS);
     var list = [];
 
@@ -3855,10 +4857,18 @@ function getConversionFunnel() {
 }
 
 /**
- * Generates an RFC 4180-compliant CSV string of all order records including v2.0 fields.
+ * Generates an RFC 4180-compliant CSV string of all order records including 24-column Province & Address data.
+ * Strictly restricted to Super Admin.
  */
-function exportOrdersCSV() {
+function exportOrdersCSV(role) {
   try {
+    if (!verifyRoleAuthorization(role, ['Super Admin'])) {
+      return {
+        success: false,
+        message: 'Otorisasi ditolak. Ekspor data pesanan CSV hanya untuk Super Admin.'
+      };
+    }
+
     var rows = getSheetDisplayRows(SHEET_NAMES.ORDERS);
     var headers = [
       'No Invoice',
@@ -3875,6 +4885,8 @@ function exportOrdersCSV() {
       'Status Pesanan',
       'URL Bukti Bayar',
       'Zona Pengiriman',
+      'Provinsi',
+      'Alamat Lengkap',
       'Mata Uang',
       'Nilai Tukar',
       'UTM Source',
@@ -3888,6 +4900,25 @@ function exportOrdersCSV() {
 
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
+      var rawAddr = r.length > COL_ORDERS.ADDRESS_JSON ? (r[COL_ORDERS.ADDRESS_JSON] || '') : '';
+      var addrObj = {};
+      try {
+        addrObj = rawAddr ? JSON.parse(rawAddr) : {};
+      } catch (e) {
+        addrObj = {};
+      }
+      var prov = r.length > COL_ORDERS.PROVINCE && r[COL_ORDERS.PROVINCE]
+        ? r[COL_ORDERS.PROVINCE]
+        : (addrObj.province || inferProvinceFromZone_(r[COL_ORDERS.SHIPPING_ZONE]));
+      var addrParts = [];
+      if (addrObj.street_address) addrParts.push(addrObj.street_address);
+      if (addrObj.district) addrParts.push(addrObj.district);
+      if (addrObj.city) addrParts.push(addrObj.city);
+      if (prov) addrParts.push(prov);
+      if (addrObj.postal_code) addrParts.push(addrObj.postal_code);
+      if (addrObj.country) addrParts.push(addrObj.country);
+      var formattedAddr = addrParts.join(', ');
+
       var fields = [
         r[COL_ORDERS.INVOICE_NO],
         r[COL_ORDERS.CREATED_AT],
@@ -3903,6 +4934,8 @@ function exportOrdersCSV() {
         r[COL_ORDERS.STATUS],
         r[COL_ORDERS.PAYMENT_PROOF_URL],
         r[COL_ORDERS.SHIPPING_ZONE] || 'DOMESTIK',
+        prov,
+        formattedAddr,
         r[COL_ORDERS.CURRENCY_CODE] || 'IDR',
         r[COL_ORDERS.EXCHANGE_RATE] || '1',
         r[COL_ORDERS.UTM_SOURCE] || 'direct',
@@ -3925,6 +4958,7 @@ function exportOrdersCSV() {
 
     var csvContent = csvLines.join('\r\n');
     var filename = 'rekap_pesanan_aryastore_' + Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyyMMdd_HHmmss') + '.csv';
+    logAudit(role, 'Orders', 'Ekspor CSV pesanan (' + rows.length + ' baris) diunduh');
 
     return {
       success: true,
@@ -3940,8 +4974,257 @@ function exportOrdersCSV() {
 }
 
 /**
+ * Generates a multi-tab Google Spreadsheet KPI Report in Google Drive.
+ * Strictly restricted to Super Admin.
+ */
+function exportDashboardToGoogleSheet(exportPayload, role) {
+  try {
+    var baseRole = String(role || '').split('(')[0].trim();
+    if (baseRole !== 'Super Admin') {
+      return {
+        success: false,
+        message: 'Otorisasi ditolak. Ekspor laporan KPI ke Google Sheets hanya untuk Super Admin.'
+      };
+    }
+
+    if (typeof SpreadsheetApp === 'undefined') {
+      return {
+        success: false,
+        message: 'SpreadsheetApp tidak tersedia di lingkungan lokal.'
+      };
+    }
+
+    exportPayload = exportPayload || {};
+    var selectedTabs = Array.isArray(exportPayload.tabs) && exportPayload.tabs.length > 0
+      ? exportPayload.tabs
+      : (Array.isArray(exportPayload.sections) && exportPayload.sections.length > 0
+        ? exportPayload.sections
+        : ['kpis', 'provinces', 'categories', 'orders', 'products', 'customers']);
+
+    var normalizedTabs = selectedTabs.map(function(t) { return String(t || '').toLowerCase(); });
+    var includeAll = normalizedTabs.indexOf('all') > -1;
+    var hasTab = function(keys) {
+      if (includeAll) return true;
+      for (var i = 0; i < keys.length; i++) {
+        if (normalizedTabs.indexOf(keys[i]) > -1) return true;
+      }
+      return false;
+    };
+
+    var dash = getAdminDashboard(role);
+    if (!dash || !dash.success) {
+      return { success: false, message: 'Gagal mengumpulkan data dashboard untuk ekspor.' };
+    }
+
+    var stamp = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm');
+    var reportTitle = exportPayload.title || ('AryaStore Laporan KPI Eksekutif (' + stamp + ' WIB)');
+    var newSs = SpreadsheetApp.create(reportTitle);
+    var defaultSheet = newSs.getSheets()[0];
+    var createdTabNames = [];
+
+    var writeStyledSheet = function(tabName, headers, rowsData, numericCols) {
+      var sh = newSs.insertSheet(tabName);
+      sh.getRange(1, 1, 1, headers.length).setValues([headers]);
+      sh.getRange(1, 1, 1, headers.length)
+        .setFontWeight('bold')
+        .setBackground('#1C1C1C')
+        .setFontColor('#FFFFFF')
+        .setHorizontalAlignment('left');
+      sh.setFrozenRows(1);
+
+      if (rowsData && rowsData.length > 0) {
+        sh.getRange(2, 1, rowsData.length, headers.length).setValues(rowsData);
+        if (Array.isArray(numericCols)) {
+          for (var nc = 0; nc < numericCols.length; nc++) {
+            var colIdx = numericCols[nc].col;
+            var fmt = numericCols[nc].format || '#,##0';
+            sh.getRange(2, colIdx, rowsData.length, 1).setNumberFormat(fmt);
+          }
+        }
+      }
+      try {
+        sh.autoResizeColumns(1, headers.length);
+      } catch (eResize) {}
+      createdTabNames.push(tabName);
+      return sh;
+    };
+
+    if (hasTab(['kpis', 'kpi', 'overview', 'ringkasan'])) {
+      var k = dash.kpis || {};
+      var kpiRows = [
+        ['Total Pendapatan Terkonfirmasi (IDR)', k.revenue || 0],
+        ['Rata-Rata Nilai Pesanan / AOV (IDR)', k.aov || 0],
+        ['Total Pesanan Masuk', k.orders_count || 0],
+        ['Total Unit Terjual (Selesai)', k.units_sold || 0],
+        ['Total Pelanggan Terdaftar', k.customers_count || 0],
+        ['Provinsi Teratas', k.top_province || '-'],
+        ['Jumlah Provinsi Aktif', k.active_provinces_count || 0],
+        ['Pengiriman Aktif (Dikirim)', k.active_shipments || 0],
+        ['Menunggu Verifikasi Bayar', k.pending_verification || 0],
+        ['Varian Stok Menipis (<5)', k.low_stock_count || 0],
+        ['Pengajuan Retur Aktif', k.returns_count || 0]
+      ];
+      writeStyledSheet('Ringkasan KPI', ['Metrik Kinerja', 'Nilai'], kpiRows, [{ col: 2, format: '#,##0' }]);
+    }
+
+    if (hasTab(['provinces', 'province', 'provinsi', 'analisa_provinsi'])) {
+      var provList = dash.province_analytics || [];
+      var provRows = provList.map(function(p) {
+        return [
+          p.province,
+          p.orders_count || 0,
+          p.confirmed_orders || 0,
+          p.units_sold || 0,
+          p.revenue || 0,
+          p.avg_order_value || 0,
+          (p.share_pct || 0) / 100
+        ];
+      });
+      writeStyledSheet(
+        'Analisa Provinsi',
+        ['Provinsi', 'Total Pesanan', 'Pesanan Terkonfirmasi', 'Unit Terjual', 'Pendapatan (IDR)', 'Rata-rata Order (IDR)', 'Kontribusi (%)'],
+        provRows,
+        [
+          { col: 2, format: '#,##0' },
+          { col: 3, format: '#,##0' },
+          { col: 4, format: '#,##0' },
+          { col: 5, format: '#,##0' },
+          { col: 6, format: '#,##0' },
+          { col: 7, format: '0.0%' }
+        ]
+      );
+    }
+
+    if (hasTab(['categories', 'category', 'kategori'])) {
+      var catSales = dash.category_sales || {};
+      var catRows = Object.keys(catSales).map(function(cat) {
+        return [cat, catSales[cat].units || 0, catSales[cat].revenue || 0];
+      });
+      writeStyledSheet(
+        'Penjualan Kategori',
+        ['Kategori', 'Unit Terjual', 'Pendapatan (IDR)'],
+        catRows,
+        [{ col: 2, format: '#,##0' }, { col: 3, format: '#,##0' }]
+      );
+    }
+
+    if (hasTab(['orders', 'pesanan'])) {
+      var ordRes = getOrders({ limit: 1000 }, role);
+      var ordList = (ordRes && ordRes.orders) ? ordRes.orders : [];
+      var ordRows = ordList.map(function(o) {
+        return [
+          o.invoice_no,
+          o.created_at,
+          o.customer_name,
+          o.whatsapp_no,
+          o.customer_province || '-',
+          o.status,
+          o.subtotal || 0,
+          o.coupon_code || '-',
+          o.coupon_discount || 0,
+          o.shipping_method || '-',
+          o.shipping_cost || 0,
+          o.grand_total || 0,
+          o.tracking_number || '-',
+          o.utm_source || 'direct'
+        ];
+      });
+      writeStyledSheet(
+        'Daftar Pesanan',
+        ['No Invoice', 'Tanggal', 'Pelanggan', 'WhatsApp', 'Provinsi', 'Status', 'Subtotal (IDR)', 'Kupon', 'Diskon (IDR)', 'Kurir', 'Ongkir (IDR)', 'Grand Total (IDR)', 'No Resi', 'Sumber UTM'],
+        ordRows,
+        [
+          { col: 7, format: '#,##0' },
+          { col: 9, format: '#,##0' },
+          { col: 11, format: '#,##0' },
+          { col: 12, format: '#,##0' }
+        ]
+      );
+    }
+
+    if (hasTab(['products', 'produk', 'stok'])) {
+      var prodRes = getProducts({ limit: 500 });
+      var prodList = (prodRes && prodRes.products) ? prodRes.products : [];
+      var prodRows = prodList.map(function(pr) {
+        return [
+          pr.id,
+          pr.name,
+          pr.category,
+          pr.base_price || 0,
+          pr.compare_at_price || 0,
+          pr.discount_percent || 0,
+          pr.total_stock || 0,
+          pr.variants_count || 0
+        ];
+      });
+      writeStyledSheet(
+        'Katalog & Stok',
+        ['ID Produk', 'Nama Produk', 'Kategori', 'Harga Jual (IDR)', 'Harga Coret (IDR)', 'Diskon (%)', 'Total Stok', 'Jumlah Varian'],
+        prodRows,
+        [
+          { col: 4, format: '#,##0' },
+          { col: 5, format: '#,##0' },
+          { col: 6, format: '#,##0' },
+          { col: 7, format: '#,##0' },
+          { col: 8, format: '#,##0' }
+        ]
+      );
+    }
+
+    if (hasTab(['customers', 'pelanggan'])) {
+      var custRes = getCustomers(role);
+      var custList = (custRes && custRes.customers) ? custRes.customers : [];
+      var custRows = custList.map(function(cu) {
+        return [
+          cu.customer_id,
+          cu.name,
+          cu.whatsapp_no,
+          cu.total_orders || 0,
+          cu.total_spent || 0,
+          cu.created_at,
+          cu.notes || ''
+        ];
+      });
+      writeStyledSheet(
+        'Direktori Pelanggan',
+        ['ID Pelanggan', 'Nama', 'WhatsApp', 'Total Pesanan', 'Total Belanja (IDR)', 'Terdaftar', 'Catatan'],
+        custRows,
+        [{ col: 4, format: '#,##0' }, { col: 5, format: '#,##0' }]
+      );
+    }
+
+    if (createdTabNames.length === 0) {
+      writeStyledSheet('Analisa Provinsi', ['Provinsi', 'Total Pesanan', 'Pendapatan (IDR)'], []);
+    }
+
+    try {
+      if (defaultSheet && newSs.getSheets().length > 1) {
+        newSs.deleteSheet(defaultSheet);
+      }
+    } catch (eDel) {}
+
+    SpreadsheetApp.flush();
+    logAudit(role, 'KPI_EXPORT', 'Laporan KPI diekspor ke Google Sheets: ' + reportTitle + ' (' + createdTabNames.join(', ') + ')');
+
+    return {
+      success: true,
+      url: newSs.getUrl(),
+      spreadsheetId: newSs.getId(),
+      title: reportTitle,
+      tabs: createdTabNames,
+      message: 'Laporan KPI berhasil dibuat di Google Sheets.'
+    };
+  } catch (err) {
+    return {
+      success: false,
+      message: 'Gagal mengekspor laporan ke Google Sheets: ' + err.toString()
+    };
+  }
+}
+
+/**
  * Reads global system settings.
- * PIN credentials and private carrier API keys are exclusively returned to authenticated Super Admin callers.
+ * PIN credentials, staff PIN roster, and private carrier API keys are exclusively returned to Super Admin.
  */
 function getSettings(role) {
   try {
@@ -3952,6 +5235,7 @@ function getSettings(role) {
       delete dict['PIN_SUPER_ADMIN'];
       delete dict['PIN_STORE_MANAGER'];
       delete dict['PIN_CUSTOMER_SERVICE'];
+      delete dict['STAFF_ACCOUNTS_JSON'];
       delete dict['RAJAONGKIR_API_KEY'];
       delete dict['BITESHIP_API_KEY'];
       delete dict['DRIVE_FOLDER_NAME'];
@@ -3986,7 +5270,68 @@ function getSettings(role) {
 }
 
 /**
+ * Validates STAFF_ACCOUNTS_JSON and Super Admin PIN uniqueness.
+ */
+function validateStaffAccountsAndPins_(staffRaw, superAdminPin) {
+  var parsed;
+  try {
+    parsed = typeof staffRaw === 'string' ? JSON.parse(staffRaw || '[]') : staffRaw;
+  } catch (e) {
+    return { valid: false, message: 'Format STAFF_ACCOUNTS_JSON tidak valid.' };
+  }
+
+  if (!Array.isArray(parsed)) {
+    return { valid: false, message: 'STAFF_ACCOUNTS_JSON harus berupa array JSON.' };
+  }
+
+  var pinRegistry = {};
+  var cleanSuperPin = String(superAdminPin || '9999').trim();
+  if (!cleanSuperPin) {
+    return { valid: false, message: 'PIN_SUPER_ADMIN tidak boleh kosong.' };
+  }
+  pinRegistry[cleanSuperPin] = 'Super Admin';
+
+  for (var i = 0; i < parsed.length; i++) {
+    var acc = parsed[i];
+    if (!acc || typeof acc !== 'object') {
+      return { valid: false, message: 'Entri akun staf indeks ' + i + ' tidak valid.' };
+    }
+    var rName = String(acc.role || '').trim();
+    if (rName === 'Super Admin' || rName.toLowerCase() === 'super admin') {
+      return {
+        valid: false,
+        message: 'STAFF_ACCOUNTS_JSON dilarang memuat akun Super Admin. Hanya boleh ada satu Super Admin utama.'
+      };
+    }
+    if (rName !== 'Store Manager' && rName !== 'Customer Service') {
+      return {
+        valid: false,
+        message: 'Peran staf harus Store Manager atau Customer Service (ditemukan: ' + rName + ').'
+      };
+    }
+    var staffName = String(acc.name || '').trim();
+    var staffPin = String(acc.pin || '').trim();
+    if (!staffName || !staffPin) {
+      return {
+        valid: false,
+        message: 'Setiap akun staf wajib memiliki nama dan PIN yang valid.'
+      };
+    }
+    if (pinRegistry[staffPin]) {
+      return {
+        valid: false,
+        message: 'PIN duplikat terdeteksi (' + staffPin + ') antara ' + pinRegistry[staffPin] + ' dan ' + staffName + '. Setiap PIN harus unik.'
+      };
+    }
+    pinRegistry[staffPin] = staffName + ' (' + rName + ')';
+  }
+
+  return { valid: true };
+}
+
+/**
  * Updates global system configuration parameters. Strictly restricted to Super Admin.
+ * Validates STAFF_ACCOUNTS_JSON has zero Super Admin entries and zero duplicate PINs.
  */
 function updateSettings(newSettings, role) {
   try {
@@ -3997,6 +5342,22 @@ function updateSettings(newSettings, role) {
 
     if (!newSettings || typeof newSettings !== 'object') {
       return { success: false, message: 'Data konfigurasi baru kosong' };
+    }
+
+    var currentDict = loadSettingsDictionary();
+    var effectiveSuperPin = newSettings['PIN_SUPER_ADMIN'] !== undefined
+      ? String(newSettings['PIN_SUPER_ADMIN']).trim()
+      : String(currentDict['PIN_SUPER_ADMIN'] || '9999').trim();
+
+    var effectiveStaffRaw = newSettings['STAFF_ACCOUNTS_JSON'] !== undefined
+      ? newSettings['STAFF_ACCOUNTS_JSON']
+      : (currentDict['STAFF_ACCOUNTS_JSON'] || '[]');
+
+    if (newSettings['STAFF_ACCOUNTS_JSON'] !== undefined || newSettings['PIN_SUPER_ADMIN'] !== undefined) {
+      var staffCheck = validateStaffAccountsAndPins_(effectiveStaffRaw, effectiveSuperPin);
+      if (!staffCheck.valid) {
+        return { success: false, message: staffCheck.message };
+      }
     }
 
     var ss = getSpreadsheet();
@@ -4013,7 +5374,9 @@ function updateSettings(newSettings, role) {
 
     for (var k = 0; k < keysToUpdate.length; k++) {
       var key = keysToUpdate[k];
-      var newVal = String(newSettings[key]);
+      var newVal = typeof newSettings[key] === 'object' && newSettings[key] !== null
+        ? JSON.stringify(newSettings[key])
+        : String(newSettings[key]);
 
       var foundIdx = -1;
       for (var r = 0; r < rows.length; r++) {
@@ -4049,8 +5412,8 @@ function updateSettings(newSettings, role) {
 }
 
 /**
- * Updates storefront CMS content parameters (Hero, Announcement, Values, Atelier Info).
- * Accessible to Super Admin and Store Manager.
+ * Updates storefront CMS content parameters (Hero, Announcement, Values, Atelier Info, WA CS Templates, Collab Events).
+ * Accessible to Super Admin and Store Manager, EXCEPT LINKS_PAGE_CONFIG_JSON and STAFF_ACCOUNTS_JSON are Super Admin ONLY.
  */
 function updateStorefrontContent(contentSettings, role) {
   try {
@@ -4060,6 +5423,23 @@ function updateStorefrontContent(contentSettings, role) {
 
     if (!contentSettings || typeof contentSettings !== 'object') {
       return { success: false, message: 'Data konten tidak valid' };
+    }
+
+    var baseRole = String(role || '').split('(')[0].trim();
+
+    if (baseRole !== 'Super Admin') {
+      if (
+        contentSettings['LINKS_PAGE_CONFIG_JSON'] !== undefined ||
+        contentSettings['STAFF_ACCOUNTS_JSON'] !== undefined ||
+        contentSettings['PIN_SUPER_ADMIN'] !== undefined ||
+        contentSettings['PIN_STORE_MANAGER'] !== undefined ||
+        contentSettings['PIN_CUSTOMER_SERVICE'] !== undefined
+      ) {
+        return {
+          success: false,
+          message: 'Otorisasi ditolak. Pengaturan Linktree Bio-Links, Akun Staf, dan PIN hanya dapat diubah oleh Super Admin.'
+        };
+      }
     }
 
     var allowedCmsKeys = [
@@ -4079,8 +5459,19 @@ function updateStorefrontContent(contentSettings, role) {
       'CUSTOMER_CARE_EMAIL',
       'FOOTER_ABOUT_TEXT', 'FOOTER_ABOUT_TEXT_EN',
       'VALUE_PROPOSITIONS_JSON',
-      'ORDER_NOTICE_TEXT', 'ORDER_NOTICE_TEXT_EN'
+      'ORDER_NOTICE_TEXT', 'ORDER_NOTICE_TEXT_EN',
+      'WA_CS_HOME_TEMPLATE', 'WA_CS_HOME_TEMPLATE_EN',
+      'WA_CS_PRODUCT_TEMPLATE', 'WA_CS_PRODUCT_TEMPLATE_EN',
+      'COLLAB_EVENTS_JSON',
+      'PRODUCT_OG_OVERRIDES_JSON'
     ];
+
+    if (baseRole === 'Super Admin') {
+      allowedCmsKeys.push('LINKS_PAGE_CONFIG_JSON');
+      allowedCmsKeys.push('OG_TITLE');
+      allowedCmsKeys.push('OG_DESCRIPTION');
+      allowedCmsKeys.push('OG_IMAGE_URL');
+    }
 
     var ss = getSpreadsheet();
     if (!ss) return { success: false, message: 'Spreadsheet tidak dapat diakses' };
@@ -4094,7 +5485,9 @@ function updateStorefrontContent(contentSettings, role) {
     for (var i = 0; i < allowedCmsKeys.length; i++) {
       var key = allowedCmsKeys[i];
       if (contentSettings[key] !== undefined) {
-        var newVal = String(contentSettings[key]);
+        var newVal = typeof contentSettings[key] === 'object' && contentSettings[key] !== null
+          ? JSON.stringify(contentSettings[key])
+          : String(contentSettings[key]);
         var foundIdx = -1;
         for (var r = 0; r < rows.length; r++) {
           if (rows[r][COL_SETTINGS.KEY] === key) {
@@ -4340,7 +5733,30 @@ function seedDatabase() {
       { key: 'CURRENCY_AUTO_SYNC', value: 'TRUE', description: 'Sakelar sinkronisasi nilai tukar valas' },
       { key: 'CURRENCY_RATES_JSON', value: '{"IDR":1,"USD":0.000063,"EUR":0.000058,"SGD":0.000085,"MYR":0.00028,"JPY":0.0098,"GBP":0.000050,"AUD":0.000096}', description: 'Nilai tukar 8 valuta dunia' },
       { key: 'FREE_SHIPPING_THRESHOLD_IDR', value: '1500000', description: 'Ambang gratis ongkir domestik (Rp 1.500.000)' },
-      { key: 'SHIPPING_RATES_JSON', value: '{"zones":{"JABODETABEK":{"flat":15000,"perKg":10000},"JAWA_BALI":{"flat":25000,"perKg":15000},"LUAR_JAWA":{"flat":45000,"perKg":25000},"INTERNATIONAL_SEA":{"flat":150000,"perKg":80000},"INTERNATIONAL_GLOBAL":{"flat":350000,"perKg":200000}}}', description: 'Tarif ongkir zona dan berat' },
+      { key: 'SHIPPING_RATES_JSON', value: JSON.stringify({
+        zones: {
+          JABODETABEK: { flat: 15000, perKg: 10000, label_id: 'Jabodetabek', label_en: 'Greater Jakarta', group: 'DOMESTIC' },
+          JAWA_BARAT: { flat: 20000, perKg: 12000, label_id: 'Jawa Barat & Banten', label_en: 'West Java & Banten', group: 'DOMESTIC' },
+          JAWA_TENGAH_DIY: { flat: 22000, perKg: 13000, label_id: 'Jawa Tengah & DIY', label_en: 'Central Java & Yogyakarta', group: 'DOMESTIC' },
+          JAWA_TIMUR: { flat: 25000, perKg: 15000, label_id: 'Jawa Timur', label_en: 'East Java', group: 'DOMESTIC' },
+          BALI_NTB_NTT: { flat: 35000, perKg: 20000, label_id: 'Bali, NTB & NTT', label_en: 'Bali & Nusa Tenggara', group: 'DOMESTIC' },
+          SUMATERA: { flat: 40000, perKg: 22000, label_id: 'Sumatera', label_en: 'Sumatra', group: 'DOMESTIC' },
+          KALIMANTAN: { flat: 45000, perKg: 25000, label_id: 'Kalimantan', label_en: 'Kalimantan / Borneo', group: 'DOMESTIC' },
+          SULAWESI_MALUKU_PAPUA: { flat: 55000, perKg: 30000, label_id: 'Sulawesi, Maluku & Papua', label_en: 'Eastern Indonesia', group: 'DOMESTIC' },
+          JAWA_BALI: { flat: 25000, perKg: 15000, label_id: 'Jawa & Bali (Reguler)', label_en: 'Java & Bali (Standard)', group: 'DOMESTIC' },
+          LUAR_JAWA: { flat: 45000, perKg: 25000, label_id: 'Luar Jawa (Reguler)', label_en: 'Outer Islands (Standard)', group: 'DOMESTIC' },
+          SINGAPORE: { flat: 120000, perKg: 70000, label_id: 'Singapura', label_en: 'Singapore', group: 'INTERNATIONAL' },
+          MALAYSIA: { flat: 130000, perKg: 75000, label_id: 'Malaysia', label_en: 'Malaysia', group: 'INTERNATIONAL' },
+          SOUTHEAST_ASIA: { flat: 180000, perKg: 95000, label_id: 'Asia Tenggara (TH/PH/VN)', label_en: 'Southeast Asia (TH/PH/VN)', group: 'INTERNATIONAL' },
+          EAST_ASIA: { flat: 250000, perKg: 130000, label_id: 'Asia Timur (JP/KR/TW/HK)', label_en: 'East Asia (JP/KR/TW/HK)', group: 'INTERNATIONAL' },
+          AUSTRALIA_NZ: { flat: 280000, perKg: 150000, label_id: 'Australia & Selandia Baru', label_en: 'Australia & New Zealand', group: 'INTERNATIONAL' },
+          EUROPE: { flat: 320000, perKg: 180000, label_id: 'Eropa (UK/DE/FR/NL)', label_en: 'Europe (UK/DE/FR/NL)', group: 'INTERNATIONAL' },
+          NORTH_AMERICA: { flat: 350000, perKg: 200000, label_id: 'Amerika Utara (US/CA)', label_en: 'North America (US/CA)', group: 'INTERNATIONAL' },
+          REST_OF_WORLD: { flat: 400000, perKg: 250000, label_id: 'Seluruh Dunia Lainnya', label_en: 'Rest of the World', group: 'INTERNATIONAL' },
+          INTERNATIONAL_SEA: { flat: 150000, perKg: 80000, label_id: 'Asia Tenggara (Ekspres)', label_en: 'Southeast Asia Express', group: 'INTERNATIONAL' },
+          INTERNATIONAL_GLOBAL: { flat: 350000, perKg: 200000, label_id: 'Internasional Global', label_en: 'Global International', group: 'INTERNATIONAL' }
+        }
+      }), description: 'Matriks tarif ongkos kirim lengkap 8 zona domestik dan 8 zona internasional' },
       { key: 'MARKETPLACE_LINKS_JSON', value: '{"shopee":"https://shopee.co.id/aryastore","tokopedia":"https://tokopedia.com/aryastore","tiktokshop":"https://tiktok.com/@aryastore"}', description: 'Tautan resmi e-commerce eksternal' },
       { key: 'SOCIAL_LINKS_JSON', value: '{"instagram":"https://instagram.com/aryastore.id","tiktok":"https://tiktok.com/@aryastore","facebook":"https://facebook.com/aryastore","youtube":"https://youtube.com/@aryastore","pinterest":"https://pinterest.com/aryastore","whatsapp":"https://wa.me/6281234567890"}', description: 'Tautan saluran media sosial' },
       { key: 'STORE_BASE_URL', value: 'https://sisigitadi.github.io/AryaStore', description: 'URL basis publikasi toko' },
@@ -4426,7 +5842,164 @@ function seedDatabase() {
         key: 'ORDER_NOTICE_TEXT_EN',
         value: 'Orders confirmed before 15:00 WIB (UTC+7) are dispatched on the same working day (Monday - Saturday).\nAllow a 1 - 2 cm garment measurement tolerance due to natural fibre cutting and pre-wash finishing.\nActual color accuracy is 95% depending on individual screen brightness and calibration.\n3-day size exchange applies upon delivery provided hangtags remain attached and the garment is unworn.\nPlease record a continuous unboxing video to process any quality or fulfillment claim.',
         description: 'Points for PLEASE READ BEFORE ORDERING on product detail modal (English)'
-      }
+      },
+      { key: 'HERO_BADGE', value: 'Koleksi Esensial 2026 : Volume I', description: 'Teks badge editorial seksi Hero Lookbook (Bahasa Indonesia)' },
+      { key: 'HERO_BADGE_EN', value: 'Essential Collection 2026 : Volume I', description: 'Teks badge editorial seksi Hero Lookbook (English)' },
+      { key: 'HERO_TITLE', value: 'Siluet Minimalis,<br>Presisi Material Abadi.', description: 'Judul utama headline Hero Lookbook (Bahasa Indonesia)' },
+      { key: 'HERO_TITLE_EN', value: 'Minimalist Silhouette,<br>Timeless Precision Materials.', description: 'Judul utama headline Hero Lookbook (English)' },
+      { key: 'HERO_DESC', value: 'Koleksi busana kontemporer berpotongan terstruktur untuk kenyamanan mobilitas harian dan keanggunan formal. Dirancang dengan serat pilihan berkualitas tinggi dan jahitan halus presisi.', description: 'Paragraf deskripsi Hero Lookbook (Bahasa Indonesia)' },
+      { key: 'HERO_DESC_EN', value: 'Contemporary structured apparel curated for everyday mobility and formal poise. Crafted with premium natural fibres and refined tailoring.', description: 'Paragraf deskripsi Hero Lookbook (English)' },
+      { key: 'HERO_IMAGE_URL', value: 'https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=1000&q=80', description: 'URL foto utama Hero Lookbook (dapat diunggah langsung ke Google Drive via admin)' },
+      { key: 'HERO_CAPTION_TITLE', value: 'Atelier Lookbook 2026', description: 'Judul kartu caption foto Hero Lookbook (Bahasa Indonesia)' },
+      { key: 'HERO_CAPTION_TITLE_EN', value: 'Atelier Lookbook 2026', description: 'Judul kartu caption foto Hero Lookbook (English)' },
+      { key: 'HERO_CAPTION_DESC', value: 'Dirancang di Jakarta, dikirimkan dengan cermat ke seluruh dunia.', description: 'Deskripsi kartu caption foto Hero Lookbook (Bahasa Indonesia)' },
+      { key: 'HERO_CAPTION_DESC_EN', value: 'Crafted in Jakarta, meticulously dispatched worldwide.', description: 'Deskripsi kartu caption foto Hero Lookbook (English)' },
+      { key: 'HERO_CTA_EXPLORE', value: 'Jelajahi Katalog', description: 'Label tombol CTA jelajah katalog Hero (Bahasa Indonesia)' },
+      { key: 'HERO_CTA_EXPLORE_EN', value: 'Explore Catalog', description: 'Label tombol CTA jelajah katalog Hero (English)' },
+      { key: 'HERO_CTA_GUIDE', value: 'Panduan Ukuran (XS - 5XL)', description: 'Label tombol CTA panduan ukuran Hero (Bahasa Indonesia)' },
+      { key: 'HERO_CTA_GUIDE_EN', value: 'Size Guide (XS - 5XL)', description: 'Label tombol CTA panduan ukuran Hero (English)' },
+      { key: 'ANNOUNCEMENT_TAG', value: 'Koleksi Musim Terbatas', description: 'Tag headline pada bilah pengumuman atas (Bahasa Indonesia)' },
+      { key: 'ANNOUNCEMENT_TAG_EN', value: 'Limited Season Drop', description: 'Tag headline pada bilah pengumuman atas (English)' },
+      { key: 'ANNOUNCEMENT_TITLE', value: 'Potongan Spesial Flash Sale Berlangsung', description: 'Judul promo banner bilah pengumuman atas (Bahasa Indonesia)' },
+      { key: 'ANNOUNCEMENT_TITLE_EN', value: 'Special Flash Sale Curation Now Live', description: 'Judul promo banner bilah pengumuman atas (English)' },
+      { key: 'ATELIER_ADDRESS', value: 'Atelier Studio: Jl. Senopati No. 42, Kebayoran Baru, Jakarta Selatan 12190', description: 'Alamat fisik studio atelier pada footer dan faktur' },
+      { key: 'CUSTOMER_CARE_HOURS', value: 'Senin - Sabtu: 09.00 - 18.00 WIB', description: 'Jam operasional layanan pelanggan (Bahasa Indonesia)' },
+      { key: 'CUSTOMER_CARE_HOURS_EN', value: 'Monday - Saturday: 09.00 - 18.00 WIB (UTC+7)', description: 'Jam operasional layanan pelanggan (English)' },
+      { key: 'CUSTOMER_CARE_EMAIL', value: 'concierge@aryastore.id', description: 'Email resmi concierge atelier' },
+      { key: 'FOOTER_ABOUT_TEXT', value: 'Studio busana kontemporer independen yang berdedikasi pada siluet minimalis, presisi material abadi, dan keanggunan berkarakter.', description: 'Narasi ringkas tentang brand AryaStore pada footer (Bahasa Indonesia)' },
+      { key: 'FOOTER_ABOUT_TEXT_EN', value: 'Independent contemporary apparel studio dedicated to structured silhouettes, timeless textile precision, and quiet poise.', description: 'Narasi ringkas tentang brand AryaStore pada footer (English)' },
+      {
+        key: 'VALUE_PROPOSITIONS_JSON',
+        value: JSON.stringify([
+          { key: 'shipping', title: 'Pengiriman Seluruh Dunia', title_en: 'Worldwide Dispatch', desc: 'Layanan kurir domestik tercepat dan ekspres internasional tepercaya ke 50+ negara.', desc_en: 'Fast domestic logistics and trusted express worldwide delivery to 50+ destinations.' },
+          { key: 'material', title: 'Bahan Serat Alami Pilihan', title_en: 'Curated Natural Fibres', desc: 'Wol terstruktur, linen murni bernapas, katun combed premium, dan kulit sintetis ramah lingkungan.', desc_en: 'Structured wool, breathable pure linen, premium combed cotton, and sustainable trims.' },
+          { key: 'exchange', title: 'Garansi Tukar Ukuran 3 Hari', title_en: '3-Day Size Exchange Guarantee', desc: 'Ketidaksesuaian ukuran pakaian dapat ditukarkan dengan cepat melalui studio atelier kami.', desc_en: 'Effortless and prompt size exchanges handled directly through our atelier studio.' },
+          { key: 'service', title: 'Layanan Personal Atelier', title_en: 'Dedicated Atelier Concierge', desc: 'Konsultasi gaya, rekomendasi ukuran, dan pelacakan langsung via WhatsApp resmi.', desc_en: 'Styling advice, size recommendations, and real-time tracking via official WhatsApp.' }
+        ]),
+        description: 'Konfigurasi 4 kartu keunggulan atelier (Trust Bar) dwibahasa'
+      },
+      {
+        key: 'LINKS_PAGE_CONFIG_JSON',
+        value: JSON.stringify({
+          title: 'AryaStore Studio Atelier',
+          bio: 'Siluet Minimalis Kontemporer & Kurasi Busana Jakarta. Kirim Seluruh Dunia.',
+          bio_en: 'Contemporary Minimalist Silhouettes & Jakarta Apparel Curation. Worldwide Dispatch.',
+          avatar_url: 'logo.svg',
+          youtube_embed_url: '',
+          dock_title: 'Kurasi Bundle Pilihan',
+          dock_title_en: 'Curated Outfit Bundles',
+          buttons: [
+            { id: 'BTN-01', label: 'Katalog Resmi & Belanja Langsung', label_en: 'Official Storefront & Shop Direct', subtitle: 'Harga Website Lebih Hemat + Promo Eksklusif', subtitle_en: 'Direct Web Pricing + Exclusive Offers', url: '?view=home', icon: 'store', is_active: true },
+            { id: 'BTN-02', label: 'Konsultasi Ukuran & Order via WhatsApp CS', label_en: 'Sizing Advice & Order via WhatsApp CS', subtitle: 'Respon cepat Senin - Sabtu 09.00 - 18.00 WIB', subtitle_en: 'Fast response Mon - Sat 09.00 - 18.00 WIB', url: 'wa_cs', icon: 'whatsapp', is_active: true },
+            { id: 'BTN-03', label: 'Penawaran Eksklusif & Bundle Capsule', label_en: 'Exclusive Offers & Capsule Bundles', subtitle: 'Gunakan kode WEBONLY15 khusus Linktree & Website', subtitle_en: 'Use code WEBONLY15 for Linktree & Website', url: '?view=home#bundles', icon: 'sparkles', is_active: true },
+            { id: 'BTN-04', label: 'AryaStore Official Shopee', label_en: 'AryaStore Official Shopee', subtitle: 'Official Store Indonesia', subtitle_en: 'Official Indonesia Marketplace', url: 'https://shopee.co.id/aryastore', icon: 'bag', is_active: true },
+            { id: 'BTN-05', label: 'AryaStore Official Tokopedia', label_en: 'AryaStore Official Tokopedia', subtitle: 'Official Store Indonesia', subtitle_en: 'Official Indonesia Marketplace', url: 'https://tokopedia.com/aryastore', icon: 'bag', is_active: true },
+            { id: 'BTN-06', label: 'Lacak Pesanan & Upload Bukti Bayar', label_en: 'Track Order & Upload Payment Proof', subtitle: 'Cek status pengiriman JNE / SiCepat / J&T / Jastip', subtitle_en: 'Track JNE / SiCepat / J&T / Jastip shipments', url: '?view=home#tracker', icon: 'truck', is_active: true }
+          ]
+        }),
+        description: 'Konfigurasi halaman bio link Linktree AryaStore (dikelola Super Admin)'
+      },
+      { key: 'WA_CS_HOME_TEMPLATE', value: 'Halo CS AryaStore ({cs_name}), saya ingin berkonsultasi mengenai koleksi busana, panduan ukuran, atau pemesanan di {store_url}.', description: 'Template pesan WhatsApp CS dari halaman utama / Linktree (Bahasa Indonesia)' },
+      { key: 'WA_CS_HOME_TEMPLATE_EN', value: 'Hello AryaStore CS ({cs_name}), I would like to inquire about your apparel collection, sizing guide, or placing an order from {store_url}.', description: 'Template pesan WhatsApp CS dari halaman utama / Linktree (English)' },
+      { key: 'WA_CS_PRODUCT_TEMPLATE', value: 'Halo CS AryaStore ({cs_name}), saya tertarik dengan produk:\n- Nama: {product_name} ({product_id})\n- Varian: {color} / Ukuran {size} (SKU: {sku})\n- Harga: {price}\n- Tautan: {product_url}\nApakah stoknya tersedia dan cocok untuk ukuran saya?', description: 'Template pesan WhatsApp CS per produk (Bahasa Indonesia)' },
+      { key: 'WA_CS_PRODUCT_TEMPLATE_EN', value: 'Hello AryaStore CS ({cs_name}), I am interested in this item:\n- Item: {product_name} ({product_id})\n- Variant: {color} / Size {size} (SKU: {sku})\n- Price: {price}\n- Link: {product_url}\nCould you confirm availability and sizing advice?', description: 'Template pesan WhatsApp CS per produk (English)' },
+      {
+        key: 'COLLAB_EVENTS_JSON',
+        value: JSON.stringify([
+          {
+            id: 'EVT-001',
+            title: 'AryaStore x Senopati Architectural Guild: Vol. I',
+            title_en: 'AryaStore x Senopati Architectural Guild: Vol. I',
+            subtitle: 'Instalasi Ruang Monokrom & Kapsul Outerwear Musim Ini',
+            subtitle_en: 'Monochrome Spatial Installation & Seasonal Outerwear Capsule',
+            date_label: '01 Des - 31 Des 2026',
+            date_label_en: 'Dec 01 - Dec 31, 2026',
+            location: 'Senopati Gallery Space, Jakarta Selatan',
+            description: 'Kolaborasi lintas disiplin bersama arsitek ruang Jakarta yang memadukan potongan mantel wol terstruktur dengan estetika beton brutalist dan kain alami.',
+            description_en: 'Cross-disciplinary collaboration with Jakarta spatial architects pairing structured wool tailoring with brutalist concrete geometry and natural textiles.',
+            cover_image_url: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80',
+            gallery_urls: [
+              'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80'
+            ],
+            linked_product_ids: ['PRD-001', 'PRD-003', 'PRD-006'],
+            status: 'ongoing'
+          },
+          {
+            id: 'EVT-002',
+            title: 'Atelier Textile Lab x Kemang Craft Collective',
+            title_en: 'Atelier Textile Lab x Kemang Craft Collective',
+            subtitle: 'Pameran Tenun Linen Tropis & Pewarnaan Mineral',
+            subtitle_en: 'Tropical Linen Loom Showcase & Mineral Dye Study',
+            date_label: '15 Jan - 28 Feb 2027',
+            date_label_en: 'Jan 15 - Feb 28, 2027',
+            location: 'Kemang Pop-Up Atelier, Jakarta Selatan',
+            description: 'Eksplorasi serat linen Eropa berpadu pewarnaan mineral abu arang serta sesi fitting khusus pelanggan untuk ukuran XS hingga 5XL.',
+            description_en: 'Exploring European flax linen blended with mineral charcoal dyeing plus private fitting sessions across sizes XS to 5XL.',
+            cover_image_url: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80',
+            gallery_urls: [
+              'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=1000&q=80'
+            ],
+            linked_product_ids: ['PRD-002', 'PRD-005', 'PRD-012'],
+            status: 'upcoming'
+          },
+          {
+            id: 'EVT-003',
+            title: 'Jakarta Streetwear Nocturne 2026',
+            title_en: 'Jakarta Streetwear Nocturne 2026',
+            subtitle: 'Arsip Showcase Malam & Kapsul Denim Selvedge',
+            subtitle_en: 'Nocturnal Showcase Archive & Selvedge Denim Capsule',
+            date_label: '10 Okt - 25 Okt 2026',
+            date_label_en: 'Oct 10 - Oct 25, 2026',
+            location: 'M Bloc Creative Hall, Jakarta Selatan',
+            description: 'Dokumentasi peragaan malam perdana AryaStore yang menampilkan jaket bomber, denim selvedge 14 oz, dan alas kaki kulit full-grain.',
+            description_en: 'Archive of AryaStore inaugural nocturnal presentation spotlighting matte bomber outerwear, 14 oz selvedge denim, and full-grain leather footwear.',
+            cover_image_url: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80',
+            gallery_urls: [
+              'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1000&q=80'
+            ],
+            linked_product_ids: ['PRD-010', 'PRD-007', 'PRD-004'],
+            status: 'archive'
+          }
+        ]),
+        description: 'Daftar event kolaborasi editorial Monochrome Gallery (ongoing, upcoming, archive)'
+      },
+      {
+        key: 'STAFF_ACCOUNTS_JSON',
+        value: JSON.stringify([
+          { id: 'STF-SM-01', role: 'Store Manager', name: 'Rizky Aditya', pin: '8801', whatsapp_no: '', is_active: true },
+          { id: 'STF-SM-02', role: 'Store Manager', name: 'Nadia Kusuma', pin: '8802', whatsapp_no: '', is_active: true },
+          { id: 'STF-CS-01', role: 'Customer Service', name: 'Tari Amanda', pin: '7701', whatsapp_no: '6281234567890', is_active: true },
+          { id: 'STF-CS-02', role: 'Customer Service', name: 'Bima Pratama', pin: '7702', whatsapp_no: '6281234567895', is_active: true }
+        ]),
+        description: 'Daftar akun staf Store Manager dan Customer Service beserta PIN unik (RAHASIA)'
+      },
+      {
+        key: 'JASTIP_CONFIG_JSON',
+        value: JSON.stringify({
+          domestic_enabled: true,
+          intl_enabled: true,
+          base_fee: 25000,
+          fee_pct: 5,
+          min_fee: 25000,
+          max_fee: 250000,
+          per_kg: 15000,
+          intl_base_fee: 75000,
+          intl_per_kg: 95000,
+          payment_modes: ['FULL_PREPAID', 'DP_50', 'SPLIT_RUNNER'],
+          batch_note: 'Batch Jastip berangkat setiap Rabu & Sabtu dari Jakarta Atelier.',
+          batch_note_en: 'Personal shopper (Jastip) dispatch runs every Wednesday & Saturday from Jakarta Atelier.'
+        }),
+        description: 'Konfigurasi tarif dan mode pembayaran layanan Titip Belanja (Jastip) Domestik & Internasional'
+      },
+      { key: 'OG_TITLE', value: 'AryaStore | Modern Minimalist Fashion & Curated Apparel', description: 'Judul OpenGraph default untuk pratinjau tautan WhatsApp & media sosial' },
+      { key: 'OG_DESCRIPTION', value: 'Koleksi busana minimalis kontemporer bergaya galeri monokrom dengan material serat alami pilihan dan pengiriman ke seluruh dunia.', description: 'Deskripsi OpenGraph default untuk pratinjau tautan media sosial' },
+      { key: 'OG_IMAGE_URL', value: 'https://sisigitadi.github.io/AryaStore/og-image.jpg', description: 'URL gambar banner OpenGraph default (1200x630 px)' },
+      { key: 'PRODUCT_OG_OVERRIDES_JSON', value: '{}', description: 'Override metadata OpenGraph per ID produk dalam format JSON object' }
     ];
 
     for (var s = 0; s < defaultSettings.length; s++) {
@@ -5672,7 +7245,7 @@ function seedDatabase() {
     }
   }
 
-  // C. Bundles (2 Verified Bundles from catalog-v2.json)
+  // C. Bundles (3 Verified Bundles: BND-001, BND-002, BND-003)
   var campaignSheet = ss.getSheetByName(SHEET_NAMES.CAMPAIGNS);
   if (campaignSheet) {
     var existingCampaignIds = getExistingColumnValues(campaignSheet, 0);
@@ -5696,7 +7269,8 @@ function seedDatabase() {
         "name": "Mantel Wol Terstruktur Atelier (Camel Hangat, M)",
         "name_en": "Atelier Structured Wool Coat (Warm Camel, M)",
         "quantity": 1,
-        "base_price": 1250000
+        "base_price": 1250000,
+        "bundle_image_url": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80"
       },
       {
         "product_id": "PRD-003",
@@ -5705,7 +7279,8 @@ function seedDatabase() {
         "name": "Celana Lipit Wide-Leg Atelier (Pasir Krem, M)",
         "name_en": "Pleated Wide-Leg Trousers (Sand Cream, M)",
         "quantity": 1,
-        "base_price": 580000
+        "base_price": 580000,
+        "bundle_image_url": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80"
       }
     ]
   },
@@ -5728,7 +7303,8 @@ function seedDatabase() {
         "name": "Kemeja Linen Santai Minimalis (Putih Tulang, M)",
         "name_en": "Minimalist Relaxed Linen Shirt (Bone White, M)",
         "quantity": 1,
-        "base_price": 420000
+        "base_price": 420000,
+        "bundle_image_url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80"
       },
       {
         "product_id": "PRD-008",
@@ -5737,7 +7313,52 @@ function seedDatabase() {
         "name": "Tas Tote Kanvas Atelier (Cokelat Pasir, M)",
         "name_en": "Canvas Atelier Weekender Tote (Sand Tan, M)",
         "quantity": 1,
-        "base_price": 350000
+        "base_price": 350000,
+        "bundle_image_url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80"
+      }
+    ]
+  },
+  {
+    "campaign_id": "BND-003",
+    "banner_title": "Monochrome Streetwear Capsule (Jaket Bomber + Kaos Oversized + Topi Twill)",
+    "title_en": "Monochrome Streetwear Capsule (Bomber Jacket + Oversized Tee + Twill Cap)",
+    "banner_desc": "Paket kapsul streetwear monokrom lengkap berisi jaket bomber matte, kaos katun 240 GSM, dan topi twill terstruktur.",
+    "desc_en": "Complete monochrome streetwear capsule pairing a matte bomber jacket, 240 GSM oversized tee, and structured twill cap.",
+    "ends_at": "2026-12-31 23:59:59",
+    "is_active": true,
+    "normal_price": 1170000,
+    "bundle_price": 990000,
+    "image_url": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+    "items": [
+      {
+        "product_id": "PRD-010",
+        "variant_id": "VAR-0098",
+        "sku": "BMBR-BLK-XL",
+        "name": "Jaket Bomber Terracotta Atelier (Hitam Arang, XL)",
+        "name_en": "Atelier Bomber Jacket (Charcoal Black, XL)",
+        "quantity": 1,
+        "base_price": 720000,
+        "bundle_image_url": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "product_id": "PRD-005",
+        "variant_id": "VAR-0020",
+        "sku": "HTEE-BLK-L",
+        "name": "Kaos Katun Tebal Oversized (Hitam Arang, L)",
+        "name_en": "Heavyweight Cotton Oversized Tee (Charcoal Black, L)",
+        "quantity": 1,
+        "base_price": 240000,
+        "bundle_image_url": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "product_id": "PRD-019",
+        "variant_id": "VAR-0073",
+        "sku": "CAP-BLK-LXL",
+        "name": "Topi Twill Katun Minimalis (Hitam Pekat, L-XL)",
+        "name_en": "Structured Cotton Twill Cap (Jet Black, L-XL)",
+        "quantity": 1,
+        "base_price": 210000,
+        "bundle_image_url": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
       }
     ]
   }
@@ -5761,7 +7382,7 @@ function seedDatabase() {
     }
   }
 
-  // D. Coupons (WELCOME10, HEMAT50K, GLOBALSHIP)
+  // D. Coupons (7 Columns with Future Promo Rules Engine)
   var couponsSheet = ss.getSheetByName(SHEET_NAMES.COUPONS);
   if (couponsSheet) {
     var existingCoupons = getExistingColumnValues(couponsSheet, 0);
@@ -5771,8 +7392,9 @@ function seedDatabase() {
         discount_type: 'PERCENT',
         discount_value: 10,
         min_spend: 200000,
-        description: 'Diskon 10% untuk pelanggan baru dengan minimal belanja Rp 200.000',
-        is_active: 'TRUE'
+        description: 'Diskon 10% untuk pelanggan baru dengan minimal pembelanjaan Rp 200.000',
+        is_active: 'TRUE',
+        rules_json: '{}'
       },
       {
         code: 'HEMAT50K',
@@ -5780,31 +7402,304 @@ function seedDatabase() {
         discount_value: 50000,
         min_spend: 350000,
         description: 'Potongan harga langsung Rp 50.000 untuk transaksi minimal Rp 350.000',
-        is_active: 'TRUE'
+        is_active: 'TRUE',
+        rules_json: '{}'
       },
       {
         code: 'GLOBALSHIP',
         discount_type: 'FIXED',
         discount_value: 100000,
         min_spend: 1000000,
-        description: 'Subsidi ongkos kirim Rp 100.000 untuk transaksi internasional atau nasional di atas Rp 1.000.000',
-        is_active: 'TRUE'
+        description: 'Subsidi ongkos kirim Rp 100.000 untuk pesanan minimal Rp 1.000.000',
+        is_active: 'TRUE',
+        rules_json: '{}'
+      },
+      {
+        code: 'BOGO2TOP',
+        discount_type: 'BOGO',
+        discount_value: 100,
+        min_spend: 300000,
+        description: 'Beli 2 Atasan Gratis 1 Atasan (diskon 100% item termurah)',
+        is_active: 'TRUE',
+        rules_json: JSON.stringify({
+          buy_qty: 2,
+          get_qty: 1,
+          reward_discount_pct: 100,
+          eligible_categories: ['Tops'],
+          eligible_products: []
+        })
+      },
+      {
+        code: 'WEBONLY15',
+        discount_type: 'CHANNEL_EXCLUSIVE',
+        discount_value: 15,
+        min_spend: 300000,
+        description: 'Diskon eksklusif 15% khusus pemesanan langsung melalui Website & Linktree',
+        is_active: 'TRUE',
+        rules_json: JSON.stringify({
+          allowed_channels: ['linktree', 'website'],
+          discount_type: 'PERCENT',
+          discount_value: 15
+        })
+      },
+      {
+        code: 'FOLLOWIG35K',
+        discount_type: 'SOCIAL_FOLLOW',
+        discount_value: 35000,
+        min_spend: 250000,
+        description: 'Potongan Rp 35.000 untuk pengikut resmi @aryastore.id di Instagram',
+        is_active: 'TRUE',
+        rules_json: JSON.stringify({
+          platform: 'Instagram',
+          account_handle: '@aryastore.id',
+          discount_type: 'FIXED',
+          discount_value: 35000
+        })
+      },
+      {
+        code: 'FREESHIPMAX',
+        discount_type: 'FREE_SHIPPING',
+        discount_value: 50000,
+        min_spend: 500000,
+        description: 'Gratis ongkos kirim hingga Rp 50.000 untuk belanja minimal Rp 500.000',
+        is_active: 'TRUE',
+        rules_json: JSON.stringify({
+          max_shipping_discount: 50000
+        })
       }
     ];
 
     for (var cp = 0; cp < sampleCoupons.length; cp++) {
       var coupon = sampleCoupons[cp];
-      if (existingCoupons.indexOf(coupon.code) === -1) {
+      var cpIdx = existingCoupons.indexOf(coupon.code);
+      if (cpIdx === -1) {
         couponsSheet.appendRow([
           coupon.code,
           coupon.discount_type,
           coupon.discount_value,
           coupon.min_spend,
           coupon.description,
-          coupon.is_active
+          coupon.is_active,
+          coupon.rules_json || '{}'
         ]);
         results.couponsAdded++;
+      } else {
+        var cpRowNum = cpIdx + 2;
+        var cpExistingRules = couponsSheet.getRange(cpRowNum, COL_COUPONS.RULES_JSON + 1).getValue();
+        if (!cpExistingRules) {
+          couponsSheet.getRange(cpRowNum, COL_COUPONS.RULES_JSON + 1).setValue(coupon.rules_json || '{}');
+        }
       }
+    }
+  }
+
+  // E. Seed Sample Customers
+  var customersSheet = ss.getSheetByName(SHEET_NAMES.CUSTOMERS);
+  if (customersSheet) {
+    var existingCustomers = getExistingColumnValues(customersSheet, 0);
+    var sampleCustomers = [
+      { customer_id: 'CST-001', name: 'Dimas Pratama', whatsapp_no: '6281234567891', total_orders: 2, total_spent: 1045000, created_at: now, notes: 'Pelanggan reguler Jakarta menyukai warna monokrom gelap' },
+      { customer_id: 'CST-002', name: 'Siti Rahma', whatsapp_no: '6281898765432', total_orders: 1, total_spent: 1225000, created_at: now, notes: 'Pelanggan Bandung, membeli mantel wol untuk perjalanan luar negeri' },
+      { customer_id: 'CST-003', name: 'Aisyah Noor', whatsapp_no: '6581234567', total_orders: 1, total_spent: 540000, created_at: now, notes: 'Pelanggan internasional dari Singapura' },
+      { customer_id: 'CST-004', name: 'Raka Mahendra', whatsapp_no: '6281330112233', total_orders: 1, total_spent: 1005000, created_at: now, notes: 'Pelanggan Surabaya, kolektor blazer terstruktur' },
+      { customer_id: 'CST-005', name: 'Ni Luh Putu Sari', whatsapp_no: '6281999887766', total_orders: 1, total_spent: 625000, created_at: now, notes: 'Pelanggan Denpasar, menyukai linen bernapas' },
+      { customer_id: 'CST-006', name: 'M. Fadli Harahap', whatsapp_no: '6281166554433', total_orders: 1, total_spent: 760000, created_at: now, notes: 'Pelanggan Medan, peminat jaket bomber & streetwear' },
+      { customer_id: 'CST-007', name: 'Andi Tenri', whatsapp_no: '6281244556677', total_orders: 1, total_spent: 705000, created_at: now, notes: 'Pelanggan Makassar, peminat celana selvedge' }
+    ];
+
+    for (var cust = 0; cust < sampleCustomers.length; cust++) {
+      var customer = sampleCustomers[cust];
+      if (existingCustomers.indexOf(customer.customer_id) === -1) {
+        customersSheet.appendRow([
+          customer.customer_id,
+          customer.name,
+          customer.whatsapp_no,
+          customer.total_orders,
+          customer.total_spent,
+          customer.created_at,
+          customer.notes
+        ]);
+        results.customersAdded++;
+      }
+    }
+  }
+
+  // F. Seed Sample Orders (24 Columns with Diverse Indonesian Provinces & Address JSON)
+  var ordersSheet = ss.getSheetByName(SHEET_NAMES.ORDERS);
+  if (ordersSheet) {
+    var existingOrders = getExistingColumnValues(ordersSheet, 0);
+    var sampleOrders = [
+      {
+        invoice_no: 'INV-202611-001',
+        created_at: '2026-11-20 10:15:00',
+        customer_id: 'CST-001',
+        customer_name: 'Dimas Pratama',
+        whatsapp_no: '6281234567891',
+        items_json: JSON.stringify([{ product_id: 'PRD-005', name: 'Kaos Katun Tebal Oversized', name_en: 'Heavyweight Cotton Oversized Tee', variant_id: 'VAR-0019', sku: 'HTEE-WHT-M', color: 'Putih Tulang', size: 'M', quantity: 2, price: 240000, weight_gram: 250, subtotal: 480000 }]),
+        subtotal: 480000, coupon_code: 'WELCOME10', coupon_discount: 48000, shipping_method: 'Reguler (JNE/J&T)', shipping_cost: 15000, grand_total: 447000,
+        payment_proof_url: '', status: 'Selesai', shipping_zone: 'JABODETABEK', currency_code: 'IDR', exchange_rate: 1, utm_source: 'instagram',
+        tracking_number: 'JNE8821049210', shipping_status: 'Terkirim', shipped_at: '20:11:2026', shipping_notes: 'Paket diterima langsung oleh penerima di Jakarta Selatan',
+        customer_province: 'DKI Jakarta',
+        customer_address_json: JSON.stringify({ country: 'Indonesia', province: 'DKI Jakarta', city: 'Jakarta Selatan', district: 'Kebayoran Baru', postal_code: '12190', street_address: 'Jl. Senopati No. 18', notes: 'Titip satpam jika tidak ada orang' })
+      },
+      {
+        invoice_no: 'INV-202611-002',
+        created_at: '2026-11-21 14:20:00',
+        customer_id: 'CST-002',
+        customer_name: 'Siti Rahma',
+        whatsapp_no: '6281898765432',
+        items_json: JSON.stringify([{ product_id: 'PRD-001', name: 'Mantel Wol Terstruktur Atelier', name_en: 'Atelier Structured Wool Coat', variant_id: 'VAR-0002', sku: 'COAT-CML-M', color: 'Camel Hangat', size: 'M', quantity: 1, price: 1250000, weight_gram: 920, subtotal: 1250000 }]),
+        subtotal: 1250000, coupon_code: 'HEMAT50K', coupon_discount: 50000, shipping_method: 'Express (SiCepat/Paxel)', shipping_cost: 25000, grand_total: 1225000,
+        payment_proof_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80', status: 'Bukti Diupload', shipping_zone: 'JAWA_BARAT', currency_code: 'IDR', exchange_rate: 1, utm_source: 'google_ads',
+        tracking_number: '', shipping_status: 'Belum Dikirim', shipped_at: '', shipping_notes: '',
+        customer_province: 'Jawa Barat',
+        customer_address_json: JSON.stringify({ country: 'Indonesia', province: 'Jawa Barat', city: 'Kota Bandung', district: 'Coblong', postal_code: '40132', street_address: 'Jl. Ir. H. Juanda No. 84', notes: 'Mohon kemas rapi untuk hadiah' })
+      },
+      {
+        invoice_no: 'INV-202611-003',
+        created_at: '2026-11-22 09:40:00',
+        customer_id: 'CST-003',
+        customer_name: 'Aisyah Noor',
+        whatsapp_no: '6581234567',
+        items_json: JSON.stringify([{ product_id: 'PRD-002', name: 'Kemeja Linen Santai Minimalis', name_en: 'Minimalist Relaxed Linen Shirt', variant_id: 'VAR-0007', sku: 'LNSH-WHT-M', color: 'Putih Tulang', size: 'M', quantity: 1, price: 420000, weight_gram: 300, subtotal: 420000 }]),
+        subtotal: 420000, coupon_code: '', coupon_discount: 0, shipping_method: 'International Shipping (DHL/FedEx)', shipping_cost: 120000, grand_total: 540000,
+        payment_proof_url: '', status: 'Diproses', shipping_zone: 'SINGAPORE', currency_code: 'SGD', exchange_rate: 0.000085, utm_source: 'tiktok',
+        tracking_number: '', shipping_status: 'Menunggu Pick-up', shipped_at: '', shipping_notes: 'Pesanan sedang dikemas di studio atelier',
+        customer_province: 'Internasional (Singapura)',
+        customer_address_json: JSON.stringify({ country: 'Singapore', province: 'Internasional (Singapura)', city: 'Singapore', district: 'Orchard', postal_code: '238801', street_address: '390 Orchard Road #04-12', notes: 'Leave with lobby concierge' })
+      },
+      {
+        invoice_no: 'INV-202611-004',
+        created_at: '2026-11-23 11:05:00',
+        customer_id: 'CST-001',
+        customer_name: 'Dimas Pratama',
+        whatsapp_no: '6281234567891',
+        items_json: JSON.stringify([{ product_id: 'PRD-003', name: 'Celana Lipit Wide-Leg Atelier', name_en: 'Atelier Wide-Leg Pleated Trousers', variant_id: 'VAR-0011', sku: 'PLTD-SND-M', color: 'Pasir Krem', size: 'M', quantity: 1, price: 580000, weight_gram: 420, subtotal: 580000 }]),
+        subtotal: 580000, coupon_code: '', coupon_discount: 0, shipping_method: 'SiCepat REG', shipping_cost: 18000, grand_total: 598000,
+        payment_proof_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80', status: 'Dikirim', shipping_zone: 'JABODETABEK', currency_code: 'IDR', exchange_rate: 1, utm_source: 'instagram',
+        tracking_number: 'SICEPAT004192883', shipping_status: 'Dalam Pengiriman', shipped_at: '23:11:2026', shipping_notes: 'Paket sedang dalam perjalanan menuju hub Jakarta Selatan',
+        customer_province: 'DKI Jakarta',
+        customer_address_json: JSON.stringify({ country: 'Indonesia', province: 'DKI Jakarta', city: 'Jakarta Pusat', district: 'Menteng', postal_code: '10310', street_address: 'Jl. Teuku Umar No. 12', notes: '' })
+      },
+      {
+        invoice_no: 'INV-202611-005',
+        created_at: '2026-11-24 15:30:00',
+        customer_id: 'CST-004',
+        customer_name: 'Raka Mahendra',
+        whatsapp_no: '6281330112233',
+        items_json: JSON.stringify([{ product_id: 'PRD-006', name: 'Blazer Single-Breasted Terstruktur', name_en: 'Tailored Single-Breasted Blazer', variant_id: 'VAR-0024', sku: 'BLZR-NVY-M', color: 'Biru Dongker', size: 'M', quantity: 1, price: 980000, weight_gram: 780, subtotal: 980000 }]),
+        subtotal: 980000, coupon_code: '', coupon_discount: 0, shipping_method: 'JNE Express REG', shipping_cost: 25000, grand_total: 1005000,
+        payment_proof_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80', status: 'Selesai', shipping_zone: 'JAWA_TIMUR', currency_code: 'IDR', exchange_rate: 1, utm_source: 'linktree',
+        tracking_number: 'JNE9912300412', shipping_status: 'Terkirim', shipped_at: '25:11:2026', shipping_notes: 'Diterima di Surabaya Pusat',
+        customer_province: 'Jawa Timur',
+        customer_address_json: JSON.stringify({ country: 'Indonesia', province: 'Jawa Timur', city: 'Kota Surabaya', district: 'Gubeng', postal_code: '60281', street_address: 'Jl. Dharmawangsa No. 45', notes: '' })
+      },
+      {
+        invoice_no: 'INV-202611-006',
+        created_at: '2026-11-25 10:45:00',
+        customer_id: 'CST-005',
+        customer_name: 'Ni Luh Putu Sari',
+        whatsapp_no: '6281999887766',
+        items_json: JSON.stringify([{ product_id: 'PRD-017', name: 'Sneakers Kanvas Low-Top Minimalis', name_en: 'Minimalist Low-Top Canvas Sneakers', variant_id: 'VAR-0065', sku: 'SNKR-WHT-41', color: 'Putih Bersih', size: '41', quantity: 1, price: 590000, weight_gram: 950, subtotal: 590000 }]),
+        subtotal: 590000, coupon_code: '', coupon_discount: 0, shipping_method: 'SiCepat REG', shipping_cost: 35000, grand_total: 625000,
+        payment_proof_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80', status: 'Selesai', shipping_zone: 'BALI_NTB_NTT', currency_code: 'IDR', exchange_rate: 1, utm_source: 'instagram',
+        tracking_number: 'SICEPAT771200912', shipping_status: 'Terkirim', shipped_at: '26:11:2026', shipping_notes: 'Diterima oleh Ni Luh di Denpasar',
+        customer_province: 'Bali',
+        customer_address_json: JSON.stringify({ country: 'Indonesia', province: 'Bali', city: 'Kota Denpasar', district: 'Denpasar Selatan', postal_code: '80227', street_address: 'Jl. Danau Tamblingan No. 102', notes: '' })
+      },
+      {
+        invoice_no: 'INV-202611-007',
+        created_at: '2026-11-26 13:10:00',
+        customer_id: 'CST-006',
+        customer_name: 'M. Fadli Harahap',
+        whatsapp_no: '6281166554433',
+        items_json: JSON.stringify([{ product_id: 'PRD-010', name: 'Jaket Bomber Terracotta Atelier', name_en: 'Atelier Terracotta Bomber Jacket', variant_id: 'VAR-0037', sku: 'BMBR-TER-M', color: 'Terracotta', size: 'M', quantity: 1, price: 720000, weight_gram: 760, subtotal: 720000 }]),
+        subtotal: 720000, coupon_code: '', coupon_discount: 0, shipping_method: 'J&T Express EZ', shipping_cost: 40000, grand_total: 760000,
+        payment_proof_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80', status: 'Diproses', shipping_zone: 'SUMATERA', currency_code: 'IDR', exchange_rate: 1, utm_source: 'tiktok',
+        tracking_number: '', shipping_status: 'Menunggu Pick-up', shipped_at: '', shipping_notes: 'Sedang dipacking di studio',
+        customer_province: 'Sumatera Utara',
+        customer_address_json: JSON.stringify({ country: 'Indonesia', province: 'Sumatera Utara', city: 'Kota Medan', district: 'Medan Baru', postal_code: '20153', street_address: 'Jl. Iskandar Muda No. 21', notes: '' })
+      },
+      {
+        invoice_no: 'INV-202611-008',
+        created_at: '2026-11-27 16:00:00',
+        customer_id: 'CST-007',
+        customer_name: 'Andi Tenri',
+        whatsapp_no: '6281244556677',
+        items_json: JSON.stringify([{ product_id: 'PRD-007', name: 'Celana Jeans Selvedge Potongan Lurus', name_en: 'Raw Selvedge Straight Cut Jeans', variant_id: 'VAR-0028', sku: 'SLVG-IND-M', color: 'Indigo Klasik', size: 'M', quantity: 1, price: 650000, weight_gram: 540, subtotal: 650000 }]),
+        subtotal: 650000, coupon_code: '', coupon_discount: 0, shipping_method: 'JNE Express REG', shipping_cost: 55000, grand_total: 705000,
+        payment_proof_url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80', status: 'Dikirim', shipping_zone: 'SULAWESI_MALUKU_PAPUA', currency_code: 'IDR', exchange_rate: 1, utm_source: 'direct',
+        tracking_number: 'JNE7733110099', shipping_status: 'Dalam Pengiriman', shipped_at: '28:11:2026', shipping_notes: 'Transit menuju hub Makassar',
+        customer_province: 'Sulawesi Selatan',
+        customer_address_json: JSON.stringify({ country: 'Indonesia', province: 'Sulawesi Selatan', city: 'Kota Makassar', district: 'Panakkukang', postal_code: '90231', street_address: 'Jl. Boulevard Raya No. 7', notes: '' })
+      }
+    ];
+
+    for (var o = 0; o < sampleOrders.length; o++) {
+      var ord = sampleOrders[o];
+      var ordIdx = existingOrders.indexOf(ord.invoice_no);
+      if (ordIdx === -1) {
+        ordersSheet.appendRow([
+          ord.invoice_no, ord.created_at, ord.customer_id, ord.customer_name, ord.whatsapp_no,
+          ord.items_json, ord.subtotal, ord.coupon_code, ord.coupon_discount, ord.shipping_method,
+          ord.shipping_cost, ord.grand_total, ord.payment_proof_url, ord.status, ord.shipping_zone,
+          ord.currency_code, ord.exchange_rate, ord.utm_source, ord.tracking_number || '',
+          ord.shipping_status || 'Belum Dikirim', ord.shipped_at || '', ord.shipping_notes || '',
+          ord.customer_province || '', ord.customer_address_json || '{}'
+        ]);
+        results.ordersAdded++;
+      } else {
+        var oRowNum = ordIdx + 2;
+        var existingProv = ordersSheet.getRange(oRowNum, COL_ORDERS.PROVINCE + 1).getValue();
+        var existingAddr = ordersSheet.getRange(oRowNum, COL_ORDERS.ADDRESS_JSON + 1).getValue();
+        if (!existingProv && ord.customer_province) {
+          ordersSheet.getRange(oRowNum, COL_ORDERS.PROVINCE + 1).setValue(ord.customer_province);
+        }
+        if (!existingAddr && ord.customer_address_json) {
+          ordersSheet.getRange(oRowNum, COL_ORDERS.ADDRESS_JSON + 1).setValue(ord.customer_address_json);
+        }
+      }
+    }
+  }
+
+  // G. Seed Sample Returns
+  var returnsSheet = ss.getSheetByName(SHEET_NAMES.RETURNS);
+  if (returnsSheet) {
+    var existingReturns = getExistingColumnValues(returnsSheet, 0);
+    if (existingReturns.indexOf('RTR-202611-001') === -1) {
+      returnsSheet.appendRow([
+        'RTR-202611-001', 'INV-202611-001', 'Dimas Pratama',
+        'Ukuran M terlalu pas di dada, ingin mengajukan tukar ukuran ke L',
+        'L', 'Diajukan', 'Menunggu konfirmasi barang retur tiba di gudang'
+      ]);
+      results.returnsAdded++;
+    }
+  }
+
+  // H. Seed Audit Logs
+  var auditSheet = ss.getSheetByName(SHEET_NAMES.AUDIT_LOGS);
+  if (auditSheet && auditSheet.getLastRow() <= 1) {
+    auditSheet.appendRow([
+      now, 'Super Admin', 'SYSTEM',
+      'Inisialisasi skema database 10 sheet dan pemuatan seed data berhasil'
+    ]);
+    results.auditLogsAdded++;
+  }
+
+  // I. Seed Conversion Funnel Events
+  var eventSheet = ss.getSheetByName(SHEET_NAMES.EVENT_LOGS);
+  if (eventSheet && eventSheet.getLastRow() <= 1) {
+    var funnelEvents = [
+      { name: 'product_view', payload: JSON.stringify({ product_id: 'PRD-001', session_id: 'SES-01', referrer: 'hero' }) },
+      { name: 'product_view', payload: JSON.stringify({ product_id: 'PRD-005', session_id: 'SES-02', referrer: 'catalog' }) },
+      { name: 'product_view', payload: JSON.stringify({ product_id: 'PRD-002', session_id: 'SES-03', referrer: 'bundle' }) },
+      { name: 'add_to_cart', payload: JSON.stringify({ product_id: 'PRD-005', sku: 'HTEE-WHT-M', qty: 2, session_id: 'SES-02' }) },
+      { name: 'wa_checkout', payload: JSON.stringify({ invoice_no: 'INV-202611-001', grand_total: 447000, session_id: 'SES-02' }) },
+      { name: 'order_completed', payload: JSON.stringify({ invoice_no: 'INV-202611-001', status: 'Selesai', session_id: 'SES-02' }) }
+    ];
+    for (var ev = 0; ev < funnelEvents.length; ev++) {
+      eventSheet.appendRow([now, funnelEvents[ev].name, funnelEvents[ev].payload]);
+      results.eventLogsAdded++;
     }
   }
 

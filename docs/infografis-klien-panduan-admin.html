@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AryaStore : Daftar Fitur Sederhana &amp; Cara Masuk Admin Console (Panduan Klien)</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #FAF8F5;
+      --card: #FFFFFF;
+      --stone: #F1EEE9;
+      --ink: #1C1C1C;
+      --muted: #4A4A4A;
+      --line: #E2DDD5;
+      --cs: #2D4A63;
+      --cs-soft: #EEF4F8;
+      --mgr: #2F5D46;
+      --mgr-soft: #ECF5F0;
+      --own: #8A5A12;
+      --own-soft: #FCF5E8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.is-capture .utility-bar { display: none !important; }
+
+    .utility-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .utility-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .u-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--stone);
+      color: var(--ink);
+    }
+    .u-btn.primary { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .sheet {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 26px 28px 32px;
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: end;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 18px;
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .wordmark {
+      font-family: 'Archivo', sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .edition-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 4px 10px;
+    }
+    h1 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(24px, 2.7vw, 34px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .masthead-note {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--ink);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .masthead-note strong {
+      display: block;
+      font-family: 'Archivo', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    /* Section 1: 4 Langkah Masuk Admin Console */
+    .login-section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-head h2 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0;
+    }
+    .sec-head span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .step-box {
+      background: var(--stone);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--ink);
+      padding: 12px 13px;
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: 'Archivo', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      margin-bottom: 7px;
+    }
+    .step-box h3 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0 0 5px;
+    }
+    .step-box p {
+      margin: 0;
+      font-size: 11.8px;
+      color: var(--muted);
+    }
+    .code-tag {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Info PIN Bawaan Strip */
+    .pin-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+    .pin-card {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+    }
+    .pin-card.own { background: var(--own-soft); border-color: #E6CE9E; }
+    .pin-card.mgr { background: var(--mgr-soft); border-color: #B7D8C5; }
+    .pin-card.cs { background: var(--cs-soft); border-color: #BFD4E3; }
+    .pin-card strong {
+      display: block;
+      font-family: 'Archivo', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    /* Section 2: List Sederhana Website & 12 Menu Admin */
+    .lists-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 16px;
+    }
+    .list-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+    }
+    .simple-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .simple-list li {
+      padding: 8px 10px;
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      font-size: 11.8px;
+    }
+    .simple-list li strong {
+      display: block;
+      font-size: 12px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .menu-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    .menu-table th {
+      text-align: left;
+      font-family: 'Archivo', sans-serif;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .menu-table td {
+      padding: 5.5px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .menu-table tr:nth-child(even) td {
+      background: #FAF8F5;
+    }
+    .r-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .r-all { background: var(--cs-soft); color: var(--cs); }
+    .r-mgr { background: var(--mgr-soft); color: var(--mgr); }
+    .r-own { background: var(--own-soft); color: var(--own); }
+
+    @media (max-width: 980px) {
+      .masthead, .steps-grid, .pin-strip, .lists-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .utility-bar { display: none !important; }
+      body { background: #FFFFFF; }
+      .sheet { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="utility-bar">
+    <span>Slide 03 : Panduan Masuk Admin Console &amp; List Fitur Sederhana AryaStore v3.2</span>
+    <div class="utility-actions">
+      <a href="infografis-klien-editorial-website.html" class="u-btn">Slide 01 : Alur Website</a>
+      <a href="infografis-klien-editorial-admin.html" class="u-btn">Slide 02 : Alur Kerja Tim</a>
+      <button type="button" class="u-btn primary" onclick="window.print()">Cetak / Simpan PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="masthead">
+      <div>
+        <div class="brand-row">
+          <span class="wordmark">ARYASTORE</span>
+          <span class="edition-pill">Panduan Praktis Klien v3.2</span>
+        </div>
+        <h1>Cara Masuk Ruang Admin &amp; Daftar Fitur Sederhana</h1>
+      </div>
+      <div class="masthead-note">
+        <strong>Ringkasan untuk Pemilik Toko</strong>
+        Panduan ringkas menggunakan bahasa sehari-hari agar Pemilik, Store Manager, dan Customer Service dapat langsung masuk ke Ruang Admin serta memahami seluruh fitur website tanpa istilah teknis yang rumit.
+      </div>
+    </header>
+
+    <!-- BAGIAN 1: CARA MASUK ADMIN CONSOLE -->
+    <section class="login-section" aria-label="4 langkah mudah masuk ke Admin Console">
+      <div class="sec-head">
+        <h2>Bagian A : 4 Langkah Mudah Masuk ke Ruang Admin (Admin Console)</h2>
+        <span>Bisa dibuka dari browser HP, tablet, laptop, maupun dipasang sebagai aplikasi mandiri</span>
+      </div>
+      <div class="steps-grid">
+        <article class="step-box">
+          <span class="step-num">Langkah 01</span>
+          <h3>Buka Halaman Login Admin</h3>
+          <p>Buka link website toko Anda lalu tambahkan <span class="code-tag">?admin=1</span> di ujung link, atau klik menu <strong>Konsol Admin</strong> di bagian bawah halaman toko / jendela Lacak Pesanan.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num">Langkah 02</span>
+          <h3>Masukkan PIN Sesuai Peran</h3>
+          <p>Ketik PIN rahasia Anda (<strong>CS</strong>, <strong>Store Manager</strong>, atau <strong>Owner</strong>). PIN otomatis mengenali siapa yang masuk. <em>Layar terkunci otomatis bila diam 30 menit.</em></p>
+        </article>
+        <article class="step-box">
+          <span class="step-num">Langkah 03</span>
+          <h3>Pasang Aplikasi Admin (PWA)</h3>
+          <p>Setelah masuk ke dasbor, klik tombol <strong>Pasang Aplikasi Admin</strong> di bilah atas agar ruang kerja langsung tersimpan sebagai aplikasi di layar utama HP/laptop.</p>
+        </article>
+        <article class="step-box">
+          <span class="step-num">Langkah 04</span>
+          <h3>Ganti PIN Awal di Pengaturan</h3>
+          <p>Masuk sebagai <strong>Owner</strong>, buka menu <strong>11. Pengaturan</strong> untuk mengganti PIN bawaan, menambah akun CS &amp; Manager, serta mengisi link Tautan Bio.</p>
+        </article>
+      </div>
+
+      <div class="pin-strip" aria-label="PIN bawaan awal sebelum diganti">
+        <div class="pin-card own">
+          <strong>Akun Owner / Pemilik (Terkunci 1 Akun)</strong>
+          PIN awal: <span class="code-tag">9999</span> (Akses penuh 12 menu, Pengaturan, Tautan Bio, Staf, &amp; Ekspor KPI 6 Format)
+        </div>
+        <div class="pin-card mgr">
+          <strong>Contoh Multi-Akun Store Manager</strong>
+          Rania Putri: <span class="code-tag">8888</span> | Dimas Mahendra: <span class="code-tag">8811</span> (Kelola produk, promo, acara, &amp; ongkir)
+        </div>
+        <div class="pin-card cs">
+          <strong>Contoh Multi-Akun CS (+ Nomor WhatsApp)</strong>
+          Nadia: <span class="code-tag">7777</span> (+6281234567890) | Bima: <span class="code-tag">7722</span> (+6281299887766)
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: LIST SEDERHANA FITUR -->
+    <section class="lists-grid" aria-label="List sederhana fitur website dan menu admin">
+      <div class="list-card">
+        <div class="sec-head">
+          <h2>Bagian B1 : Fitur Utama di Sisi Pembeli</h2>
+          <span>Bahasa Sederhana</span>
+        </div>
+        <ul class="simple-list">
+          <li>
+            <strong>1. Halaman Tautan Bio (Linktree Pintu Masuk)</strong>
+            Halaman depan gelap modern dengan tombol tautan yang diatur Owner, 3 paket bundling hemat di bagian bawah, dan tombol masuk ke Beranda Toko.
+          </li>
+          <li>
+            <strong>2. Etalase Katalog &amp; Detail Produk (XS-5XL / EU 39-44)</strong>
+            Foto berganti sesuai warna yang dipilih, pembesar foto detail, rekomendasi ukuran otomatis (Fit Finder), 2 bahasa (ID/EN), serta 8 mata uang.
+          </li>
+          <li>
+            <strong>3. Tanya CS Langsung di Modal Produk</strong>
+            Pembeli dapat klik Tanya CS WhatsApp langsung di jendela detail produk dengan template pesan otomatis (nama barang, SKU, warna, ukuran, harga), terpisah dari tombol CS halaman utama.
+          </li>
+          <li>
+            <strong>4. Ragam Promo Pintar &amp; Acara Kolaborasi</strong>
+            Mendukung Beli 1 Gratis 1 (BOGO), promo ikuti media sosial, harga web lebih hemat dari marketplace, gratis ongkir, dan etalase khusus Acara Kolaborasi.
+          </li>
+          <li>
+            <strong>5. Alamat 38 Provinsi, Layanan Jastip &amp; Lacak Pesanan</strong>
+            Pilihan 38 provinsi Indonesia atau luar negeri, 3 cara bayar Jastip (Lunas, DP 50%, Bagi Kurir), kunci stok anti-dobel, upload struk, resi, dan ajuan retur 3 hari.
+          </li>
+          <li>
+            <strong>6. Siap Bagikan Medsos &amp; Mesin Pencari AI</strong>
+            Link produk maupun beranda menampilkan gambar &amp; judul pratinjau rapi saat dibagikan ke WhatsApp/IG serta mudah ditemukan di Google dan asisten AI.
+          </li>
+        </ul>
+      </div>
+
+      <div class="list-card">
+        <div class="sec-head">
+          <h2>Bagian B2 : List Sederhana 12 Menu Ruang Admin</h2>
+          <span>Hak Akses Sesuai Peran</span>
+        </div>
+        <table class="menu-table">
+          <thead>
+            <tr>
+              <th>Menu Admin</th>
+              <th>Kegunaan Sehari-hari</th>
+              <th>Siapa yang Akses</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Ringkasan &amp; KPI</strong></td>
+              <td>Lihat statistik harian, stok menipis, &amp; unduh laporan 6 format (Excel/Sheets/PDF/CSV/MD/Data)</td>
+              <td><span class="r-pill r-all">Semua (Ekspor: Owner)</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. Produk &amp; Varian</strong></td>
+              <td>Tambah/edit barang, stok ukuran, harga coret, upload foto warna, &amp; gambar share medsos</td>
+              <td><span class="r-pill r-mgr">Manager, Owner</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. Kelola Pesanan</strong></td>
+              <td>Cek bukti transfer, rincian Jastip/38 provinsi, ongkir manual, input resi, &amp; batal pesanan</td>
+              <td><span class="r-pill r-all">CS, Manager, Owner</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. Retur Produk</strong></td>
+              <td>Setujui atau tolak permohonan tukar ukuran dari pelanggan</td>
+              <td><span class="r-pill r-all">CS, Manager, Owner</span></td>
+            </tr>
+            <tr>
+              <td><strong>5. Kupon &amp; Promo</strong></td>
+              <td>Buat promo Diskon %, Potongan Harga, BOGO, Ikuti Medsos, Gratis Ongkir &amp; Eksklusif Web</td>
+              <td><span class="r-pill r-mgr">Manager, Owner</span></td>
+            </tr>
+            <tr>
+              <td><strong>6. Pelanggan</strong></td>
+              <td>Lihat riwayat transaksi pembeli &amp; simpan catatan layanan CS</td>
+              <td><span class="r-pill r-all">CS, Owner</span></td>
+            </tr>
+            <tr>
+              <td><strong>7. Bundle &amp; Kolab</strong></td>
+              <td>Atur timer Flash Sale, paket hemat bundle, dan daftar Acara Kolaborasi</td>
+              <td><span class="r-pill r-mgr">Manager, Owner</span></td>
+            </tr>
+            <tr>
+              <td><strong>8. Konten Tampilan</strong></td>
+              <td>Ganti gambar slide beranda, catatan sebelum pesan, dan template kalimat chat WhatsApp CS</td>
+              <td><span class="r-pill r-mgr">Manager, Owner</span></td>
+            </tr>
+            <tr>
+              <td><strong>9. Analitik Toko</strong></td>
+              <td>Pantau peringkat penjualan 38 provinsi dan asal sumber pengunjung</td>
+              <td><span class="r-pill r-mgr">Manager, Owner</span></td>
+            </tr>
+            <tr>
+              <td><strong>10. Catatan Tim</strong></td>
+              <td>Lihat 100 catatan riwayat kerja seluruh petugas di dalam Ruang Admin</td>
+              <td><span class="r-pill r-own">Khusus Owner</span></td>
+            </tr>
+            <tr>
+              <td><strong>11. Pengaturan</strong></td>
+              <td>Kelola banyak akun CS/Manager, atur Tautan Bio, tarif Jastip, kurir, PIN &amp; cadangkan data</td>
+              <td><span class="r-pill r-own">Khusus Owner</span></td>
+            </tr>
+            <tr>
+              <td><strong>12. Pedoman Kerja</strong></td>
+              <td>Alur kerja bergambar yang otomatis menyesuaikan hak akses akun yang sedang masuk</td>
+              <td><span class="r-pill r-all">Sesuai Peran</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('capture') === '1') {
+      document.body.classList.add('is-capture');
+    }
+  </script>
+</body>
+</html>
