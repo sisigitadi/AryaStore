@@ -203,7 +203,7 @@ const COL_SETTINGS = {
    - Matriks varian lengkap (116 SKU awal): apparel `XS` s.d. `5XL` (mengganti `XXL` menjadi `2XL`), footwear `39` s.d. `44`, serta aksesoris `S-M` / `L-XL` / `One Size`.
    - **3 paket bundling busana** (`BND-001`, `BND-002`, `BND-003` `'Monochrome Streetwear Capsule'`) dan kupon promo termasuk aturan `rules_json` (`PERCENT`, `FIXED`, `BOGO`, `CHANNEL_EXCLUSIVE`, `SOCIAL_FOLLOW`, `FREE_SHIPPING`).
    - Data awal `Orders` (24 kolom) wajib menyertakan sebaran provinsi Indonesia (`DKI Jakarta`, `Jawa Barat`, `Jawa Timur`, `Bali`, `Sumatera Utara`, `Sulawesi Selatan`, dll.) serta `customer_address_json` terstruktur.
-   - Entri `HERO_SLIDES_JSON`, `LINKS_PAGE_CONFIG_JSON`, `WA_CS_HOME_TEMPLATE`/`_EN`, `WA_CS_PRODUCT_TEMPLATE`/`_EN`, `COLLAB_EVENTS_JSON` (3 event kolaborasi), `STAFF_ACCOUNTS_JSON` (2 Store Manager + 2 Customer Service), `JASTIP_CONFIG_JSON`, serta `OG_TITLE`, `OG_DESCRIPTION`, `OG_IMAGE_URL`, `PRODUCT_OG_OVERRIDES_JSON` pada `Settings` tanpa em dash.
+   - Entri `HERO_SLIDES_JSON`, `LINKS_PAGE_CONFIG_JSON`, `WA_CS_HOME_TEMPLATE`/`_EN`, `WA_CS_PRODUCT_TEMPLATE`/`_EN`, `COLLAB_EVENTS_JSON` (3 event kolaborasi), `STAFF_ACCOUNTS_JSON` (array kosong; akun dibuat setelah PIN Super Admin diatur), `JASTIP_CONFIG_JSON`, serta `OG_TITLE`, `OG_DESCRIPTION`, `OG_IMAGE_URL`, `PRODUCT_OG_OVERRIDES_JSON` pada `Settings` tanpa em dash.
 5. **Menu Akses Cepat**: Sediakan fungsi `onOpen()` yang menambahkan menu kustom di Google Sheets: `🛍️ AryaStore > Inisialisasi Database`.
 
 ### 2.5 Standar Konfigurasi Sistem & Keamanan `getPublicConfig()` (v3.2)
@@ -240,9 +240,9 @@ Lembar kerja `Settings` pada v3.2 memuat kunci konfigurasi komprehensif (termasu
 | `BITESHIP_API_KEY` | `""` | Kunci API Biteship v1 (RAHASIA) |
 | `BITESHIP_ORIGIN_POSTAL_CODE` | `12190` | Kode pos gudang asal Biteship |
 | `BITESHIP_COURIERS` | `jne,jnt,sicepat,paxel,anteraja,pos,dhl,tlx,rayspeed` | Kurir Biteship |
-| `PIN_SUPER_ADMIN` | `9999` | PIN otorisasi Super Admin (RAHASIA) |
-| `PIN_STORE_MANAGER` | `8888` | PIN otorisasi Store Manager (RAHASIA) |
-| `PIN_CUSTOMER_SERVICE` | `7777` | PIN otorisasi Customer Service (RAHASIA) |
+| `PIN_SUPER_ADMIN` | kosong, wajib diatur sebelum login pertama | PIN otorisasi Super Admin (RAHASIA) |
+| `PIN_STORE_MANAGER` | kosong, opsional | PIN cadangan Store Manager (RAHASIA) |
+| `PIN_CUSTOMER_SERVICE` | kosong, opsional | PIN cadangan Customer Service (RAHASIA) |
 | `DRIVE_FOLDER_NAME` | `ARYASTORE_PAYMENTS` | Nama folder Google Drive bukti bayar (RAHASIA) |
 | `DRIVE_PRODUCTS_FOLDER_NAME` | `ARYASTORE_PRODUCTS` | Nama folder Google Drive foto produk & varian warna (RAHASIA) |
 | `HERO_SLIDES_JSON` | `[{"id":"SLIDE-01",...},...]` | Array JSON multi-slide Hero Campaign Carousel (PUBLIK) |
@@ -308,8 +308,8 @@ Fungsi endpoint publik `getPublicConfig()` yang dipanggil oleh antarmuka browser
 | 12. Panduan & Infografis (`infographics`) | Ya (`?scope=all`) | Ya (`?scope=manager` : CS+SM) | Ya (`?scope=cs` : Khusus CS) |
 
 - **Aturan Multi-Akun & Login (`verifyAdminPin` / `adminLogin`)**:
-  - Periksa `PIN_SUPER_ADMIN` terlebih dahulu (Super Admin wajib terkunci tepat 1 akun; tolak entri bertipe `Super Admin` di dalam `STAFF_ACCOUNTS_JSON`).
-  - Periksa akun aktif di `STAFF_ACCOUNTS_JSON` (2 Store Manager + 2 Customer Service default), dengan fallback ke `PIN_STORE_MANAGER` / `PIN_CUSTOMER_SERVICE`.
+  - Periksa `PIN_SUPER_ADMIN` terlebih dahulu (Super Admin wajib terkunci tepat 1 akun; tolak entri bertipe `Super Admin` di dalam `STAFF_ACCOUNTS_JSON`). PIN awal harus ditetapkan manual sebelum login pertama.
+  - Periksa akun aktif di `STAFF_ACCOUNTS_JSON` (kosong saat instalasi baru); fallback `PIN_STORE_MANAGER` / `PIN_CUSTOMER_SERVICE` hanya berfungsi bila nilainya diatur eksplisit.
   - Validasi keunikan PIN di `updateSettings()` agar tidak ada PIN ganda antara Super Admin dan seluruh akun staff.
   - Gunakan nama staff terdaftar secara bersih di `actorDisplay` dan `AuditLogs`, serta aktifkan auto-lock inaktivitas 30 menit.
   - Penegakan `verifyRoleAuthorization` wajib diterapkan pada `getOrders`, `getCustomers` (Super Admin & CS saja), `getReturns`, `getAuditLogs` (Super Admin saja), `exportOrdersCSV` (Super Admin saja, menyertakan kolom Provinsi & Alamat), `updateSettings` (Super Admin saja), `exportDashboardToGoogleSheet` (Super Admin saja), dan `updateStorefrontContent` (strip/tolak `LINKS_PAGE_CONFIG_JSON` & `STAFF_ACCOUNTS_JSON` bila `baseRole !== 'Super Admin'`).

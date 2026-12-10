@@ -3,45 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Formulir Isian Data Website Klien : AryaStore</title>
+  <title>Formulir Isian Data Website Klien v3.2 : AryaStore</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Design Read: Interactive Client Data Intake Form for AryaStore, aligned with Monochrome Gallery editorial style, dial ENERGY 2 / RHYTHM 2 / MOTION 1. */
     :root {
-      --canvas: #FAF8F5;
+      --canvas: #FFFFFF;
       --card: #FFFFFF;
-      --stone: #F3F0EA;
+      --subtle: #F5F5F5;
+      --dark: #1C1C1C;
       --ink: #1C1C1C;
+      --black: #000000;
       --muted: #525252;
-      --line: #DFDBD2;
+      --subtle-border: #737373;
+      --line: #E5E5E5;
       --cta: #5E5D5D;
       --cta-hover: #404040;
       --ok-bg: #DCFCE7;
       --ok-fg: #166534;
       --warn-bg: #FEF9C3;
       --warn-fg: #854D0E;
+      --err-bg: #FEE2E2;
+      --err-fg: #991B1B;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; }
     body {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       font-variant-numeric: tabular-nums;
       background: var(--canvas);
       color: var(--ink);
+      font-size: 14px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
     :focus-visible {
-      outline: 2px solid #000000;
+      outline: 2px solid var(--black);
       outline-offset: 2px;
     }
 
-    /* Sticky Header Action Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -61,6 +66,7 @@
     }
     .brand-lockup {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
@@ -70,66 +76,89 @@
       font-weight: 800;
       font-size: 20px;
       text-transform: uppercase;
+      color: var(--black);
     }
     .badge-tag {
-      background: var(--ink);
+      background: var(--dark);
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 4px 8px;
+      padding: 4px 10px;
+      border-radius: 4px;
     }
 
     .actions-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
+    }
+    .add-row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 44px;
-      padding: 0 14px;
+      min-width: 44px;
+      padding: 0 16px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 13px;
-      font-weight: 600;
-      border-radius: 8px;
+      font-weight: 700;
+      border-radius: 12px;
       cursor: pointer;
-      border: 1px solid var(--line);
-      background: var(--stone);
-      color: var(--ink);
+      border: 1px solid var(--subtle-border);
+      background: var(--card);
+      color: var(--black);
       text-decoration: none;
+      transition: background 0.18s cubic-bezier(0.2, 0, 0, 1), border-color 0.18s cubic-bezier(0.2, 0, 0, 1);
     }
-    .btn:hover { border-color: var(--ink); background: #EAE6DE; }
+    .btn:hover { border-color: var(--black); background: var(--subtle); }
     .btn.primary {
       background: var(--cta);
       color: #FFFFFF;
       border-color: var(--cta);
-      border-radius: 12px;
     }
     .btn.primary:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
     .btn.dark {
-      background: var(--ink);
+      background: var(--dark);
       color: #FFFFFF;
-      border-color: var(--ink);
-      border-radius: 12px;
+      border-color: var(--dark);
     }
-    .btn.dark:hover { background: #333333; }
+    .btn.dark:hover { background: var(--black); border-color: var(--black); }
 
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 20px 72px;
+      padding: 24px 20px 72px;
+    }
+
+    .portal-companion-banner {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--dark);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .intro-banner {
-      background: var(--ink);
+      background: var(--dark);
       color: #FFFFFF;
-      border-radius: 10px;
-      padding: 28px;
-      margin-bottom: 24px;
+      border-radius: 8px;
+      padding: 26px;
+      margin-bottom: 20px;
       display: grid;
       gap: 10px;
     }
@@ -137,15 +166,15 @@
       font-family: 'Archivo', sans-serif;
       font-weight: 800;
       text-transform: uppercase;
-      font-size: clamp(22px, 3vw, 32px);
+      font-size: clamp(20px, 3vw, 30px);
       margin: 0;
-      line-height: 1.15;
+      line-height: 1.18;
     }
     .intro-banner p {
       margin: 0;
       font-size: 14px;
-      color: #D4D4D4;
-      max-width: 72ch;
+      color: #E5E5E5;
+      max-width: 74ch;
     }
 
     .save-status {
@@ -153,22 +182,21 @@
       color: var(--ok-fg);
       border-radius: 8px;
       padding: 10px 14px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
-    /* Form Section Cards */
     .form-section {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 24px;
+      border-radius: 8px;
+      padding: 22px;
       margin-bottom: 20px;
     }
     .sec-head {
@@ -179,7 +207,7 @@
       gap: 8px;
       padding-bottom: 12px;
       margin-bottom: 18px;
-      border-bottom: 2px solid var(--ink);
+      border-bottom: 2px solid var(--dark);
     }
     .sec-head h2 {
       font-family: 'Archivo', sans-serif;
@@ -188,36 +216,42 @@
       font-size: 16px;
       letter-spacing: 0.03em;
       margin: 0;
+      color: var(--black);
     }
     .sec-head span {
       font-size: 12px;
       color: var(--muted);
     }
 
-    .grid-2 {
+    /* 3-state responsive grid: <640px (1 col), 640-1023px (2 col), >=1024px (2/3 col) */
+    .grid-2, .grid-3 {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
-    @media (min-width: 720px) {
+    .col-span-2 { grid-column: span 1; }
+    @media (min-width: 640px) {
       .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .col-span-2 { grid-column: 1 / -1; }
     }
-    .col-span-2 {
-      grid-column: 1 / -1;
+    @media (min-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
-    .field label {
+    .field label, .field-label {
       font-size: 12.5px;
       font-weight: 700;
       color: var(--ink);
     }
     .field .hint {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
       margin-top: -2px;
     }
@@ -225,42 +259,65 @@
     .field select,
     .field textarea {
       width: 100%;
+      min-height: 44px;
       padding: 10px 12px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14px;
-      color: var(--ink);
-      background: #FAF8F5;
-      border: 1px solid #C8C2B8;
+      color: var(--black);
+      background: #FFFFFF;
+      border: 1px solid var(--subtle-border);
       border-radius: 6px;
     }
+    .field textarea { min-height: 82px; resize: vertical; }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 1px solid var(--subtle-border);
+      border-radius: 8px;
+      background: var(--card);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      accent-color: var(--dark);
+      cursor: pointer;
+    }
+
     @media (max-width: 639px) {
       .field input,
       .field select,
       .field textarea {
-        font-size: 16px;
+        font-size: 16px !important;
       }
-    }
-    .field textarea {
-      min-height: 82px;
-      resize: vertical;
+      .container { padding: 16px 14px 64px; }
+      .topbar-inner { padding: 10px 14px; }
+      .form-section { padding: 16px; }
     }
 
-    /* Repeatable Rows (Bank, Products, Coupons) */
     .repeat-list {
       display: grid;
       gap: 12px;
       margin-bottom: 12px;
     }
     .repeat-card {
-      background: var(--stone);
+      background: var(--subtle);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 14px;
+      padding: 16px;
       display: grid;
       gap: 12px;
     }
     .repeat-card-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -270,18 +327,21 @@
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
+      color: var(--black);
     }
     .remove-row-btn {
-      min-height: 36px;
-      padding: 0 10px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 14px;
       font-size: 12px;
-      font-weight: 600;
-      background: #FEE2E2;
-      color: #991B1B;
-      border: 1px solid #FCA5A5;
-      border-radius: 6px;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--err-fg);
+      border: 1px solid var(--err-fg);
+      border-radius: 10px;
       cursor: pointer;
     }
+    .remove-row-btn:hover { background: var(--err-bg); }
 
     .warn-note {
       background: var(--warn-bg);
@@ -289,15 +349,15 @@
       border-left: 4px solid var(--warn-fg);
       padding: 12px 14px;
       border-radius: 6px;
-      font-size: 12.5px;
+      font-size: 13px;
       margin-bottom: 16px;
     }
 
     .footer-actions {
-      background: var(--card);
+      background: var(--subtle);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 20px 24px;
+      border-radius: 8px;
+      padding: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -306,11 +366,11 @@
     }
 
     @media print {
-      .topbar, .save-status, .footer-actions, .remove-row-btn, .add-row-wrap {
+      .topbar, .save-status, .footer-actions, .remove-row-btn, .add-row-wrap, .portal-companion-banner {
         display: none !important;
       }
       body { background: #FFFFFF; }
-      .form-section { break-inside: avoid; border-color: #999999; }
+      .form-section { break-inside: avoid; border-color: #737373; }
       .container { padding: 0; }
     }
   </style>
@@ -320,7 +380,7 @@
     <div class="topbar-inner">
       <div class="brand-lockup">
         <span class="wordmark">ARYASTORE</span>
-        <span class="badge-tag">Form Isian Data Klien</span>
+        <span class="badge-tag">Form Isian Data Offline v3.2</span>
       </div>
       <div class="actions-row">
         <button type="button" class="btn" id="btn-download-txt">Unduh Ringkasan (.txt)</button>
@@ -331,24 +391,32 @@
   </header>
 
   <main class="container">
+    <aside class="portal-companion-banner" aria-label="Tautan portal daring">
+      <div>
+        <strong>Mode Pengisian Offline / Cadangan</strong>
+        <div style="font-size:13px; color:var(--muted);">Untuk pengisian langsung terhubung ke server beserta unggah foto ke Google Drive dan pantau status review pengembang, gunakan Portal Dokumen Klien.</div>
+      </div>
+      <a href="./portal-klien.html?page=data" class="btn dark">Buka Portal Dokumen Klien</a>
+    </aside>
+
     <section class="intro-banner">
-      <h1>Formulir Pengumpulan Data Website Toko</h1>
+      <h1>Formulir Pengumpulan Data Website Toko (v3.2.0)</h1>
       <p>
-        Mohon lengkapi data di bawah ini untuk dipasang pada website toko dan Admin Console Anda. Isian otomatis tersimpan sementara di browser perangkat ini, dan dapat langsung diunduh menjadi dokumen ringkasan (.txt / PDF / JSON) untuk dikirimkan kepada tim pengembang.
+        Lengkapi seluruh data identitas, Linktree, rekening, layanan Jastip 38 provinsi, katalog awal, kupon 6 tipe promo, akun staf RBAC, dan pengaturan SEO/OpenGraph. Isian tersimpan otomatis di browser perangkat ini dan dapat diunduh menjadi berkas .txt, .json, atau PDF.
       </p>
     </section>
 
     <div class="save-status" id="draft-status-bar">
       <span id="draft-status-text">Draf isian otomatis tersimpan di browser Anda.</span>
-      <button type="button" class="btn" id="btn-reset-form" style="min-height:36px; padding:0 12px; font-size:12px;">Kosongkan Form</button>
+      <button type="button" class="btn" id="btn-reset-form">Kosongkan Form</button>
     </div>
 
     <form id="client-intake-form" novalidate>
-      <!-- Bagian 1: Identitas & Kontak -->
+      <!-- Bagian 1: Identitas, Kontak & Template WA CS -->
       <section class="form-section">
         <div class="sec-head">
-          <h2>1. Identitas Brand, WhatsApp &amp; Alamat Toko</h2>
-          <span>Tampil di Header, Footer, Checkout WA &amp; Faktur</span>
+          <h2>1. Identitas Brand, WhatsApp Order &amp; Template WA CS</h2>
+          <span>Tampil di Header, Footer, Tombol Tanya CS &amp; Faktur</span>
         </div>
         <div class="grid-2">
           <div class="field">
@@ -357,8 +425,8 @@
           </div>
           <div class="field">
             <label for="f-wa-number">Nomor WhatsApp Admin Penerima Order</label>
-            <input type="tel" id="f-wa-number" name="WA_NUMBER" placeholder="Contoh: 6281234567890 (awali dengan 62)">
-            <span class="hint">Wajib format internasional 628xxx tanpa spasi atau tanda +</span>
+            <input type="tel" id="f-wa-number" name="WA_NUMBER" placeholder="Contoh: 6281234567890">
+            <span class="hint">Format internasional 628xxx tanpa spasi atau tanda +</span>
           </div>
           <div class="field col-span-2">
             <label for="f-address">Alamat Lengkap Toko / Studio / Gudang</label>
@@ -371,7 +439,6 @@
           <div class="field">
             <label for="f-google-email">Akun Email Google Pemilik Database</label>
             <input type="email" id="f-google-email" name="OWNER_GOOGLE_EMAIL" placeholder="Contoh: owner.toko@gmail.com">
-            <span class="hint">Tempat Google Sheets database &amp; Google Drive foto disimpan</span>
           </div>
           <div class="field">
             <label for="f-hours-id">Jam Operasional CS (Bahasa Indonesia)</label>
@@ -386,25 +453,72 @@
             <input type="url" id="f-domain" name="STORE_BASE_URL" placeholder="Contoh: https://namatoko.com">
           </div>
           <div class="field">
-            <label for="f-footer-about">Deskripsi Singkat Brand di Footer</label>
-            <input type="text" id="f-footer-about" name="FOOTER_ABOUT_TEXT" placeholder="Contoh: Studio busana minimalis kontemporer berbahan alami pilihan.">
+            <label for="f-footer-about">Deskripsi Singkat Brand di Footer (ID)</label>
+            <input type="text" id="f-footer-about" name="FOOTER_ABOUT_TEXT" placeholder="Contoh: Studio busana minimalis kontemporer.">
+          </div>
+          <div class="field col-span-2">
+            <label for="f-footer-about-en">Deskripsi Singkat Brand di Footer (EN)</label>
+            <input type="text" id="f-footer-about-en" name="FOOTER_ABOUT_TEXT_EN" placeholder="Contoh: Independent contemporary minimalist apparel studio.">
+          </div>
+          <div class="field">
+            <label for="f-wa-home-id">Template Pesan WA CS Beranda (ID)</label>
+            <textarea id="f-wa-home-id" name="WA_CS_HOME_TEMPLATE" placeholder="Halo CS ({cs_name}), saya ingin berkonsultasi mengenai koleksi di {store_url}."></textarea>
+          </div>
+          <div class="field">
+            <label for="f-wa-home-en">Template Pesan WA CS Beranda (EN)</label>
+            <textarea id="f-wa-home-en" name="WA_CS_HOME_TEMPLATE_EN" placeholder="Hello CS ({cs_name}), I would like to inquire about {store_url}."></textarea>
+          </div>
+          <div class="field">
+            <label for="f-wa-prod-id">Template Pesan WA CS Produk (ID)</label>
+            <textarea id="f-wa-prod-id" name="WA_CS_PRODUCT_TEMPLATE" placeholder="Halo CS ({cs_name}), saya tertarik dengan {product_name} ({color}/{size}, {price}) di {product_url}."></textarea>
+          </div>
+          <div class="field">
+            <label for="f-wa-prod-en">Template Pesan WA CS Produk (EN)</label>
+            <textarea id="f-wa-prod-en" name="WA_CS_PRODUCT_TEMPLATE_EN" placeholder="Hello CS ({cs_name}), I am interested in {product_name} ({color}/{size}, {price}) at {product_url}."></textarea>
           </div>
         </div>
       </section>
 
-      <!-- Bagian 2: Rekening Pembayaran -->
+      <!-- Bagian 2: Linktree, Marketplace & Media Sosial -->
       <section class="form-section">
         <div class="sec-head">
-          <h2>2. Rekening Bank &amp; Metode Pembayaran</h2>
+          <h2>2. Halaman Gerbang Linktree (/), Marketplace &amp; Media Sosial</h2>
+          <span>Konfigurasi halaman bio link #333333 dan tautan eksternal</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="field"><label for="f-lt-title">Judul Utama Linktree</label><input type="text" id="f-lt-title" name="LT_TITLE" placeholder="Contoh: AryaStore Studio Atelier"></div>
+          <div class="field"><label for="f-lt-yt">URL Video YouTube Embed (Opsional)</label><input type="url" id="f-lt-yt" name="LT_YOUTUBE_URL" placeholder="https://www.youtube.com/embed/..."></div>
+          <div class="field"><label for="f-lt-bio">Bio Singkat Linktree (ID)</label><input type="text" id="f-lt-bio" name="LT_BIO" placeholder="Siluet Minimalis Kontemporer. Kirim Seluruh Dunia."></div>
+          <div class="field"><label for="f-lt-bio-en">Bio Singkat Linktree (EN)</label><input type="text" id="f-lt-bio-en" name="LT_BIO_EN" placeholder="Contemporary Minimalist Apparel. Worldwide Dispatch."></div>
+        </div>
+
+        <div id="lt-button-list" class="repeat-list"></div>
+        <div class="add-row-wrap" style="margin-bottom:18px;">
+          <button type="button" class="btn" id="btn-add-lt-btn">+ Tambah Tombol Linktree</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field"><label for="f-shopee">Link Toko Shopee</label><input type="url" id="f-shopee" name="LINK_SHOPEE" placeholder="https://shopee.co.id/..."></div>
+          <div class="field"><label for="f-tokped">Link Toko Tokopedia</label><input type="url" id="f-tokped" name="LINK_TOKOPEDIA" placeholder="https://tokopedia.com/..."></div>
+          <div class="field"><label for="f-tiktokshop">Link TikTok Shop</label><input type="url" id="f-tiktokshop" name="LINK_TIKTOK_SHOP" placeholder="https://tiktok.com/@..."></div>
+          <div class="field"><label for="f-ig">Link Instagram</label><input type="url" id="f-ig" name="LINK_INSTAGRAM" placeholder="https://instagram.com/..."></div>
+          <div class="field col-span-2"><label for="f-fb">Link Facebook / YouTube / Pinterest</label><input type="text" id="f-fb" name="LINK_OTHER_SOCIALS" placeholder="Tulis URL akun bila ada"></div>
+        </div>
+      </section>
+
+      <!-- Bagian 3: Rekening Pembayaran & QRIS -->
+      <section class="form-section">
+        <div class="sec-head">
+          <h2>3. Rekening Bank &amp; Metode Pembayaran</h2>
           <span>Untuk diinformasikan ke pembeli setelah checkout WhatsApp</span>
         </div>
         <div id="bank-list" class="repeat-list"></div>
-        <div class="add-row-wrap flex flex-wrap gap-2">
+        <div class="add-row-wrap">
           <button type="button" class="btn" id="btn-add-bank">+ Tambah Rekening Bank</button>
         </div>
         <div class="grid-2" style="margin-top:16px;">
           <div class="field">
-            <label for="f-qris-status">Apakah Ingin Menyediakan Pembayaran QRIS?</label>
+            <label for="f-qris-status">Apakah Menyediakan Pembayaran QRIS?</label>
             <select id="f-qris-status" name="QRIS_AVAILABLE">
               <option value="Ya (Gambar QRIS akan dikirim terpisah)">Ya (Gambar QRIS akan dikirim terpisah)</option>
               <option value="Tidak (Hanya transfer bank)">Tidak (Hanya transfer bank)</option>
@@ -417,13 +531,13 @@
         </div>
       </section>
 
-      <!-- Bagian 3: Bahasa, Valas & Pengiriman -->
+      <!-- Bagian 4: Bahasa, Valas, Pengiriman 38 Provinsi & Jastip -->
       <section class="form-section">
         <div class="sec-head">
-          <h2>3. Bahasa, Mata Uang &amp; Pengaturan Pengiriman</h2>
-          <span>Konfigurasi kalkulator ongkir &amp; bebas ongkir</span>
+          <h2>4. Bahasa, Valas, Ongkir 38 Provinsi &amp; Layanan Jastip</h2>
+          <span>Konfigurasi kalkulator ongkir domestik/internasional &amp; 3 mode bayar Jastip</span>
         </div>
-        <div class="grid-2">
+        <div class="grid-2" style="margin-bottom:18px;">
           <div class="field">
             <label for="f-lang">Bahasa Utama Saat Web Dibuka</label>
             <select id="f-lang" name="DEFAULT_LANGUAGE">
@@ -449,7 +563,7 @@
           <div class="field">
             <label for="f-ship-provider">Mode Perhitungan Ongkos Kirim</label>
             <select id="f-ship-provider" name="SHIPPING_PROVIDER">
-              <option value="AUTO">AUTO (Prioritaskan Live RajaOngkir/Biteship + Cadangan Matrix)</option>
+              <option value="AUTO">AUTO (Live RajaOngkir/Biteship + Cadangan Matrix 38 Provinsi)</option>
               <option value="MATRIX">MATRIX (Tarif Zona Toko Manual, Gratis Tanpa API Key)</option>
               <option value="RAJAONGKIR">RAJAONGKIR (Live Komerce API v2)</option>
               <option value="BITESHIP">BITESHIP (Live Biteship API v1)</option>
@@ -459,36 +573,6 @@
             <label for="f-couriers">Ekspedisi Kurir yang Diaktifkan</label>
             <input type="text" id="f-couriers" name="ACTIVE_COURIERS" placeholder="Contoh: JNE, SiCepat, J&amp;T, Pos Indonesia, Paxel, DHL">
           </div>
-        </div>
-      </section>
-
-      <!-- Bagian 4: Marketplace & Media Sosial -->
-      <section class="form-section">
-        <div class="sec-head">
-          <h2>4. Tautan Marketplace &amp; Media Sosial Resmi</h2>
-          <span>Kosongkan jika saluran tidak digunakan</span>
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="f-shopee">Link Toko Shopee</label>
-            <input type="url" id="f-shopee" name="LINK_SHOPEE" placeholder="https://shopee.co.id/...">
-          </div>
-          <div class="field">
-            <label for="f-tokped">Link Toko Tokopedia</label>
-            <input type="url" id="f-tokped" name="LINK_TOKOPEDIA" placeholder="https://tokopedia.com/...">
-          </div>
-          <div class="field">
-            <label for="f-tiktokshop">Link TikTok Shop</label>
-            <input type="url" id="f-tiktokshop" name="LINK_TIKTOK_SHOP" placeholder="https://tiktok.com/@...">
-          </div>
-          <div class="field">
-            <label for="f-ig">Link Instagram</label>
-            <input type="url" id="f-ig" name="LINK_INSTAGRAM" placeholder="https://instagram.com/...">
-          </div>
-          <div class="field">
-            <label for="f-fb">Link Facebook / YouTube / Pinterest</label>
-            <input type="text" id="f-fb" name="LINK_OTHER_SOCIALS" placeholder="Tulis URL akun bila ada">
-          </div>
           <div class="field">
             <label for="f-pickup">Opsi "Ambil di Toko" saat Checkout?</label>
             <select id="f-pickup" name="ALLOW_STORE_PICKUP">
@@ -497,26 +581,55 @@
             </select>
           </div>
         </div>
+
+        <h3 style="font-family:'Archivo',sans-serif; font-size:13px; text-transform:uppercase; margin:0 0 10px;">Konfigurasi Layanan Jastip</h3>
+        <div class="repeat-card">
+          <div class="grid-2">
+            <label class="check-label" for="f-jastip-dom"><input type="checkbox" id="f-jastip-dom" name="JASTIP_DOMESTIC_ENABLED" checked> Aktifkan Jastip Domestik (38 Provinsi)</label>
+            <label class="check-label" for="f-jastip-intl"><input type="checkbox" id="f-jastip-intl" name="JASTIP_INTL_ENABLED" checked> Aktifkan Jastip Internasional</label>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label for="f-jastip-base">Biaya Dasar Domestik (IDR)</label><input type="number" id="f-jastip-base" name="JASTIP_BASE_FEE" placeholder="25000"></div>
+            <div class="field"><label for="f-jastip-pct">Persentase Fee (%)</label><input type="number" id="f-jastip-pct" name="JASTIP_FEE_PCT" placeholder="5"></div>
+            <div class="field"><label for="f-jastip-kg">Biaya per Kg Domestik (IDR)</label><input type="number" id="f-jastip-kg" name="JASTIP_PER_KG" placeholder="15000"></div>
+            <div class="field"><label for="f-jastip-min">Fee Minimum (IDR)</label><input type="number" id="f-jastip-min" name="JASTIP_MIN_FEE" placeholder="25000"></div>
+            <div class="field"><label for="f-jastip-max">Fee Maksimum (IDR)</label><input type="number" id="f-jastip-max" name="JASTIP_MAX_FEE" placeholder="250000"></div>
+            <div class="field"><label for="f-jastip-intl-base">Biaya Dasar Intl (IDR)</label><input type="number" id="f-jastip-intl-base" name="JASTIP_INTL_BASE" placeholder="75000"></div>
+          </div>
+          <div class="grid-3">
+            <label class="check-label" for="f-jpay-full"><input type="checkbox" id="f-jpay-full" name="JASTIP_PAY_FULL" checked> FULL_PREPAID</label>
+            <label class="check-label" for="f-jpay-dp50"><input type="checkbox" id="f-jpay-dp50" name="JASTIP_PAY_DP50" checked> DP_50</label>
+            <label class="check-label" for="f-jpay-split"><input type="checkbox" id="f-jpay-split" name="JASTIP_PAY_SPLIT" checked> SPLIT_RUNNER</label>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="f-jastip-note">Catatan Jadwal Batch Jastip (ID)</label><input type="text" id="f-jastip-note" name="JASTIP_BATCH_NOTE" placeholder="Batch berangkat setiap Rabu &amp; Sabtu."></div>
+            <div class="field"><label for="f-jastip-note-en">Catatan Jadwal Batch Jastip (EN)</label><input type="text" id="f-jastip-note-en" name="JASTIP_BATCH_NOTE_EN" placeholder="Dispatch runs every Wednesday &amp; Saturday."></div>
+          </div>
+        </div>
       </section>
 
-      <!-- Bagian 5: Konten Beranda, Aturan Order & Kebijakan -->
+      <!-- Bagian 5: Konten Beranda, Collab Events, Aturan Order & Kebijakan -->
       <section class="form-section">
         <div class="sec-head">
-          <h2>5. Konten Banner Beranda, Peringatan Order &amp; Kebijakan</h2>
-          <span>Teks yang tampil langsung pada halaman produk &amp; footer</span>
+          <h2>5. Konten Banner Beranda, Collab Events, Aturan Order &amp; Kebijakan</h2>
+          <span>Teks yang tampil langsung pada beranda, lookbook kolaborasi &amp; PDP</span>
         </div>
-        <div class="grid-2">
+        <div class="grid-2" style="margin-bottom:16px;">
           <div class="field">
-            <label for="f-hero1">Judul &amp; Subjudul Banner Utama Slide 1</label>
-            <textarea id="f-hero1" name="HERO_SLIDE_1" placeholder="Contoh: SILUET MONOKROM 2026 - Koleksi harian berpotongan presisi dengan material alami."></textarea>
+            <label for="f-hero1">Judul &amp; Subjudul Banner Utama Slide 1 (ID / EN)</label>
+            <textarea id="f-hero1" name="HERO_SLIDE_1" placeholder="Contoh: SILUET MONOKROM 2026 - Koleksi harian berpotongan presisi."></textarea>
           </div>
           <div class="field">
             <label for="f-hero2">Judul &amp; Subjudul Banner Utama Slide 2 (Opsional)</label>
-            <textarea id="f-hero2" name="HERO_SLIDE_2" placeholder="Contoh: PENAWARAN MUSIMAN - Potongan harga khusus untuk artikel pilihan."></textarea>
+            <textarea id="f-hero2" name="HERO_SLIDE_2" placeholder="Contoh: PENAWARAN MUSIMAN - Potongan harga khusus artikel pilihan."></textarea>
           </div>
-          <div class="field col-span-2">
-            <label for="f-order-notice">Poin "PERHATIKAN SEBELUM ORDER :" (Tampil di Detail Produk)</label>
-            <textarea id="f-order-notice" name="ORDER_NOTICE_TEXT" placeholder="Tuliskan 1 poin per baris. Contoh:&#10;Pesanan terkonfirmasi sebelum 15.00 WIB dikirim di hari yang sama.&#10;Toleransi ukuran 1-2 cm dari panduan ukuran.&#10;Penukaran ukuran maksimal 7 hari dengan hangtag masih terpasang."></textarea>
+          <div class="field">
+            <label for="f-order-notice">Poin "PERHATIKAN SEBELUM ORDER :" (ID, 1 baris per poin)</label>
+            <textarea id="f-order-notice" name="ORDER_NOTICE_TEXT" placeholder="Pesanan terkonfirmasi sebelum 15.00 WIB dikirim di hari yang sama.&#10;Toleransi ukuran 1-2 cm dari panduan ukuran."></textarea>
+          </div>
+          <div class="field">
+            <label for="f-order-notice-en">Poin "PLEASE READ BEFORE ORDERING :" (EN, 1 baris per poin)</label>
+            <textarea id="f-order-notice-en" name="ORDER_NOTICE_TEXT_EN" placeholder="Orders before 15:00 WIB dispatch same day.&#10;Allow 1-2 cm tolerance."></textarea>
           </div>
           <div class="field col-span-2">
             <label for="f-policy-mode">Kebijakan Toko (Terms, Privacy, Shipping, Refund Policy)</label>
@@ -526,56 +639,70 @@
             </select>
           </div>
         </div>
+
+        <div id="collab-list" class="repeat-list"></div>
+        <div class="add-row-wrap">
+          <button type="button" class="btn" id="btn-add-collab">+ Tambah Event Kolaborasi (Collab Events)</button>
+        </div>
       </section>
 
-      <!-- Bagian 6: Katalog Produk & Kupon Awal -->
+      <!-- Bagian 6: Katalog Produk, 3 Bundle & 6 Tipe Kupon -->
       <section class="form-section">
         <div class="sec-head">
-          <h2>6. Daftar Produk Awal &amp; Kode Kupon Promo</h2>
-          <span>Jika produk banyak, cukup isi sampel di sini lalu lampirkan file Excel/Sheet</span>
+          <h2>6. Produk Awal, 3 Paket Bundle &amp; Kupon 6 Tipe Promo</h2>
+          <span>Termasuk foto hover, 3 bundle, dan aturan BOGO / Channel / Social Follow / Free Ship</span>
         </div>
         <div id="product-list" class="repeat-list"></div>
         <div class="add-row-wrap" style="margin-bottom:18px;">
           <button type="button" class="btn" id="btn-add-product">+ Tambah Baris Produk</button>
         </div>
 
-        <div class="grid-2">
-          <div class="field col-span-2">
-            <label for="f-coupons">Daftar Kode Kupon Promo Awal (Jika ada)</label>
-            <textarea id="f-coupons" name="INITIAL_COUPONS" placeholder="Contoh: WELCOME10 | Diskon 10% | Min. Belanja Rp 300.000&#10;HEMAT50K | Potongan Rp 50.000 | Min. Belanja Rp 750.000"></textarea>
-          </div>
+        <h3 style="font-family:'Archivo',sans-serif; font-size:13px; text-transform:uppercase; margin:0 0 10px;">3 Slot Paket Bundle (BND-001 s.d. BND-003)</h3>
+        <div id="bundle-list" class="repeat-list" style="margin-bottom:18px;"></div>
+
+        <h3 style="font-family:'Archivo',sans-serif; font-size:13px; text-transform:uppercase; margin:0 0 10px;">Daftar Kupon &amp; Promo (6 Tipe)</h3>
+        <div id="coupon-list" class="repeat-list"></div>
+        <div class="add-row-wrap">
+          <button type="button" class="btn" id="btn-add-coupon">+ Tambah Kupon Promo</button>
         </div>
       </section>
 
-      <!-- Bagian 7: Akses Staff, PIN Baru & Piksel -->
+      <!-- Bagian 7: Multi-Akun Staf RBAC, SEO/GEO, Dynamic OG, PWA & Piksel -->
       <section class="form-section">
         <div class="sec-head">
-          <h2>7. Daftar Staff Admin, PIN Baru &amp; Pelacakan Iklan</h2>
-          <span>Penggantian PIN default sebelum website aktif ke publik</span>
+          <h2>7. Multi-Akun Staf RBAC, SEO/GEO, Dynamic OG, Admin PWA &amp; Piksel</h2>
+          <span>1 Super Admin terkunci + banyak Store Manager &amp; CS + Metadata OpenGraph</span>
         </div>
         <div class="warn-note">
-          <strong>Catatan Keamanan:</strong> Jangan tulis PIN asli di tempat terbuka jika file ini dibagikan ke banyak pihak. Anda bisa menuliskan nama staff di sini dan mengirim angka PIN secara terpisah lewat pesan pribadi ke pengembang.
+          <strong>Catatan Keamanan RBAC:</strong> Peran <strong>Super Admin</strong> terkunci tepat <strong>1 akun</strong>. Anda dapat menambahkan beberapa akun Store Manager dan Customer Service (wajib menyertakan nomor WhatsApp untuk CS). Pastikan tidak ada PIN yang sama antar akun.
         </div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="field">
+            <label for="f-pic-super">Nama Owner / Super Admin (Terkunci 1 Akun)</label>
+            <input type="text" id="f-pic-super" name="PIC_SUPER_ADMIN" placeholder="Contoh: Bapak Andi">
+          </div>
+          <div class="field">
+            <label for="f-pin-super">PIN Baru Super Admin (Kirim via jalur pribadi jika perlu)</label>
+            <input type="text" id="f-pin-super" name="PIN_SUPER_ADMIN_NEW" placeholder="Contoh: 492817 (atau kosongkan jika dikirim terpisah)">
+          </div>
+        </div>
+
+        <div id="staff-list" class="repeat-list"></div>
+        <div class="add-row-wrap" style="margin-bottom:18px;">
+          <button type="button" class="btn" id="btn-add-staff">+ Tambah Akun Store Manager / Customer Service</button>
+        </div>
+
         <div class="grid-2">
-          <div class="field">
-            <label for="f-pic-super">Nama Owner / Super Admin + Catatan PIN</label>
-            <input type="text" id="f-pic-super" name="PIC_SUPER_ADMIN" placeholder="Contoh: Bapak Andi (PIN dikirim terpisah)">
-          </div>
-          <div class="field">
-            <label for="f-pic-mgr">Nama Store Manager + Catatan PIN</label>
-            <input type="text" id="f-pic-mgr" name="PIC_STORE_MANAGER" placeholder="Contoh: Ibu Rina (PIN dikirim terpisah)">
-          </div>
-          <div class="field">
-            <label for="f-pic-cs">Nama Staff Customer Service + Catatan PIN</label>
-            <input type="text" id="f-pic-cs" name="PIC_CUSTOMER_SERVICE" placeholder="Contoh: Sinta &amp; Budi (PIN dikirim terpisah)">
-          </div>
-          <div class="field">
-            <label for="f-seo-title">Judul Pencarian Google (SEO Title)</label>
-            <input type="text" id="f-seo-title" name="SEO_TITLE" placeholder="Contoh: AryaStore - Modern Minimalist Fashion">
-          </div>
+          <div class="field"><label for="f-seo-title">Judul Pencarian Google (SEO Title)</label><input type="text" id="f-seo-title" name="SEO_TITLE" placeholder="AryaStore - Modern Minimalist Fashion"></div>
+          <div class="field"><label for="f-seo-keywords">Kata Kunci SEO (SEO Keywords)</label><input type="text" id="f-seo-keywords" name="SEO_KEYWORDS" placeholder="fashion minimalis, apparel, ..."></div>
+          <div class="field col-span-2"><label for="f-seo-desc">Deskripsi SEO &amp; Ringkasan AI Search (GEO / llms.txt)</label><textarea id="f-seo-desc" name="SEO_DESCRIPTION" placeholder="Ringkasan profil toko, kategori produk unggulan, serta jangkauan pengiriman..."></textarea></div>
+          <div class="field"><label for="f-og-title">Judul Share Media Sosial (OG Title)</label><input type="text" id="f-og-title" name="OG_TITLE" placeholder="AryaStore | Modern Minimalist Fashion"></div>
+          <div class="field"><label for="f-og-img">URL Banner Share 1200x630 (OG Image)</label><input type="url" id="f-og-img" name="OG_IMAGE_URL" placeholder="https://.../og-image.jpg"></div>
+          <div class="field col-span-2"><label for="f-og-desc">Deskripsi Share Pratinjau WhatsApp / Sosial (OG Description)</label><input type="text" id="f-og-desc" name="OG_DESCRIPTION" placeholder="Koleksi busana minimalis kontemporer dengan pengiriman ke seluruh dunia."></div>
+          <div class="field col-span-2"><label for="f-pwa-notes">Kesiapan Ikon Admin PWA (icon-192.png 192x192 &amp; icon-512.png 512x512)</label><input type="text" id="f-pwa-notes" name="PWA_ICON_STATUS" placeholder="Contoh: Gunakan turunan logo utama berlatar #1C1C1C / sudah disiapkan"></div>
           <div class="field col-span-2">
             <label for="f-pixels">ID Piksel Pemasaran (GA4 / GTM / Google Ads / Meta Pixel / TikTok Pixel - Opsional)</label>
-            <textarea id="f-pixels" name="MARKETING_PIXELS" placeholder="Contoh: GA4: G-XXXX | Meta Pixel: 123456789 | TikTok Pixel: CXXXX (kosongkan jika belum ada)"></textarea>
+            <textarea id="f-pixels" name="MARKETING_PIXELS" placeholder="Contoh: GA4: G-XXXX | GTM: GTM-XXXX | Ads: AW-XXXX | Meta: 123456 | TikTok: CXXXX"></textarea>
           </div>
         </div>
       </section>
@@ -583,7 +710,7 @@
 
     <section class="footer-actions" aria-label="Simpan dan kirim hasil isian">
       <div style="font-size:13px; color:var(--muted);">
-        Sudah selesai mengisi? Unduh hasilnya lalu kirim file tersebut ke tim pengembang.
+        Sudah selesai mengisi? Unduh hasilnya lalu kirimkan ke tim pengembang, atau gunakan Portal Dokumen Klien untuk unggah langsung.
       </div>
       <div class="actions-row">
         <button type="button" class="btn" id="btn-download-txt-bottom">Unduh Ringkasan (.txt)</button>
@@ -593,82 +720,196 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'aryastore_client_intake_draft_v1';
+    const STORAGE_KEY = 'aryastore_client_intake_draft_v32';
 
+    let ltButtons = [
+      { label: 'Katalog Resmi & Belanja Langsung', url: '?view=home', subtitle: 'Harga Website Lebih Hemat' }
+    ];
     let bankRows = [
       { bank: '', accountNo: '', holderName: '' }
     ];
+    let collabRows = [
+      { title: '', date_label: '', location: '', status: 'ongoing', cover_image_url: '' }
+    ];
     let productRows = [
-      { name: '', category: 'Outerwear', price: '', comparePrice: '', weight: '', specs: '', variants: '' }
+      { name: '', category: 'Outerwear', price: '', comparePrice: '', weight: '', specs: '', hover_image_url: '', variants: '' }
+    ];
+    let bundleRows = [
+      { id: 'BND-001', title: '', items_desc: '', normal_price: '', bundle_price: '' },
+      { id: 'BND-002', title: '', items_desc: '', normal_price: '', bundle_price: '' },
+      { id: 'BND-003', title: '', items_desc: '', normal_price: '', bundle_price: '' }
+    ];
+    let couponRows = [
+      { code: 'WELCOME10', discount_type: 'PERCENT', discount_value: '10', min_spend: '200000', rule_detail: '' }
+    ];
+    let staffRows = [
+      { role: 'Store Manager', name: '', pin: '', whatsapp_no: '' },
+      { role: 'Customer Service', name: '', pin: '', whatsapp_no: '' }
     ];
 
     const formEl = document.getElementById('client-intake-form');
+    const ltListEl = document.getElementById('lt-button-list');
     const bankListEl = document.getElementById('bank-list');
+    const collabListEl = document.getElementById('collab-list');
     const productListEl = document.getElementById('product-list');
+    const bundleListEl = document.getElementById('bundle-list');
+    const couponListEl = document.getElementById('coupon-list');
+    const staffListEl = document.getElementById('staff-list');
     const statusTextEl = document.getElementById('draft-status-text');
 
     function escapeAttr(str) {
-      return String(str || '')
+      return String(str === undefined || str === null ? '' : str)
         .replace(/&/g, '&amp;')
         .replace(/"/g, '&quot;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
     }
 
+    function renderLtButtons() {
+      ltListEl.innerHTML = ltButtons.map((b, idx) =>
+        '<div class="repeat-card">' +
+          '<div class="repeat-card-head">' +
+            '<span class="repeat-card-title">Tombol Bio Linktree #' + (idx + 1) + '</span>' +
+            (ltButtons.length > 1 ? '<button type="button" class="remove-row-btn" data-remove-lt="' + idx + '">Hapus</button>' : '') +
+          '</div>' +
+          '<div class="grid-3">' +
+            '<div class="field"><label for="lt-lbl-' + idx + '">Label Tombol</label><input id="lt-lbl-' + idx + '" type="text" data-lt-field="label" data-idx="' + idx + '" value="' + escapeAttr(b.label) + '"></div>' +
+            '<div class="field"><label for="lt-url-' + idx + '">Tujuan URL</label><input id="lt-url-' + idx + '" type="text" data-lt-field="url" data-idx="' + idx + '" value="' + escapeAttr(b.url) + '" placeholder="?view=home / wa_cs / https://..."></div>' +
+            '<div class="field"><label for="lt-sub-' + idx + '">Subjudul Singkat</label><input id="lt-sub-' + idx + '" type="text" data-lt-field="subtitle" data-idx="' + idx + '" value="' + escapeAttr(b.subtitle) + '"></div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    }
+
     function renderBanks() {
-      bankListEl.innerHTML = '';
-      bankRows.forEach((row, idx) => {
-        const card = document.createElement('div');
-        card.className = 'repeat-card';
-        card.innerHTML =
+      bankListEl.innerHTML = bankRows.map((row, idx) =>
+        '<div class="repeat-card">' +
           '<div class="repeat-card-head">' +
             '<span class="repeat-card-title">Rekening Bank #' + (idx + 1) + '</span>' +
             (bankRows.length > 1 ? '<button type="button" class="remove-row-btn" data-remove-bank="' + idx + '">Hapus</button>' : '') +
           '</div>' +
           '<div class="grid-2">' +
-            '<div class="field"><label>Nama Bank</label><input type="text" data-bank-field="bank" data-idx="' + idx + '" value="' + escapeAttr(row.bank) + '" placeholder="Contoh: BCA / Mandiri / BRI"></div>' +
-            '<div class="field"><label>Nomor Rekening</label><input type="text" data-bank-field="accountNo" data-idx="' + idx + '" value="' + escapeAttr(row.accountNo) + '" placeholder="Contoh: 1234567890"></div>' +
-            '<div class="field col-span-2"><label>Atas Nama Pemilik Rekening</label><input type="text" data-bank-field="holderName" data-idx="' + idx + '" value="' + escapeAttr(row.holderName) + '" placeholder="Contoh: PT Arya Mode Indonesia"></div>' +
-          '</div>';
-        bankListEl.appendChild(card);
-      });
+            '<div class="field"><label for="bank-name-' + idx + '">Nama Bank</label><input id="bank-name-' + idx + '" type="text" data-bank-field="bank" data-idx="' + idx + '" value="' + escapeAttr(row.bank) + '" placeholder="Contoh: BCA / Mandiri / BRI"></div>' +
+            '<div class="field"><label for="bank-acc-' + idx + '">Nomor Rekening</label><input id="bank-acc-' + idx + '" type="text" data-bank-field="accountNo" data-idx="' + idx + '" value="' + escapeAttr(row.accountNo) + '" placeholder="Contoh: 1234567890"></div>' +
+            '<div class="field col-span-2"><label for="bank-holder-' + idx + '">Atas Nama Pemilik Rekening</label><input id="bank-holder-' + idx + '" type="text" data-bank-field="holderName" data-idx="' + idx + '" value="' + escapeAttr(row.holderName) + '" placeholder="Contoh: PT Arya Mode Indonesia"></div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function renderCollabs() {
+      collabListEl.innerHTML = collabRows.map((ev, idx) =>
+        '<div class="repeat-card">' +
+          '<div class="repeat-card-head">' +
+            '<span class="repeat-card-title">Event Collab #' + (idx + 1) + '</span>' +
+            (collabRows.length > 1 ? '<button type="button" class="remove-row-btn" data-remove-collab="' + idx + '">Hapus</button>' : '') +
+          '</div>' +
+          '<div class="grid-3">' +
+            '<div class="field"><label for="ev-title-' + idx + '">Judul Event</label><input id="ev-title-' + idx + '" type="text" data-collab-field="title" data-idx="' + idx + '" value="' + escapeAttr(ev.title) + '"></div>' +
+            '<div class="field"><label for="ev-date-' + idx + '">Periode Tanggal</label><input id="ev-date-' + idx + '" type="text" data-collab-field="date_label" data-idx="' + idx + '" value="' + escapeAttr(ev.date_label) + '" placeholder="01 Des - 31 Des 2026"></div>' +
+            '<div class="field"><label for="ev-status-' + idx + '">Status</label><select id="ev-status-' + idx + '" data-collab-field="status" data-idx="' + idx + '">' +
+              ['ongoing', 'upcoming', 'archive'].map(s => '<option value="' + s + '"' + (ev.status === s ? ' selected' : '') + '>' + s + '</option>').join('') +
+            '</select></div>' +
+            '<div class="field"><label for="ev-loc-' + idx + '">Lokasi</label><input id="ev-loc-' + idx + '" type="text" data-collab-field="location" data-idx="' + idx + '" value="' + escapeAttr(ev.location) + '"></div>' +
+            '<div class="field col-span-2"><label for="ev-img-' + idx + '">URL Foto Sampul Event</label><input id="ev-img-' + idx + '" type="url" data-collab-field="cover_image_url" data-idx="' + idx + '" value="' + escapeAttr(ev.cover_image_url) + '"></div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
     }
 
     function renderProducts() {
-      productListEl.innerHTML = '';
-      productRows.forEach((row, idx) => {
-        const card = document.createElement('div');
-        card.className = 'repeat-card';
-        card.innerHTML =
+      productListEl.innerHTML = productRows.map((row, idx) =>
+        '<div class="repeat-card">' +
           '<div class="repeat-card-head">' +
             '<span class="repeat-card-title">Produk #' + (idx + 1) + '</span>' +
             (productRows.length > 1 ? '<button type="button" class="remove-row-btn" data-remove-prod="' + idx + '">Hapus</button>' : '') +
           '</div>' +
-          '<div class="grid-2">' +
-            '<div class="field"><label>Nama Produk (Indonesia &amp; English)</label><input type="text" data-prod-field="name" data-idx="' + idx + '" value="' + escapeAttr(row.name) + '" placeholder="Contoh: Jaket Parka Kanvas / Canvas Parka"></div>' +
-            '<div class="field"><label>Kategori</label><select data-prod-field="category" data-idx="' + idx + '">' +
+          '<div class="grid-3">' +
+            '<div class="field"><label for="prod-name-' + idx + '">Nama Produk (Indonesia &amp; English)</label><input id="prod-name-' + idx + '" type="text" data-prod-field="name" data-idx="' + idx + '" value="' + escapeAttr(row.name) + '" placeholder="Contoh: Jaket Parka Kanvas / Canvas Parka"></div>' +
+            '<div class="field"><label for="prod-cat-' + idx + '">Kategori</label><select id="prod-cat-' + idx + '" data-prod-field="category" data-idx="' + idx + '">' +
               ['Outerwear', 'Tops', 'Bottoms', 'Footwear', 'Accessories'].map(cat => '<option value="' + cat + '"' + (row.category === cat ? ' selected' : '') + '>' + cat + '</option>').join('') +
             '</select></div>' +
-            '<div class="field"><label>Harga Jual (IDR)</label><input type="number" data-prod-field="price" data-idx="' + idx + '" value="' + escapeAttr(row.price) + '" placeholder="Contoh: 790000"></div>' +
-            '<div class="field"><label>Harga Coret Sebelum Diskon (0 jika normal)</label><input type="number" data-prod-field="comparePrice" data-idx="' + idx + '" value="' + escapeAttr(row.comparePrice) + '" placeholder="Contoh: 950000"></div>' +
-            '<div class="field"><label>Berat Produk (gram)</label><input type="number" data-prod-field="weight" data-idx="' + idx + '" value="' + escapeAttr(row.weight) + '" placeholder="Contoh: 650"></div>' +
-            '<div class="field"><label>Bahan, Fit &amp; Cara Perawatan</label><input type="text" data-prod-field="specs" data-idx="' + idx + '" value="' + escapeAttr(row.specs) + '" placeholder="Contoh: Katun Kanvas 320gsm, Relaxed Fit"></div>' +
-            '<div class="field col-span-2"><label>Warna, Ukuran (XS-5XL / 39-44) &amp; Stok Awal</label><input type="text" data-prod-field="variants" data-idx="' + idx + '" value="' + escapeAttr(row.variants) + '" placeholder="Contoh: Hitam (M:10, L:8), Olive (M:5, L:5)"></div>' +
-          '</div>';
-        productListEl.appendChild(card);
-      });
+            '<div class="field"><label for="prod-price-' + idx + '">Harga Jual (IDR)</label><input id="prod-price-' + idx + '" type="number" data-prod-field="price" data-idx="' + idx + '" value="' + escapeAttr(row.price) + '" placeholder="Contoh: 790000"></div>' +
+            '<div class="field"><label for="prod-cmp-' + idx + '">Harga Coret (0 jika normal)</label><input id="prod-cmp-' + idx + '" type="number" data-prod-field="comparePrice" data-idx="' + idx + '" value="' + escapeAttr(row.comparePrice) + '" placeholder="Contoh: 950000"></div>' +
+            '<div class="field"><label for="prod-wt-' + idx + '">Berat Produk (gram)</label><input id="prod-wt-' + idx + '" type="number" data-prod-field="weight" data-idx="' + idx + '" value="' + escapeAttr(row.weight) + '" placeholder="Contoh: 650"></div>' +
+            '<div class="field"><label for="prod-specs-' + idx + '">Bahan, Fit &amp; Cara Perawatan</label><input id="prod-specs-' + idx + '" type="text" data-prod-field="specs" data-idx="' + idx + '" value="' + escapeAttr(row.specs) + '" placeholder="Contoh: Katun Kanvas 320gsm, Relaxed Fit"></div>' +
+            '<div class="field"><label for="prod-hover-' + idx + '">URL Foto Hover / Sudut Kedua</label><input id="prod-hover-' + idx + '" type="url" data-prod-field="hover_image_url" data-idx="' + idx + '" value="' + escapeAttr(row.hover_image_url) + '" placeholder="https://..."></div>' +
+            '<div class="field col-span-2"><label for="prod-var-' + idx + '">Warna, Ukuran (XS-5XL / 39-44) &amp; Stok Awal</label><input id="prod-var-' + idx + '" type="text" data-prod-field="variants" data-idx="' + idx + '" value="' + escapeAttr(row.variants) + '" placeholder="Contoh: Hitam (M:10, L:8), Olive (M:5, L:5)"></div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function renderBundles() {
+      bundleListEl.innerHTML = bundleRows.map((b, idx) =>
+        '<div class="repeat-card">' +
+          '<div class="repeat-card-head"><span class="repeat-card-title">Bundle ' + escapeAttr(b.id) + '</span></div>' +
+          '<div class="grid-2">' +
+            '<div class="field"><label for="bnd-title-' + idx + '">Nama Paket Bundle</label><input id="bnd-title-' + idx + '" type="text" data-bundle-field="title" data-idx="' + idx + '" value="' + escapeAttr(b.title) + '"></div>' +
+            '<div class="field"><label for="bnd-items-' + idx + '">Isi Produk Paket</label><input id="bnd-items-' + idx + '" type="text" data-bundle-field="items_desc" data-idx="' + idx + '" value="' + escapeAttr(b.items_desc) + '"></div>' +
+            '<div class="field"><label for="bnd-norm-' + idx + '">Harga Normal (IDR)</label><input id="bnd-norm-' + idx + '" type="number" data-bundle-field="normal_price" data-idx="' + idx + '" value="' + escapeAttr(b.normal_price) + '"></div>' +
+            '<div class="field"><label for="bnd-price-' + idx + '">Harga Bundle (IDR)</label><input id="bnd-price-' + idx + '" type="number" data-bundle-field="bundle_price" data-idx="' + idx + '" value="' + escapeAttr(b.bundle_price) + '"></div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function renderCoupons() {
+      couponListEl.innerHTML = couponRows.map((cp, idx) =>
+        '<div class="repeat-card">' +
+          '<div class="repeat-card-head">' +
+            '<span class="repeat-card-title">Kupon Promo #' + (idx + 1) + '</span>' +
+            (couponRows.length > 1 ? '<button type="button" class="remove-row-btn" data-remove-coupon="' + idx + '">Hapus</button>' : '') +
+          '</div>' +
+          '<div class="grid-3">' +
+            '<div class="field"><label for="cp-code-' + idx + '">Kode Kupon</label><input id="cp-code-' + idx + '" type="text" data-coupon-field="code" data-idx="' + idx + '" value="' + escapeAttr(cp.code) + '"></div>' +
+            '<div class="field"><label for="cp-type-' + idx + '">Tipe Promo (6 Tipe v3.2)</label><select id="cp-type-' + idx + '" data-coupon-field="discount_type" data-idx="' + idx + '">' +
+              ['PERCENT', 'FIXED', 'BOGO', 'CHANNEL_EXCLUSIVE', 'SOCIAL_FOLLOW', 'FREE_SHIPPING'].map(t => '<option value="' + t + '"' + (cp.discount_type === t ? ' selected' : '') + '>' + t + '</option>').join('') +
+            '</select></div>' +
+            '<div class="field"><label for="cp-val-' + idx + '">Nilai Diskon (% atau IDR)</label><input id="cp-val-' + idx + '" type="number" data-coupon-field="discount_value" data-idx="' + idx + '" value="' + escapeAttr(cp.discount_value) + '"></div>' +
+            '<div class="field"><label for="cp-min-' + idx + '">Min. Belanja (IDR)</label><input id="cp-min-' + idx + '" type="number" data-coupon-field="min_spend" data-idx="' + idx + '" value="' + escapeAttr(cp.min_spend) + '"></div>' +
+            '<div class="field col-span-2"><label for="cp-rule-' + idx + '">Detail Aturan (Handle IG / Kategori BOGO / Channel)</label><input id="cp-rule-' + idx + '" type="text" data-coupon-field="rule_detail" data-idx="' + idx + '" value="' + escapeAttr(cp.rule_detail) + '" placeholder="Misal: @tokoanda atau linktree,website"></div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function renderStaff() {
+      staffListEl.innerHTML = staffRows.map((st, idx) =>
+        '<div class="repeat-card">' +
+          '<div class="repeat-card-head">' +
+            '<span class="repeat-card-title">Akun Staf #' + (idx + 1) + '</span>' +
+            (staffRows.length > 1 ? '<button type="button" class="remove-row-btn" data-remove-staff="' + idx + '">Hapus</button>' : '') +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div class="field"><label for="st-role-' + idx + '">Peran (SM / CS)</label><select id="st-role-' + idx + '" data-staff-field="role" data-idx="' + idx + '">' +
+              ['Store Manager', 'Customer Service'].map(r => '<option value="' + r + '"' + (st.role === r ? ' selected' : '') + '>' + r + '</option>').join('') +
+            '</select></div>' +
+            '<div class="field"><label for="st-name-' + idx + '">Nama Lengkap Staf</label><input id="st-name-' + idx + '" type="text" data-staff-field="name" data-idx="' + idx + '" value="' + escapeAttr(st.name) + '"></div>' +
+            '<div class="field"><label for="st-pin-' + idx + '">PIN Unik (atau catatan dikirim pribadi)</label><input id="st-pin-' + idx + '" type="text" data-staff-field="pin" data-idx="' + idx + '" value="' + escapeAttr(st.pin) + '"></div>' +
+            '<div class="field"><label for="st-wa-' + idx + '">Nomor WhatsApp CS (khusus Customer Service)</label><input id="st-wa-' + idx + '" type="tel" data-staff-field="whatsapp_no" data-idx="' + idx + '" value="' + escapeAttr(st.whatsapp_no) + '" placeholder="628xxx"></div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
     }
 
     function collectFormData() {
       const fields = {};
       Array.from(formEl.elements).forEach(el => {
-        if (el.name) fields[el.name] = el.value;
+        if (!el.name) return;
+        fields[el.name] = el.type === 'checkbox' ? el.checked : el.value;
       });
       return {
+        version: '3.2.0',
         updated_at: new Date().toISOString(),
         fields: fields,
+        lt_buttons: ltButtons,
         banks: bankRows,
-        sample_products: productRows
+        collab_events: collabRows,
+        sample_products: productRows,
+        bundles: bundleRows,
+        coupons: couponRows,
+        staff_accounts: staffRows
       };
     }
 
@@ -689,11 +930,18 @@
         if (data && data.fields) {
           Object.keys(data.fields).forEach(k => {
             const el = formEl.elements.namedItem(k);
-            if (el) el.value = data.fields[k];
+            if (!el) return;
+            if (el.type === 'checkbox') el.checked = Boolean(data.fields[k]);
+            else el.value = data.fields[k];
           });
         }
-        if (Array.isArray(data.banks) && data.banks.length > 0) bankRows = data.banks;
-        if (Array.isArray(data.sample_products) && data.sample_products.length > 0) productRows = data.sample_products;
+        if (Array.isArray(data.lt_buttons) && data.lt_buttons.length) ltButtons = data.lt_buttons;
+        if (Array.isArray(data.banks) && data.banks.length) bankRows = data.banks;
+        if (Array.isArray(data.collab_events) && data.collab_events.length) collabRows = data.collab_events;
+        if (Array.isArray(data.sample_products) && data.sample_products.length) productRows = data.sample_products;
+        if (Array.isArray(data.bundles) && data.bundles.length) bundleRows = data.bundles;
+        if (Array.isArray(data.coupons) && data.coupons.length) couponRows = data.coupons;
+        if (Array.isArray(data.staff_accounts) && data.staff_accounts.length) staffRows = data.staff_accounts;
       } catch (e) { }
     }
 
@@ -711,11 +959,11 @@
       const data = collectFormData();
       const f = data.fields;
       const lines = [
-        'FORM ISIAN DATA WEBSITE ARYASTORE',
+        'FORM ISIAN DATA WEBSITE ARYASTORE v3.2.0',
         'Waktu Ekspor: ' + new Date().toLocaleString('id-ID'),
-        '==================================================',
+        '--------------------------------------------------',
         '',
-        '[1. IDENTITAS BRAND, WHATSAPP & ALAMAT]',
+        '[1. IDENTITAS BRAND, WHATSAPP & TEMPLATE WA CS]',
         'Nama Brand/Toko: ' + (f.BRAND_NAME || '-'),
         'No. WhatsApp Order: ' + (f.WA_NUMBER || '-'),
         'Alamat Toko/Gudang: ' + (f.ATELIER_ADDRESS || '-'),
@@ -724,10 +972,30 @@
         'Jam Layanan (ID): ' + (f.CUSTOMER_CARE_HOURS || '-'),
         'Jam Layanan (EN): ' + (f.CUSTOMER_CARE_HOURS_EN || '-'),
         'Domain Website: ' + (f.STORE_BASE_URL || '-'),
-        'Deskripsi Footer: ' + (f.FOOTER_ABOUT_TEXT || '-'),
+        'Deskripsi Footer (ID): ' + (f.FOOTER_ABOUT_TEXT || '-'),
+        'Deskripsi Footer (EN): ' + (f.FOOTER_ABOUT_TEXT_EN || '-'),
+        'Template WA Home (ID): ' + (f.WA_CS_HOME_TEMPLATE || '-'),
+        'Template WA Produk (ID): ' + (f.WA_CS_PRODUCT_TEMPLATE || '-'),
         '',
-        '[2. REKENING PEMBAYARAN & QRIS]'
+        '[2. LINKTREE (/), MARKETPLACE & MEDIA SOSIAL]',
+        'Judul Linktree: ' + (f.LT_TITLE || '-'),
+        'Bio ID: ' + (f.LT_BIO || '-'),
+        'Bio EN: ' + (f.LT_BIO_EN || '-'),
+        'YouTube Embed: ' + (f.LT_YOUTUBE_URL || '-')
       ];
+
+      data.lt_buttons.forEach((b, i) => {
+        lines.push('Tombol Linktree #' + (i + 1) + ': ' + (b.label || '-') + ' -> ' + (b.url || '-'));
+      });
+      lines.push(
+        'Shopee: ' + (f.LINK_SHOPEE || '-'),
+        'Tokopedia: ' + (f.LINK_TOKOPEDIA || '-'),
+        'TikTok Shop: ' + (f.LINK_TIKTOK_SHOP || '-'),
+        'Instagram: ' + (f.LINK_INSTAGRAM || '-'),
+        'Lainnya: ' + (f.LINK_OTHER_SOCIALS || '-'),
+        '',
+        '[3. REKENING PEMBAYARAN & QRIS]'
+      );
 
       data.banks.forEach((b, i) => {
         lines.push('Bank #' + (i + 1) + ': ' + (b.bank || '-') + ' | No. Rek: ' + (b.accountNo || '-') + ' | a.n. ' + (b.holderName || '-'));
@@ -736,7 +1004,7 @@
 
       lines.push(
         '',
-        '[3. BAHASA, VALAS & PENGIRIMAN]',
+        '[4. BAHASA, VALAS, 38 PROVINSI & JASTIP]',
         'Bahasa Utama: ' + (f.DEFAULT_LANGUAGE || '-'),
         'Mode Mata Uang: ' + (f.CURRENCY_MODE || '-'),
         'Gratis Ongkir Min (IDR): ' + (f.FREE_SHIPPING_THRESHOLD_IDR || '-'),
@@ -744,89 +1012,107 @@
         'Mode Ekspedisi: ' + (f.SHIPPING_PROVIDER || '-'),
         'Kurir Aktif: ' + (f.ACTIVE_COURIERS || '-'),
         'Ambil di Toko: ' + (f.ALLOW_STORE_PICKUP || '-'),
+        'Jastip Domestik: ' + (f.JASTIP_DOMESTIC_ENABLED ? 'Ya' : 'Tidak') + ' | Intl: ' + (f.JASTIP_INTL_ENABLED ? 'Ya' : 'Tidak'),
+        'Jastip Fee: Base ' + (f.JASTIP_BASE_FEE || '-') + ' | ' + (f.JASTIP_FEE_PCT || '-') + '% | Per Kg ' + (f.JASTIP_PER_KG || '-'),
+        'Batch Note (ID): ' + (f.JASTIP_BATCH_NOTE || '-'),
         '',
-        '[4. MARKETPLACE & MEDIA SOSIAL]',
-        'Shopee: ' + (f.LINK_SHOPEE || '-'),
-        'Tokopedia: ' + (f.LINK_TOKOPEDIA || '-'),
-        'TikTok Shop: ' + (f.LINK_TIKTOK_SHOP || '-'),
-        'Instagram: ' + (f.LINK_INSTAGRAM || '-'),
-        'Lainnya: ' + (f.LINK_OTHER_SOCIALS || '-'),
-        '',
-        '[5. KONTEN BERANDA, ATURAN ORDER & KEBIJAKAN]',
+        '[5. KONTEN BERANDA, COLLAB EVENTS, ORDER NOTICE & KEBIJAKAN]',
         'Hero Slide 1: ' + (f.HERO_SLIDE_1 || '-'),
         'Hero Slide 2: ' + (f.HERO_SLIDE_2 || '-'),
-        'Perhatikan Sebelum Order:\n' + (f.ORDER_NOTICE_TEXT || '-'),
-        'Mode Kebijakan: ' + (f.POLICY_MODE || '-'),
-        '',
-        '[6. PRODUK AWAL & KUPON]'
+        'Perhatikan Sebelum Order (ID):\n' + (f.ORDER_NOTICE_TEXT || '-'),
+        'Perhatikan Sebelum Order (EN):\n' + (f.ORDER_NOTICE_TEXT_EN || '-'),
+        'Mode Kebijakan: ' + (f.POLICY_MODE || '-')
       );
-
-      data.sample_products.forEach((p, i) => {
-        lines.push('Produk #' + (i + 1) + ': ' + (p.name || '-') + ' | Kat: ' + p.category + ' | Harga: ' + (p.price || '-') + ' | Coret: ' + (p.comparePrice || '0') + ' | Berat: ' + (p.weight || '-') + 'g | Bahan: ' + (p.specs || '-') + ' | Varian: ' + (p.variants || '-'));
+      data.collab_events.forEach((ev, i) => {
+        lines.push('Collab #' + (i + 1) + ': ' + (ev.title || '-') + ' | ' + (ev.date_label || '-') + ' | ' + ev.status);
       });
-      lines.push('Kupon Awal:\n' + (f.INITIAL_COUPONS || '-'));
+
+      lines.push('', '[6. PRODUK AWAL, 3 BUNDLE & KUPON 6 TIPE]');
+      data.sample_products.forEach((p, i) => {
+        lines.push('Produk #' + (i + 1) + ': ' + (p.name || '-') + ' | Kat: ' + p.category + ' | Harga: ' + (p.price || '-') + ' | Coret: ' + (p.comparePrice || '0') + ' | Berat: ' + (p.weight || '-') + 'g | Hover: ' + (p.hover_image_url || '-') + ' | Varian: ' + (p.variants || '-'));
+      });
+      data.bundles.forEach(b => {
+        lines.push(b.id + ': ' + (b.title || '-') + ' | Isi: ' + (b.items_desc || '-') + ' | Normal: ' + (b.normal_price || '-') + ' | Bundle: ' + (b.bundle_price || '-'));
+      });
+      data.coupons.forEach((cp, i) => {
+        lines.push('Kupon #' + (i + 1) + ': ' + (cp.code || '-') + ' (' + cp.discount_type + ') | Nilai: ' + (cp.discount_value || '-') + ' | Min: ' + (cp.min_spend || '-') + ' | Rule: ' + (cp.rule_detail || '-'));
+      });
 
       lines.push(
         '',
-        '[7. STAFF ADMIN, SEO & PIKSEL]',
-        'Super Admin: ' + (f.PIC_SUPER_ADMIN || '-'),
-        'Store Manager: ' + (f.PIC_STORE_MANAGER || '-'),
-        'Customer Service: ' + (f.PIC_CUSTOMER_SERVICE || '-'),
+        '[7. MULTI-AKUN STAF RBAC, SEO/GEO, DYNAMIC OG, PWA & PIKSEL]',
+        'Super Admin (Terkunci 1): ' + (f.PIC_SUPER_ADMIN || '-') + ' | PIN: ' + (f.PIN_SUPER_ADMIN_NEW ? '[DIISI]' : '[DIKIRIM TERPISAH]')
+      );
+      data.staff_accounts.forEach((st, i) => {
+        lines.push('Staf #' + (i + 1) + ': ' + st.role + ' - ' + (st.name || '-') + ' | WA: ' + (st.whatsapp_no || '-'));
+      });
+      lines.push(
         'SEO Title: ' + (f.SEO_TITLE || '-'),
+        'SEO Desc (llms.txt): ' + (f.SEO_DESCRIPTION || '-'),
+        'OG Title: ' + (f.OG_TITLE || '-') + ' | OG Image: ' + (f.OG_IMAGE_URL || '-'),
+        'Ikon PWA: ' + (f.PWA_ICON_STATUS || '-'),
         'Piksel Iklan: ' + (f.MARKETING_PIXELS || '-')
       );
 
       const safeBrand = (f.BRAND_NAME || 'klien').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      downloadFile('form-data-website-' + safeBrand + '.txt', 'text/plain;charset=utf-8;', lines.join('\n'));
+      downloadFile('form-data-website-v32-' + safeBrand + '.txt', 'text/plain;charset=utf-8;', lines.join('\n'));
     }
 
     function exportJson() {
       const data = collectFormData();
       const safeBrand = (data.fields.BRAND_NAME || 'klien').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      downloadFile('form-data-website-' + safeBrand + '.json', 'application/json;charset=utf-8;', JSON.stringify(data, null, 2));
+      downloadFile('form-data-website-v32-' + safeBrand + '.json', 'application/json;charset=utf-8;', JSON.stringify(data, null, 2));
     }
 
     formEl.addEventListener('input', (e) => {
       const t = e.target;
-      if (t.hasAttribute('data-bank-field')) {
-        const idx = parseInt(t.getAttribute('data-idx'), 10);
-        const key = t.getAttribute('data-bank-field');
-        if (bankRows[idx]) bankRows[idx][key] = t.value;
-      } else if (t.hasAttribute('data-prod-field')) {
-        const idx = parseInt(t.getAttribute('data-idx'), 10);
-        const key = t.getAttribute('data-prod-field');
-        if (productRows[idx]) productRows[idx][key] = t.value;
-      }
+      const idx = parseInt(t.getAttribute('data-idx'), 10);
+      if (t.hasAttribute('data-lt-field') && ltButtons[idx]) ltButtons[idx][t.getAttribute('data-lt-field')] = t.value;
+      else if (t.hasAttribute('data-bank-field') && bankRows[idx]) bankRows[idx][t.getAttribute('data-bank-field')] = t.value;
+      else if (t.hasAttribute('data-collab-field') && collabRows[idx]) collabRows[idx][t.getAttribute('data-collab-field')] = t.value;
+      else if (t.hasAttribute('data-prod-field') && productRows[idx]) productRows[idx][t.getAttribute('data-prod-field')] = t.value;
+      else if (t.hasAttribute('data-bundle-field') && bundleRows[idx]) bundleRows[idx][t.getAttribute('data-bundle-field')] = t.value;
+      else if (t.hasAttribute('data-coupon-field') && couponRows[idx]) couponRows[idx][t.getAttribute('data-coupon-field')] = t.value;
+      else if (t.hasAttribute('data-staff-field') && staffRows[idx]) staffRows[idx][t.getAttribute('data-staff-field')] = t.value;
+      saveDraft();
+    });
+
+    formEl.addEventListener('change', (e) => {
+      const t = e.target;
+      const idx = parseInt(t.getAttribute('data-idx'), 10);
+      if (t.hasAttribute('data-collab-field') && collabRows[idx]) collabRows[idx][t.getAttribute('data-collab-field')] = t.value;
+      else if (t.hasAttribute('data-prod-field') && productRows[idx]) productRows[idx][t.getAttribute('data-prod-field')] = t.value;
+      else if (t.hasAttribute('data-coupon-field') && couponRows[idx]) couponRows[idx][t.getAttribute('data-coupon-field')] = t.value;
+      else if (t.hasAttribute('data-staff-field') && staffRows[idx]) staffRows[idx][t.getAttribute('data-staff-field')] = t.value;
       saveDraft();
     });
 
     formEl.addEventListener('click', (e) => {
-      const rmBank = e.target.getAttribute('data-remove-bank');
-      if (rmBank !== null) {
-        bankRows.splice(parseInt(rmBank, 10), 1);
-        renderBanks();
-        saveDraft();
-        return;
-      }
-      const rmProd = e.target.getAttribute('data-remove-prod');
-      if (rmProd !== null) {
-        productRows.splice(parseInt(rmProd, 10), 1);
-        renderProducts();
-        saveDraft();
+      const attrs = [
+        { attr: 'data-remove-lt', arr: () => ltButtons, render: renderLtButtons },
+        { attr: 'data-remove-bank', arr: () => bankRows, render: renderBanks },
+        { attr: 'data-remove-collab', arr: () => collabRows, render: renderCollabs },
+        { attr: 'data-remove-prod', arr: () => productRows, render: renderProducts },
+        { attr: 'data-remove-coupon', arr: () => couponRows, render: renderCoupons },
+        { attr: 'data-remove-staff', arr: () => staffRows, render: renderStaff }
+      ];
+      for (let i = 0; i < attrs.length; i++) {
+        const val = e.target.getAttribute(attrs[i].attr);
+        if (val !== null) {
+          attrs[i].arr().splice(parseInt(val, 10), 1);
+          attrs[i].render();
+          saveDraft();
+          return;
+        }
       }
     });
 
-    document.getElementById('btn-add-bank').addEventListener('click', () => {
-      bankRows.push({ bank: '', accountNo: '', holderName: '' });
-      renderBanks();
-      saveDraft();
-    });
-
-    document.getElementById('btn-add-product').addEventListener('click', () => {
-      productRows.push({ name: '', category: 'Outerwear', price: '', comparePrice: '', weight: '', specs: '', variants: '' });
-      renderProducts();
-      saveDraft();
-    });
+    document.getElementById('btn-add-lt-btn').addEventListener('click', () => { ltButtons.push({ label: '', url: '', subtitle: '' }); renderLtButtons(); saveDraft(); });
+    document.getElementById('btn-add-bank').addEventListener('click', () => { bankRows.push({ bank: '', accountNo: '', holderName: '' }); renderBanks(); saveDraft(); });
+    document.getElementById('btn-add-collab').addEventListener('click', () => { collabRows.push({ title: '', date_label: '', location: '', status: 'upcoming', cover_image_url: '' }); renderCollabs(); saveDraft(); });
+    document.getElementById('btn-add-product').addEventListener('click', () => { productRows.push({ name: '', category: 'Outerwear', price: '', comparePrice: '', weight: '', specs: '', hover_image_url: '', variants: '' }); renderProducts(); saveDraft(); });
+    document.getElementById('btn-add-coupon').addEventListener('click', () => { couponRows.push({ code: '', discount_type: 'PERCENT', discount_value: '', min_spend: '', rule_detail: '' }); renderCoupons(); saveDraft(); });
+    document.getElementById('btn-add-staff').addEventListener('click', () => { staffRows.push({ role: 'Customer Service', name: '', pin: '', whatsapp_no: '' }); renderStaff(); saveDraft(); });
 
     document.getElementById('btn-download-txt').addEventListener('click', exportSummaryText);
     document.getElementById('btn-download-txt-bottom').addEventListener('click', exportSummaryText);
@@ -835,18 +1121,41 @@
     document.getElementById('btn-print-form-bottom').addEventListener('click', () => window.print());
 
     document.getElementById('btn-reset-form').addEventListener('click', () => {
+      if (!window.confirm('Kosongkan seluruh isian formulir dan hapus draf yang tersimpan di browser?')) return;
       localStorage.removeItem(STORAGE_KEY);
       formEl.reset();
+      ltButtons = [{ label: 'Katalog Resmi & Belanja Langsung', url: '?view=home', subtitle: 'Harga Website Lebih Hemat' }];
       bankRows = [{ bank: '', accountNo: '', holderName: '' }];
-      productRows = [{ name: '', category: 'Outerwear', price: '', comparePrice: '', weight: '', specs: '', variants: '' }];
+      collabRows = [{ title: '', date_label: '', location: '', status: 'ongoing', cover_image_url: '' }];
+      productRows = [{ name: '', category: 'Outerwear', price: '', comparePrice: '', weight: '', specs: '', hover_image_url: '', variants: '' }];
+      bundleRows = [
+        { id: 'BND-001', title: '', items_desc: '', normal_price: '', bundle_price: '' },
+        { id: 'BND-002', title: '', items_desc: '', normal_price: '', bundle_price: '' },
+        { id: 'BND-003', title: '', items_desc: '', normal_price: '', bundle_price: '' }
+      ];
+      couponRows = [{ code: 'WELCOME10', discount_type: 'PERCENT', discount_value: '10', min_spend: '200000', rule_detail: '' }];
+      staffRows = [
+        { role: 'Store Manager', name: '', pin: '', whatsapp_no: '' },
+        { role: 'Customer Service', name: '', pin: '', whatsapp_no: '' }
+      ];
+      renderLtButtons();
       renderBanks();
+      renderCollabs();
       renderProducts();
+      renderBundles();
+      renderCoupons();
+      renderStaff();
       statusTextEl.textContent = 'Form berhasil dikosongkan.';
     });
 
     loadDraft();
+    renderLtButtons();
     renderBanks();
+    renderCollabs();
     renderProducts();
+    renderBundles();
+    renderCoupons();
+    renderStaff();
   </script>
 </body>
 </html>

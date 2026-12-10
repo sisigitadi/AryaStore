@@ -1,7 +1,8 @@
-# Checklist QA, Design Sign-Off & Lembar UAT Klien
+# Checklist QA, Design Sign-Off & Lembar UAT Klien (v3.2.0)
 
 > **Pengujian Mutu Teknis & Uji Terima Pengguna (*User Acceptance Testing*)**  
-> Proyek: **AryaStore E-Commerce Engine v3.1.0**  
+> Proyek: **AryaStore E-Commerce Engine v3.2.0**  
+> Tampilan Interaktif Portal: [`portal-klien.html?page=uat`](./portal-klien.html?page=uat)  
 > Penguji QA / Klien: `[Nama Penguji]` | Tanggal: `[DD/MM/YYYY]`
 
 ---
@@ -10,54 +11,61 @@
 
 | Aspek Desain & Konten | Kriteria Verifikasi | Status | Catatan |
 |---|---|---|---|
-| Identitas Visual **Monochrome Gallery** | Warna `#FFFFFF`, `#F5F5F5`, `#1C1C1C`, `#5E5D5D`, font `Archivo` + `Plus Jakarta Sans` | `[ ] Setuju [ ] Revisi` | `[...]` |
-| Slide Hero Campaign Carousel | Foto, judul, subjudul, dan tombol CTA tampil benar pada ID dan EN | `[ ] Setuju [ ] Revisi` | `[...]` |
-| Teks Kebijakan Toko (`#policy-modal`) | *Terms & Conditions*, *Privacy*, *Shipping*, dan *Refund Policy* sesuai aturan toko | `[ ] Setuju [ ] Revisi` | `[...]` |
-| Daftar "PERHATIKAN SEBELUM ORDER :" | Poin informasi order di PDP sudah benar dalam Bahasa Indonesia dan Inggris | `[ ] Setuju [ ] Revisi` | `[...]` |
-| Katalog, Harga & Foto Varian | Nama produk, harga aktif, `compare_at_price`, foto hover, dan stok SKU sudah tepat | `[ ] Setuju [ ] Revisi` | `[...]` |
+| Identitas Visual **Monochrome Gallery** | Warna `#FFFFFF`, `#F5F5F5`, `#1C1C1C`, `#5E5D5D`, font `Archivo` + `Plus Jakarta Sans`, rasio kontras WCAG AA | `[ ] Setuju [ ] Revisi` | `[...]` |
+| Gerbang **Linktree `/` (`#333333`)** | Kanvas matte `#333333`, avatar lingkaran, bio ID/EN, tombol berbingkai putih, ikon sosial, & Bottom Dock Putih 3 Bundle | `[ ] Setuju [ ] Revisi` | `[...]` |
+| Slide Hero Carousel & **Collab Events** | Foto, judul, subjudul, dan CTA Hero serta galeri 3 acara kolaborasi (`EVT-001`..`003`) tampil rapi pada ID dan EN | `[ ] Setuju [ ] Revisi` | `[...]` |
+| Teks Kebijakan Toko (`#policy-modal`) & Order Notice | *Terms*, *Privacy*, *Shipping*, *Refund Policy*, & poin "PERHATIKAN SEBELUM ORDER :" sesuai aturan toko | `[ ] Setuju [ ] Revisi` | `[...]` |
+| Katalog 19 Produk, Harga Coret & Foto Varian | Nama produk, harga aktif, `compare_at_price`, foto hover, dan stok 116 SKU (`XS`-`5XL`, `39`-`44`) sudah tepat | `[ ] Setuju [ ] Revisi` | `[...]` |
+| **Dynamic OG Preview & Ikon Admin PWA** | Pratinjau tautan WA/sosmed (`og-image.jpg` 1200x630 / per produk) dan ikon PWA (`192x192`, `512x512`) sesuai identitas brand | `[ ] Setuju [ ] Revisi` | `[...]` |
 
 ---
 
 ## Bagian 2: Matriks Uji Fungsi (*UAT Test Cases*)
 
-### A. Sisi Pembeli (Storefront)
+### A. Sisi Pembeli (Linktree & Storefront)
 
 | ID Uji | Skenario Pengujian | Hasil yang Diharapkan | Status (`PASS`/`FAIL`) |
 |---|---|---|---|
-| `UAT-01` | Buka katalog, ganti bahasa (`ID`/`EN`) dan mata uang (`IDR`/`USD`/`SGD`) | Seluruh label UI, tombol, harga, dan harga coret terkonversi instan | `[ ]` |
-| `UAT-02` | Filter kategori, harga, ukuran (`XS`-`5XL` / `39`-`44`), dan status stok | Grid produk tersaring akurat dan chip filter aktif bisa dihapus 1-klik | `[ ]` |
-| `UAT-03` | Hover kartu produk, klik swatch warna, buka PDP & gerakkan kursor di foto | Foto berganti ke `hover_image_url` / zoom `DETAIL`, PDP membuka zoom `2.25x`, spesifikasi material, dan Fit Finder | `[ ]` |
-| `UAT-04` | Tambahkan item ke keranjang, klaim chip kupon 1-klik (`WELCOME10`), cek ongkir | Diskon kupon terpotong, bilah gratis ongkir (`Rp 1.500.000`) terhitung, tarif ongkir muncul (Live atau Fallback `MATRIX`) | `[ ]` |
-| `UAT-05` | Isi nama & no. WA di keranjang, klik Checkout via WhatsApp | `createOrder` sukses membuat `INV-YYYYMM-XXX`, stok SKU di `ProductVariants` berkurang, dan tab WhatsApp terbuka | `[ ]` |
-| `UAT-06` | Uji *Anti-Overselling*: pesan melebihi sisa stok SKU | Sistem menolak order dan menampilkan pesan sisa stok tanpa memotong stok menjadi minus | `[ ]` |
-| `UAT-07` | Buka `#order-tracker-modal` / `#quick-account-fab`, cari invoice & unggah bukti bayar | Bukti transfer tersimpan ke Google Drive (`ARYASTORE_PAYMENTS`) dan status berubah | `[ ]` |
-| `UAT-08` | Ajukan tukar ukuran / retur melalui `#return-modal` | Sistem membuat ID `RTR-YYYYMM-XXX` berstatus `Diajukan` | `[ ]` |
+| `UAT-01` | Buka rute root `/` (Linktree `#333333`), klik tombol toko & klik item Bottom Dock | Tampil Linktree + 3 thumbnail bundle (`BND-001`..`003`); tombol masuk membuka `?view=home` tanpa reload | `[ ]` |
+| `UAT-02` | Ganti bahasa (`ID`/`EN`) dan mata uang (`IDR`/`USD`/`SGD`/dll.) di `#locale-modal` | Seluruh label UI, tombol, harga, dan harga coret 19 produk & 3 bundle terkonversi instan | `[ ]` |
+| `UAT-03` | Filter kategori, harga, ukuran (`XS`-`5XL` / `EU 39`-`44`), dan status stok | Grid produk tersaring akurat dan chip filter aktif bisa dihapus 1-klik | `[ ]` |
+| `UAT-04` | Hover kartu produk, klik swatch warna, buka PDP & gerakkan kursor di foto | Foto berganti ke `hover_image_url` / zoom `DETAIL`, PDP membuka zoom `2.25x`, spesifikasi material, dan Fit Finder | `[ ]` |
+| `UAT-05` | Uji **Floating WA CS Home** (`#floating-wa-cs-btn`) & **Tanya CS Inline Modal Produk** | Di Home membuka `#wa-cs-dispatch-modal`; di PDP/Quick-Buy panel `#pdp-wa-cs-inline-panel` / `#qb-wa-cs-inline-panel` muncul di dalam modal dengan SKU/harga/URL terisi otomatis | `[ ]` |
+| `UAT-06` | Buka seksi **Collab Events** (`#collab-events-section`) dan klik salah satu kartu event | Modal lookbook `#collab-event-modal` menampilkan galeri foto event dan daftar produk terkait | `[ ]` |
+| `UAT-07` | Uji **6 Tipe Promo** (`WELCOME10`, `HEMAT50K`, `BOGO2TOP`, `WEBONLY15`, `FOLLOWIG35K`, `FREESHIPMAX`) & chip 1-klik di `#cart-drawer` | Setiap tipe promo (termasuk BOGO, Channel Exclusive, input handle Social Follow, & Free Shipping) memotong total/ongkir secara akurat | `[ ]` |
+| `UAT-08` | Isi alamat baku **38 Provinsi Indonesia** (atau Internasional) & pilih **Jastip** (`FULL_PREPAID`, `DP_50`, `SPLIT_RUNNER`) | Dropdown 38 provinsi memetakan zona ongkir, rincian fee Jastip & total DP/bagi-bayar tampil transparan | `[ ]` |
+| `UAT-09` | Klik Checkout via WhatsApp -> konfirmasi modal anti-popup-blocker | `createOrder` sukses membuat `INV-YYYYMM-XXX` (`Orders` 24 kolom), stok SKU berkurang di `ProductVariants`, & tombol WhatsApp berfungsi | `[ ]` |
+| `UAT-10` | Uji *Anti-Overselling*: pesan melebihi sisa stok SKU | Sistem menolak order dan menampilkan pesan sisa stok tanpa memotong stok menjadi minus | `[ ]` |
+| `UAT-11` | Buka `#order-tracker-modal` / `#quick-account-fab`, cari invoice (dengan No. WA cocok) & unggah bukti bayar | Bukti transfer tersimpan ke Google Drive (`ARYASTORE_PAYMENTS`) dan status berubah | `[ ]` |
+| `UAT-12` | Ajukan tukar ukuran / retur melalui `#return-modal` | Sistem membuat ID `RTR-YYYYMM-XXX` berstatus `Diajukan` | `[ ]` |
 
-### B. Sisi Staff (Admin Console RBAC)
-
-| ID Uji | Skenario Pengujian | Hasil yang Diharapkan | Status (`PASS`/`FAIL`) |
-|---|---|---|---|
-| `UAT-09` | Login sebagai **Customer Service** (PIN `7777` + nama operator) | Hanya 4 tab muncul (`Overview`, `Orders`, `Returns`, `Customers`); omzet finansial disamarkan; tidak bisa batal order atau ubah ongkir manual | `[ ]` |
-| `UAT-10` | Login sebagai **Store Manager** (PIN `8888` + nama operator) | 8 tab muncul; `Customers`, `Audit`, dan `Settings` tersembunyi; PII pelanggan disanitasi di analitik | `[ ]` |
-| `UAT-11` | Login sebagai **Super Admin** (PIN `9999` + nama operator) | Seluruh 11 tab aktif penuh; nama aktor tercatat di `AuditLogs` | `[ ]` |
-| `UAT-12` | Tab 2: Tambah/Edit produk, `compare_at_price`, upload foto ke Drive & cetak Hangtag | Foto tersimpan di `ARYASTORE_PRODUCTS`, etalase langsung terbarui, hangtag `50mm x 90mm` menampilkan QR + Code128 | `[ ]` |
-| `UAT-13` | Tab 3: Verifikasi order -> `Diproses` -> input kurir & resi (`dd:mm:yyyy`) -> `Terkirim` | `updateOrderShipping` menyimpan resi; status `Terkirim` otomatis menutup order ke `Selesai` | `[ ]` |
-| `UAT-14` | Tab 3: Batalkan pesanan (`Dibatalkan`) oleh Store Manager / Super Admin | Stok SKU pada pesanan tersebut otomatis dikembalikan ke `ProductVariants` | `[ ]` |
-| `UAT-15` | Tab 8 & 11: Edit slide Hero Carousel / `ORDER_NOTICE_TEXT` & uji *Test Carrier* / Ekspor CSV | Carousel dan PDP storefront langsung terbarui; CSV Google/Meta/TikTok terunduh rapi | `[ ]` |
-
-### C. Keamanan, Aksesibilitas & Responsivitas Mobile
+### B. Sisi Staff (Admin Console 12-Tab Multi-Account RBAC & Admin PWA)
 
 | ID Uji | Skenario Pengujian | Hasil yang Diharapkan | Status (`PASS`/`FAIL`) |
 |---|---|---|---|
-| `UAT-16` | Periksa respons `getPublicConfig()` di browser console / network | Tidak ada `PIN_*`, `RAJAONGKIR_API_KEY`, `BITESHIP_API_KEY`, atau `DRIVE_*` yang bocor ke publik | `[ ]` |
-| `UAT-17` | Uji tampilan pada lebar HP (`375px`) dan Tablet (`768px`) | Tidak ada scroll horizontal, tombol >= `44x44px`, input mobile tidak *auto-zoom* di iOS | `[ ]` |
-| `UAT-18` | Tekan tombol keyboard `Escape` di berbagai modal & biarkan sesi admin diam 30 menit | Modal tertutup berurutan (LIFO); sesi admin terkunci otomatis setelah 30 menit | `[ ]` |
+| `UAT-13` | Login sebagai **Customer Service** (PIN multi-akun di `STAFF_ACCOUNTS_JSON`) | Hanya 4 tab operasional (`Overview`, `Orders`, `Returns`, `Customers`) + Tab 12 (`?scope=cs`); omzet disamarkan; tombol portal & batal order tersembunyi; nama staff tercatat di `AuditLogs` | `[ ]` |
+| `UAT-14` | Login sebagai **Store Manager** (PIN multi-akun di `STAFF_ACCOUNTS_JSON`) | 8 tab operasional (`Overview`, `Products`, `Orders`, `Returns`, `Coupons`, `Bundles`, `Content`, `Analytics`) + Tab 12 (`?scope=manager`); PII disanitasi; tombol portal tersembunyi | `[ ]` |
+| `UAT-15` | Login sebagai **Super Admin** (1 akun terkunci, `PIN_SUPER_ADMIN` yang diatur di `Settings`) | Seluruh 12 tab aktif penuh (`?scope=all`), kartu Portal Klien `#admin-superadmin-portal-card` tampil di Tab 12, serta tombol Ekspor KPI 6 Format aktif di Tab 1 | `[ ]` |
+| `UAT-16` | Tab 1 & 9: Periksa **Analisa Peringkat 38 Provinsi** & uji **Ekspor Laporan KPI 6 Format** (Super Admin) | Grafik & tabel provinsi tampil akurat; ekspor `Excel (.xlsx)`, `CSV`, `Google Sheets`, `Markdown`, `PDF`, dan `JSON` berhasil diunduh/dibuat | `[ ]` |
+| `UAT-17` | Tab 2 & 7: Edit produk (`compare_at_price`), upload foto Drive, cek **Live OG Preview**, cetak Hangtag, & CRUD **Collab Events** | Foto tersimpan di `ARYASTORE_PRODUCTS`, etalase & seksi Collab langsung terbarui, hangtag `50mm x 90mm` menampilkan QR + Code128 | `[ ]` |
+| `UAT-18` | Tab 3: Verifikasi order (termasuk Jastip & 38 provinsi) -> `Diproses` -> input resi (`dd:mm:yyyy`) -> `Terkirim` | `updateOrderShipping` menyimpan resi; status `Terkirim` otomatis menutup order ke `Selesai`; pembatalan mengembalikan stok SKU | `[ ]` |
+| `UAT-19` | Tab 5 & 8: Buat kupon bertipe `BOGO`/`SOCIAL_FOLLOW`, edit slide Hero Carousel, `ORDER_NOTICE_TEXT`, & **Template WA CS** | Perubahan promo, carousel, notice PDP, dan teks pesan WA CS langsung sinkron di storefront | `[ ]` |
+| `UAT-20` | Tab 11: Uji **Multi-Account Staff Editor**, **Linktree Manager**, **Jastip Config**, *Test Carrier*, & Ekspor CSV Feed | Validasi PIN unik & blokir `Super Admin` ganda bekerja; uji kurir (`RajaOngkir`/`Biteship`) & CSV Google/Meta/TikTok berhasil | `[ ]` |
+
+### C. Keamanan, SEO/GEO, Admin PWA & Responsivitas Mobile
+
+| ID Uji | Skenario Pengujian | Hasil yang Diharapkan | Status (`PASS`/`FAIL`) |
+|---|---|---|---|
+| `UAT-21` | Periksa respons `getPublicConfig()` di browser console / network | Tidak ada `PIN_*`, `STAFF_ACCOUNTS_JSON`, `RAJAONGKIR_API_KEY`, `BITESHIP_API_KEY`, atau `DRIVE_*` yang bocor; hanya `CS_WHATSAPP_CONTACTS` tersanitasi | `[ ]` |
+| `UAT-22` | Periksa `robots.txt`, `sitemap.xml` (25 URL), `llms.txt`, & OpenGraph `doGet(e)` (`?product=PRD-001`) | Seluruh file merespons HTTP 200 dan meta tag `og:*`/`twitter:*` terinjeksi dinamis di HTML | `[ ]` |
+| `UAT-23` | Uji instalasi **Admin PWA** dari `./?admin=1` (Chrome Android / Safari iOS / Desktop) | Aplikasi terpasang dengan ikon `192`/`512`, mode `standalone`, dan Service Worker `sw.js` aktif tanpa mengganggu request GAS | `[ ]` |
+| `UAT-24` | Uji layout 375px / 768px / Desktop, keyboard `Escape` LIFO, & auto-lock 30 menit | Zero horizontal scroll, tombol >= `44x44px`, input mobile `16px`, modal tertutup LIFO via `ESC`, sesi terkunci otomatis setelah 30 menit | `[ ]` |
 
 ---
 
 ## Lembar Pengesahan UAT
 
-Dengan menandatangani lembar ini, Pihak Klien menyatakan telah menguji fitur utama pada lingkungan pratinjau/produksi dan menyetujui peluncuran ke tahap *Go-Live*.
+Dengan menandatangani lembar ini (secara fisik maupun digital melalui [`portal-klien.html?page=uat`](./portal-klien.html?page=uat)), Pihak Klien menyatakan telah menguji fitur utama pada lingkungan pratinjau/produksi dan menyetujui peluncuran ke tahap *Go-Live*.
 
 | Perwakilan Klien | Tim QA / Pengembang |
 |---|---|

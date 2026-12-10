@@ -28,9 +28,12 @@
 5. **Multi-Account RBAC, Analitik 38 Provinsi, Ekspor KPI 6 Format & Admin PWA**:
    - Dukungan **multi-akun Store Manager dan Customer Service** (`STAFF_ACCOUNTS_JSON`, PIN unik, nama staff tercatat di `AuditLogs`) sementara **Super Admin terkunci 1 akun utama**; tanpa bocoran daftar PIN di `#admin-login-modal`.
    - **Analitik Peringkat 38 Provinsi** di Tab 1 & Tab 9; tombol **Unduh Laporan KPI 6 Format** (`XLSX` SheetJS + fallback SpreadsheetML `.xls`, `CSV`, `Google Sheets` via `exportDashboardToGoogleSheet`, `Markdown`, `PDF`, `JSON`) **eksklusif Super Admin**.
-   - **Admin PWA** (`admin-manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, tombol *Install Aplikasi Admin* khusus di `#admin-view` header & `#admin-login-modal`) serta **Tab 12 Panduan & Infografis** berbahasa awam dengan cakupan `?scope=cs|manager|all`.
+   - **Admin PWA** (`admin-manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, tombol *Install Aplikasi Admin* khusus di `#admin-view` header & `#admin-login-modal`) serta **Tab 12 Panduan & Infografis** berbahasa awam dengan cakupan peran `?scope=cs|manager|all` dan kartu pintasan **Portal Dokumen Klien & Invoice** khusus **Super Admin** (`#admin-superadmin-portal-card`).
 6. **SEO / GEO / `llms.txt` & Server-Side OG Injection**:
    - Penambahan `llms.txt`, perluasan `robots.txt` untuk perayap AI search, `sitemap.xml` (25 URL), `og-image.jpg` (1200x630), `logo.svg`/`favicon.svg` monokrom, injeksi OpenGraph server-side di `doGet(e)`, `updateDynamicOgAndSeoTags()`, Rich Schema.org JSON-LD `@graph`, serta **Live OG Preview Simulator** di Admin Tab 2 & Tab 11.
+7. **Portal Dokumen Klien Terpadu v3.2 ([`docs/portal-klien.html`](./docs/portal-klien.html) & [`docs/portal-backend.gs`](./docs/portal-backend.gs))**:
+   - Arsitektur **RBAC Dual-Workspace** yang memisahkan **Workspace Klien 8-Halaman** (`kickoff`, `proposal`, `revisi`, `data` 6-langkah, `invoice`, `uat`, `golive`, `bast`) dengan **Workspace Pengembang 6-Panel** (akses rahasia via **9x klik logo agensi**, parameter `?admin=1`, atau pintasan Super Admin di Tab 12 Admin Console).
+   - Dilengkapi **Invoice Builder & Verifikasi Pembayaran Termin** (`UNPAID` -> upload bukti -> `VERIFYING` -> `PAID`), **Hybrid Drive Asset Upload** (`ClientAssets`), **Developer Review Status Loop** (`APPROVED` / `REVISION_NEEDED` beserta catatan ke klien), **Export Pack v3.2** (JSON 76 kunci `Settings`, CSV `Products` 16 kolom, CSV `ProductVariants` 7 kolom), serta migrasi *rightmost-append* non-destruktif pada 6 sheet (`Settings`, `Projects`, `Submissions`, `LatestState`, `ClientAssets`, `Invoices`).
 
 ---
 
@@ -85,7 +88,7 @@
 
 ---
 
-## 🚀 Pembaruan Rilis v2.4.0 (Structured Date/Time Engine, Global LIFO ESC Accessibility, Full Shipping & Resi Tracking, and RBAC Interactive KPI Charts)
+## Pembaruan Rilis v2.4.0 (Structured Date/Time Engine, Global LIFO ESC Accessibility, Full Shipping & Resi Tracking, and RBAC Interactive KPI Charts)
 
 1. **Mesin Pengaturan Tanggal & Waktu Terstruktur (Structured dd:mm:yyyy Engine)**:
    - **Peniadaan Total Input Isian Teks Bebas**: Menghilangkan seluruh input isian teks manual tanggal yang rawan salah ketik atau format tidak valid.
@@ -115,12 +118,12 @@
 
 ---
 
-## 🚀 Pembaruan Rilis v2.3.1 (Google Drive Upload for Flash Sale & Bundle Cover Photos)
+## Pembaruan Rilis v2.3.1 (Google Drive Upload for Flash Sale & Bundle Cover Photos)
 
 1. **Pengunggahan Foto Sampul Bundle ke Google Drive (#admin-bundle-modal)**:
    - **Formulir Unggah Terintegrasi**: Menggantikan ketergantungan input teks URL manual dengan pemilih berkas foto lokal (`#bundle-form-file-input`) berformat JPG, PNG, atau WebP.
    - **Kompresi Klien & Pratinjau Langsung**: Foto dikompresi otomatis via HTML5 Canvas (maksimal dimensi 1200px) sebelum transmisi untuk efisiensi penyimpanan Google Drive dan kuota bandwidth GAS. Kotak pratinjau (`#bundle-form-preview-img`) seketika menampilkan foto yang dipilih.
-   - **Tombol Aksi & Indikator Status**: Tombol `Unggah ke Google Drive` mengeksekusi transmisi ke backend dan menampilkan indikator status `✓ Foto berhasil diunggah ke Google Drive!`.
+   - **Tombol Aksi & Indikator Status**: Tombol `Unggah ke Google Drive` mengeksekusi transmisi ke backend dan menampilkan indikator status `Foto berhasil diunggah ke Google Drive`.
    - **Penyelarasan Tautan Otomatis**: Kolom URL foto secara otomatis terisi tautan Google CDN permanen (`https://lh3.googleusercontent.com/d/<FILE_ID>=w1000`) hasil pengunggahan, namun tetap mempertahankan fleksibilitas jika operator ingin memasukkan URL eksternal kustom.
 
 2. **Backend Engine code.gs (uploadBundleImage)**:
@@ -128,7 +131,7 @@
 
 ---
 
-## 🚀 Pembaruan Rilis v2.3.0 (Full Interactive Flash Sale & Bundling CRUD Engine)
+## Pembaruan Rilis v2.3.0 (Full Interactive Flash Sale & Bundling CRUD Engine)
 
 1. **Manajemen Interaktif Flash Sale & Paket Bundling (Konsol Admin Tab 7)**:
    - **Tombol Tambah Paket Promo (+ Tambah Paket Promo)**: Terletak di pojok kanan atas Tab 7, membuka modal manajemen promo komprehensif (`#admin-bundle-modal`).
@@ -148,7 +151,7 @@
 
 ---
 
-## 🚀 Pembaruan Rilis v2.2.0 (Strict Inventory Governance, Web-Style Admin Navigation & SKU Variant Lifecycle)
+## Pembaruan Rilis v2.2.0 (Strict Inventory Governance, Web-Style Admin Navigation & SKU Variant Lifecycle)
 
 1. **Navigasi Konsol Web Tanpa Tab Geser (Web-Style Admin Navigation)**:
    - **Eliminasi Total Tab Geser Mobile**: Menghilangkan tab strip geser horizontal pada perangkat layar sentuh, digantikan dengan selektor modul dropdown berbasis web yang bersih (`#mobile-admin-tab-select`) dan selalu terlihat tanpa harus menggulir atau menggeser layar ke samping.
@@ -168,7 +171,7 @@
 
 3. **Manajemen Siklus Hidup Katalog & Matriks Varian SKU Lengkap**:
    - **Filter & Pencarian Inventaris Admin**: Bilah pencarian instan berdasarkan nama artikel, SKU, atau kategori, serta tombol filter cepat: *Semua*, *Ready Stock*, *Stok Menipis (<= 5)*, dan *Stok Habis (0)*.
-   - **Matriks Varian SKU Terbuka (Expandable Variant Accordion)**: Tombol *[▾ X SKU]* membuka sub-tabel varian per produk yang menampilkan kode SKU, warna, ukuran, foto varian, dan status ketersediaan.
+   - **Matriks Varian SKU Terbuka (Expandable Variant Accordion)**: Tombol *[X SKU]* membuka sub-tabel varian per produk yang menampilkan kode SKU, warna, ukuran, foto varian, dan status ketersediaan.
    - **Pembaruan Stok Langsung (Inline Stock Editor)**: Operator dapat langsung mengetikkan angka stok baru di kolom input tabel dan sistem menyimpannya via `updateVariantStock` dengan tanda centang sukses instan.
    - **CRUD Varian & Produk Lengkap**:
      - *Tambah SKU Baru*: Modal `#admin-variant-modal` dengan validasi keunikan SKU.
@@ -178,12 +181,12 @@
 
 ---
 
-## 🚀 Pembaruan Rilis v2.1.0 (Strict RBAC, Dynamic Storefront CMS & Mobile Ergonomics)
+## Pembaruan Rilis v2.1.0 (Strict RBAC, Dynamic Storefront CMS & Mobile Ergonomics)
 
 1. **Tata Kelola Otorisasi Ketat (RBAC v2.1)**:
-   - **Super Admin (9999)**: Akses menyeluruh 11 modul, manajemen rahasia API kurir, PIN otorisasi, reset database, pembatalan pesanan, dan ongkir manual.
-   - **Store Manager (8888)**: Kurasi katalog produk, foto varian warna, pesanan, bundling, diskon, dan manajemen konten etalase (CMS).
-   - **Customer Service (7777)**: Penanganan langsung pesanan, pelacakan resi, retur, dan direktori pelanggan (ongkir manual dan opsi pembatalan terkunci demi kepatuhan SOP).
+   - **Super Admin**: Akses menyeluruh 11 modul, manajemen rahasia API kurir, PIN otorisasi, reset database, pembatalan pesanan, dan ongkir manual. PIN awal tidak disediakan dan wajib ditetapkan pemilik.
+   - **Store Manager**: Kurasi katalog produk, foto varian warna, pesanan, bundling, diskon, dan manajemen konten etalase (CMS).
+   - **Customer Service**: Penanganan langsung pesanan, pelacakan resi, retur, dan direktori pelanggan (ongkir manual dan opsi pembatalan terkunci demi kepatuhan SOP).
    - **Akuntabilitas Operator & Kunci Sesi**: Setiap aksi login mencatat nama petugas di `AuditLogs` (`Role (Operator Name)`), serta dilengkapi auto-lock inaktivitas 30 menit.
 2. **Dynamic Storefront CMS (Zero Dead Content)**:
    - Seluruh teks hero, judul lookbook, deskripsi, CTA, pengumuman atas, 4 kartu nilai kepercayaan (Trust Bar), dan profil studio dapat diubah langsung dari Admin Console Tab 8.
@@ -194,9 +197,9 @@
    - Touch target minimal 44x44px di seluruh kontrol interaktif.
    - Navigasi admin horizontal scrollable pill bar pada layar sentuh.
 
-## ✨ Fitur Utama (v2.0.0 Global Expansion)
+## Fitur Utama (v2.0.0 Global Expansion)
 
-### 🛍️ Storefront Pelanggan Global
+### Storefront Pelanggan Global
 1. **Desain Editorial Mode Berkelas**: Tipografi serif kontemporer berpadu sans-serif modern dengan palet warna natural (#FAFAF9, #1C1917, #A8A29E, dan aksen terracotta #C2410C), bersih tanpa elemen generik kecerdasan buatan.
 2. **Dukungan Dwibahasa Penuh (ID & EN Bilingual)**: Pengalihan bahasa instan tanpa memuat ulang halaman (*client-side i18n dictionary*), dilengkapi deskripsi busana bahasa Inggris alami.
 3. **Konversi Multi-Valas 8 Mata Uang Dunia**: Mendukung IDR, USD, SGD, MYR, EUR, AUD, GBP, dan JPY dengan kalkulasi nilai tukar otomatis di seluruh katalog, modal produk, kartu bundling, dan keranjang.
@@ -230,11 +233,11 @@
     - Umpan balik taktil pop (*badge bounce pop*) pada ikon tas belanja dan wishlist saat item ditambahkan, serta animasi slide-in pada notifikasi toast.
     - Animasi transisi dialog modal lembut (*scale & fade enter*) dan laci keranjang belanja (*smooth drawer slide*).
 
-### 🛡️ Dashboard Admin (RBAC Berbasis PIN)
+### Dashboard Admin (RBAC Berbasis PIN)
 1. **Role-Based Access Control (RBAC)**:
-   - **Super Admin** (PIN: `9999`): Akses penuh ke seluruh menu dan pengaturan global.
-   - **Store Manager** (PIN: `8888`): Akses katalog produk, stok varian SKU, pesanan, kampanye, dan ekspor feed katalog.
-   - **Customer Service** (PIN: `7777`): Akses pemrosesan pesanan, bukti transfer, antrean retur, dan direktori pelanggan.
+   - **Super Admin**: Akses penuh ke seluruh menu dan pengaturan global. Tetapkan PIN unik sebelum login pertama.
+   - **Store Manager**: Akses katalog produk, stok varian SKU, pesanan, kampanye, dan ekspor feed katalog. Tambahkan akun staff melalui Pengaturan.
+   - **Customer Service**: Akses pemrosesan pesanan, bukti transfer, antrean retur, dan direktori pelanggan. Tambahkan akun staff melalui Pengaturan.
 2. **Ringkasan KPI 4 Metrik**: Total Pendapatan, Total Pesanan, Unit Terjual, dan Jumlah Pelanggan.
 3. **Manajemen Pesanan & Konfirmasi Ongkir Manual**: Input biaya ongkos kirim manual secara inline yang langsung mengkalkulasi ulang *Grand Total*, pratinjau bukti transfer gambar, dan progresi status bertahap.
 4. **Analisis Penjualan, Corong Konversi & Atribusi UTM**:
@@ -247,7 +250,7 @@
 
 ---
 
-## 📈 Technical SEO, GEO, AI Search & Tracking Integrations
+## Technical SEO, GEO, AI Search & Tracking Integrations
 
 - **Aset SEO & GEO Lengkap**: `robots.txt` ramah perayap mesin pencari & AI search (`Googlebot`, `Bingbot`, `Google-Extended`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `Applebot-Extended`), `llms.txt` sesuai standar `llmstxt.org`, `sitemap.xml` (25 URL mencakup `/`, `?view=home`, `llms.txt`, `BND-001`..`BND-003`, `PRD-001`..`PRD-019`), `og-image.jpg` (1200x630), URL kanonikal, dan tag OpenGraph / Twitter Cards dinamis (`doGet(e)` server-side + `updateDynamicOgAndSeoTags()`).
 - **Data Terstruktur Schema.org (JSON-LD `@graph`)**: Menyediakan skema `Organization`, `OnlineStore` (`hasMerchantReturnPolicy` & `shippingDetails`), `WebSite` dengan SearchAction, `ItemList`, `Event`, dan skema dinamis `Product` / `Offer`.
@@ -261,7 +264,7 @@
 
 ---
 
-## 📁 Struktur Berkas Repositori
+## Struktur Berkas Repositori
 
 ```
 AryaStore/
@@ -279,25 +282,25 @@ AryaStore/
 ├── PROJECT_DOCS_CHECKLIST.md         # Peta lengkap dokumen pengembangan proyek (Fase 0 sampai Fase 7)
 ├── infografis-alur-transaksi.html    # Infografis interaktif alur belanja & penjualan (100% bahasa sehari-hari)
 ├── infografis-alur-admin.html        # Infografis interaktif alur kerja staff (?scope=cs|manager|all, bahasa sehari-hari)
-├── docs/                             # Paket dokumen klien (SOW, Portal Klien, Form Data, Revisi, UAT, BAST/SLA, SOP, Visual Editorial)
+├── docs/                             # Paket dokumen klien (00_KICKOFF..07_GO_LIVE, Portal 8-Halaman, Form Data, Visual Editorial)
 ├── robots.txt                        # Kebijakan perayapan mesin pencari & AI crawlers + pointer ke sitemap
 ├── llms.txt                          # Ringkasan terstruktur Markdown standar llmstxt.org untuk AI Search / GEO
 ├── sitemap.xml                       # Indeks peta situs XML 25 URL (/, ?view=home, llms.txt, BND-001..003, PRD-001..019)
 └── README.md                         # Dokumentasi arsitektur, panduan konfigurasi & panduan deploy (file ini)
 ```
 
-### 📚 Dokumentasi Klien, Presentasi & Tata Kelola Proyek
+### Dokumentasi Klien, Presentasi & Tata Kelola Proyek
 - **Peta Dokumen Lengkap**: [PROJECT_DOCS_CHECKLIST.md](./PROJECT_DOCS_CHECKLIST.md)
-- **Infografis Teknis Interaktif (Standalone & Tersemat di Admin Tab 12)**: [infografis-alur-transaksi.html](./infografis-alur-transaksi.html) & [infografis-alur-admin.html](./infografis-alur-admin.html)
+- **Infografis Teknis Interaktif (Standalone & Tersemat di Admin Tab 12)**: [infografis-alur-transaksi.html](./infografis-alur-transaksi.html) & [infografis-alur-admin.html](./infografis-alur-admin.html) (`?scope=cs|manager|all`)
 - **Visual Editorial Presentasi Klien (HTML + PNG)**: [infografis-klien-editorial-website.html](./docs/infografis-klien-editorial-website.html) ([PNG](./docs/infografis-klien-editorial-website.png)), [infografis-klien-editorial-admin.html](./docs/infografis-klien-editorial-admin.html) ([PNG](./docs/infografis-klien-editorial-admin.png)), & Slide 03 Panduan Masuk Admin & List Fitur Sederhana [infografis-klien-panduan-admin.html](./docs/infografis-klien-panduan-admin.html) ([PNG](./docs/infografis-klien-panduan-admin.png))
 - **PDF Panduan Gabungan Siap Kirim Klien (3 Halaman)**: [Panduan-Website-dan-Admin-AryaStore-untuk-Klien.pdf](./docs/Panduan-Website-dan-Admin-AryaStore-untuk-Klien.pdf) (berisi Alur Website, Alur Tim Admin, Cara Masuk Ruang Admin `?admin=1`, serta List Fitur Sederhana)
-- **Portal Dokumen Klien Terpadu (Real-Time Google Sheets + Email/Telegram)**: [portal-klien.html](./docs/portal-klien.html) ([Live](https://sisigitadi.github.io/AryaStore/docs/portal-klien.html)) & backend GAS mandiri [portal-backend.gs](./docs/portal-backend.gs)
+- **Portal Dokumen Klien Terpadu v3.2 (8-Halaman RBAC + Invoice Builder + Drive Asset Upload + Review Loop + Export Pack v3.2)**: [portal-klien.html](./docs/portal-klien.html) ([Live](https://sisigitadi.github.io/AryaStore/docs/portal-klien.html)) & backend GAS 6-sheet [portal-backend.gs](./docs/portal-backend.gs) (terhubung langsung dari Admin Tab 12 khusus Super Admin via `#admin-superadmin-portal-card`)
 - **Formulir Isian Data Toko Klien (Standalone)**: [FORM_ISIAN_DATA_KLIEN.md](./docs/FORM_ISIAN_DATA_KLIEN.md) & versi web interaktif [form-isian-data-klien.html](./docs/form-isian-data-klien.html)
-- **Paket Dokumen Komersial, Revisi & Serah Terima**: [01_PROPOSAL_DAN_SOW_KLIEN.md](./docs/01_PROPOSAL_DAN_SOW_KLIEN.md), [02_CLIENT_ONBOARDING_ASET_DAN_KREDENSIAL.md](./docs/02_CLIENT_ONBOARDING_ASET_DAN_KREDENSIAL.md), [03_FORM_TAMBAH_KURANG_DAN_REVISI_FITUR.md](./docs/03_FORM_TAMBAH_KURANG_DAN_REVISI_FITUR.md), [04_QA_UAT_DAN_SIGN_OFF.md](./docs/04_QA_UAT_DAN_SIGN_OFF.md), [05_BAST_SERAH_TERIMA_AKSES_DAN_SLA.md](./docs/05_BAST_SERAH_TERIMA_AKSES_DAN_SLA.md), dan [06_SOP_OPERASIONAL_STAFF_DAN_INSIDEN.md](./docs/06_SOP_OPERASIONAL_STAFF_DAN_INSIDEN.md)
+- **Paket Dokumen Proyek Fase 0 sampai Fase 7**: [00_KICKOFF_CHARTER_DAN_MILESTONE_TIMELINE.md](./docs/00_KICKOFF_CHARTER_DAN_MILESTONE_TIMELINE.md), [01_PROPOSAL_DAN_SOW_KLIEN.md](./docs/01_PROPOSAL_DAN_SOW_KLIEN.md), [02_CLIENT_ONBOARDING_ASET_DAN_KREDENSIAL.md](./docs/02_CLIENT_ONBOARDING_ASET_DAN_KREDENSIAL.md), [03_FORM_TAMBAH_KURANG_DAN_REVISI_FITUR.md](./docs/03_FORM_TAMBAH_KURANG_DAN_REVISI_FITUR.md), [04_QA_UAT_DAN_SIGN_OFF.md](./docs/04_QA_UAT_DAN_SIGN_OFF.md), [05_BAST_SERAH_TERIMA_AKSES_DAN_SLA.md](./docs/05_BAST_SERAH_TERIMA_AKSES_DAN_SLA.md), [06_SOP_OPERASIONAL_STAFF_DAN_INSIDEN.md](./docs/06_SOP_OPERASIONAL_STAFF_DAN_INSIDEN.md), dan [07_CHECKLIST_GO_LIVE_CUTOVER_DAN_ADMIN_PWA.md](./docs/07_CHECKLIST_GO_LIVE_CUTOVER_DAN_ADMIN_PWA.md)
 
 ---
 
-## 🚀 Panduan Deployment ke Google Apps Script (100% Serverless Gratis)
+## Panduan Deployment ke Google Apps Script (100% Serverless Gratis)
 
 Aplikasi ini dapat dipublikasikan menggunakan backend serverless Google Sheets & Google Apps Script:
 
@@ -313,7 +316,7 @@ Aplikasi ini dapat dipublikasikan menggunakan backend serverless Google Sheets &
 1. Buka file **`Code.gs`**, hapus isinya, dan tempelkan seluruh isi dari [`code.gs`](./code.gs).
 2. Klik tanda **`+`** di samping *Files* > pilih **Script**, beri nama **`setup`**, lalu tempelkan isi dari [`setup.gs`](./setup.gs).
 3. Klik tanda **`+`** di samping *Files* > pilih **HTML**, beri nama **`index`**, lalu tempelkan seluruh isi dari [`index.html`](./index.html).
-4. Tekan **`Ctrl + S`** untuk menyimpan proyek.
+4. **Anti-Terpotong Saat Paste**: Karena berkas `code.gs` (7.860 baris) dan `index.html` (20.944 baris) berukuran besar, salin utuh via PowerShell (`Get-Content -Raw -Encoding UTF8 "<file>" | Set-Clipboard`), lalu di editor Apps Script tekan **`Ctrl + A`**, **`Delete`**, **`Ctrl + V`**, dan pastikan baris paling bawah sudah menampilkan penutup `getExistingColumnValues` (`code.gs`) serta `</script>` (`index.html`) sebelum menekan **`Ctrl + S`**.
 
 ### 4. Inisialisasi & Upgrade Database (1-Click, Safe Rightmost-Append)
 - Pilih fungsi **`setupDatabase`** dari dropdown fungsi di bilah atas Apps Script, lalu klik **Run (Jalankan)**.
@@ -328,12 +331,16 @@ Aplikasi ini dapat dipublikasikan menggunakan backend serverless Google Sheets &
    - **Execute as**: `Me (email-anda@gmail.com)`
    - **Who has access**: `Anyone` (agar dapat diakses pelanggan umum).
 4. Klik **Deploy** dan salin **Web App URL** Anda.
+5. **Memperbarui Deployment yang Sudah Ada**: Klik **Deploy > Manage deployments > ikon pensil (Edit) > Version: New version > Deploy** setiap kali memperbarui `code.gs` atau `index.html`.
+
+### Bootstrap PIN Admin Pertama
+`setupDatabase()` sengaja membuat konfigurasi PIN kosong agar tidak ada kredensial bawaan yang dapat ditebak. Setelah inisialisasi, buka tab `Settings` pada spreadsheet, cari baris `PIN_SUPER_ADMIN`, dan isi kolom `Value` dengan PIN unik milik pemilik (**4-32 karakter**, mendukung angka maupun alfanumerik, misalnya PIN 12 karakter). Fungsi `updateSettings()` memaksa format teks polos (`@`) di Google Sheets agar angka `0` di depan atau PIN panjang tidak terpotong. Setelah web app dideploy, login sebagai Super Admin lalu buat akun staff di Pengaturan. PIN Manager dan Customer Service cadangan bersifat opsional.
 
 ---
 
-## ⚙️ Konfigurasi Toko, Integrasi Ekspedisi & Piksel Iklan (Admin Settings)
+## Konfigurasi Toko, Integrasi Ekspedisi & Piksel Iklan (Admin Settings)
 
-Setelah masuk ke Dashboard Admin menggunakan PIN Super Admin (`9999`), Anda dapat mengonfigurasi parameter sistem pada tab **Pengaturan**:
+Setelah masuk ke Dashboard Admin menggunakan PIN Super Admin yang telah ditetapkan, Anda dapat mengonfigurasi parameter sistem pada tab **Pengaturan**:
 1. **Nomor WhatsApp**: Ubah `WA_NUMBER` dengan nomor tujuan transaksi (format internasional tanpa tanda plus, contoh: `6281234567890`).
 2. **Integrasi Ekspedisi Live (RajaOngkir & Biteship)**:
    - **Mode Ekspedisi (`SHIPPING_PROVIDER`)**: Pilih salah satu dari 4 opsi:
@@ -381,6 +388,6 @@ Setelah masuk ke Dashboard Admin menggunakan PIN Super Admin (`9999`), Anda dapa
 
 ---
 
-## 📄 Lisensi & Hak Cipta
+## Lisensi & Hak Cipta
 
 Dikelola secara independen oleh **AryaStore**. Kepatuhan standar rekayasa sistem RetroBOT v3.2 dan antislop.

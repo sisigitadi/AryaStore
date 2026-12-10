@@ -253,9 +253,9 @@ Google Spreadsheet (AryaStore Database Engine)
 | `BITESHIP_API_KEY` | `""` | Kunci API Biteship v1 (RAHASIA) |
 | `BITESHIP_ORIGIN_POSTAL_CODE` | `12190` | Kode pos gudang asal Biteship |
 | `BITESHIP_COURIERS` | `jne,jnt,sicepat,paxel,anteraja,pos,dhl,tlx,rayspeed` | Kurir Biteship |
-| `PIN_SUPER_ADMIN` | `9999` | PIN otorisasi Super Admin (RAHASIA) |
-| `PIN_STORE_MANAGER` | `8888` | PIN otorisasi Store Manager (RAHASIA) |
-| `PIN_CUSTOMER_SERVICE` | `7777` | PIN otorisasi Customer Service (RAHASIA) |
+| `PIN_SUPER_ADMIN` | `""` *(wajib diisi manual sebelum login pertama)* | PIN otorisasi Super Admin (RAHASIA) |
+| `PIN_STORE_MANAGER` | `""` *(opsional)* | PIN cadangan Store Manager (RAHASIA) |
+| `PIN_CUSTOMER_SERVICE` | `""` *(opsional)* | PIN cadangan Customer Service (RAHASIA) |
 | `DRIVE_FOLDER_NAME` | `ARYASTORE_PAYMENTS` | Nama folder Google Drive bukti bayar (RAHASIA) |
 | `DRIVE_PRODUCTS_FOLDER_NAME` | `ARYASTORE_PRODUCTS` | Nama folder Google Drive foto produk & varian warna (RAHASIA) |
 | `HERO_SLIDES_JSON` | `[{"id":"SLIDE-01",...},{"id":"SLIDE-02",...},{"id":"SLIDE-03",...}]` | Array JSON 3+ slide Hero Campaign Carousel dwibahasa + `cta_action` |

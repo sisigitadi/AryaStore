@@ -20,4 +20,7 @@ pnpm-debug.log*
 
 # Scratch and Temporary Tests
 scratch/
+tmp/
+graphify-out/
+
 

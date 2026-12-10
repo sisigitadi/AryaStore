@@ -546,18 +546,18 @@ function seedDatabase() {
       },
       {
         key: 'PIN_SUPER_ADMIN',
-        value: '9999',
-        description: 'PIN otorisasi Super Admin (akses penuh seluruh modul dan pengaturan sistem - RAHASIA)'
+        value: '',
+        description: 'PIN Super Admin wajib diatur sebelum login pertama (RAHASIA)'
       },
       {
         key: 'PIN_STORE_MANAGER',
-        value: '8888',
-        description: 'PIN otorisasi Store Manager (katalog produk, stok varian SKU, dan operasional pesanan - RAHASIA)'
+        value: '',
+        description: 'PIN cadangan Store Manager opsional (RAHASIA)'
       },
       {
         key: 'PIN_CUSTOMER_SERVICE',
-        value: '7777',
-        description: 'PIN otorisasi Customer Service (verifikasi transfer, status pesanan, dan penanganan retur - RAHASIA)'
+        value: '',
+        description: 'PIN cadangan Customer Service opsional (RAHASIA)'
       },
       {
         key: 'DRIVE_FOLDER_NAME',
@@ -992,13 +992,8 @@ function seedDatabase() {
       },
       {
         key: 'STAFF_ACCOUNTS_JSON',
-        value: JSON.stringify([
-          { id: 'STF-SM-01', role: 'Store Manager', name: 'Rizky Aditya', pin: '8801', whatsapp_no: '', is_active: true },
-          { id: 'STF-SM-02', role: 'Store Manager', name: 'Nadia Kusuma', pin: '8802', whatsapp_no: '', is_active: true },
-          { id: 'STF-CS-01', role: 'Customer Service', name: 'Tari Amanda', pin: '7701', whatsapp_no: '6281234567890', is_active: true },
-          { id: 'STF-CS-02', role: 'Customer Service', name: 'Bima Pratama', pin: '7702', whatsapp_no: '6281234567895', is_active: true }
-        ]),
-        description: 'Daftar akun staf Store Manager dan Customer Service beserta PIN unik (RAHASIA)'
+        value: '[]',
+        description: 'Akun staf harus dibuat dan diberi PIN unik oleh Super Admin setelah inisialisasi (RAHASIA)'
       },
       {
         key: 'JASTIP_CONFIG_JSON',
